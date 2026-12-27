@@ -1,0 +1,663 @@
+[
+  {
+    "m": "FS",
+    "seats": 4,
+    "talk": 0,
+    "special": "",
+    "loops": 2,
+    "days": 1,
+    "calendar": [
+      {
+        "day": 1,
+        "title": "自杀",
+        "note": "",
+        "event": "FS.E5",
+        "actor": "医生",
+        "secret": ""
+      }
+    ],
+    "d": 1,
+    "title": "FS",
+    "y": "FS.R1",
+    "x": [
+      "FS.R5"
+    ],
+    "roster": [
+      {
+        "name": "医生",
+        "role": {
+          "front": "亲友",
+          "back": null
+        },
+        "origin": "医院",
+        "sources": []
+      },
+      {
+        "name": "职员",
+        "role": {
+          "front": "主谋",
+          "back": null
+        },
+        "origin": "都市",
+        "sources": []
+      },
+      {
+        "name": "男学生",
+        "role": {
+          "front": "传谣人",
+          "back": null
+        },
+        "origin": "学校",
+        "sources": []
+      },
+      {
+        "name": "女学生",
+        "role": {
+          "front": "平民",
+          "back": null
+        },
+        "origin": "学校",
+        "sources": []
+      }
+    ],
+    "extra": {
+      "b": 0
+    }
+  },
+  {
+    "m": "BTX",
+    "seats": 4,
+    "talk": 0,
+    "special": "",
+    "loops": 2,
+    "days": 1,
+    "calendar": [
+      {
+        "day": 1,
+        "title": "医院事故",
+        "note": "",
+        "event": "BTX.E2",
+        "actor": "医生",
+        "secret": ""
+      }
+    ],
+    "d": 1,
+    "title": "BTX",
+    "y": "BTX.R2",
+    "x": [
+      "BTX.R6",
+      "BTX.R11"
+    ],
+    "roster": [
+      {
+        "name": "医生",
+        "role": {
+          "front": "魔女",
+          "back": null
+        },
+        "origin": "医院",
+        "sources": []
+      },
+      {
+        "name": "职员",
+        "role": {
+          "front": "传谣人",
+          "back": null
+        },
+        "origin": "都市",
+        "sources": []
+      },
+      {
+        "name": "女学生",
+        "role": {
+          "front": "平民",
+          "back": null
+        },
+        "origin": "学校",
+        "sources": []
+      }
+    ],
+    "extra": {}
+  },
+  {
+    "m": "BTX+",
+    "seats": 4,
+    "talk": 0,
+    "special": "",
+    "loops": 2,
+    "days": 1,
+    "calendar": [
+      {
+        "day": 1,
+        "title": "医院事故",
+        "note": "",
+        "event": "BTX+.E2",
+        "actor": "医生",
+        "secret": ""
+      }
+    ],
+    "d": 1,
+    "title": "BTX+",
+    "y": "BTX+.R2",
+    "x": [
+      "BTX+.R6",
+      "BTX+.R11"
+    ],
+    "roster": [
+      {
+        "name": "医生",
+        "role": {
+          "front": "魔女",
+          "back": null
+        },
+        "origin": "医院",
+        "sources": []
+      },
+      {
+        "name": "职员",
+        "role": {
+          "front": "传谣人",
+          "back": null
+        },
+        "origin": "都市",
+        "sources": []
+      },
+      {
+        "name": "女学生",
+        "role": {
+          "front": "平民",
+          "back": null
+        },
+        "origin": "学校",
+        "sources": []
+      }
+    ],
+    "extra": {
+      "t": "女学生"
+    }
+  },
+  {
+    "m": "MZ",
+    "seats": 4,
+    "talk": 0,
+    "special": "",
+    "loops": 1,
+    "days": 1,
+    "calendar": [
+      {
+        "day": 1,
+        "title": "自杀",
+        "note": "",
+        "event": "MZ.E3",
+        "actor": "医生",
+        "secret": ""
+      }
+    ],
+    "d": 1,
+    "title": "MZ",
+    "y": "MZ.R2",
+    "x": [
+      "MZ.R6",
+      "MZ.R7"
+    ],
+    "roster": [
+      {
+        "name": "医生",
+        "role": {
+          "front": "忍者",
+          "back": null
+        },
+        "origin": "医院",
+        "sources": []
+      },
+      {
+        "name": "职员",
+        "role": {
+          "front": "不安定因子",
+          "back": null
+        },
+        "origin": "都市",
+        "sources": []
+      },
+      {
+        "name": "男学生",
+        "role": {
+          "front": "传谣人",
+          "back": null
+        },
+        "origin": "学校",
+        "sources": []
+      },
+      {
+        "name": "女学生",
+        "role": {
+          "front": "魔术师",
+          "back": null
+        },
+        "origin": "学校",
+        "sources": []
+      }
+    ],
+    "extra": {}
+  },
+  {
+    "m": "MC",
+    "seats": 4,
+    "talk": 0,
+    "special": "",
+    "loops": 2,
+    "days": 1,
+    "calendar": [
+      {
+        "day": 1,
+        "title": "医院事故",
+        "note": "",
+        "event": "MC.E4",
+        "actor": "医生",
+        "secret": ""
+      }
+    ],
+    "d": 1,
+    "title": "MC",
+    "y": "MC.R5",
+    "x": [
+      "MC.R7",
+      "MC.R9"
+    ],
+    "roster": [
+      {
+        "name": "医生",
+        "role": {
+          "front": "愚者",
+          "back": null
+        },
+        "origin": "医院",
+        "sources": []
+      },
+      {
+        "name": "职员",
+        "role": {
+          "front": "主谋",
+          "back": null
+        },
+        "origin": "都市",
+        "sources": []
+      },
+      {
+        "name": "男学生",
+        "role": {
+          "front": "亲友",
+          "back": null
+        },
+        "origin": "学校",
+        "sources": [
+          [
+            "MC.R7",
+            1
+          ]
+        ]
+      },
+      {
+        "name": "女学生",
+        "role": {
+          "front": "亲友",
+          "back": null
+        },
+        "origin": "学校",
+        "sources": [
+          [
+            "MC.R9",
+            1
+          ]
+        ]
+      },
+      {
+        "name": "班长",
+        "role": {
+          "front": "杀人狂",
+          "back": null
+        },
+        "origin": "学校",
+        "sources": []
+      }
+    ],
+    "extra": {}
+  },
+  {
+    "m": "HSA",
+    "seats": 4,
+    "talk": 0,
+    "special": "",
+    "loops": 1,
+    "days": 1,
+    "calendar": [
+      {
+        "day": 1,
+        "title": "言灵诅咒",
+        "note": "",
+        "event": "HSA.E8",
+        "actor": "班长",
+        "secret": ""
+      }
+    ],
+    "d": 1,
+    "title": "HSA",
+    "y": "HSA.R3",
+    "x": [
+      "HSA.R7",
+      "HSA.R12"
+    ],
+    "roster": [
+      {
+        "name": "班长",
+        "role": {
+          "front": "关键人物",
+          "back": null
+        },
+        "origin": "学校",
+        "sources": []
+      },
+      {
+        "name": "职员",
+        "role": {
+          "front": "鬼魂",
+          "back": null
+        },
+        "origin": "都市",
+        "sources": []
+      },
+      {
+        "name": "男学生",
+        "role": {
+          "front": "传谣人",
+          "back": null
+        },
+        "origin": "学校",
+        "sources": []
+      },
+      {
+        "name": "女学生",
+        "role": {
+          "front": "魔女",
+          "back": null
+        },
+        "origin": "学校",
+        "sources": []
+      },
+      {
+        "name": "医生",
+        "role": {
+          "front": "纸老虎",
+          "back": null
+        },
+        "origin": "医院",
+        "sources": []
+      }
+    ],
+    "extra": {}
+  },
+  {
+    "m": "WM",
+    "seats": 4,
+    "talk": 0,
+    "special": "",
+    "loops": 2,
+    "days": 1,
+    "calendar": [
+      {
+        "day": 1,
+        "title": "医院事故",
+        "note": "",
+        "event": "WM.E2",
+        "actor": "医生",
+        "secret": ""
+      }
+    ],
+    "d": 1,
+    "title": "WM",
+    "y": "WM.R4",
+    "x": [
+      "WM.R8",
+      "WM.R9"
+    ],
+    "roster": [
+      {
+        "name": "医生",
+        "role": {
+          "front": "关键人物",
+          "back": null
+        },
+        "origin": "医院",
+        "sources": []
+      },
+      {
+        "name": "女学生",
+        "role": {
+          "front": "邪教徒",
+          "back": null
+        },
+        "origin": "学校",
+        "sources": []
+      },
+      {
+        "name": "刑警",
+        "role": {
+          "front": "深潜者",
+          "back": null
+        },
+        "origin": "都市",
+        "sources": []
+      },
+      {
+        "name": "职员",
+        "role": {
+          "front": "巫师",
+          "back": null
+        },
+        "origin": "都市",
+        "sources": []
+      },
+      {
+        "name": "巫女",
+        "role": {
+          "front": "无面者",
+          "back": null
+        },
+        "origin": "神社",
+        "sources": []
+      },
+      {
+        "name": "男学生",
+        "role": {
+          "front": "传谣人",
+          "back": null
+        },
+        "origin": "学校",
+        "sources": []
+      }
+    ],
+    "extra": {}
+  },
+  {
+    "m": "AHR",
+    "seats": 4,
+    "talk": 0,
+    "special": "",
+    "loops": 2,
+    "days": 1,
+    "calendar": [
+      {
+        "day": 1,
+        "title": "次元转换",
+        "note": "",
+        "event": "AHR.E6",
+        "actor": "医生",
+        "secret": ""
+      }
+    ],
+    "d": 1,
+    "title": "AHR",
+    "y": "AHR.R4",
+    "x": [
+      "AHR.R7",
+      "AHR.R9"
+    ],
+    "roster": [
+      {
+        "name": "医生",
+        "role": {
+          "front": "强迫症",
+          "back": "关键人物"
+        },
+        "origin": "医院",
+        "sources": []
+      },
+      {
+        "name": "职员",
+        "role": {
+          "front": "提线木偶",
+          "back": null
+        },
+        "origin": "都市",
+        "sources": [
+          [
+            "AHR.R4",
+            1
+          ]
+        ]
+      },
+      {
+        "name": "刑警",
+        "role": {
+          "front": "提线木偶",
+          "back": null
+        },
+        "origin": "都市",
+        "sources": [
+          [
+            "AHR.R7",
+            1
+          ]
+        ]
+      },
+      {
+        "name": "巫女",
+        "role": {
+          "front": "叙述者",
+          "back": null
+        },
+        "origin": "神社",
+        "sources": []
+      },
+      {
+        "name": "护士",
+        "role": {
+          "front": "关键人物",
+          "back": "主谋"
+        },
+        "origin": "医院",
+        "sources": []
+      },
+      {
+        "name": "男学生",
+        "role": {
+          "front": "传谣人",
+          "back": "杀人狂"
+        },
+        "origin": "学校",
+        "sources": []
+      },
+      {
+        "name": "女学生",
+        "role": {
+          "front": "爱丽丝",
+          "back": null
+        },
+        "origin": "学校",
+        "sources": []
+      }
+    ],
+    "extra": {}
+  },
+  {
+    "m": "LL",
+    "seats": 4,
+    "talk": 0,
+    "special": "",
+    "loops": 1,
+    "days": 1,
+    "calendar": [
+      {
+        "day": 1,
+        "title": "医院事故",
+        "note": "",
+        "event": "LL.E3",
+        "actor": "医生",
+        "secret": ""
+      }
+    ],
+    "title": "LL",
+    "y": "LL.R3",
+    "x": [
+      "LL.R8",
+      "LL.R12"
+    ],
+    "roster": [
+      {
+        "name": "医生",
+        "role": {
+          "front": "怪杰",
+          "back": null
+        },
+        "origin": "医院",
+        "sources": []
+      },
+      {
+        "name": "职员",
+        "role": {
+          "front": "魔女",
+          "back": null
+        },
+        "origin": "都市",
+        "sources": []
+      },
+      {
+        "name": "男学生",
+        "role": {
+          "front": "主谋",
+          "back": null
+        },
+        "origin": "学校",
+        "sources": []
+      },
+      {
+        "name": "女学生",
+        "role": {
+          "front": "监视者",
+          "back": null
+        },
+        "origin": "学校",
+        "sources": []
+      },
+      {
+        "name": "班长",
+        "role": {
+          "front": "密钥",
+          "back": null
+        },
+        "origin": "学校",
+        "sources": []
+      },
+      {
+        "name": "刑警",
+        "role": {
+          "front": "传谣人",
+          "back": null
+        },
+        "origin": "都市",
+        "sources": []
+      }
+    ],
+    "extra": {}
+  }
+]

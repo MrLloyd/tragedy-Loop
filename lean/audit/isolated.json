@@ -1,0 +1,8406 @@
+{
+ "binarySHA256": "88165639eb13ca57834af60e37dce03defe6fefa05df0613470033a8fc97cf7b",
+ "cases": [
+  {
+   "case": [
+    "FS",
+    0,
+    false
+   ],
+   "config": {
+    "m": "FS",
+    "seats": 4,
+    "talk": 0,
+    "special": "",
+    "loops": 2,
+    "days": 1,
+    "calendar": [
+     {
+      "day": 1,
+      "title": "自杀",
+      "note": "",
+      "event": "FS.E5",
+      "actor": "医生",
+      "secret": ""
+     }
+    ],
+    "d": 0,
+    "title": "FS",
+    "y": "FS.R1",
+    "x": [
+     "FS.R5"
+    ],
+    "roster": [
+     {
+      "name": "医生",
+      "role": {
+       "front": "亲友",
+       "back": null
+      },
+      "origin": "医院",
+      "sources": []
+     },
+     {
+      "name": "职员",
+      "role": {
+       "front": "主谋",
+       "back": null
+      },
+      "origin": "都市",
+      "sources": []
+     },
+     {
+      "name": "男学生",
+      "role": {
+       "front": "传谣人",
+       "back": null
+      },
+      "origin": "学校",
+      "sources": []
+     },
+     {
+      "name": "女学生",
+      "role": {
+       "front": "平民",
+       "back": null
+      },
+      "origin": "学校",
+      "sources": []
+     }
+    ],
+    "extra": {
+     "b": 0
+    }
+   },
+   "inputs": [
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "leader": {
+        "i": 0
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "不安+1",
+          1
+         ],
+         [
+          "密谋+2",
+          1
+         ],
+         [
+          "横向移动",
+          1
+         ]
+        ],
+        "targets": [
+         "医生",
+         "医院",
+         "神社"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "不安+1",
+          1
+         ]
+        ],
+        "targets": [
+         "医生"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "1"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "友好+1",
+          1
+         ]
+        ],
+        "targets": [
+         "神社"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "2"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "友好+1",
+          1
+         ]
+        ],
+        "targets": [
+         "学校"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "不安+1",
+          1
+         ],
+         [
+          "密谋+2",
+          1
+         ],
+         [
+          "横向移动",
+          1
+         ]
+        ],
+        "targets": [
+         "医生",
+         "医院",
+         "神社"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "1"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "不安+1",
+          1
+         ]
+        ],
+        "targets": [
+         "医生"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "2"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "友好+1",
+          1
+         ]
+        ],
+        "targets": [
+         "神社"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "友好+1",
+          1
+         ]
+        ],
+        "targets": [
+         "学校"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "1"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    }
+   ],
+   "result": {
+    "finish": {
+     "who": [
+      "J"
+     ]
+    }
+   },
+   "steps": 122,
+   "logSHA256": "27dda8c3a0dc4d170537885897b27f890742b2e073d8626d5f0348fd36ad938d"
+  },
+  {
+   "case": [
+    "FS",
+    1,
+    false
+   ],
+   "config": {
+    "m": "FS",
+    "seats": 4,
+    "talk": 0,
+    "special": "",
+    "loops": 2,
+    "days": 1,
+    "calendar": [
+     {
+      "day": 1,
+      "title": "自杀",
+      "note": "",
+      "event": "FS.E5",
+      "actor": "医生",
+      "secret": ""
+     }
+    ],
+    "d": 1,
+    "title": "FS",
+    "y": "FS.R1",
+    "x": [
+     "FS.R5"
+    ],
+    "roster": [
+     {
+      "name": "医生",
+      "role": {
+       "front": "亲友",
+       "back": null
+      },
+      "origin": "医院",
+      "sources": []
+     },
+     {
+      "name": "职员",
+      "role": {
+       "front": "主谋",
+       "back": null
+      },
+      "origin": "都市",
+      "sources": []
+     },
+     {
+      "name": "男学生",
+      "role": {
+       "front": "传谣人",
+       "back": null
+      },
+      "origin": "学校",
+      "sources": []
+     },
+     {
+      "name": "女学生",
+      "role": {
+       "front": "平民",
+       "back": null
+      },
+      "origin": "学校",
+      "sources": []
+     }
+    ],
+    "extra": {
+     "b": 0
+    }
+   },
+   "inputs": [
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "leader": {
+        "i": 0
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "vote": {
+        "giveUp": false
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "不安+1",
+          1
+         ],
+         [
+          "密谋+2",
+          1
+         ],
+         [
+          "横向移动",
+          1
+         ]
+        ],
+        "targets": [
+         "医生",
+         "医院",
+         "神社"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "不安+1",
+          1
+         ]
+        ],
+        "targets": [
+         "医生"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "1"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "友好+1",
+          1
+         ]
+        ],
+        "targets": [
+         "神社"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "2"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "友好+1",
+          1
+         ]
+        ],
+        "targets": [
+         "学校"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "vote": {
+        "giveUp": false
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "不安+1",
+          1
+         ],
+         [
+          "密谋+2",
+          1
+         ],
+         [
+          "横向移动",
+          1
+         ]
+        ],
+        "targets": [
+         "医生",
+         "医院",
+         "神社"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "1"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "不安+1",
+          1
+         ]
+        ],
+        "targets": [
+         "医生"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "2"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "友好+1",
+          1
+         ]
+        ],
+        "targets": [
+         "神社"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "友好+1",
+          1
+         ]
+        ],
+        "targets": [
+         "学校"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "1"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "answer": {
+        "key": [
+         "医生",
+         "单"
+        ],
+        "role": "亲友"
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "answer": {
+        "key": [
+         "职员",
+         "单"
+        ],
+        "role": "主谋"
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "answer": {
+        "key": [
+         "男学生",
+         "单"
+        ],
+        "role": "传谣人"
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "answer": {
+        "key": [
+         "女学生",
+         "单"
+        ],
+        "role": "平民"
+       }
+      }
+     }
+    }
+   ],
+   "result": {
+    "finish": {
+     "who": [
+      "0",
+      "1",
+      "2"
+     ]
+    }
+   },
+   "steps": 131,
+   "logSHA256": "f7f995eb2db5246f7c6165a80e6dd74d7a07fc25fd229da4ba59ad09fc7e5917"
+  },
+  {
+   "case": [
+    "BTX",
+    0,
+    false
+   ],
+   "config": {
+    "m": "BTX",
+    "seats": 4,
+    "talk": 0,
+    "special": "",
+    "loops": 2,
+    "days": 1,
+    "calendar": [
+     {
+      "day": 1,
+      "title": "医院事故",
+      "note": "",
+      "event": "BTX.E2",
+      "actor": "医生",
+      "secret": ""
+     }
+    ],
+    "d": 0,
+    "title": "BTX",
+    "y": "BTX.R2",
+    "x": [
+     "BTX.R6",
+     "BTX.R11"
+    ],
+    "roster": [
+     {
+      "name": "医生",
+      "role": {
+       "front": "魔女",
+       "back": null
+      },
+      "origin": "医院",
+      "sources": []
+     },
+     {
+      "name": "职员",
+      "role": {
+       "front": "传谣人",
+       "back": null
+      },
+      "origin": "都市",
+      "sources": []
+     },
+     {
+      "name": "女学生",
+      "role": {
+       "front": "平民",
+       "back": null
+      },
+      "origin": "学校",
+      "sources": []
+     }
+    ],
+    "extra": {}
+   },
+   "inputs": [
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "leader": {
+        "i": 0
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "不安+1",
+          1
+         ],
+         [
+          "密谋+2",
+          1
+         ],
+         [
+          "横向移动",
+          1
+         ]
+        ],
+        "targets": [
+         "医生",
+         "医院",
+         "神社"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "不安+1",
+          1
+         ]
+        ],
+        "targets": [
+         "医生"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "1"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "友好+1",
+          1
+         ]
+        ],
+        "targets": [
+         "神社"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "2"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "友好+2",
+          1
+         ]
+        ],
+        "targets": [
+         "女学生"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "不安+1",
+          1
+         ],
+         [
+          "密谋+2",
+          1
+         ],
+         [
+          "横向移动",
+          1
+         ]
+        ],
+        "targets": [
+         "医生",
+         "医院",
+         "神社"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "不安+1",
+          1
+         ]
+        ],
+        "targets": [
+         "医生"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "1"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "友好+1",
+          1
+         ]
+        ],
+        "targets": [
+         "神社"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "2"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "友好+2",
+          1
+         ]
+        ],
+        "targets": [
+         "女学生"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    }
+   ],
+   "result": {
+    "finish": {
+     "who": [
+      "J"
+     ]
+    }
+   },
+   "steps": 96,
+   "logSHA256": "288c3ca0e487d0e886ed8b2099e33afff95f16db442dd48582770adb0822d11e"
+  },
+  {
+   "case": [
+    "BTX",
+    1,
+    false
+   ],
+   "config": {
+    "m": "BTX",
+    "seats": 4,
+    "talk": 0,
+    "special": "",
+    "loops": 2,
+    "days": 1,
+    "calendar": [
+     {
+      "day": 1,
+      "title": "医院事故",
+      "note": "",
+      "event": "BTX.E2",
+      "actor": "医生",
+      "secret": ""
+     }
+    ],
+    "d": 1,
+    "title": "BTX",
+    "y": "BTX.R2",
+    "x": [
+     "BTX.R6",
+     "BTX.R11"
+    ],
+    "roster": [
+     {
+      "name": "医生",
+      "role": {
+       "front": "魔女",
+       "back": null
+      },
+      "origin": "医院",
+      "sources": []
+     },
+     {
+      "name": "职员",
+      "role": {
+       "front": "传谣人",
+       "back": null
+      },
+      "origin": "都市",
+      "sources": []
+     },
+     {
+      "name": "女学生",
+      "role": {
+       "front": "平民",
+       "back": null
+      },
+      "origin": "学校",
+      "sources": []
+     }
+    ],
+    "extra": {}
+   },
+   "inputs": [
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "leader": {
+        "i": 0
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "vote": {
+        "giveUp": false
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "不安+1",
+          1
+         ],
+         [
+          "密谋+2",
+          1
+         ],
+         [
+          "横向移动",
+          1
+         ]
+        ],
+        "targets": [
+         "医生",
+         "医院",
+         "神社"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "不安+1",
+          1
+         ]
+        ],
+        "targets": [
+         "医生"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "1"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "友好+1",
+          1
+         ]
+        ],
+        "targets": [
+         "神社"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "2"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "友好+2",
+          1
+         ]
+        ],
+        "targets": [
+         "女学生"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "vote": {
+        "giveUp": false
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "不安+1",
+          1
+         ],
+         [
+          "密谋+2",
+          1
+         ],
+         [
+          "横向移动",
+          1
+         ]
+        ],
+        "targets": [
+         "医生",
+         "医院",
+         "神社"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "不安+1",
+          1
+         ]
+        ],
+        "targets": [
+         "医生"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "1"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "友好+1",
+          1
+         ]
+        ],
+        "targets": [
+         "神社"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "2"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "友好+2",
+          1
+         ]
+        ],
+        "targets": [
+         "女学生"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "answer": {
+        "key": [
+         "医生",
+         "单"
+        ],
+        "role": "魔女"
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "answer": {
+        "key": [
+         "职员",
+         "单"
+        ],
+        "role": "传谣人"
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "answer": {
+        "key": [
+         "女学生",
+         "单"
+        ],
+        "role": "平民"
+       }
+      }
+     }
+    }
+   ],
+   "result": {
+    "finish": {
+     "who": [
+      "0",
+      "1",
+      "2"
+     ]
+    }
+   },
+   "steps": 103,
+   "logSHA256": "03b08da3b86f0bf3b59b51d90323254e701fc99cbe72ffbb490418ef14bb175e"
+  },
+  {
+   "case": [
+    "BTX+",
+    0,
+    false
+   ],
+   "config": {
+    "m": "BTX+",
+    "seats": 4,
+    "talk": 0,
+    "special": "",
+    "loops": 2,
+    "days": 1,
+    "calendar": [
+     {
+      "day": 1,
+      "title": "医院事故",
+      "note": "",
+      "event": "BTX+.E2",
+      "actor": "医生",
+      "secret": ""
+     }
+    ],
+    "d": 0,
+    "title": "BTX+",
+    "y": "BTX+.R2",
+    "x": [
+     "BTX+.R6",
+     "BTX+.R11"
+    ],
+    "roster": [
+     {
+      "name": "医生",
+      "role": {
+       "front": "魔女",
+       "back": null
+      },
+      "origin": "医院",
+      "sources": []
+     },
+     {
+      "name": "职员",
+      "role": {
+       "front": "传谣人",
+       "back": null
+      },
+      "origin": "都市",
+      "sources": []
+     },
+     {
+      "name": "女学生",
+      "role": {
+       "front": "平民",
+       "back": null
+      },
+      "origin": "学校",
+      "sources": []
+     }
+    ],
+    "extra": {
+     "t": "女学生"
+    }
+   },
+   "inputs": [
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "leader": {
+        "i": 0
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "不安+1",
+          1
+         ],
+         [
+          "密谋+2",
+          1
+         ],
+         [
+          "横向移动",
+          1
+         ]
+        ],
+        "targets": [
+         "医生",
+         "医院",
+         "神社"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "不安+1",
+          1
+         ]
+        ],
+        "targets": [
+         "医生"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "1"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "友好+1",
+          1
+         ]
+        ],
+        "targets": [
+         "神社"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "2"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "友好+2",
+          1
+         ]
+        ],
+        "targets": [
+         "女学生"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "不安+1",
+          1
+         ],
+         [
+          "密谋+2",
+          1
+         ],
+         [
+          "横向移动",
+          1
+         ]
+        ],
+        "targets": [
+         "医生",
+         "医院",
+         "神社"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "不安+1",
+          1
+         ]
+        ],
+        "targets": [
+         "医生"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "1"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "友好+1",
+          1
+         ]
+        ],
+        "targets": [
+         "神社"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "2"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "友好+2",
+          1
+         ]
+        ],
+        "targets": [
+         "女学生"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    }
+   ],
+   "result": {
+    "finish": {
+     "who": [
+      "J"
+     ]
+    }
+   },
+   "steps": 96,
+   "logSHA256": "eff6564372e20fb71167024fe317b5322a30bf7b283a7e8c9764809f0ca59310"
+  },
+  {
+   "case": [
+    "BTX+",
+    1,
+    false
+   ],
+   "config": {
+    "m": "BTX+",
+    "seats": 4,
+    "talk": 0,
+    "special": "",
+    "loops": 2,
+    "days": 1,
+    "calendar": [
+     {
+      "day": 1,
+      "title": "医院事故",
+      "note": "",
+      "event": "BTX+.E2",
+      "actor": "医生",
+      "secret": ""
+     }
+    ],
+    "d": 1,
+    "title": "BTX+",
+    "y": "BTX+.R2",
+    "x": [
+     "BTX+.R6",
+     "BTX+.R11"
+    ],
+    "roster": [
+     {
+      "name": "医生",
+      "role": {
+       "front": "魔女",
+       "back": null
+      },
+      "origin": "医院",
+      "sources": []
+     },
+     {
+      "name": "职员",
+      "role": {
+       "front": "传谣人",
+       "back": null
+      },
+      "origin": "都市",
+      "sources": []
+     },
+     {
+      "name": "女学生",
+      "role": {
+       "front": "平民",
+       "back": null
+      },
+      "origin": "学校",
+      "sources": []
+     }
+    ],
+    "extra": {
+     "t": "女学生"
+    }
+   },
+   "inputs": [
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "leader": {
+        "i": 0
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "vote": {
+        "giveUp": false
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "不安+1",
+          1
+         ],
+         [
+          "密谋+2",
+          1
+         ],
+         [
+          "横向移动",
+          1
+         ]
+        ],
+        "targets": [
+         "医生",
+         "医院",
+         "神社"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "不安+1",
+          1
+         ]
+        ],
+        "targets": [
+         "医生"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "1"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "友好+1",
+          1
+         ]
+        ],
+        "targets": [
+         "神社"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "2"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "友好+2",
+          1
+         ]
+        ],
+        "targets": [
+         "女学生"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "vote": {
+        "giveUp": false
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "不安+1",
+          1
+         ],
+         [
+          "密谋+2",
+          1
+         ],
+         [
+          "横向移动",
+          1
+         ]
+        ],
+        "targets": [
+         "医生",
+         "医院",
+         "神社"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "不安+1",
+          1
+         ]
+        ],
+        "targets": [
+         "医生"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "1"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "友好+1",
+          1
+         ]
+        ],
+        "targets": [
+         "神社"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "2"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "友好+2",
+          1
+         ]
+        ],
+        "targets": [
+         "女学生"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "answer": {
+        "key": [
+         "医生",
+         "单"
+        ],
+        "role": "魔女"
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "answer": {
+        "key": [
+         "职员",
+         "单"
+        ],
+        "role": "传谣人"
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "answer": {
+        "key": [
+         "女学生",
+         "单"
+        ],
+        "role": "平民"
+       }
+      }
+     }
+    }
+   ],
+   "result": {
+    "finish": {
+     "who": [
+      "0",
+      "1",
+      "2"
+     ]
+    }
+   },
+   "steps": 103,
+   "logSHA256": "101ff3d597fc0c305b3bd674fbfa69b6d9be695fcfd610b4d3b46706645f036a"
+  },
+  {
+   "case": [
+    "MZ",
+    0,
+    false
+   ],
+   "config": {
+    "m": "MZ",
+    "seats": 4,
+    "talk": 0,
+    "special": "",
+    "loops": 1,
+    "days": 1,
+    "calendar": [
+     {
+      "day": 1,
+      "title": "自杀",
+      "note": "",
+      "event": "MZ.E3",
+      "actor": "医生",
+      "secret": ""
+     }
+    ],
+    "d": 0,
+    "title": "MZ",
+    "y": "MZ.R2",
+    "x": [
+     "MZ.R6",
+     "MZ.R7"
+    ],
+    "roster": [
+     {
+      "name": "医生",
+      "role": {
+       "front": "忍者",
+       "back": null
+      },
+      "origin": "医院",
+      "sources": []
+     },
+     {
+      "name": "职员",
+      "role": {
+       "front": "不安定因子",
+       "back": null
+      },
+      "origin": "都市",
+      "sources": []
+     },
+     {
+      "name": "男学生",
+      "role": {
+       "front": "传谣人",
+       "back": null
+      },
+      "origin": "学校",
+      "sources": []
+     },
+     {
+      "name": "女学生",
+      "role": {
+       "front": "魔术师",
+       "back": null
+      },
+      "origin": "学校",
+      "sources": []
+     }
+    ],
+    "extra": {}
+   },
+   "inputs": [
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "leader": {
+        "i": 0
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "不安+1",
+          1
+         ],
+         [
+          "密谋+2",
+          1
+         ],
+         [
+          "横向移动",
+          1
+         ]
+        ],
+        "targets": [
+         "医生",
+         "医院",
+         "神社"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "不安+1",
+          1
+         ]
+        ],
+        "targets": [
+         "医生"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "1"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "友好+1",
+          1
+         ]
+        ],
+        "targets": [
+         "神社"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "2"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "友好+1",
+          1
+         ]
+        ],
+        "targets": [
+         "学校"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    }
+   ],
+   "result": {
+    "finish": {
+     "who": [
+      "J"
+     ]
+    }
+   },
+   "steps": 49,
+   "logSHA256": "a5f583927cb5e7bb10d393dcd442df16fff74dd9966c4b7e046e325fa6ee08af"
+  },
+  {
+   "case": [
+    "MZ",
+    1,
+    false
+   ],
+   "config": {
+    "m": "MZ",
+    "seats": 4,
+    "talk": 0,
+    "special": "",
+    "loops": 1,
+    "days": 1,
+    "calendar": [
+     {
+      "day": 1,
+      "title": "自杀",
+      "note": "",
+      "event": "MZ.E3",
+      "actor": "医生",
+      "secret": ""
+     }
+    ],
+    "d": 1,
+    "title": "MZ",
+    "y": "MZ.R2",
+    "x": [
+     "MZ.R6",
+     "MZ.R7"
+    ],
+    "roster": [
+     {
+      "name": "医生",
+      "role": {
+       "front": "忍者",
+       "back": null
+      },
+      "origin": "医院",
+      "sources": []
+     },
+     {
+      "name": "职员",
+      "role": {
+       "front": "不安定因子",
+       "back": null
+      },
+      "origin": "都市",
+      "sources": []
+     },
+     {
+      "name": "男学生",
+      "role": {
+       "front": "传谣人",
+       "back": null
+      },
+      "origin": "学校",
+      "sources": []
+     },
+     {
+      "name": "女学生",
+      "role": {
+       "front": "魔术师",
+       "back": null
+      },
+      "origin": "学校",
+      "sources": []
+     }
+    ],
+    "extra": {}
+   },
+   "inputs": [
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "leader": {
+        "i": 0
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "vote": {
+        "giveUp": false
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "不安+1",
+          1
+         ],
+         [
+          "密谋+2",
+          1
+         ],
+         [
+          "横向移动",
+          1
+         ]
+        ],
+        "targets": [
+         "医生",
+         "医院",
+         "神社"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "不安+1",
+          1
+         ]
+        ],
+        "targets": [
+         "医生"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "1"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "友好+1",
+          1
+         ]
+        ],
+        "targets": [
+         "神社"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "2"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "友好+1",
+          1
+         ]
+        ],
+        "targets": [
+         "学校"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "answer": {
+        "key": [
+         "医生",
+         "单"
+        ],
+        "role": "忍者"
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "answer": {
+        "key": [
+         "职员",
+         "单"
+        ],
+        "role": "不安定因子"
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "answer": {
+        "key": [
+         "男学生",
+         "单"
+        ],
+        "role": "传谣人"
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "answer": {
+        "key": [
+         "女学生",
+         "单"
+        ],
+        "role": "魔术师"
+       }
+      }
+     }
+    }
+   ],
+   "result": {
+    "finish": {
+     "who": [
+      "0",
+      "1",
+      "2"
+     ]
+    }
+   },
+   "steps": 58,
+   "logSHA256": "afcedd5d04b60e43a5e3455ebb0f7588ef9c0e5326b0a7a547dbaedd72a16d35"
+  },
+  {
+   "case": [
+    "MC",
+    0,
+    false
+   ],
+   "config": {
+    "m": "MC",
+    "seats": 4,
+    "talk": 0,
+    "special": "",
+    "loops": 2,
+    "days": 1,
+    "calendar": [
+     {
+      "day": 1,
+      "title": "医院事故",
+      "note": "",
+      "event": "MC.E4",
+      "actor": "医生",
+      "secret": ""
+     }
+    ],
+    "d": 0,
+    "title": "MC",
+    "y": "MC.R5",
+    "x": [
+     "MC.R7",
+     "MC.R9"
+    ],
+    "roster": [
+     {
+      "name": "医生",
+      "role": {
+       "front": "愚者",
+       "back": null
+      },
+      "origin": "医院",
+      "sources": []
+     },
+     {
+      "name": "职员",
+      "role": {
+       "front": "主谋",
+       "back": null
+      },
+      "origin": "都市",
+      "sources": []
+     },
+     {
+      "name": "男学生",
+      "role": {
+       "front": "亲友",
+       "back": null
+      },
+      "origin": "学校",
+      "sources": [
+       [
+        "MC.R7",
+        1
+       ]
+      ]
+     },
+     {
+      "name": "女学生",
+      "role": {
+       "front": "亲友",
+       "back": null
+      },
+      "origin": "学校",
+      "sources": [
+       [
+        "MC.R9",
+        1
+       ]
+      ]
+     },
+     {
+      "name": "班长",
+      "role": {
+       "front": "杀人狂",
+       "back": null
+      },
+      "origin": "学校",
+      "sources": []
+     }
+    ],
+    "extra": {}
+   },
+   "inputs": [
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "leader": {
+        "i": 0
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "不安+1",
+          1
+         ],
+         [
+          "密谋+2",
+          1
+         ],
+         [
+          "横向移动",
+          1
+         ]
+        ],
+        "targets": [
+         "医生",
+         "医院",
+         "神社"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "不安+1",
+          1
+         ]
+        ],
+        "targets": [
+         "医生"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "1"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "友好+1",
+          1
+         ]
+        ],
+        "targets": [
+         "神社"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "2"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "友好+1",
+          1
+         ]
+        ],
+        "targets": [
+         "学校"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "不安+1",
+          1
+         ],
+         [
+          "密谋+2",
+          1
+         ],
+         [
+          "横向移动",
+          1
+         ]
+        ],
+        "targets": [
+         "医生",
+         "医院",
+         "神社"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "不安+1",
+          1
+         ]
+        ],
+        "targets": [
+         "医生"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "1"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "友好+1",
+          1
+         ]
+        ],
+        "targets": [
+         "神社"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "2"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "友好+1",
+          1
+         ]
+        ],
+        "targets": [
+         "学校"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    }
+   ],
+   "result": {
+    "finish": {
+     "who": [
+      "J"
+     ]
+    }
+   },
+   "steps": 100,
+   "logSHA256": "011976b7a2a262d00a364c4b952cf992eaf3d1d9413f935388543dd6ab819e3d"
+  },
+  {
+   "case": [
+    "MC",
+    1,
+    false
+   ],
+   "config": {
+    "m": "MC",
+    "seats": 4,
+    "talk": 0,
+    "special": "",
+    "loops": 2,
+    "days": 1,
+    "calendar": [
+     {
+      "day": 1,
+      "title": "医院事故",
+      "note": "",
+      "event": "MC.E4",
+      "actor": "医生",
+      "secret": ""
+     }
+    ],
+    "d": 1,
+    "title": "MC",
+    "y": "MC.R5",
+    "x": [
+     "MC.R7",
+     "MC.R9"
+    ],
+    "roster": [
+     {
+      "name": "医生",
+      "role": {
+       "front": "愚者",
+       "back": null
+      },
+      "origin": "医院",
+      "sources": []
+     },
+     {
+      "name": "职员",
+      "role": {
+       "front": "主谋",
+       "back": null
+      },
+      "origin": "都市",
+      "sources": []
+     },
+     {
+      "name": "男学生",
+      "role": {
+       "front": "亲友",
+       "back": null
+      },
+      "origin": "学校",
+      "sources": [
+       [
+        "MC.R7",
+        1
+       ]
+      ]
+     },
+     {
+      "name": "女学生",
+      "role": {
+       "front": "亲友",
+       "back": null
+      },
+      "origin": "学校",
+      "sources": [
+       [
+        "MC.R9",
+        1
+       ]
+      ]
+     },
+     {
+      "name": "班长",
+      "role": {
+       "front": "杀人狂",
+       "back": null
+      },
+      "origin": "学校",
+      "sources": []
+     }
+    ],
+    "extra": {}
+   },
+   "inputs": [
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "leader": {
+        "i": 0
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "vote": {
+        "giveUp": false
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "不安+1",
+          1
+         ],
+         [
+          "密谋+2",
+          1
+         ],
+         [
+          "横向移动",
+          1
+         ]
+        ],
+        "targets": [
+         "医生",
+         "医院",
+         "神社"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "不安+1",
+          1
+         ]
+        ],
+        "targets": [
+         "医生"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "1"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "友好+1",
+          1
+         ]
+        ],
+        "targets": [
+         "神社"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "2"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "友好+1",
+          1
+         ]
+        ],
+        "targets": [
+         "学校"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "vote": {
+        "giveUp": false
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "不安+1",
+          1
+         ],
+         [
+          "密谋+2",
+          1
+         ],
+         [
+          "横向移动",
+          1
+         ]
+        ],
+        "targets": [
+         "医生",
+         "医院",
+         "神社"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "不安+1",
+          1
+         ]
+        ],
+        "targets": [
+         "医生"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "1"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "友好+1",
+          1
+         ]
+        ],
+        "targets": [
+         "神社"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "2"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "友好+1",
+          1
+         ]
+        ],
+        "targets": [
+         "学校"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "answer": {
+        "key": [
+         "医生",
+         "单"
+        ],
+        "role": "愚者"
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "answer": {
+        "key": [
+         "职员",
+         "单"
+        ],
+        "role": "主谋"
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "answer": {
+        "key": [
+         "男学生",
+         "单"
+        ],
+        "role": "亲友"
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "answer": {
+        "key": [
+         "女学生",
+         "单"
+        ],
+        "role": "亲友"
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "answer": {
+        "key": [
+         "班长",
+         "单"
+        ],
+        "role": "杀人狂"
+       }
+      }
+     }
+    }
+   ],
+   "result": {
+    "finish": {
+     "who": [
+      "0",
+      "1",
+      "2"
+     ]
+    }
+   },
+   "steps": 111,
+   "logSHA256": "e3b74f8d630730080723ad96c008f05524aaa7af0b16a5a7086711194527311c"
+  },
+  {
+   "case": [
+    "HSA",
+    0,
+    false
+   ],
+   "config": {
+    "m": "HSA",
+    "seats": 4,
+    "talk": 0,
+    "special": "",
+    "loops": 1,
+    "days": 1,
+    "calendar": [
+     {
+      "day": 1,
+      "title": "言灵诅咒",
+      "note": "",
+      "event": "HSA.E8",
+      "actor": "班长",
+      "secret": ""
+     }
+    ],
+    "d": 0,
+    "title": "HSA",
+    "y": "HSA.R3",
+    "x": [
+     "HSA.R7",
+     "HSA.R12"
+    ],
+    "roster": [
+     {
+      "name": "班长",
+      "role": {
+       "front": "关键人物",
+       "back": null
+      },
+      "origin": "学校",
+      "sources": []
+     },
+     {
+      "name": "职员",
+      "role": {
+       "front": "鬼魂",
+       "back": null
+      },
+      "origin": "都市",
+      "sources": []
+     },
+     {
+      "name": "男学生",
+      "role": {
+       "front": "传谣人",
+       "back": null
+      },
+      "origin": "学校",
+      "sources": []
+     },
+     {
+      "name": "女学生",
+      "role": {
+       "front": "魔女",
+       "back": null
+      },
+      "origin": "学校",
+      "sources": []
+     },
+     {
+      "name": "医生",
+      "role": {
+       "front": "纸老虎",
+       "back": null
+      },
+      "origin": "医院",
+      "sources": []
+     }
+    ],
+    "extra": {}
+   },
+   "inputs": [
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "leader": {
+        "i": 0
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "HSA.R3",
+        "args": [
+         "都市"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "不安+1",
+          1
+         ],
+         [
+          "密谋+2",
+          1
+         ],
+         [
+          "横向移动",
+          1
+         ]
+        ],
+        "targets": [
+         "班长",
+         "医院",
+         "神社"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "不安+1",
+          1
+         ]
+        ],
+        "targets": [
+         "班长"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "1"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "友好+1",
+          1
+         ]
+        ],
+        "targets": [
+         "神社"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "2"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "友好+1",
+          1
+         ]
+        ],
+        "targets": [
+         "学校"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "地缚",
+        "args": [
+         "J",
+         "职员",
+         ";"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "result": {
+    "finish": {
+     "who": [
+      "J"
+     ]
+    }
+   },
+   "steps": 67,
+   "logSHA256": "b8f6c7dbb52f273db90cdfaa02cd8acb978f9efda2b51ac053b0a98b79d984ac"
+  },
+  {
+   "case": [
+    "HSA",
+    1,
+    false
+   ],
+   "config": {
+    "m": "HSA",
+    "seats": 4,
+    "talk": 0,
+    "special": "",
+    "loops": 1,
+    "days": 1,
+    "calendar": [
+     {
+      "day": 1,
+      "title": "言灵诅咒",
+      "note": "",
+      "event": "HSA.E8",
+      "actor": "班长",
+      "secret": ""
+     }
+    ],
+    "d": 1,
+    "title": "HSA",
+    "y": "HSA.R3",
+    "x": [
+     "HSA.R7",
+     "HSA.R12"
+    ],
+    "roster": [
+     {
+      "name": "班长",
+      "role": {
+       "front": "关键人物",
+       "back": null
+      },
+      "origin": "学校",
+      "sources": []
+     },
+     {
+      "name": "职员",
+      "role": {
+       "front": "鬼魂",
+       "back": null
+      },
+      "origin": "都市",
+      "sources": []
+     },
+     {
+      "name": "男学生",
+      "role": {
+       "front": "传谣人",
+       "back": null
+      },
+      "origin": "学校",
+      "sources": []
+     },
+     {
+      "name": "女学生",
+      "role": {
+       "front": "魔女",
+       "back": null
+      },
+      "origin": "学校",
+      "sources": []
+     },
+     {
+      "name": "医生",
+      "role": {
+       "front": "纸老虎",
+       "back": null
+      },
+      "origin": "医院",
+      "sources": []
+     }
+    ],
+    "extra": {}
+   },
+   "inputs": [
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "leader": {
+        "i": 0
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "vote": {
+        "giveUp": false
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "HSA.R3",
+        "args": [
+         "都市"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "不安+1",
+          1
+         ],
+         [
+          "密谋+2",
+          1
+         ],
+         [
+          "横向移动",
+          1
+         ]
+        ],
+        "targets": [
+         "班长",
+         "医院",
+         "神社"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "不安+1",
+          1
+         ]
+        ],
+        "targets": [
+         "班长"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "1"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "友好+1",
+          1
+         ]
+        ],
+        "targets": [
+         "神社"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "2"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "友好+1",
+          1
+         ]
+        ],
+        "targets": [
+         "学校"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "地缚",
+        "args": [
+         "J",
+         "职员",
+         ";"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "answer": {
+        "key": [
+         "班长",
+         "单"
+        ],
+        "role": "关键人物"
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "answer": {
+        "key": [
+         "职员",
+         "单"
+        ],
+        "role": "鬼魂"
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "answer": {
+        "key": [
+         "男学生",
+         "单"
+        ],
+        "role": "传谣人"
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "answer": {
+        "key": [
+         "女学生",
+         "单"
+        ],
+        "role": "魔女"
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "answer": {
+        "key": [
+         "医生",
+         "单"
+        ],
+        "role": "纸老虎"
+       }
+      }
+     }
+    }
+   ],
+   "result": {
+    "finish": {
+     "who": [
+      "0",
+      "1",
+      "2"
+     ]
+    }
+   },
+   "steps": 78,
+   "logSHA256": "5cdd5ab624035d2405d5f514856f8a8285cd4a119d916ace6a03bcdf1174c5e5"
+  },
+  {
+   "case": [
+    "WM",
+    0,
+    false
+   ],
+   "config": {
+    "m": "WM",
+    "seats": 4,
+    "talk": 0,
+    "special": "",
+    "loops": 2,
+    "days": 1,
+    "calendar": [
+     {
+      "day": 1,
+      "title": "医院事故",
+      "note": "",
+      "event": "WM.E2",
+      "actor": "医生",
+      "secret": ""
+     }
+    ],
+    "d": 0,
+    "title": "WM",
+    "y": "WM.R4",
+    "x": [
+     "WM.R8",
+     "WM.R9"
+    ],
+    "roster": [
+     {
+      "name": "医生",
+      "role": {
+       "front": "关键人物",
+       "back": null
+      },
+      "origin": "医院",
+      "sources": []
+     },
+     {
+      "name": "女学生",
+      "role": {
+       "front": "邪教徒",
+       "back": null
+      },
+      "origin": "学校",
+      "sources": []
+     },
+     {
+      "name": "刑警",
+      "role": {
+       "front": "深潜者",
+       "back": null
+      },
+      "origin": "都市",
+      "sources": []
+     },
+     {
+      "name": "职员",
+      "role": {
+       "front": "巫师",
+       "back": null
+      },
+      "origin": "都市",
+      "sources": []
+     },
+     {
+      "name": "巫女",
+      "role": {
+       "front": "无面者",
+       "back": null
+      },
+      "origin": "神社",
+      "sources": []
+     },
+     {
+      "name": "男学生",
+      "role": {
+       "front": "传谣人",
+       "back": null
+      },
+      "origin": "学校",
+      "sources": []
+     }
+    ],
+    "extra": {}
+   },
+   "inputs": [
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "leader": {
+        "i": 0
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "不安+1",
+          1
+         ],
+         [
+          "密谋+2",
+          1
+         ],
+         [
+          "横向移动",
+          1
+         ]
+        ],
+        "targets": [
+         "医生",
+         "医院",
+         "神社"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "不安+1",
+          1
+         ]
+        ],
+        "targets": [
+         "医生"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "1"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "友好+1",
+          1
+         ]
+        ],
+        "targets": [
+         "神社"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "2"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "友好+2",
+          1
+         ]
+        ],
+        "targets": [
+         "女学生"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "禁密",
+        "args": [
+         "女学生",
+         "放弃",
+         ";"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "choice": {
+        "name": "友好",
+        "args": [
+         "女学生",
+         "1",
+         "学校",
+         "",
+         "男学生"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "choice": {
+        "name": "放弃",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "不安+1",
+          1
+         ],
+         [
+          "密谋+2",
+          1
+         ],
+         [
+          "横向移动",
+          1
+         ]
+        ],
+        "targets": [
+         "医生",
+         "医院",
+         "神社"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "不安+1",
+          1
+         ]
+        ],
+        "targets": [
+         "医生"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "1"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "友好+1",
+          1
+         ]
+        ],
+        "targets": [
+         "神社"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "2"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "友好+1",
+          1
+         ]
+        ],
+        "targets": [
+         "学校"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "禁密",
+        "args": [
+         "女学生",
+         "放弃",
+         ";"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    }
+   ],
+   "result": {
+    "finish": {
+     "who": [
+      "J"
+     ]
+    }
+   },
+   "steps": 103,
+   "logSHA256": "20018d0b0efa980a8944305d4d558684bddb29e56ab72f30de3ec93bc99a6799"
+  },
+  {
+   "case": [
+    "WM",
+    1,
+    false
+   ],
+   "config": {
+    "m": "WM",
+    "seats": 4,
+    "talk": 0,
+    "special": "",
+    "loops": 2,
+    "days": 1,
+    "calendar": [
+     {
+      "day": 1,
+      "title": "医院事故",
+      "note": "",
+      "event": "WM.E2",
+      "actor": "医生",
+      "secret": ""
+     }
+    ],
+    "d": 1,
+    "title": "WM",
+    "y": "WM.R4",
+    "x": [
+     "WM.R8",
+     "WM.R9"
+    ],
+    "roster": [
+     {
+      "name": "医生",
+      "role": {
+       "front": "关键人物",
+       "back": null
+      },
+      "origin": "医院",
+      "sources": []
+     },
+     {
+      "name": "女学生",
+      "role": {
+       "front": "邪教徒",
+       "back": null
+      },
+      "origin": "学校",
+      "sources": []
+     },
+     {
+      "name": "刑警",
+      "role": {
+       "front": "深潜者",
+       "back": null
+      },
+      "origin": "都市",
+      "sources": []
+     },
+     {
+      "name": "职员",
+      "role": {
+       "front": "巫师",
+       "back": null
+      },
+      "origin": "都市",
+      "sources": []
+     },
+     {
+      "name": "巫女",
+      "role": {
+       "front": "无面者",
+       "back": null
+      },
+      "origin": "神社",
+      "sources": []
+     },
+     {
+      "name": "男学生",
+      "role": {
+       "front": "传谣人",
+       "back": null
+      },
+      "origin": "学校",
+      "sources": []
+     }
+    ],
+    "extra": {}
+   },
+   "inputs": [
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "leader": {
+        "i": 0
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "vote": {
+        "giveUp": false
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "不安+1",
+          1
+         ],
+         [
+          "密谋+2",
+          1
+         ],
+         [
+          "横向移动",
+          1
+         ]
+        ],
+        "targets": [
+         "医生",
+         "医院",
+         "神社"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "不安+1",
+          1
+         ]
+        ],
+        "targets": [
+         "医生"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "1"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "友好+1",
+          1
+         ]
+        ],
+        "targets": [
+         "神社"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "2"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "友好+2",
+          1
+         ]
+        ],
+        "targets": [
+         "女学生"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "禁密",
+        "args": [
+         "女学生",
+         "放弃",
+         ";"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "choice": {
+        "name": "友好",
+        "args": [
+         "女学生",
+         "1",
+         "学校",
+         "",
+         "男学生"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "vote": {
+        "giveUp": false
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "choice": {
+        "name": "放弃",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "不安+1",
+          1
+         ],
+         [
+          "密谋+2",
+          1
+         ],
+         [
+          "横向移动",
+          1
+         ]
+        ],
+        "targets": [
+         "医生",
+         "医院",
+         "神社"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "不安+1",
+          1
+         ]
+        ],
+        "targets": [
+         "医生"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "1"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "友好+1",
+          1
+         ]
+        ],
+        "targets": [
+         "神社"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "2"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "友好+1",
+          1
+         ]
+        ],
+        "targets": [
+         "学校"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "禁密",
+        "args": [
+         "女学生",
+         "放弃",
+         ";"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "answer": {
+        "key": [
+         "医生",
+         "单"
+        ],
+        "role": "关键人物"
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "answer": {
+        "key": [
+         "女学生",
+         "单"
+        ],
+        "role": "邪教徒"
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "answer": {
+        "key": [
+         "刑警",
+         "单"
+        ],
+        "role": "深潜者"
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "answer": {
+        "key": [
+         "职员",
+         "单"
+        ],
+        "role": "巫师"
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "answer": {
+        "key": [
+         "巫女",
+         "单"
+        ],
+        "role": "无面者"
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "answer": {
+        "key": [
+         "男学生",
+         "单"
+        ],
+        "role": "传谣人"
+       }
+      }
+     }
+    }
+   ],
+   "result": {
+    "finish": {
+     "who": [
+      "0",
+      "1",
+      "2"
+     ]
+    }
+   },
+   "steps": 116,
+   "logSHA256": "ea1da5450d18bcfaa031017ccb095c474a2206bf28ec82ba3fdaa7f7f5c3cc23"
+  },
+  {
+   "case": [
+    "AHR",
+    0,
+    false
+   ],
+   "config": {
+    "m": "AHR",
+    "seats": 4,
+    "talk": 0,
+    "special": "",
+    "loops": 2,
+    "days": 1,
+    "calendar": [
+     {
+      "day": 1,
+      "title": "次元转换",
+      "note": "",
+      "event": "AHR.E6",
+      "actor": "医生",
+      "secret": ""
+     }
+    ],
+    "d": 0,
+    "title": "AHR",
+    "y": "AHR.R4",
+    "x": [
+     "AHR.R7",
+     "AHR.R9"
+    ],
+    "roster": [
+     {
+      "name": "医生",
+      "role": {
+       "front": "强迫症",
+       "back": "关键人物"
+      },
+      "origin": "医院",
+      "sources": []
+     },
+     {
+      "name": "职员",
+      "role": {
+       "front": "提线木偶",
+       "back": null
+      },
+      "origin": "都市",
+      "sources": [
+       [
+        "AHR.R4",
+        1
+       ]
+      ]
+     },
+     {
+      "name": "刑警",
+      "role": {
+       "front": "提线木偶",
+       "back": null
+      },
+      "origin": "都市",
+      "sources": [
+       [
+        "AHR.R7",
+        1
+       ]
+      ]
+     },
+     {
+      "name": "巫女",
+      "role": {
+       "front": "叙述者",
+       "back": null
+      },
+      "origin": "神社",
+      "sources": []
+     },
+     {
+      "name": "护士",
+      "role": {
+       "front": "关键人物",
+       "back": "主谋"
+      },
+      "origin": "医院",
+      "sources": []
+     },
+     {
+      "name": "男学生",
+      "role": {
+       "front": "传谣人",
+       "back": "杀人狂"
+      },
+      "origin": "学校",
+      "sources": []
+     },
+     {
+      "name": "女学生",
+      "role": {
+       "front": "爱丽丝",
+       "back": null
+      },
+      "origin": "学校",
+      "sources": []
+     }
+    ],
+    "extra": {}
+   },
+   "inputs": [
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "leader": {
+        "i": 0
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "不安+1",
+          1
+         ],
+         [
+          "密谋+2",
+          1
+         ],
+         [
+          "横向移动",
+          1
+         ]
+        ],
+        "targets": [
+         "医生",
+         "医院",
+         "神社"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "不安+1",
+          1
+         ]
+        ],
+        "targets": [
+         "医生"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "1"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "友好+1",
+          1
+         ]
+        ],
+        "targets": [
+         "神社"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "2"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "友好+1",
+          1
+         ]
+        ],
+        "targets": [
+         "学校"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "不安+1",
+          1
+         ],
+         [
+          "密谋+2",
+          1
+         ],
+         [
+          "横向移动",
+          1
+         ]
+        ],
+        "targets": [
+         "医生",
+         "医院",
+         "神社"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "1"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "不安+1",
+          1
+         ]
+        ],
+        "targets": [
+         "医生"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "2"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "友好+1",
+          1
+         ]
+        ],
+        "targets": [
+         "神社"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "友好+1",
+          1
+         ]
+        ],
+        "targets": [
+         "学校"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "1"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    }
+   ],
+   "result": {
+    "finish": {
+     "who": [
+      "J"
+     ]
+    }
+   },
+   "steps": 128,
+   "logSHA256": "ae2faad4f99db20527f03f5042111eca4d787192ff89556328ac8ca9bf740fd9"
+  },
+  {
+   "case": [
+    "AHR",
+    1,
+    false
+   ],
+   "config": {
+    "m": "AHR",
+    "seats": 4,
+    "talk": 0,
+    "special": "",
+    "loops": 2,
+    "days": 1,
+    "calendar": [
+     {
+      "day": 1,
+      "title": "次元转换",
+      "note": "",
+      "event": "AHR.E6",
+      "actor": "医生",
+      "secret": ""
+     }
+    ],
+    "d": 1,
+    "title": "AHR",
+    "y": "AHR.R4",
+    "x": [
+     "AHR.R7",
+     "AHR.R9"
+    ],
+    "roster": [
+     {
+      "name": "医生",
+      "role": {
+       "front": "强迫症",
+       "back": "关键人物"
+      },
+      "origin": "医院",
+      "sources": []
+     },
+     {
+      "name": "职员",
+      "role": {
+       "front": "提线木偶",
+       "back": null
+      },
+      "origin": "都市",
+      "sources": [
+       [
+        "AHR.R4",
+        1
+       ]
+      ]
+     },
+     {
+      "name": "刑警",
+      "role": {
+       "front": "提线木偶",
+       "back": null
+      },
+      "origin": "都市",
+      "sources": [
+       [
+        "AHR.R7",
+        1
+       ]
+      ]
+     },
+     {
+      "name": "巫女",
+      "role": {
+       "front": "叙述者",
+       "back": null
+      },
+      "origin": "神社",
+      "sources": []
+     },
+     {
+      "name": "护士",
+      "role": {
+       "front": "关键人物",
+       "back": "主谋"
+      },
+      "origin": "医院",
+      "sources": []
+     },
+     {
+      "name": "男学生",
+      "role": {
+       "front": "传谣人",
+       "back": "杀人狂"
+      },
+      "origin": "学校",
+      "sources": []
+     },
+     {
+      "name": "女学生",
+      "role": {
+       "front": "爱丽丝",
+       "back": null
+      },
+      "origin": "学校",
+      "sources": []
+     }
+    ],
+    "extra": {}
+   },
+   "inputs": [
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "leader": {
+        "i": 0
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "vote": {
+        "giveUp": false
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "不安+1",
+          1
+         ],
+         [
+          "密谋+2",
+          1
+         ],
+         [
+          "横向移动",
+          1
+         ]
+        ],
+        "targets": [
+         "医生",
+         "医院",
+         "神社"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "不安+1",
+          1
+         ]
+        ],
+        "targets": [
+         "医生"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "1"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "友好+1",
+          1
+         ]
+        ],
+        "targets": [
+         "神社"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "2"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "友好+1",
+          1
+         ]
+        ],
+        "targets": [
+         "学校"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "vote": {
+        "giveUp": false
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "不安+1",
+          1
+         ],
+         [
+          "密谋+2",
+          1
+         ],
+         [
+          "横向移动",
+          1
+         ]
+        ],
+        "targets": [
+         "医生",
+         "医院",
+         "神社"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "1"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "不安+1",
+          1
+         ]
+        ],
+        "targets": [
+         "医生"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "2"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "友好+1",
+          1
+         ]
+        ],
+        "targets": [
+         "神社"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "友好+1",
+          1
+         ]
+        ],
+        "targets": [
+         "学校"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "1"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "answer": {
+        "key": [
+         "医生",
+         "表"
+        ],
+        "role": "强迫症"
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "answer": {
+        "key": [
+         "医生",
+         "里"
+        ],
+        "role": "关键人物"
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "answer": {
+        "key": [
+         "职员",
+         "单"
+        ],
+        "role": "提线木偶"
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "answer": {
+        "key": [
+         "刑警",
+         "单"
+        ],
+        "role": "提线木偶"
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "answer": {
+        "key": [
+         "巫女",
+         "单"
+        ],
+        "role": "叙述者"
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "answer": {
+        "key": [
+         "护士",
+         "表"
+        ],
+        "role": "关键人物"
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "answer": {
+        "key": [
+         "护士",
+         "里"
+        ],
+        "role": "主谋"
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "answer": {
+        "key": [
+         "男学生",
+         "表"
+        ],
+        "role": "传谣人"
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "answer": {
+        "key": [
+         "男学生",
+         "里"
+        ],
+        "role": "杀人狂"
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "answer": {
+        "key": [
+         "女学生",
+         "单"
+        ],
+        "role": "爱丽丝"
+       }
+      }
+     }
+    }
+   ],
+   "result": {
+    "finish": {
+     "who": [
+      "0",
+      "1",
+      "2"
+     ]
+    }
+   },
+   "steps": 149,
+   "logSHA256": "4430e1e16e70e773d9b39c3350c5dae0f696684e3794551a9ff10d72e863e7ae"
+  },
+  {
+   "case": [
+    "LL",
+    null,
+    false
+   ],
+   "config": {
+    "m": "LL",
+    "seats": 4,
+    "talk": 0,
+    "special": "",
+    "loops": 1,
+    "days": 1,
+    "calendar": [
+     {
+      "day": 1,
+      "title": "医院事故",
+      "note": "",
+      "event": "LL.E3",
+      "actor": "医生",
+      "secret": ""
+     }
+    ],
+    "title": "LL",
+    "y": "LL.R3",
+    "x": [
+     "LL.R8",
+     "LL.R12"
+    ],
+    "roster": [
+     {
+      "name": "医生",
+      "role": {
+       "front": "怪杰",
+       "back": null
+      },
+      "origin": "医院",
+      "sources": []
+     },
+     {
+      "name": "职员",
+      "role": {
+       "front": "魔女",
+       "back": null
+      },
+      "origin": "都市",
+      "sources": []
+     },
+     {
+      "name": "男学生",
+      "role": {
+       "front": "主谋",
+       "back": null
+      },
+      "origin": "学校",
+      "sources": []
+     },
+     {
+      "name": "女学生",
+      "role": {
+       "front": "监视者",
+       "back": null
+      },
+      "origin": "学校",
+      "sources": []
+     },
+     {
+      "name": "班长",
+      "role": {
+       "front": "密钥",
+       "back": null
+      },
+      "origin": "学校",
+      "sources": []
+     },
+     {
+      "name": "刑警",
+      "role": {
+       "front": "传谣人",
+       "back": null
+      },
+      "origin": "都市",
+      "sources": []
+     }
+    ],
+    "extra": {}
+   },
+   "inputs": [
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "leader": {
+        "i": 0
+       }
+      }
+     }
+    },
+    {
+     "draw": {
+      "order": "ABC"
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "不安+1",
+          1
+         ],
+         [
+          "密谋+2",
+          1
+         ],
+         [
+          "横向移动",
+          1
+         ]
+        ],
+        "targets": [
+         "医生",
+         "医院",
+         "神社"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "不安+1",
+          1
+         ]
+        ],
+        "targets": [
+         "医生"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "1"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "友好+1",
+          1
+         ]
+        ],
+        "targets": [
+         "神社"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "2"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "友好+1",
+          1
+         ]
+        ],
+        "targets": [
+         "学校"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "2"
+      ],
+      "arg": {
+       "choice": {
+        "name": "推理",
+        "args": [
+         "男学生"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1"
+      ],
+      "arg": {
+       "answer": {
+        "key": [
+         "医生",
+         "单"
+        ],
+        "role": "怪杰"
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1"
+      ],
+      "arg": {
+       "answer": {
+        "key": [
+         "职员",
+         "单"
+        ],
+        "role": "魔女"
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1"
+      ],
+      "arg": {
+       "answer": {
+        "key": [
+         "男学生",
+         "单"
+        ],
+        "role": "主谋"
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1"
+      ],
+      "arg": {
+       "answer": {
+        "key": [
+         "女学生",
+         "单"
+        ],
+        "role": "监视者"
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1"
+      ],
+      "arg": {
+       "answer": {
+        "key": [
+         "班长",
+         "单"
+        ],
+        "role": "密钥"
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1"
+      ],
+      "arg": {
+       "answer": {
+        "key": [
+         "刑警",
+         "单"
+        ],
+        "role": "传谣人"
+       }
+      }
+     }
+    }
+   ],
+   "result": {
+    "finish": {
+     "who": [
+      "0",
+      "1"
+     ]
+    }
+   },
+   "steps": 64,
+   "logSHA256": "edd8bd8176b4d00d2b8797b69a8c2beba0293b3fda59cb88379f3b4e03153015"
+  },
+  {
+   "case": [
+    "BTX",
+    1,
+    true
+   ],
+   "config": {
+    "m": "BTX",
+    "seats": 4,
+    "talk": 0,
+    "special": "",
+    "loops": 2,
+    "days": 1,
+    "calendar": [
+     {
+      "day": 1,
+      "title": "医院事故",
+      "note": "",
+      "event": "BTX.E2",
+      "actor": "医生",
+      "secret": ""
+     }
+    ],
+    "d": 1,
+    "title": "BTX",
+    "y": "BTX.R2",
+    "x": [
+     "BTX.R6",
+     "BTX.R11"
+    ],
+    "roster": [
+     {
+      "name": "医生",
+      "role": {
+       "front": "魔女",
+       "back": null
+      },
+      "origin": "医院",
+      "sources": []
+     },
+     {
+      "name": "职员",
+      "role": {
+       "front": "传谣人",
+       "back": null
+      },
+      "origin": "都市",
+      "sources": []
+     },
+     {
+      "name": "女学生",
+      "role": {
+       "front": "平民",
+       "back": null
+      },
+      "origin": "学校",
+      "sources": []
+     }
+    ],
+    "extra": {}
+   },
+   "inputs": [
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "leader": {
+        "i": 0
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "vote": {
+        "giveUp": false
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "不安+1",
+          1
+         ],
+         [
+          "密谋+2",
+          1
+         ],
+         [
+          "横向移动",
+          1
+         ]
+        ],
+        "targets": [
+         "医生",
+         "医院",
+         "神社"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "不安+1",
+          1
+         ]
+        ],
+        "targets": [
+         "医生"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "1"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "友好+1",
+          1
+         ]
+        ],
+        "targets": [
+         "神社"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "2"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "友好+2",
+          1
+         ]
+        ],
+        "targets": [
+         "女学生"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "vote": {
+        "giveUp": false
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "不安+1",
+          1
+         ],
+         [
+          "密谋+2",
+          1
+         ],
+         [
+          "横向移动",
+          1
+         ]
+        ],
+        "targets": [
+         "医生",
+         "医院",
+         "神社"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "不安+1",
+          1
+         ]
+        ],
+        "targets": [
+         "医生"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "1"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "友好+1",
+          1
+         ]
+        ],
+        "targets": [
+         "神社"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "2"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "友好+2",
+          1
+         ]
+        ],
+        "targets": [
+         "女学生"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "answer": {
+        "key": [
+         "医生",
+         "单"
+        ],
+        "role": "平民"
+       }
+      }
+     }
+    }
+   ],
+   "result": {
+    "finish": {
+     "who": [
+      "J"
+     ]
+    }
+   },
+   "steps": 99,
+   "logSHA256": "2fa6e99d6d70c8b437546b7ed6f20d86ac226a0df1dafabb6f9f7de79b940454"
+  },
+  {
+   "case": [
+    "LL",
+    null,
+    true
+   ],
+   "config": {
+    "m": "LL",
+    "seats": 4,
+    "talk": 0,
+    "special": "",
+    "loops": 1,
+    "days": 1,
+    "calendar": [
+     {
+      "day": 1,
+      "title": "医院事故",
+      "note": "",
+      "event": "LL.E3",
+      "actor": "医生",
+      "secret": ""
+     }
+    ],
+    "title": "LL",
+    "y": "LL.R3",
+    "x": [
+     "LL.R8",
+     "LL.R12"
+    ],
+    "roster": [
+     {
+      "name": "医生",
+      "role": {
+       "front": "怪杰",
+       "back": null
+      },
+      "origin": "医院",
+      "sources": []
+     },
+     {
+      "name": "职员",
+      "role": {
+       "front": "魔女",
+       "back": null
+      },
+      "origin": "都市",
+      "sources": []
+     },
+     {
+      "name": "男学生",
+      "role": {
+       "front": "主谋",
+       "back": null
+      },
+      "origin": "学校",
+      "sources": []
+     },
+     {
+      "name": "女学生",
+      "role": {
+       "front": "监视者",
+       "back": null
+      },
+      "origin": "学校",
+      "sources": []
+     },
+     {
+      "name": "班长",
+      "role": {
+       "front": "密钥",
+       "back": null
+      },
+      "origin": "学校",
+      "sources": []
+     },
+     {
+      "name": "刑警",
+      "role": {
+       "front": "传谣人",
+       "back": null
+      },
+      "origin": "都市",
+      "sources": []
+     }
+    ],
+    "extra": {}
+   },
+   "inputs": [
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "leader": {
+        "i": 0
+       }
+      }
+     }
+    },
+    {
+     "draw": {
+      "order": "ABC"
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "不安+1",
+          1
+         ],
+         [
+          "密谋+2",
+          1
+         ],
+         [
+          "横向移动",
+          1
+         ]
+        ],
+        "targets": [
+         "医生",
+         "医院",
+         "神社"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "不安+1",
+          1
+         ]
+        ],
+        "targets": [
+         "医生"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "1"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "友好+1",
+          1
+         ]
+        ],
+        "targets": [
+         "神社"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "2"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "友好+1",
+          1
+         ]
+        ],
+        "targets": [
+         "学校"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "2"
+      ],
+      "arg": {
+       "choice": {
+        "name": "推理",
+        "args": [
+         "医生"
+        ]
+       }
+      }
+     }
+    }
+   ],
+   "result": {
+    "finish": {
+     "who": [
+      "2"
+     ]
+    }
+   },
+   "steps": 51,
+   "logSHA256": "2a7000f98db50dc74477acb5458b79756dbebebb2b811c48b1e0b6e853d3b101"
+  },
+  {
+   "case": [
+    "FS",
+    0,
+    false,
+    true
+   ],
+   "config": {
+    "m": "FS",
+    "seats": 4,
+    "talk": 0,
+    "special": "",
+    "loops": 1,
+    "days": 2,
+    "calendar": [
+     {
+      "day": 1,
+      "title": "自杀",
+      "note": "",
+      "event": "FS.E5",
+      "actor": "医生",
+      "secret": ""
+     }
+    ],
+    "d": 0,
+    "title": "连续两日禁密",
+    "y": "FS.R1",
+    "x": [
+     "FS.R5"
+    ],
+    "roster": [
+     {
+      "name": "医生",
+      "role": {
+       "front": "亲友",
+       "back": null
+      },
+      "origin": "医院",
+      "sources": []
+     },
+     {
+      "name": "职员",
+      "role": {
+       "front": "主谋",
+       "back": null
+      },
+      "origin": "都市",
+      "sources": []
+     },
+     {
+      "name": "男学生",
+      "role": {
+       "front": "传谣人",
+       "back": null
+      },
+      "origin": "学校",
+      "sources": []
+     },
+     {
+      "name": "女学生",
+      "role": {
+       "front": "平民",
+       "back": null
+      },
+      "origin": "学校",
+      "sources": []
+     }
+    ],
+    "extra": {
+     "b": 0
+    }
+   },
+   "inputs": [
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "leader": {
+        "i": 0
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "不安+1",
+          1
+         ],
+         [
+          "密谋+1",
+          1
+         ],
+         [
+          "横向移动",
+          1
+         ]
+        ],
+        "targets": [
+         "都市",
+         "医院",
+         "神社"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "禁止密谋",
+          1
+         ]
+        ],
+        "targets": [
+         "医院"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "1"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "友好+1",
+          1
+         ]
+        ],
+        "targets": [
+         "学校"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "2"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "友好+1",
+          1
+         ]
+        ],
+        "targets": [
+         "都市"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "不安+1",
+          1
+         ],
+         [
+          "密谋+1",
+          1
+         ],
+         [
+          "横向移动",
+          1
+         ]
+        ],
+        "targets": [
+         "都市",
+         "医院",
+         "神社"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "1"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "友好+1",
+          1
+         ]
+        ],
+        "targets": [
+         "学校"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "2"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "友好+1",
+          1
+         ]
+        ],
+        "targets": [
+         "都市"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "play": {
+        "cards": [
+         [
+          "禁止密谋",
+          1
+         ]
+        ],
+        "targets": [
+         "医院"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "1"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    }
+   ],
+   "result": {
+    "finish": {
+     "who": [
+      "0",
+      "1",
+      "2"
+     ]
+    }
+   },
+   "steps": 99,
+   "logSHA256": "74ba894131a6d75b966a15818153f52569c7b91016fa9f3b7976b20061ec0d71"
+  },
+  {
+   "case": "新增转校生",
+   "config": {
+    "m": "BTX",
+    "seats": 4,
+    "talk": 1,
+    "special": "",
+    "loops": 3,
+    "days": 3,
+    "calendar": [
+     {
+      "day": 1,
+      "title": "医院事故",
+      "note": "",
+      "event": "BTX.E2",
+      "actor": "医生",
+      "secret": ""
+     }
+    ],
+    "d": 0,
+    "title": "多日转校生",
+    "y": "BTX.R2",
+    "x": [
+     "BTX.R6",
+     "BTX.R11"
+    ],
+    "roster": [
+     {
+      "name": "医生",
+      "role": {
+       "front": "魔女",
+       "back": null
+      },
+      "origin": "医院",
+      "sources": []
+     },
+     {
+      "name": "职员",
+      "role": {
+       "front": "传谣人",
+       "back": null
+      },
+      "origin": "都市",
+      "sources": []
+     },
+     {
+      "name": "女学生",
+      "role": {
+       "front": "平民",
+       "back": null
+      },
+      "origin": "学校",
+      "sources": []
+     },
+     {
+      "name": "转校生",
+      "role": {
+       "front": "平民",
+       "back": null
+      },
+      "origin": "学校",
+      "sources": []
+     }
+    ],
+    "extra": {
+     "day": 2
+    }
+   },
+   "inputs": [
+    {
+     "pick": {
+      "group": [
+       "0",
+       "1",
+       "2"
+      ],
+      "arg": {
+       "leader": {
+        "i": 0
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "play": {
+        "targets": [
+         "医院",
+         "神社",
+         "都市"
+        ],
+        "cards": [
+         [
+          "斜向移动",
+          1
+         ],
+         [
+          "竖向移动",
+          1
+         ],
+         [
+          "不安+1",
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "play": {
+        "targets": [
+         "医院"
+        ],
+        "cards": [
+         [
+          "不安+1",
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "1"
+      ],
+      "arg": {
+       "play": {
+        "targets": [
+         "神社"
+        ],
+        "cards": [
+         [
+          "不安+1",
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "2"
+      ],
+      "arg": {
+       "play": {
+        "targets": [
+         "都市"
+        ],
+        "cards": [
+         [
+          "不安+1",
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "play": {
+        "targets": [
+         "医院",
+         "神社",
+         "都市"
+        ],
+        "cards": [
+         [
+          "竖向移动",
+          1
+         ],
+         [
+          "不安+1",
+          1
+         ],
+         [
+          "不安+1",
+          2
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "1"
+      ],
+      "arg": {
+       "play": {
+        "targets": [
+         "医院"
+        ],
+        "cards": [
+         [
+          "不安+1",
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "2"
+      ],
+      "arg": {
+       "play": {
+        "targets": [
+         "神社"
+        ],
+        "cards": [
+         [
+          "不安+1",
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "play": {
+        "targets": [
+         "都市"
+        ],
+        "cards": [
+         [
+          "不安+1",
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "1"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "play": {
+        "targets": [
+         "医院",
+         "神社",
+         "都市"
+        ],
+        "cards": [
+         [
+          "竖向移动",
+          1
+         ],
+         [
+          "不安+1",
+          1
+         ],
+         [
+          "不安+1",
+          2
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "2"
+      ],
+      "arg": {
+       "play": {
+        "targets": [
+         "医院"
+        ],
+        "cards": [
+         [
+          "不安+1",
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "0"
+      ],
+      "arg": {
+       "play": {
+        "targets": [
+         "神社"
+        ],
+        "cards": [
+         [
+          "不安+1",
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "1"
+      ],
+      "arg": {
+       "play": {
+        "targets": [
+         "都市"
+        ],
+        "cards": [
+         [
+          "不安+1",
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "2"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    },
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "结束",
+        "args": []
+       }
+      }
+     }
+    }
+   ],
+   "result": {
+    "finish": {
+     "who": [
+      "0",
+      "1",
+      "2"
+     ]
+    }
+   },
+   "steps": 142,
+   "logSHA256": "678242f20106b4437d0a65a7899e5f2359a542a2d8ee0c516543531dcb1dd43e"
+  }
+ ]
+}

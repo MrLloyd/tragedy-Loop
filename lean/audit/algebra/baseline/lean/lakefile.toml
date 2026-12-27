@@ -1,0 +1,17 @@
+name = "forward"
+version = "0.1.0"
+defaultTargets = ["Model", "Proof", "forward"]
+
+[[lean_lib]]
+name = "Model"
+
+[[lean_lib]]
+name = "Proof"
+
+[[lean_exe]]
+name = "forward"
+root = "Main"
+moreLinkArgs = ["-Wl,--no-insert-timestamp"]
+
+[[lean_lib]]
+name = "Adapter"

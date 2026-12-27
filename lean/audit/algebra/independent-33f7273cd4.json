@@ -1,0 +1,233 @@
+{
+ "sha256": "33f7273cd405fd44c3700f61cfae0873e4cfc85d4b24146af164605cd95f1a84",
+ "cases": [
+  {
+   "path": [
+    "FS",
+    0,
+    false
+   ],
+   "steps": 122,
+   "log": "0abe0c46a3fc66b68d435431191819f9a8bd2fa15eda937f72cfb66dde51ec6e",
+   "domains": "6c85f19108f64585c2c77b87ef4b2b9fdafccda146f2cd3eac5af2360f7ca763",
+   "盘面": 0,
+   "事件": 38
+  },
+  {
+   "path": [
+    "FS",
+    1,
+    false
+   ],
+   "steps": 131,
+   "log": "25c838ae240516b63dc5129a85a1bb57dcfa22b633d149ff264cf98e8dff5fc4",
+   "domains": "f3574c83bfdf96b93b307f9b4e1f452aae704f616e7ff4d1a3175e6258133ba6",
+   "盘面": 0,
+   "事件": 38
+  },
+  {
+   "path": [
+    "BTX",
+    0,
+    false
+   ],
+   "steps": 96,
+   "log": "e4ff0d4d27b3b0a67cf944a4496018a4f462318aba40ebf04ba5f708c69d929f",
+   "domains": "09cc00b0439a026397dfe5e7ce646cbd10f5d9ead58a6fc06a0b94bf26e3dc51",
+   "盘面": 0,
+   "事件": 38
+  },
+  {
+   "path": [
+    "BTX",
+    1,
+    false
+   ],
+   "steps": 103,
+   "log": "78c82c0e9a46cb40190b2bebc685108e237595880b8672eb1d447d1ad1e5b4d4",
+   "domains": "eefac2dbb4892088744312a4bf326344ab0ade3031a40a4d3342fabf8dbe6af3",
+   "盘面": 0,
+   "事件": 38
+  },
+  {
+   "path": [
+    "BTX+",
+    0,
+    false
+   ],
+   "steps": 96,
+   "log": "38157accf63670521d3ab99435d774522263ebe67a48bf5da0f0d07d4e491376",
+   "domains": "64e0dbca12b6ad98e73da0b0be0849fdb27d8e7c3bd02f42357411959cccac14",
+   "盘面": 0,
+   "事件": 38
+  },
+  {
+   "path": [
+    "BTX+",
+    1,
+    false
+   ],
+   "steps": 103,
+   "log": "96ec91b877b9e4403ead8b40da4edbf5743e0c7ce621d79b823563470dee9cbc",
+   "domains": "344bef5476bdc3003448a0ff89b7c825ade4b74bc1204958bee8c53f0ecb3b5a",
+   "盘面": 0,
+   "事件": 38
+  },
+  {
+   "path": [
+    "MZ",
+    0,
+    false
+   ],
+   "steps": 49,
+   "log": "457cc7c1a08f4d04ac45d9a0dd8d018dfe3fabe45a95fa78fe1bd2310dd0fc15",
+   "domains": "41a4b86a79cb93422f1dfa70120a751d98a0bbaf4da323151f4527141e2111c7",
+   "盘面": 0,
+   "事件": 38
+  },
+  {
+   "path": [
+    "MZ",
+    1,
+    false
+   ],
+   "steps": 58,
+   "log": "f37d7e26a6341ac37aee6fc7b4f35e507796706590f8f94c6c72cc0f648936cc",
+   "domains": "6e8a149dc8cc8aca87640b9129f44bb5ae0b72da8e4363cadd2f4257c2d15739",
+   "盘面": 0,
+   "事件": 38
+  },
+  {
+   "path": [
+    "MC",
+    0,
+    false
+   ],
+   "steps": 100,
+   "log": "4cb026370f1ea352ffa16b836c91c1c77c64d13f18ae1f77c9e544fe8e04e0ba",
+   "domains": "aa308042e46e747b46860c13e551d647bc752e4d88658327b707994c5612aae2",
+   "盘面": 0,
+   "事件": 38
+  },
+  {
+   "path": [
+    "MC",
+    1,
+    false
+   ],
+   "steps": 111,
+   "log": "625c18ea4894cffc9c176a3f7735997102601026fd7666e0440953c3f4b49338",
+   "domains": "f8d8d9b629d77100cbb7c1b5b4135621379a721facbfb40939b70fa2076ddf3d",
+   "盘面": 0,
+   "事件": 38
+  },
+  {
+   "path": [
+    "HSA",
+    0,
+    false
+   ],
+   "steps": 67,
+   "log": "6a21590a13c00542ca89841fc8da193cb791619116b3e6c10e9c610b560153d7",
+   "domains": "39153eb7d07f37ca94e71520a540c44b4833e4abfb02ffa8f91ea92f6c479efb",
+   "盘面": 0,
+   "事件": 43
+  },
+  {
+   "path": [
+    "HSA",
+    1,
+    false
+   ],
+   "steps": 78,
+   "log": "46e808fa1abe20786efbabce49f6a90ac7e85c3b92dc5930c7034d225871249b",
+   "domains": "e978481de6953cef47b03a98df502126e1637b7324eacfb61344edc56cf65abf",
+   "盘面": 0,
+   "事件": 43
+  },
+  {
+   "path": [
+    "WM",
+    0,
+    false
+   ],
+   "steps": 103,
+   "log": "7a34255029e1ae53f64bfd91f6a555b831519692eb92ef026743fc10cd94f745",
+   "domains": "2255b372e34193d126ee6e4601a4689672b7e28f7480750b1b1a7e6575bc5346",
+   "盘面": 0,
+   "事件": 41
+  },
+  {
+   "path": [
+    "WM",
+    1,
+    false
+   ],
+   "steps": 116,
+   "log": "fc27644c0ee5515103eaf0bbe15a1c16f9605080a54d48fb13bba1e6cfa25d1c",
+   "domains": "193d402f44940fbb6016cf1a978238fb533312081e0c3781893f8582d1b150e1",
+   "盘面": 0,
+   "事件": 41
+  },
+  {
+   "path": [
+    "AHR",
+    0,
+    false
+   ],
+   "steps": 128,
+   "log": "94fcec4b978836930be0927d03a84938e9da40051a18d8d0bd7324701f95a4e6",
+   "domains": "d8d4b6eff45bbaeb9cbfb52a9d331a56e6b2b9990ae9993a10cd86fd3484f053",
+   "盘面": 0,
+   "事件": 38
+  },
+  {
+   "path": [
+    "AHR",
+    1,
+    false
+   ],
+   "steps": 149,
+   "log": "4965998aebc53fb223ee42c3a87a87cf7e73c9d3946a814e137e1c198fbd2f1e",
+   "domains": "8782db9c71efb60b54874eec44e1b44325a24f489bff884c4f231f56fb90fa81",
+   "盘面": 0,
+   "事件": 38
+  },
+  {
+   "path": [
+    "LL",
+    null,
+    false
+   ],
+   "steps": 64,
+   "log": "b3557afd040505b15596f0c989ae83b77e0a1f3d532903101633044b66aa953c",
+   "domains": "f9c8ad71d97b634be6164b6b04eb09a655f24fa206aca18369e98bbe246b5af0",
+   "盘面": 0,
+   "事件": 39
+  },
+  {
+   "path": [
+    "BTX",
+    1,
+    true
+   ],
+   "steps": 99,
+   "log": "aeea23a60cd9c8426521bf0ee7e701c0311587f61da8527ef328480bda45bf7c",
+   "domains": "4825b16e4788ed5733c1ea85516449bf7cc6a7af4f3b691a66d57a5e3a5ae874",
+   "盘面": 0,
+   "事件": 38
+  },
+  {
+   "path": [
+    "LL",
+    null,
+    true
+   ],
+   "steps": 51,
+   "log": "2e06986c016f7a1c21602ba34d315a9ca1c6798cbf70fe542f89f18801d05cb8",
+   "domains": "3cdaf094466806a5f6a58c53374d0f944d4ddf9868dbeebb7eec806dd9814a80",
+   "盘面": 0,
+   "事件": 39
+  }
+ ]
+}

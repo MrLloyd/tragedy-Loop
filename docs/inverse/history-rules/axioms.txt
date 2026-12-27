@@ -1,0 +1,50 @@
+正向受审源码 426 项一致
+正向受审输入 1993 项一致
+正向受审程序 4 项一致
+独立构建镜像 452 项一致
+传递公理 37 项
+HistoryRules.Frame.eval_eq propext Quot.sound
+HistoryRules.related_step propext Classical.choice Quot.sound
+HistoryRules.related_back propext Classical.choice Quot.sound
+HistoryRules.related_view propext Quot.sound
+HistoryRules.Delta.eval_views propext Quot.sound
+HistoryRules.Delta.input_eq propext Quot.sound
+HistoryRules.Delta.get_eq propext Quot.sound
+HistoryRules.Delta.publish_eq propext Quot.sound
+HistoryRules.MemoRead.get_eq propext Quot.sound
+HistoryRules.memoStep_eq propext Quot.sound
+HistoryRules.memoDispatch_eq propext Quot.sound
+HistoryRules.uniqueNext_eq propext Classical.choice Quot.sound
+HistoryRules.follow_ok propext Classical.choice Quot.sound
+HistoryRules.ordered_perm propext Classical.choice Quot.sound
+HistoryRules.scan_subset propext Quot.sound
+HistoryRules.scan_full propext Quot.sound
+HistoryRules.tryTwo_ok propext Classical.choice Quot.sound
+HistoryRules.chooseTwo_ok propext Classical.choice Quot.sound
+HistoryRules.lastCheck_iff propext Quot.sound
+HistoryRules.lastCheck_error_iff propext Quot.sound
+HistoryRules.suggest_legal propext Classical.choice Quot.sound
+HistoryRules.probe_valid propext Classical.choice Quot.sound
+HistoryRules.walk_ok propext Quot.sound
+HistoryRules.route_ok propext Classical.choice Quot.sound
+HistoryRules.reuse_ok propext Quot.sound
+HistoryRules.run_reads propext Quot.sound
+HistoryRules.run_future propext Quot.sound
+HistoryRules.window_iff propext Classical.choice Quot.sound
+HistoryRules.search_iff propext Quot.sound
+HistoryRules.start_iff propext Classical.choice Quot.sound
+HistoryRules.continue_iff propext Classical.choice Quot.sound
+HistoryRules.exact_future propext Classical.choice Quot.sound
+HistoryRules.exact_solution propext Classical.choice Quot.sound
+HistoryRules.Wire.ask_ok propext Classical.choice Quot.sound
+HistoryRules.Wire.pair_ok propext Quot.sound
+HistoryRules.Wire.reply_keys propext Quot.sound
+HistoryRules.Wire.request_ok propext Classical.choice Quot.sound
+historyRules.exe c7534305f21fbcb2ff94973b79410001cc357e1d972b697f9f64c7ecb43ecd4c
+historyBench.exe 294262a9c869ebde12a8b813afd6107fa799e37695ef5643362005876d766d0f
+Inverse/Code.lean c810c28537cd58b8ed324542046264a08db4ddc820d83cc64535ffc3d0e07b06
+Inverse/Observation.lean 6e707e48a298cff88d02a96bc38f054a7af00a1e089dd751af0fa95c2f5ec067
+Inverse/Identity.lean e5a32465065a1fa1d04c7333e3990d0cee7c75335285d94ac31c2931bf98a681
+Inverse/Layers.lean c8152f6108e1bef393112e6795c7a91ec17c26cda4e5f7e428b1a5e291f09638
+Inverse/Solve.lean d085416f559bb926bb2387767d350a22c7af17bcba682afc4bc2fe91d40641c0
+Inverse/Incremental.lean 02b7c7cafd50087313ec4772e1c1273bd6bea53f85e062b278610920bbf3d2fb

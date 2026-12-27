@@ -1,0 +1,170 @@
+F2/18.1	轮日与谈话	validate=loops == 0 || c.days == 0	Config.switchOK=c.talk == 0
+F2/18.3	所选规则集	Config.selected=c.y :: c.x
+F2/19.1	普通槽封顶	Config.slots=cap.getD total < total
+F2/19.3	暴徒数	Config.contributions=role.front == "暴徒"	Config.parametersOK=x.b.all
+F2/19.5	成对槽与来源	Config.slots=r.back.isSome then none	Config.slots=(r,sources)
+F2/19.7	同源无序	Config.slots=List.replicate s.2 (r,[s])	Config.allocation=bagEq used c.slots
+F2/20.2	LL条件追加	Config.needsAdded=c.x.contains "LL.R9"	Config.parametersOK=x.added.all	Config.slots=[("LL.R9",1)]
+F2/20.3	最终表密钥	Config.needsAdded=!c.roster.any
+F2/20.4	局外人固定槽	Config.allocation=!c.supplied.contains r.front	Config.supplied=r.back.toList	Config.allocation=r.front == "因果残片"
+F2/20.5	模仿犯复制	Config.allocation=t != a.name	Config.base=c.find (← c.extra.copy)
+F2/20.6	例外不占槽	Config.ordinary=a.name != "模仿犯" && a.name != "局外人"	Config.allocation=ordinary a && a.role != some common
+F2/21.2	当事人集非空	Config.castOK=c.calendar.any (·.actor == a.name)
+F2/21.3	固定身份限制	Config.castOK=a.name == "AI" && r == common	Config.castOK=a.name == "妹妹" && ignores
+F2/21.4	要求事件	Config.castOK=["强迫症","双胞胎","愚者","祭品","怪杰"].contains r.front || actor
+F2/21.5	禁止事件	Config.castOK=r.front == "侦探" && actor
+F2/21.6	本体检验	Config.castOK=k.name == "临时工？"	Config.castOK=c.base a
+F2/21.7	轮初覆盖	restore=[("临时工",Config.common)]
+F2/21.9	复制槽来源	Config.castOK=c.slotSource {baseCard with name	Config.base=name := a.name, origin := a.origin
+F2/21.11	成对槽豁免	Config.castOK=r.back.isSome then return true
+F2/25.1	关键人物属性	Config.castOK=["BTX.R1","BTX+.R1","HSA.R7"].any has
+F2/26.1	忍者与自杀	Config.castOK=has "MZ.R2"	Config.calendarOK=·.event == "MZ.E8"
+F2/28.1	替换Y	Config.parametersOK=c.names.contains "情报商" && y != c.y
+F2/29.1	爱丽丝属性	Config.castOK=r.front == "爱丽丝" && has "AHR.R9"
+F2/30.1	LL属性	Config.castOK=["关键人物","因果残片"].contains r.front && has "LL.R1"
+F2/32.2	单点转换	Config.parameterDomain=!c.commonCards.isEmpty	Config.parametersOK=x.t.all	Config.originalRole=c.extra.t == some a.name
+F2/32.3	先复制后转换	Config.originalRole=(← c.base a).role	Config.commonCards=(c.base a).bind Casting.role
+F2/32.4	转换作用域	Config.parameterDomain="t",c.m == "BTX+"
+F2/33.1	初区	Config.castOK=!a.origin.any k.starts.contains	Config.castOK=a.origin.isSome	instruction=.pick ["J"] (.area "医院")
+F2/33.2	初区附参	Config.parameterDomain="limit",has "仙人"	Config.parametersOK=x.territory.all boards.contains	Config.parametersOK=x.day.all	Config.parametersOK=x.loop.all
+F2/33.3	附参适用性	Config.parametersOK=needed == given
+F2/34.2	群众与角色	Config.correctDay=["HSA.E5","HSA.E6","HSA.E7","HSA.E9"].contains e.event
+F2/34.4	制作名单不查登场	Config.correctDay=c.names.contains e.actor
+F2/34.5	事件公开名	Config.correctDay=v.name == e.title || v.key == "MZ.E3"
+F2/34.6	实例键	occurrence=xs.take 2 == [e.key,toString d.day]
+F2/34.7	临时工同实例	occurrence=["临时工","临时工？"]
+F2/36.1	初值	initializeGame=(validate c).map initial
+F2/36.3	四席初见	firstView=c.rules.map Rule.name	firstView=if seat == "J" then some c else none
+F9/43.2	普通开关	Config.switchOK=c.d.any (· <= 1)	Config.missing=c.m != "LL" && c.d.isNone
+F9/43.3	专属开关	Config.switchOK=c.d.isNone && c.talk == 0
+F9/47.1	开关矩阵/FS	Config.switchOK=c.d.any (· <= 1)	Config.missing=c.m != "LL" && c.d.isNone	firstView=c.talk,c.d
+F9/48.1	开关矩阵/BTX	Config.switchOK=c.d.any (· <= 1)	Config.missing=c.m != "LL" && c.d.isNone	firstView=c.talk,c.d
+F9/49.1	开关矩阵/BTX+	Config.switchOK=c.d.any (· <= 1)	Config.missing=c.m != "LL" && c.d.isNone	firstView=c.talk,c.d
+F9/50.1	开关矩阵/MZ	Config.switchOK=c.d.any (· <= 1)	Config.missing=c.m != "LL" && c.d.isNone	firstView=c.talk,c.d
+F9/51.1	开关矩阵/MC	Config.switchOK=c.d.any (· <= 1)	Config.missing=c.m != "LL" && c.d.isNone	firstView=c.talk,c.d
+F9/52.1	开关矩阵/HSA	Config.switchOK=c.d.any (· <= 1)	Config.missing=c.m != "LL" && c.d.isNone	firstView=c.talk,c.d
+F9/53.1	开关矩阵/WM	Config.switchOK=c.d.any (· <= 1)	Config.missing=c.m != "LL" && c.d.isNone	firstView=c.talk,c.d
+F9/54.1	开关矩阵/AHR	Config.switchOK=c.d.any (· <= 1)	Config.missing=c.m != "LL" && c.d.isNone	firstView=c.talk,c.d
+F9/55.1	开关矩阵/LL	Config.switchOK=c.d.isNone	Config.missing=c.m != "LL" && c.d.isNone	firstView=c.talk,c.d
+G6/25.1	主人公牌	startingCards=else "H."	startingCards=List.range a.copies	deal=else "希望+1"
+G6/26.1	剧作家牌	startingCards=then "J."	startingCards=List.range a.copies	deal=then "绝望+1"
+G6/28.2	跨轮授牌	deal=then Zone.excluded else Zone.stock	deal=n+1,Nat.zero_lt_succ
+G6/28.3	合并授予条件	grants=let hope := legacy ||	grants=let despair :=
+G6/28.4	逐席至多各一	deal=for i in seats.rotateLeft 1	deal=then d else h
+G6/28.5	授牌阵营	deal=if i == .author then "绝望+1" else "希望+1"
+G6/28.6	公开增量	deal=announce "授予" [i.name,k,"1"]
+G6/28.7	除外保留	deal=if z == .excluded then Zone.excluded	deal=let n := (zones.filter
+G6/28.8	放置保持原主	placed=(card,(whereAt.map
+G6/32.1	AHR首轮	grants=c.m == "AHR" && p.loop == 1
+G6/33.1	超越世界线	grants=beyond && p.loop == c.loops	grants=beyond && p.loop % 2 == 0
+G6/34.1	因果残片	grants=fragment a && b.living a && (effective c b a).f >= 2	grants=fragment a && b.dead.contains a
+G6/35.1	叙述者	grants=some "叙述者" && b.meter.getD 0 >= 3
+G6/36.1	遗言	restore=takeDue ⟨p.loop,1,"发牌"⟩	restore=(!granted.isEmpty)
+G6/40.2	剧作家落点	targets=["狼人","预言家"].contains
+G6/40.3	主人公禁附着	targets=p.past "禁附着"
+G6/40.5	依队长顺序	placing=((p.leader.getD 0).val + i) % 3	targets=!busy.contains a	placed=if hj : j < 3 then [job (.action (.place
+G6/40.9	版图目标	counters=boards.contains a && token != "密"
+G6/42.2	禁友兼禁移	axes=c.x.contains "MZ.R7" && cards.contains "禁止友好"
+G6/42.3	禁止移动	axes=cards.contains "禁止移动"
+G6/42.4	方向异或	direction=if axes.contains k then m ^^^ d
+G6/42.5	三方向编码	direction=[("横向移动",1),("竖向移动",2),("斜向移动",3)]
+G6/42.6	同时移动	actionInstruction=p.batch n "方向" [] (axes c b)	movementOptions=let direct :=
+G6/43.2	旅者	counters=["时间旅者","次元旅者"]	counters=!traveler || z != a
+G6/43.4	领地禁密	cultChoices=a == "大人物" then b.territory.toList
+G6/43.6	多希望转友	counters=faces.count "希望+1" >= 2 then "友好+1"
+G6/44.3	禁牌阻断	counters=(bf && token == "友") || (bu && token == "不安") || (bp && token == "密")	counters=if k.endsWith "2" then 2 else 1
+G6/44.4	希望绝望	counters="希望" => "希" | "绝望" => "绝"
+G6/44.5	不安减量	counters=decrease != (k == "不安-1")	counters=if decrease then .remove (a,token)
+G6/44.6	版图上界	counters=boards.contains a && token != "密"	boundCell=then min 3 v else 0
+G6/45.2	单希全除外	recover=hopes == 1 && c.kind == "希望+1"	collectCards=p.board.zones.mapM
+G6/45.3	多希回手	recover=if row.limited then .used else .hand	collectCards=count "希望+1"
+G6/45.4	轮限入已用	recover=.revealed _ => return if row.limited then .used
+G6/45.6	班长	parameters=w == .used && card.owner.name == user	Core.write=z == .used then .hand
+G2/25.5	移除	Core.write=if t == a then "移除" else z
+G2/27.4	顺时针	eventArea=("学校","都市"),("都市","医院")
+G2/27.6	禁行例外	permitted=lim.free.contains a	permitted=some "丧尸"
+G2/27.7	封锁次日禁移	nextDay=t.day + 2 >= d	nextDay=p.past "次日禁移"
+G2/30.1	移动不成立	permitted=then start else z
+G2/32.1	Q3调用	movementOptions=if !compatible ms then []
+G2/32.2	冻结目标	Core.submitParts=xs.flatMap Part.moves
+G2/32.3	参数过滤	joint=compatible (xs.flatMap Part.moves)
+G2/32.4	方向合成	axes=direction (b.position a) cards
+G2/32.5	同地来源	movementOptions=b.loc.map	Movement.actual=m.locations.lookup r.card	Core.applyCommit=ap.actual.map
+G2/32.6	直接指定优先	movementOptions=if !compatible ms then []	movementOptions=let follow :=
+G2/36.2	实数与种数	Board.total=kinds.map	Board.variety=kinds.filter
+G2/36.3	有效值	effective=n "友" + n "希"
+G2/40.1	实际物	Board.count=b.tokens.lookup
+G2/40.2	版图实物	boundCell=if k.2 == "密" then min 3 v else 0
+G2/40.3	仅指示物	Board.total=b.count a
+G2/40.5	绝望必定	traits=b.count a "绝" > 0
+G2/40.6	傀儡	traits=c.x.contains "AHR.R6"
+G2/40.7	希望去无视	traits=b.count a "希" > 0
+G2/40.9	拒绝例外	refusal=["护士","局外人","模仿犯"].contains a
+G2/40.10	不死	mortalHits=(traits c b a).contains "不死"
+G3/47.2	同步快照	Frame.execute=b != batch.before	Frame.execute=commit c b limits batch.requests
+G3/47.7	先扣再转	available=q (.remove k)	balances=sent (stock k)
+G3/47.8	同去向合计	balances=sent (stock k) (q (.transfer k dst))	bag=r.effect == e
+G3/47.9	不同去向不足	balances=targets.length > 1	balances="转移资源冲突 "
+G3/50.2	护唯一	balances=1 - (c.entities.map (b.count · "护")).sum
+G3/53.2	转移上限	sent=min remaining demand
+G3/53.5	军人保护	settle=q .protagonist > 0 && !limits.soldier
+G3/53.6	复活去死	settle=q (.revive a) == 0
+G3/53.7	版图密尸体	reviving=t.contains '#'
+G3/55.2	从者在场	Board.protectedCards=b.living "从者"
+G3/55.3	跟随起点	movementOptions=lim.origins.lookup a	movementOptions=direct a != b.position a
+G3/55.4	跟随替换	movementOptions=if follow.isEmpty then [none] else follow.map some	movementOptions=permitted c b lim "从者"	frames=choose heroes
+G3/55.6	替死同区	intercepted=b.position a == b.position "从者"
+G3/57.1	击杀重数	hits=q (.kill a) + extra
+G3/57.2	不死清零	mortalHits=then n else 0
+G3/63.1	死亡标志与触发	Core.applyCommit=Job.mk "死亡"	Core.applyCommit=Job.mk "死时"	Core.checkLock=p.past "死亡" "局"
+G3/65.1	护卫实际扣除	available=then guardCost c b limits q k.1 else 0
+G10/95.1	医院计密与虚位	hospital=(effective c b area).p	hospital=virtual.lookup a
+G10/95.3	真实发生	occurrence=let record :=	occurrence=announce "事件" [d.title,"发生"]
+G10/95.4	未发生	occurrence=if actors.isEmpty then return
+G10/95.5	AI只调用	callIncident=incidentJob e.key "调用"
+G10/98.1	医院主死	hospital=if n >= 2 then [⟨source,.protagonist,1⟩]
+G10/99.1	事故袋与保护	hospital=hits.map	settle=q .protagonist > 0 && !limits.soldier
+G10/101.1	事故同批结算	settle=let changes ← balances	settle=let killed := deaths
+G10/101.5	无现象	incidentInstruction=if !changed && complete
+G10/101.6	出口	actionInstruction=if let some w := p.lock	actionInstruction=phase := "轮末"
+G8/77.2	无日程直接到事件尾	incidentInstruction=let some d := c.calendar.find? (·.day == p.day) | return .auto	optionalInstruction=job (.incident .event),job (.incident .endEvent)
+G8/77.3	按实例取真名与公告名	incidentInstruction=c.events.find? (·.key == d.event)	occurrence=hit c p e.key e.name	occurrence=announce "事件" [d.title,"发生"]
+G8/77.4	群众尸体与版图密	occurrence=(corpses c b d.actor).length >= count	corpses=b.dead.filter	corpses=List.range (b.count z "密")
+G8/77.5	临时工逐人判定	occurrence=["临时工","临时工？"]	occurrence=fun a => hit c p
+G8/81.1	禁止优先	hit=(p.past "禁事件").contains [a]	hit=(same.erase a).any (isRole · "预言家")
+G8/81.2	四种强制	hit=isRole a "强迫症" || code == "AHR.E6"	hit=b.meter == some 0	hit=b.count a "绝" > 0 && same.any (isRole · "监视者")
+G8/81.3	按配置取规则身份与事件	Config.rules=(c.m ++ ".R").toList.isPrefixOf	Config.contributions=c.rules.flatMap	Config.allocation=bagEq used c.slots	Config.events=(c.m ++ ".E").toList.isPrefixOf
+G8/81.4	侦探领地与实区	incidentInstruction=abilityOrigins b "大人物"	abilityOrigins=b.territory.toList	hit=let z := b.position a	hit=then detective else b.position t
+G8/82.1	三事件改判密	hit=["阴谋活动","廷达罗斯之嗅","空想事件"].contains name then n.p
+G8/82.2	希望及里世界改判友	hit=name == "希望之光" || (c.m == "AHR" && b.meter.getD 0 % 2 == 1) then n.f
+G8/82.3	AI实物总数	hit=if a == "AI" then b.total a
+G8/82.4	祭品与MC加密	hit=isRole a "祭品" || (c.y == "MC.R3" && ["连续杀人","自杀"].contains name)
+G8/82.5	扣除希望并防重复	hit=n.u + (b.count a "密" - b.count a "希")	effective=n "不安" + n "绝"
+G8/82.6	取密分值不加不安	hit=then n.p else	hit=return score + extra +
+G8/82.7	AI绕过发生判定	callIncident=job (.incident (.effect (incidentJob	friendlyInstruction=p.push (callIncident c title)
+G8/83.2	教主加减倍数	hit=if a == "教主" then 2 else 1	hit=base + (if name == "猎奇杀人" then k else 0)	hit=["前兆","送葬","冲动杀人"].contains name
+G8/83.3	灭亡讴歌	hit=c.x.contains "MZ.R9" && isRole a "平民" && b.live.any (isRole · "预言家")
+G8/83.4	黑猫表定限度	hit=else limitOf a	limitOf=Character.limit).getD 0	Tables.entry29=["动物"], some 0
+G8/85.2	群众不调用个人判定	occurrence=some count => if	occurrence=then [d.actor] else []
+G8/85.3	按日期与真实事件计首发	occurrence=(p.past "发生" "局")	occurrence=xs.take 2 == [e.key,toString d.day]	occurrence=if k == 0 then "首次"	occurrence=p.record [⟨"发生",record⟩]	occurrence=announce "事件" [d.title,"发生"]
+G8/85.4	同一发生联合选参	occurrence=let record := [e.key,toString d.day,toString (k+1)] ++ actors	effectInstruction=joint "事件参数" [xs,ys]	effectInstruction=p.submitParts c n code selected tail done
+G8/85.5	发生槽增量优先级	occurrence=if d.actor == "黑猫" then 1 else if e.key == "MC.E8" then 2 else if e.key == "MC.E11" then 0 else 1
+G8/85.6	仅MC发生入口增槽	occurrence=if c.m == "MC" then {b with meter := some (b.meter.getD 0+inc)}	callIncident=incidentJob e.key "调用"
+G8/87.2	黑猫空段	occurrence=then (Segment.«空»,[])	eventPart=.«空» => return []
+G8/87.3	教主重复效果共用完成点	occurrence=if d.actor == "教主" then (x,xs ++ x::xs)	effectInstruction=p.submitParts c n code selected tail done	Frame.resume=if !a.remaining.isEmpty then ([.resumeAt a],[])
+G8/87.4	一般事件按原段列	occurrence=let (x,xs) := segments e.kind	occurrence=else (x,xs)
+G8/87.6	同区别人与前一目标	eventPart=let other := near.erase a	eventPart=.«他人密» => return opts (live.erase prev)	eventPart=.«他人友» => return opts (live.erase prev)
+G8/87.8	必选分支首段目标	eventPart=(.«连续杀人»,other),(.«失踪»,boards)	eventPart=(.«冲动杀人»,other),(.«次元歪曲»,live),(.«遗失物»,near)	eventPart=candidates.filter (fun row => !row.2.isEmpty)	joint=if xs.isEmpty then [default] else xs
+G8/87.10	公开变化与失败指示	incidentInstruction=["盘面","主人公死亡","失败"].contains m.kind	differences=panelDelta (panel c a) (panel c b)	Core.applyCommit=let new := ap.result.demands.filter
+G8/87.12	封锁集合去重	panel=for z in p.limits.blocked.eraseDups	panel=(["封锁",z],["有效"])
+G8/87.13	排除私信日志和待执行任务	incidentInstruction=e.messages.any (fun m => ["盘面","主人公死亡","失败"].contains m.kind)	differences=⟨["J"],"身份变化",hidden.flatten⟩
+G8/87.14	逐边检查变化	incidentInstruction=(s.log.drop start).any fun e
+G8/87.15	发生变更不算效果	occurrence=.phenomenon (n+1) d.title	incidentInstruction=s.log.drop start
+G8/87.17	中断丢弃余段	Frame.resume=if interrupted then ([],[⟨"中断",[a.source]⟩])
+G8/87.18	完成后逐卡触发	Frame.resume=a.completion.filter Completion.trigger	Completion.after=| .event _ a b =>	Completion.after=[a,b].filterMap
+G8/87.19	阶段尾到期与转八	incidentInstruction=takeDue ⟨p.loop,p.day,"事件尾"⟩	incidentInstruction=job (.action .exitStep),job (.incident .toRotation)	incidentInstruction=phase := "8"
+G8/89.2	嵌套段归入外层任务	effectInstruction=let more := calls ++ rest	effectInstruction=p.submitParts c n code selected tail done	EffectPlan.resume=.incident (.effect {plan with prev,prev2,part,rest})
+G8/89.3	AI按公开日历查找	parameters="AI",1 => each (c.calendar.map (toString ·.day))	friendlyPart=.invoke ((date.map Day.title).getD "")	callIncident=c.events.find? (·.name == title)	callIncident=| none => []
+G8/89.4	AI调用群众位置	callIncident=if (crowd e.key).isSome then "都市" else "AI"
+G8/89.5	调用移交队长且禁封锁	eventPart=let real := mode != "调用"	eventPart=let owner := if !real	eventPart=.«封锁» => return if real && boards.contains z
+G8/89.6	调用后返回外层友好	friendlyInstruction=Program.friend (.next op),.friend (.finishUse n u)	friendlyInstruction=if cut then p else p.batch n "友好尾"

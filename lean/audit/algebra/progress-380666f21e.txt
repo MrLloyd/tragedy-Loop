@@ -1,0 +1,20 @@
+def Rule.GameReach : Lean.Json → State → Prop :=
+fun c s => ∃ first, Flow.beginGame program extra c = Except.ok first ∧ Reach program first s
+def Rule.Space.Safety.Progress : Program → State → Prop :=
+fun p s => ∃ ls, Machine.enabled p s = Except.ok ls ∧ ls ≠ [] ∧ ∀ (l : Label), l ∈ ls ↔ ∃ u, step p s l = Except.ok u
+def Rule.Friendly.Evidence.ReviewedProgress : State → Prop :=
+fun s =>
+  ∃ n m,
+    normalize program s = Except.ok (some n) ∧
+      effective program s policy = Except.ok (some m) ∧
+        m.labels ≠ [] ∧
+          m.labels.Sublist n.labels ∧ ∀ (l : Label), l ∈ m.labels ↔ ∃ u, reviewStep program s policy l = Except.ok u
+'Rule.Invariant.installed_verify' depends on axioms: [propext, Quot.sound]
+'Rule.Installed.starts' depends on axioms: [propext, Quot.sound]
+'Rule.reachable_progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule.reachable_modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule.reachable_effective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule.reachable_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule.shrinking_questions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule.Progress.letters_H' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rule.Progress.tail_H' depends on axioms: [propext, Classical.choice, Quot.sound]

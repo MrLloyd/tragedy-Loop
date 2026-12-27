@@ -1,0 +1,559 @@
+K.女学生/能力1	Forward.Tables.entry1	能力1	Forward.abilities Forward.authorized Forward.parameters Forward.friendlyPart Forward.friendlyInstruction
+K.教主/特性	Forward.Tables.entry2	特性	Forward.occurrence Forward.hit
+K.教主/能力1	Forward.Tables.entry2	能力1	Forward.abilities Forward.authorized Forward.parameters Forward.friendlyPart Forward.friendlyInstruction
+K.教主/能力2	Forward.Tables.entry2	能力2	Forward.abilities Forward.authorized Forward.parameters Forward.friendlyPart Forward.friendlyInstruction
+K.局外人/特性	Forward.Tables.entry3	特性	Forward.Config.allocation
+K.局外人/能力1	Forward.Tables.entry3	能力1	Forward.abilities Forward.authorized Forward.parameters Forward.friendlyPart Forward.friendlyInstruction
+K.小女孩/能力1	Forward.Tables.entry4	能力1	Forward.abilities Forward.authorized Forward.parameters Forward.friendlyPart Forward.friendlyInstruction
+K.小女孩/能力2	Forward.Tables.entry4	能力2	Forward.abilities Forward.authorized Forward.parameters Forward.friendlyPart Forward.friendlyInstruction
+K.大人物/特性	Forward.Tables.entry5	特性	Forward.Config.parametersOK Forward.abilityOrigins
+K.大人物/能力1	Forward.Tables.entry5	能力1	Forward.abilities Forward.authorized Forward.parameters Forward.friendlyPart Forward.friendlyInstruction
+K.转校生/特性	Forward.Tables.entry7	特性	Forward.Config.parametersOK Forward.appear
+K.转校生/能力1	Forward.Tables.entry7	能力1	Forward.abilities Forward.authorized Forward.parameters Forward.friendlyPart Forward.friendlyInstruction
+K.妹妹/特性	Forward.Tables.entry8	特性	Forward.Config.castOK
+K.妹妹/能力1	Forward.Tables.entry8	能力1	Forward.abilities Forward.authorized Forward.parameters Forward.friendlyPart Forward.friendlyInstruction
+K.护士/能力1	Forward.Tables.entry9	能力1	Forward.abilities Forward.authorized Forward.parameters Forward.friendlyPart Forward.friendlyInstruction
+K.御神木/特性	Forward.Tables.entry10	特性	Forward.treeChoices Forward.forcedParts Forward.ordinary
+K.情报商/能力1	Forward.Tables.entry11	能力1	Forward.abilities Forward.authorized Forward.parameters Forward.friendlyPart Forward.friendlyInstruction
+K.临时工？/特性	Forward.Tables.entry12	特性	Forward.roleAt Forward.occurrence
+K.临时工？/能力1	Forward.Tables.entry12	能力1	Forward.abilities Forward.authorized Forward.parameters Forward.friendlyPart Forward.friendlyInstruction
+K.AI/特性	Forward.Tables.entry13	特性	Forward.Config.castOK Forward.hit
+K.AI/能力1	Forward.Tables.entry13	能力1	Forward.abilities Forward.authorized Forward.parameters Forward.friendlyPart Forward.friendlyInstruction
+K.UP主/特性	Forward.Tables.entry14	特性	Forward.forcedParts Forward.abilityOrigins
+K.UP主/能力1	Forward.Tables.entry14	能力1	Forward.abilities Forward.authorized Forward.parameters Forward.friendlyPart Forward.friendlyInstruction
+K.偶像/能力1	Forward.Tables.entry15	能力1	Forward.abilities Forward.authorized Forward.parameters Forward.friendlyPart Forward.friendlyInstruction
+K.偶像/能力2	Forward.Tables.entry15	能力2	Forward.abilities Forward.authorized Forward.parameters Forward.friendlyPart Forward.friendlyInstruction
+K.鉴别员/能力1	Forward.Tables.entry16	能力1	Forward.abilities Forward.authorized Forward.parameters Forward.friendlyPart Forward.friendlyInstruction
+K.鉴别员/能力2	Forward.Tables.entry16	能力2	Forward.abilities Forward.authorized Forward.parameters Forward.friendlyPart Forward.friendlyInstruction
+K.临时工/特性	Forward.Tables.entry17	特性	Forward.restore Forward.appear Forward.forcedParts
+K.媒体人/能力1	Forward.Tables.entry18	能力1	Forward.abilities Forward.authorized Forward.parameters Forward.friendlyPart Forward.friendlyInstruction
+K.媒体人/能力2	Forward.Tables.entry18	能力2	Forward.abilities Forward.authorized Forward.parameters Forward.friendlyPart Forward.friendlyInstruction
+K.仙人/特性	Forward.Tables.entry19	特性	Forward.Config.parameterDomain Forward.eventArea Forward.hit
+K.仙人/能力1	Forward.Tables.entry19	能力1	Forward.abilities Forward.authorized Forward.parameters Forward.friendlyPart Forward.friendlyInstruction
+K.军人/能力1	Forward.Tables.entry20	能力1	Forward.abilities Forward.authorized Forward.parameters Forward.friendlyPart Forward.friendlyInstruction
+K.军人/能力2	Forward.Tables.entry20	能力2	Forward.abilities Forward.authorized Forward.parameters Forward.friendlyPart Forward.friendlyInstruction
+K.医生/能力1	Forward.Tables.entry21	能力1	Forward.abilities Forward.authorized Forward.parameters Forward.friendlyPart Forward.friendlyInstruction
+K.医生/能力2	Forward.Tables.entry21	能力2	Forward.abilities Forward.authorized Forward.parameters Forward.friendlyPart Forward.friendlyInstruction
+K.刑警/能力1	Forward.Tables.entry22	能力1	Forward.abilities Forward.authorized Forward.parameters Forward.friendlyPart Forward.friendlyInstruction
+K.刑警/能力2	Forward.Tables.entry22	能力2	Forward.abilities Forward.authorized Forward.parameters Forward.friendlyPart Forward.friendlyInstruction
+K.巫女/能力1	Forward.Tables.entry23	能力1	Forward.abilities Forward.authorized Forward.parameters Forward.friendlyPart Forward.friendlyInstruction
+K.巫女/能力2	Forward.Tables.entry23	能力2	Forward.abilities Forward.authorized Forward.parameters Forward.friendlyPart Forward.friendlyInstruction
+K.班长/能力1	Forward.Tables.entry24	能力1	Forward.abilities Forward.authorized Forward.parameters Forward.friendlyPart Forward.friendlyInstruction
+K.手下/特性	Forward.Tables.entry25	特性	Forward.instruction Forward.Core.origin
+K.手下/能力1	Forward.Tables.entry25	能力1	Forward.abilities Forward.authorized Forward.parameters Forward.friendlyPart Forward.friendlyInstruction
+K.模仿犯/特性	Forward.Tables.entry26	特性	Forward.Config.base Forward.Config.allocation
+K.模仿犯/能力1	Forward.Tables.entry26	能力1	Forward.abilities Forward.authorized Forward.parameters Forward.friendlyPart Forward.friendlyInstruction
+K.神灵/特性	Forward.Tables.entry27	特性	Forward.Config.parametersOK Forward.restore
+K.神灵/能力1	Forward.Tables.entry27	能力1	Forward.abilities Forward.authorized Forward.parameters Forward.friendlyPart Forward.friendlyInstruction
+K.神灵/能力2	Forward.Tables.entry27	能力2	Forward.abilities Forward.authorized Forward.parameters Forward.friendlyPart Forward.friendlyInstruction
+K.幻想/特性	Forward.Tables.entry28	特性	Forward.targets Forward.Board.affected
+K.幻想/能力1	Forward.Tables.entry28	能力1	Forward.abilities Forward.authorized Forward.parameters Forward.friendlyPart Forward.friendlyInstruction
+K.幻想/能力2	Forward.Tables.entry28	能力2	Forward.abilities Forward.authorized Forward.parameters Forward.friendlyPart Forward.friendlyInstruction
+K.黑猫/特性	Forward.Tables.entry29	特性	Forward.openingRequests Forward.occurrence
+K.上位存在/能力1	Forward.Tables.entry30	能力1	Forward.abilities Forward.authorized Forward.parameters Forward.friendlyPart Forward.friendlyInstruction
+K.大小姐/能力1	Forward.Tables.entry31	能力1	Forward.abilities Forward.authorized Forward.parameters Forward.friendlyPart Forward.friendlyInstruction
+K.异界人/能力1	Forward.Tables.entry32	能力1	Forward.abilities Forward.authorized Forward.parameters Forward.friendlyPart Forward.friendlyInstruction
+K.异界人/能力2	Forward.Tables.entry32	能力2	Forward.abilities Forward.authorized Forward.parameters Forward.friendlyPart Forward.friendlyInstruction
+K.学者/特性	Forward.Tables.entry33	特性	Forward.openingForced
+K.学者/能力1	Forward.Tables.entry33	能力1	Forward.abilities Forward.authorized Forward.parameters Forward.friendlyPart Forward.friendlyInstruction
+K.男学生/能力1	Forward.Tables.entry34	能力1	Forward.abilities Forward.authorized Forward.parameters Forward.friendlyPart Forward.friendlyInstruction
+K.职员/能力1	Forward.Tables.entry35	能力1	Forward.abilities Forward.authorized Forward.parameters Forward.friendlyPart Forward.friendlyInstruction
+K.教师/能力1	Forward.Tables.entry36	能力1	Forward.abilities Forward.authorized Forward.parameters Forward.friendlyPart Forward.friendlyInstruction
+K.教师/能力2	Forward.Tables.entry36	能力2	Forward.abilities Forward.authorized Forward.parameters Forward.friendlyPart Forward.friendlyInstruction
+K.从者/特性	Forward.Tables.entry37	特性	Forward.Board.protectedCards Forward.movementOptions Forward.intercepted
+K.从者/能力1	Forward.Tables.entry37	能力1	Forward.abilities Forward.authorized Forward.parameters Forward.friendlyPart Forward.friendlyInstruction
+FS.R1/效果1	Forward.Tables.entry38	效果1	Forward.fails
+FS.R2/效果1	Forward.Tables.entry39	效果1	Forward.fails
+FS.R5/效果1	Forward.Tables.entry42	效果1	Forward.Config.contributions
+FS.R6/效果1	Forward.Tables.entry43	效果1	Forward.ordinary
+FS.I1/能力1	Forward.Tables.entry44	能力1	Forward.ordinary
+FS.I2/能力1	Forward.Tables.entry45	能力1	Forward.loopEnd
+FS.I2/能力2	Forward.Tables.entry45	能力2	Forward.openingRequests
+FS.I3/能力1	Forward.Tables.entry46	能力1	Forward.ordinary
+FS.I4/能力1	Forward.Tables.entry47	能力1	Forward.deathsTogether
+FS.I7/能力1	Forward.Tables.entry50	能力1	Forward.ordinary
+FS.I7/能力2	Forward.Tables.entry50	能力2	Forward.ordinary
+FS.I8/能力1	Forward.Tables.entry51	能力1	Forward.cultChoices
+FS.E1/效果1	Forward.Tables.entry52	效果1	Forward.occurrence Forward.segments Forward.eventPart
+FS.E2/效果1	Forward.Tables.entry53	效果1	Forward.eventPart Forward.hospital
+FS.E2/效果2	Forward.Tables.entry53	效果2	Forward.eventPart Forward.hospital
+FS.E3/效果1	Forward.Tables.entry54	效果1	Forward.occurrence Forward.segments Forward.eventPart
+FS.E4/效果1	Forward.Tables.entry55	效果1	Forward.occurrence Forward.segments Forward.eventPart
+FS.E5/效果1	Forward.Tables.entry56	效果1	Forward.occurrence Forward.segments Forward.eventPart
+FS.E6/效果1	Forward.Tables.entry57	效果1	Forward.occurrence Forward.segments Forward.eventPart
+FS.E7/效果1	Forward.Tables.entry58	效果1	Forward.occurrence Forward.segments Forward.eventPart
+BTX.R1/效果1	Forward.Tables.entry59	效果1	Forward.Config.castOK
+BTX.R1/效果2	Forward.Tables.entry59	效果2	Forward.fails
+BTX.R2/效果1	Forward.Tables.entry60	效果1	Forward.fails
+BTX.R3/效果1	Forward.Tables.entry61	效果1	Forward.fails
+BTX.R4/效果1	Forward.Tables.entry62	效果1	Forward.fails
+BTX.R6/效果1	Forward.Tables.entry64	效果1	Forward.openingRequests
+BTX.R8/效果1	Forward.Tables.entry66	效果1	Forward.currentRole
+BTX.R11/效果1	Forward.Tables.entry69	效果1	Forward.ordinary
+BTX.I1/能力1	Forward.Tables.entry71	能力1	Forward.skills
+BTX.I1/能力2	Forward.Tables.entry71	能力2	Forward.skills
+BTX.I2/能力1	Forward.Tables.entry72	能力1	Forward.ordinary
+BTX.I3/能力1	Forward.Tables.entry73	能力1	Forward.loopEnd
+BTX.I3/能力2	Forward.Tables.entry73	能力2	Forward.openingRequests
+BTX.I4/能力1	Forward.Tables.entry74	能力1	Forward.ordinary
+BTX.I5/能力1	Forward.Tables.entry75	能力1	Forward.deathsTogether
+BTX.I6/能力1	Forward.Tables.entry76	能力1	Forward.deathsTogether
+BTX.I7/能力1	Forward.Tables.entry77	能力1	Forward.counters
+BTX.I7/能力2	Forward.Tables.entry77	能力2	Forward.ordinary
+BTX.I9/能力1	Forward.Tables.entry79	能力1	Forward.ordinary
+BTX.I9/能力2	Forward.Tables.entry79	能力2	Forward.ordinary
+BTX.I10/能力1	Forward.Tables.entry80	能力1	Forward.deathsTogether
+BTX.I10/能力2	Forward.Tables.entry80	能力2	Forward.ordinary
+BTX.I11/能力1	Forward.Tables.entry81	能力1	Forward.cultChoices
+BTX.E1/效果1	Forward.Tables.entry83	效果1	Forward.occurrence Forward.segments Forward.eventPart
+BTX.E2/效果1	Forward.Tables.entry84	效果1	Forward.eventPart Forward.hospital
+BTX.E2/效果2	Forward.Tables.entry84	效果2	Forward.eventPart Forward.hospital
+BTX.E3/效果1	Forward.Tables.entry85	效果1	Forward.occurrence Forward.segments Forward.eventPart
+BTX.E4/效果1	Forward.Tables.entry86	效果1	Forward.occurrence Forward.segments Forward.eventPart
+BTX.E5/效果1	Forward.Tables.entry87	效果1	Forward.occurrence Forward.segments Forward.eventPart
+BTX.E6/效果1	Forward.Tables.entry88	效果1	Forward.occurrence Forward.segments Forward.eventPart
+BTX.E7/效果1	Forward.Tables.entry89	效果1	Forward.occurrence Forward.segments Forward.eventPart
+BTX.E8/效果1	Forward.Tables.entry90	效果1	Forward.occurrence Forward.segments Forward.eventPart
+BTX.E9/效果1	Forward.Tables.entry91	效果1	Forward.occurrence Forward.segments Forward.eventPart
+BTX+.R1/效果1	Forward.Tables.entry92	效果1	Forward.Config.castOK
+BTX+.R1/效果2	Forward.Tables.entry92	效果2	Forward.fails
+BTX+.R2/效果1	Forward.Tables.entry93	效果1	Forward.fails
+BTX+.R3/效果1	Forward.Tables.entry94	效果1	Forward.fails
+BTX+.R4/效果1	Forward.Tables.entry95	效果1	Forward.fails
+BTX+.R6/效果1	Forward.Tables.entry97	效果1	Forward.openingRequests
+BTX+.R8/效果1	Forward.Tables.entry99	效果1	Forward.currentRole
+BTX+.R11/效果1	Forward.Tables.entry102	效果1	Forward.ordinary
+BTX+.R13/效果1	Forward.Tables.entry104	效果1	Forward.grants
+BTX+.I1/能力1	Forward.Tables.entry105	能力1	Forward.skills
+BTX+.I1/能力2	Forward.Tables.entry105	能力2	Forward.skills
+BTX+.I2/能力1	Forward.Tables.entry106	能力1	Forward.ordinary
+BTX+.I3/能力1	Forward.Tables.entry107	能力1	Forward.loopEnd
+BTX+.I3/能力2	Forward.Tables.entry107	能力2	Forward.openingRequests
+BTX+.I4/能力1	Forward.Tables.entry108	能力1	Forward.ordinary
+BTX+.I5/能力1	Forward.Tables.entry109	能力1	Forward.deathsTogether
+BTX+.I6/能力1	Forward.Tables.entry110	能力1	Forward.grants
+BTX+.I6/能力2	Forward.Tables.entry110	能力2	Forward.grants
+BTX+.I7/能力1	Forward.Tables.entry111	能力1	Forward.deathsTogether
+BTX+.I8/能力1	Forward.Tables.entry112	能力1	Forward.counters
+BTX+.I8/能力2	Forward.Tables.entry112	能力2	Forward.ordinary
+BTX+.I10/能力1	Forward.Tables.entry114	能力1	Forward.ordinary
+BTX+.I10/能力2	Forward.Tables.entry114	能力2	Forward.ordinary
+BTX+.I11/能力1	Forward.Tables.entry115	能力1	Forward.deathsTogether
+BTX+.I11/能力2	Forward.Tables.entry115	能力2	Forward.ordinary
+BTX+.I12/能力1	Forward.Tables.entry116	能力1	Forward.cultChoices
+BTX+.E1/效果1	Forward.Tables.entry118	效果1	Forward.occurrence Forward.segments Forward.eventPart
+BTX+.E2/效果1	Forward.Tables.entry119	效果1	Forward.eventPart Forward.hospital
+BTX+.E2/效果2	Forward.Tables.entry119	效果2	Forward.eventPart Forward.hospital
+BTX+.E3/效果1	Forward.Tables.entry120	效果1	Forward.occurrence Forward.segments Forward.eventPart
+BTX+.E4/效果1	Forward.Tables.entry121	效果1	Forward.occurrence Forward.segments Forward.eventPart
+BTX+.E5/效果1	Forward.Tables.entry122	效果1	Forward.occurrence Forward.segments Forward.eventPart
+BTX+.E6/效果1	Forward.Tables.entry123	效果1	Forward.occurrence Forward.segments Forward.eventPart
+BTX+.E7/效果1	Forward.Tables.entry124	效果1	Forward.occurrence Forward.segments Forward.eventPart
+BTX+.E8/效果1	Forward.Tables.entry125	效果1	Forward.occurrence Forward.segments Forward.eventPart
+BTX+.E9/效果1	Forward.Tables.entry126	效果1	Forward.occurrence Forward.segments Forward.eventPart
+BTX+.E10/效果1	Forward.Tables.entry127	效果1	Forward.occurrence Forward.segments Forward.eventPart
+BTX+.E11/效果1	Forward.Tables.entry128	效果1	Forward.occurrence Forward.segments Forward.eventPart
+MZ.R1/效果1	Forward.Tables.entry129	效果1	Forward.openingForced
+MZ.R1/效果2	Forward.Tables.entry129	效果2	Forward.currentRole
+MZ.R2/效果1	Forward.Tables.entry130	效果1	Forward.Config.castOK
+MZ.R2/效果2	Forward.Tables.entry130	效果2	Forward.fails
+MZ.R3/效果1	Forward.Tables.entry131	效果1	Forward.fails
+MZ.R4/效果1	Forward.Tables.entry132	效果1	Forward.fails
+MZ.R6/效果1	Forward.Tables.entry134	效果1	Forward.ordinary
+MZ.R7/效果1	Forward.Tables.entry135	效果1	Forward.axes
+MZ.R8/效果1	Forward.Tables.entry136	效果1	Forward.fails
+MZ.R9/效果1	Forward.Tables.entry137	效果1	Forward.Config.calendarOK
+MZ.R9/效果2	Forward.Tables.entry137	效果2	Forward.hit
+MZ.R11/效果1	Forward.Tables.entry139	效果1	Forward.openingForced
+MZ.I1/能力1	Forward.Tables.entry141	能力1	Forward.skills
+MZ.I1/能力2	Forward.Tables.entry141	能力2	Forward.skills
+MZ.I2/能力1	Forward.Tables.entry142	能力1	Forward.ordinary
+MZ.I3/能力1	Forward.Tables.entry143	能力1	Forward.loopEnd
+MZ.I3/能力2	Forward.Tables.entry143	能力2	Forward.openingRequests
+MZ.I4/能力1	Forward.Tables.entry144	能力1	Forward.ordinary
+MZ.I5/能力1	Forward.Tables.entry145	能力1	Forward.deathsTogether
+MZ.I6/能力1	Forward.Tables.entry146	能力1	Forward.Config.castOK
+MZ.I6/能力2	Forward.Tables.entry146	能力2	Forward.hit
+MZ.I7/能力1	Forward.Tables.entry147	能力1	Forward.ordinary
+MZ.I7/能力2	Forward.Tables.entry147	能力2	Forward.disclose Forward.friendlyInstruction Forward.eventPart
+MZ.I8/能力1	Forward.Tables.entry148	能力1	Forward.forcedParts Forward.alonePart
+MZ.I10/能力1	Forward.Tables.entry150	能力1	Forward.cultChoices
+MZ.I11/能力1	Forward.Tables.entry151	能力1	Forward.targets
+MZ.I11/能力2	Forward.Tables.entry151	能力2	Forward.hit
+MZ.I13/能力1	Forward.Tables.entry153	能力1	Forward.ordinary Forward.Core.times
+MZ.I13/能力2	Forward.Tables.entry153	能力2	Forward.deathsTogether
+MZ.E1/效果1	Forward.Tables.entry154	效果1	Forward.occurrence Forward.segments Forward.eventPart
+MZ.E2/效果1	Forward.Tables.entry155	效果1	Forward.occurrence Forward.segments Forward.eventPart
+MZ.E2/效果2	Forward.Tables.entry155	效果2	Forward.eventPart Forward.targets
+MZ.E3/效果1	Forward.Tables.entry156	效果1	Forward.occurrence Forward.segments Forward.eventPart
+MZ.E3/效果2	Forward.Tables.entry156	效果2	Forward.Config.correctDay Forward.occurrence
+MZ.E4/效果1	Forward.Tables.entry157	效果1	Forward.eventPart Forward.hospital
+MZ.E4/效果2	Forward.Tables.entry157	效果2	Forward.eventPart Forward.hospital
+MZ.E5/效果1	Forward.Tables.entry158	效果1	Forward.occurrence Forward.segments Forward.eventPart
+MZ.E6/效果1	Forward.Tables.entry159	效果1	Forward.occurrence Forward.segments Forward.eventPart
+MZ.E6/效果2	Forward.Tables.entry159	效果2	Forward.occurrence Forward.segments Forward.eventPart
+MZ.E7/效果1	Forward.Tables.entry160	效果1	Forward.occurrence Forward.segments Forward.eventPart
+MZ.E8/效果1	Forward.Tables.entry161	效果1	Forward.occurrence Forward.segments Forward.eventPart
+MZ.E9/效果1	Forward.Tables.entry162	效果1	Forward.occurrence Forward.segments Forward.eventPart
+MZ.E10/效果1	Forward.Tables.entry163	效果1	Forward.occurrence Forward.segments Forward.eventPart
+MZ.E10/效果2	Forward.Tables.entry163	效果2	Forward.Config.correctDay
+MZ.E11/效果1	Forward.Tables.entry164	效果1	Forward.occurrence Forward.segments Forward.eventPart
+MC.R1/效果1	Forward.Tables.entry165	效果1	Forward.fails
+MC.R2/效果1	Forward.Tables.entry166	效果1	Forward.fails
+MC.R3/效果1	Forward.Tables.entry167	效果1	Forward.hit
+MC.R5/效果1	Forward.Tables.entry169	效果1	Forward.fails
+MC.R10/效果1	Forward.Tables.entry174	效果1	Forward.fails
+MC.R12/效果1	Forward.Tables.entry176	效果1	Forward.openingRequests
+MC.I1/能力1	Forward.Tables.entry177	能力1	Forward.ordinary
+MC.I2/能力1	Forward.Tables.entry178	能力1	Forward.loopEnd
+MC.I2/能力2	Forward.Tables.entry178	能力2	Forward.openingRequests
+MC.I3/能力1	Forward.Tables.entry179	能力1	Forward.ordinary
+MC.I4/能力1	Forward.Tables.entry180	能力1	Forward.Config.castOK
+MC.I4/能力2	Forward.Tables.entry180	能力2	Forward.hit
+MC.I5/能力1	Forward.Tables.entry181	能力1	Forward.ordinary
+MC.I6/能力1	Forward.Tables.entry182	能力1	Forward.deathsTogether
+MC.I7/能力1	Forward.Tables.entry183	能力1	Forward.Config.castOK
+MC.I7/能力2	Forward.Tables.entry183	能力2	Forward.eventArea
+MC.I8/能力1	Forward.Tables.entry184	能力1	Forward.Config.castOK
+MC.I8/能力2	Forward.Tables.entry184	能力2	Forward.hit
+MC.I9/能力1	Forward.Tables.entry185	能力1	Forward.forcedParts
+MC.I10/能力1	Forward.Tables.entry186	能力1	Forward.Config.castOK
+MC.I10/能力2	Forward.Tables.entry186	能力2	Forward.phaseInstruction
+MC.I11/能力1	Forward.Tables.entry187	能力1	Forward.forcedParts
+MC.I11/能力2	Forward.Tables.entry187	能力2	Forward.forcedParts
+MC.I12/能力1	Forward.Tables.entry188	能力1	Forward.forcedParts Forward.alonePart
+MC.I13/能力1	Forward.Tables.entry189	能力1	Forward.ordinary
+MC.I13/能力2	Forward.Tables.entry189	能力2	Forward.ordinary
+MC.E1/效果1	Forward.Tables.entry190	效果1	Forward.occurrence Forward.segments Forward.eventPart
+MC.E2/效果1	Forward.Tables.entry191	效果1	Forward.occurrence Forward.segments Forward.eventPart
+MC.E2/效果2	Forward.Tables.entry191	效果2	Forward.eventPart Forward.targets
+MC.E3/效果1	Forward.Tables.entry192	效果1	Forward.occurrence Forward.segments Forward.eventPart
+MC.E4/效果1	Forward.Tables.entry193	效果1	Forward.eventPart Forward.hospital
+MC.E4/效果2	Forward.Tables.entry193	效果2	Forward.eventPart Forward.hospital
+MC.E5/效果1	Forward.Tables.entry194	效果1	Forward.occurrence Forward.segments Forward.eventPart
+MC.E6/效果1	Forward.Tables.entry195	效果1	Forward.occurrence Forward.segments Forward.eventPart
+MC.E7/效果1	Forward.Tables.entry196	效果1	Forward.eventPart Forward.hospital
+MC.E7/效果2	Forward.Tables.entry196	效果2	Forward.eventPart Forward.hospital
+MC.E8/效果1	Forward.Tables.entry197	效果1	Forward.occurrence Forward.segments Forward.eventPart
+MC.E9/效果1	Forward.Tables.entry198	效果1	Forward.occurrence Forward.segments Forward.eventPart
+MC.E10/效果1	Forward.Tables.entry199	效果1	Forward.occurrence Forward.segments Forward.eventPart
+MC.E10/效果2	Forward.Tables.entry199	效果2	Forward.Config.correctDay
+MC.E11/效果1	Forward.Tables.entry200	效果1	Forward.occurrence Forward.segments Forward.eventPart
+HSA.R1/效果1	Forward.Tables.entry201	效果1	Forward.currentRole Forward.zombieTargets Forward.disclose
+HSA.R3/效果1	Forward.Tables.entry203	效果1	Forward.openingMenu
+HSA.R3/效果2	Forward.Tables.entry203	效果2	Forward.ordinary
+HSA.R5/效果1	Forward.Tables.entry205	效果1	Forward.Config.sexesOK
+HSA.R7/效果1	Forward.Tables.entry207	效果1	Forward.Config.castOK
+HSA.R9/效果1	Forward.Tables.entry209	效果1	Forward.ordinary
+HSA.R12/效果1	Forward.Tables.entry212	效果1	Forward.openingMenu
+HSA.I1/能力1	Forward.Tables.entry213	能力1	Forward.zombieTargets Forward.forcedParts
+HSA.I1/能力2	Forward.Tables.entry213	能力2	Forward.ordinary Forward.useAbility
+HSA.I2/能力1	Forward.Tables.entry214	能力1	Forward.ordinary
+HSA.I3/能力1	Forward.Tables.entry215	能力1	Forward.deathsTogether
+HSA.I4/能力1	Forward.Tables.entry216	能力1	Forward.ordinary
+HSA.I4/能力2	Forward.Tables.entry216	能力2	Forward.ordinary
+HSA.I5/能力1	Forward.Tables.entry217	能力1	Forward.deathsTogether
+HSA.I6/能力1	Forward.Tables.entry218	能力1	Forward.forcedParts Forward.alonePart
+HSA.I7/能力1	Forward.Tables.entry219	能力1	Forward.ordinary
+HSA.I7/能力2	Forward.Tables.entry219	能力2	Forward.ordinary
+HSA.I8/能力1	Forward.Tables.entry220	能力1	Forward.deathsTogether
+HSA.I8/能力2	Forward.Tables.entry220	能力2	Forward.ordinary
+HSA.I9/能力1	Forward.Tables.entry221	能力1	Forward.ordinary
+HSA.I9/能力2	Forward.Tables.entry221	能力2	Forward.targets
+HSA.I10/能力1	Forward.Tables.entry222	能力1	Forward.traits
+HSA.I11/能力1	Forward.Tables.entry223	能力1	Forward.forcedParts
+HSA.I12/能力1	Forward.Tables.entry224	能力1	Forward.forcedParts
+HSA.E1/效果1	Forward.Tables.entry226	效果1	Forward.occurrence Forward.segments Forward.eventPart
+HSA.E2/效果1	Forward.Tables.entry227	效果1	Forward.occurrence Forward.segments Forward.eventPart
+HSA.E3/效果1	Forward.Tables.entry228	效果1	Forward.occurrence Forward.segments Forward.eventPart
+HSA.E4/效果1	Forward.Tables.entry229	效果1	Forward.effectInstruction Forward.eventPart
+HSA.E5/效果1	Forward.Tables.entry230	效果1	Forward.occurrence Forward.segments Forward.eventPart
+HSA.E5/效果2	Forward.Tables.entry230	效果2	Forward.occurrence Forward.segments Forward.eventPart
+HSA.E6/效果1	Forward.Tables.entry231	效果1	Forward.occurrence Forward.segments Forward.eventPart
+HSA.E7/效果1	Forward.Tables.entry232	效果1	Forward.occurrence Forward.segments Forward.eventPart
+HSA.E8/效果1	Forward.Tables.entry233	效果1	Forward.occurrence Forward.segments Forward.eventPart
+HSA.E9/效果1	Forward.Tables.entry234	效果1	Forward.occurrence Forward.segments Forward.eventPart
+HSA.E10/效果1	Forward.Tables.entry235	效果1	Forward.occurrence Forward.segments Forward.eventPart
+HSA.E11/效果1	Forward.Tables.entry236	效果1	Forward.occurrence Forward.segments Forward.eventPart
+WM.R1/效果1	Forward.Tables.entry237	效果1	Forward.fails
+WM.R2/效果1	Forward.Tables.entry238	效果1	Forward.fails
+WM.R3/效果1	Forward.Tables.entry239	效果1	Forward.fails
+WM.R4/效果1	Forward.Tables.entry240	效果1	Forward.fails
+WM.R5/效果1	Forward.Tables.entry241	效果1	Forward.fails
+WM.R9/效果1	Forward.Tables.entry245	效果1	Forward.ordinary
+WM.R10/效果1	Forward.Tables.entry246	效果1	Forward.skills
+WM.R11/效果1	Forward.Tables.entry247	效果1	Forward.restore Forward.loopEnd
+WM.R11/效果2	Forward.Tables.entry247	效果2	Forward.Config.parametersOK
+WM.I1/能力1	Forward.Tables.entry249	能力1	Forward.ordinary
+WM.I2/能力1	Forward.Tables.entry250	能力1	Forward.ordinary
+WM.I3/能力1	Forward.Tables.entry251	能力1	Forward.deathsTogether
+WM.I4/能力1	Forward.Tables.entry252	能力1	Forward.loopEnd
+WM.I4/能力2	Forward.Tables.entry252	能力2	Forward.completedUse
+WM.I5/能力1	Forward.Tables.entry253	能力1	Forward.skills
+WM.I5/能力2	Forward.Tables.entry253	能力2	Forward.skills
+WM.I6/能力1	Forward.Tables.entry254	能力1	Forward.counters
+WM.I6/能力2	Forward.Tables.entry254	能力2	Forward.ordinary
+WM.I7/能力1	Forward.Tables.entry255	能力1	Forward.forcedParts Forward.alonePart
+WM.I9/能力1	Forward.Tables.entry257	能力1	Forward.skills Forward.ordinary
+WM.I9/能力2	Forward.Tables.entry257	能力2	Forward.deathsTogether
+WM.I10/能力1	Forward.Tables.entry258	能力1	Forward.forcedParts
+WM.I11/能力1	Forward.Tables.entry259	能力1	Forward.ordinary
+WM.I11/能力2	Forward.Tables.entry259	能力2	Forward.hit
+WM.I11/能力3	Forward.Tables.entry259	能力3	Forward.Config.castOK
+WM.I12/能力1	Forward.Tables.entry260	能力1	Forward.cultChoices
+WM.E1/效果1	Forward.Tables.entry262	效果1	Forward.occurrence Forward.segments Forward.eventPart
+WM.E2/效果1	Forward.Tables.entry263	效果1	Forward.eventPart Forward.hospital
+WM.E2/效果2	Forward.Tables.entry263	效果2	Forward.eventPart Forward.hospital
+WM.E3/效果1	Forward.Tables.entry264	效果1	Forward.occurrence Forward.segments Forward.eventPart
+WM.E4/效果1	Forward.Tables.entry265	效果1	Forward.occurrence Forward.segments Forward.eventPart
+WM.E5/效果1	Forward.Tables.entry266	效果1	Forward.occurrence Forward.segments Forward.eventPart
+WM.E6/效果1	Forward.Tables.entry267	效果1	Forward.occurrence Forward.segments Forward.eventPart
+WM.E6/效果2	Forward.Tables.entry267	效果2	Forward.occurrence Forward.segments Forward.eventPart
+WM.E7/效果1	Forward.Tables.entry268	效果1	Forward.occurrence Forward.segments Forward.eventPart
+WM.E8/效果1	Forward.Tables.entry269	效果1	Forward.occurrence Forward.segments Forward.eventPart
+WM.E9/效果1	Forward.Tables.entry270	效果1	Forward.occurrence Forward.segments Forward.eventPart
+WM.E10/效果1	Forward.Tables.entry271	效果1	Forward.occurrence Forward.segments Forward.eventPart
+WM.E11/效果1	Forward.Tables.entry272	效果1	Forward.occurrence Forward.segments Forward.eventPart
+AHR.R1/效果1	Forward.Tables.entry273	效果1	Forward.fails
+AHR.R3/效果1	Forward.Tables.entry275	效果1	Forward.fails
+AHR.R4/效果1	Forward.Tables.entry276	效果1	Forward.fails
+AHR.R5/效果1	Forward.Tables.entry277	效果1	Forward.fails
+AHR.R6/效果1	Forward.Tables.entry278	效果1	Forward.traits
+AHR.R9/效果1	Forward.Tables.entry281	效果1	Forward.Config.castOK
+AHR.R10/效果1	Forward.Tables.entry282	效果1	Forward.currentRole
+AHR.R11/效果1	Forward.Tables.entry283	效果1	Forward.grants
+AHR.R12/效果1	Forward.Tables.entry284	效果1	Forward.ordinary
+AHR.I1/能力1	Forward.Tables.entry285	能力1	Forward.ordinary
+AHR.I2/能力1	Forward.Tables.entry286	能力1	Forward.ordinary
+AHR.I3/能力1	Forward.Tables.entry287	能力1	Forward.deathsTogether
+AHR.I4/能力1	Forward.Tables.entry288	能力1	Forward.ordinary
+AHR.I4/能力2	Forward.Tables.entry288	能力2	Forward.grants
+AHR.I5/能力1	Forward.Tables.entry289	能力1	Forward.grants
+AHR.I5/能力2	Forward.Tables.entry289	能力2	Forward.grants
+AHR.I6/能力1	Forward.Tables.entry290	能力1	Forward.ordinary
+AHR.I6/能力2	Forward.Tables.entry290	能力2	Forward.deathsTogether
+AHR.I7/能力1	Forward.Tables.entry291	能力1	Forward.Config.castOK
+AHR.I7/能力2	Forward.Tables.entry291	能力2	Forward.hit
+AHR.I8/能力1	Forward.Tables.entry292	能力1	Forward.completedUse
+AHR.I9/能力1	Forward.Tables.entry293	能力1	Forward.forcedParts Forward.alonePart
+AHR.I10/能力1	Forward.Tables.entry294	能力1	Forward.counters
+AHR.I10/能力2	Forward.Tables.entry294	能力2	Forward.ordinary
+AHR.I11/能力1	Forward.Tables.entry295	能力1	Forward.loopEnd
+AHR.I11/能力2	Forward.Tables.entry295	能力2	Forward.completedUse
+AHR.I12/能力1	Forward.Tables.entry296	能力1	Forward.completedUse
+AHR.I12/能力2	Forward.Tables.entry296	能力2	Forward.ordinary
+AHR.I12/能力3	Forward.Tables.entry296	能力3	Forward.ordinary
+AHR.I13/能力1	Forward.Tables.entry297	能力1	Forward.forcedParts
+AHR.I13/能力2	Forward.Tables.entry297	能力2	Forward.ordinary Forward.roundInstruction
+AHR.E1/效果1	Forward.Tables.entry298	效果1	Forward.occurrence Forward.segments Forward.eventPart
+AHR.E2/效果1	Forward.Tables.entry299	效果1	Forward.eventPart Forward.hospital
+AHR.E2/效果2	Forward.Tables.entry299	效果2	Forward.eventPart Forward.hospital
+AHR.E3/效果1	Forward.Tables.entry300	效果1	Forward.occurrence Forward.segments Forward.eventPart
+AHR.E3/效果2	Forward.Tables.entry300	效果2	Forward.occurrence Forward.segments Forward.eventPart
+AHR.E3/效果3	Forward.Tables.entry300	效果3	Forward.occurrence Forward.segments Forward.eventPart
+AHR.E4/效果1	Forward.Tables.entry301	效果1	Forward.occurrence Forward.segments Forward.eventPart
+AHR.E5/效果1	Forward.Tables.entry302	效果1	Forward.occurrence Forward.segments Forward.eventPart
+AHR.E6/效果1	Forward.Tables.entry303	效果1	Forward.occurrence Forward.segments Forward.eventPart
+AHR.E7/效果1	Forward.Tables.entry304	效果1	Forward.occurrence Forward.segments Forward.eventPart
+AHR.E8/效果1	Forward.Tables.entry305	效果1	Forward.occurrence Forward.segments Forward.eventPart
+AHR.E9/效果1	Forward.Tables.entry306	效果1	Forward.occurrence Forward.segments Forward.eventPart
+AHR.E10/效果1	Forward.Tables.entry307	效果1	Forward.occurrence Forward.segments Forward.eventPart
+AHR.E11/效果1	Forward.Tables.entry308	效果1	Forward.occurrence Forward.segments Forward.eventPart
+LL.R1/效果1	Forward.Tables.entry309	效果1	Forward.Config.castOK
+LL.R1/效果2	Forward.Tables.entry309	效果2	Forward.fails
+LL.R2/效果1	Forward.Tables.entry310	效果1	Forward.ordinary
+LL.R2/效果2	Forward.Tables.entry310	效果2	Forward.effective
+LL.R3/效果1	Forward.Tables.entry311	效果1	Forward.fails
+LL.R4/效果1	Forward.Tables.entry312	效果1	Forward.fails
+LL.R4/效果2	Forward.Tables.entry312	效果2	Forward.ordinary
+LL.R5/效果1	Forward.Tables.entry313	效果1	Forward.Core.traitors
+LL.R5/效果2	Forward.Tables.entry313	效果2	Forward.branch
+LL.R7/效果1	Forward.Tables.entry315	效果1	Forward.ordinary
+LL.R8/效果1	Forward.Tables.entry316	效果1	Forward.Core.traitors Forward.branch Forward.endingInstruction
+LL.R9/效果1	Forward.Tables.entry317	效果1	Forward.Config.needsAdded Forward.Config.slots Forward.traits
+LL.R10/效果1	Forward.Tables.entry318	效果1	Forward.Core.checkLock Forward.Core.traitors
+LL.R11/效果1	Forward.Tables.entry319	效果1	Forward.Core.checkLock Forward.Core.traitors
+LL.R12/效果1	Forward.Tables.entry320	效果1	Forward.grants
+LL.I1/能力1	Forward.Tables.entry321	能力1	Forward.skills
+LL.I1/能力2	Forward.Tables.entry321	能力2	Forward.skills
+LL.I2/能力1	Forward.Tables.entry322	能力1	Forward.ordinary
+LL.I3/能力1	Forward.Tables.entry323	能力1	Forward.ordinary
+LL.I4/能力1	Forward.Tables.entry324	能力1	Forward.deathsTogether
+LL.I5/能力1	Forward.Tables.entry325	能力1	Forward.grants
+LL.I5/能力2	Forward.Tables.entry325	能力2	Forward.grants
+LL.I6/能力1	Forward.Tables.entry326	能力1	Forward.deathsTogether Forward.completedUse
+LL.I6/能力2	Forward.Tables.entry326	能力2	Forward.Core.write
+LL.I7/能力1	Forward.Tables.entry327	能力1	Forward.skills
+LL.I7/能力2	Forward.Tables.entry327	能力2	Forward.Config.castOK
+LL.I8/能力1	Forward.Tables.entry328	能力1	Forward.forcedParts Forward.alonePart
+LL.I9/能力1	Forward.Tables.entry329	能力1	Forward.ordinary
+LL.I9/能力2	Forward.Tables.entry329	能力2	Forward.ordinary
+LL.I10/能力1	Forward.Tables.entry330	能力1	Forward.hit
+LL.I11/能力1	Forward.Tables.entry331	能力1	Forward.deathsTogether
+LL.I11/能力2	Forward.Tables.entry331	能力2	Forward.completedUse
+LL.E1/效果1	Forward.Tables.entry333	效果1	Forward.occurrence Forward.segments Forward.eventPart
+LL.E2/效果1	Forward.Tables.entry334	效果1	Forward.occurrence Forward.segments Forward.eventPart
+LL.E3/效果1	Forward.Tables.entry335	效果1	Forward.eventPart Forward.hospital
+LL.E3/效果2	Forward.Tables.entry335	效果2	Forward.eventPart Forward.hospital
+LL.E4/效果1	Forward.Tables.entry336	效果1	Forward.occurrence Forward.segments Forward.eventPart
+LL.E5/效果1	Forward.Tables.entry337	效果1	Forward.occurrence Forward.segments Forward.eventPart
+LL.E6/效果1	Forward.Tables.entry338	效果1	Forward.occurrence Forward.segments Forward.eventPart
+LL.E7/效果1	Forward.Tables.entry339	效果1	Forward.occurrence Forward.segments Forward.eventPart
+LL.E8/效果1	Forward.Tables.entry340	效果1	Forward.occurrence Forward.segments Forward.eventPart
+LL.E9/效果1	Forward.Tables.entry341	效果1	Forward.occurrence Forward.segments Forward.eventPart
+LL.E10/效果1	Forward.Tables.entry342	效果1	Forward.occurrence Forward.segments Forward.eventPart
+LL.E11/效果1	Forward.Tables.entry343	效果1	Forward.occurrence Forward.segments Forward.eventPart
+LL.E11/效果2	Forward.Tables.entry343	效果2	Forward.occurrence Forward.segments Forward.eventPart
+J.斜向移动/效果1	Forward.Tables.entry344	效果1	Forward.axes
+H.不安+1/效果1	Forward.Tables.entry345	效果1	Forward.counters
+H.竖向移动/效果1	Forward.Tables.entry346	效果1	Forward.axes
+J.竖向移动/效果1	Forward.Tables.entry347	效果1	Forward.axes
+H.希望+1/效果1	Forward.Tables.entry348	效果1	Forward.counters
+J.不安+1/效果1	Forward.Tables.entry349	效果1	Forward.counters
+J.禁止友好/效果1	Forward.Tables.entry350	效果1	Forward.counters
+H.禁止密谋/效果1	Forward.Tables.entry351	效果1	Forward.counters
+H.禁止密谋/效果2	Forward.Tables.entry351	效果2	Forward.counters
+J.友好+1/效果1	Forward.Tables.entry352	效果1	Forward.counters
+J.不安-1/效果1	Forward.Tables.entry353	效果1	Forward.counters
+J.密谋+1/效果1	Forward.Tables.entry354	效果1	Forward.counters
+J.密谋+2/效果1	Forward.Tables.entry355	效果1	Forward.counters
+H.友好+1/效果1	Forward.Tables.entry356	效果1	Forward.counters
+H.禁止移动/效果1	Forward.Tables.entry357	效果1	Forward.axes
+H.友好+2/效果1	Forward.Tables.entry358	效果1	Forward.counters
+J.绝望+1/效果1	Forward.Tables.entry359	效果1	Forward.counters
+J.绝望+1/效果2	Forward.Tables.entry359	效果2	Forward.effective Forward.traits
+H.不安+2/效果1	Forward.Tables.entry360	效果1	Forward.counters
+J.横向移动/效果1	Forward.Tables.entry361	效果1	Forward.axes
+J.禁止不安/效果1	Forward.Tables.entry362	效果1	Forward.counters
+H.横向移动/效果1	Forward.Tables.entry363	效果1	Forward.axes
+H.不安-1/效果1	Forward.Tables.entry364	效果1	Forward.counters
+BTX.R11/引式	Forward.Tables.entry69	引式	Forward.Tables.entry43
+BTX.I2/引式	Forward.Tables.entry72	引式	Forward.Tables.entry44
+BTX.I3/引式	Forward.Tables.entry73	引式	Forward.Tables.entry45
+BTX.I4/引式	Forward.Tables.entry74	引式	Forward.Tables.entry46
+BTX.I5/引式	Forward.Tables.entry75	引式	Forward.Tables.entry47
+BTX.I8/引式	Forward.Tables.entry78	引式	Forward.Tables.entry49
+BTX.I9/引式	Forward.Tables.entry79	引式	Forward.Tables.entry50
+BTX.I11/引式	Forward.Tables.entry81	引式	Forward.Tables.entry51
+BTX.E1/引式	Forward.Tables.entry83	引式	Forward.Tables.entry52
+BTX.E2/引式	Forward.Tables.entry84	引式	Forward.Tables.entry53
+BTX.E3/引式	Forward.Tables.entry85	引式	Forward.Tables.entry54
+BTX.E4/引式	Forward.Tables.entry86	引式	Forward.Tables.entry55
+BTX.E5/引式	Forward.Tables.entry87	引式	Forward.Tables.entry56
+BTX.E7/引式	Forward.Tables.entry89	引式	Forward.Tables.entry57
+BTX.E8/引式	Forward.Tables.entry90	引式	Forward.Tables.entry58
+BTX+.R1/引式	Forward.Tables.entry92	引式	Forward.Tables.entry59
+BTX+.R2/引式	Forward.Tables.entry93	引式	Forward.Tables.entry60
+BTX+.R3/引式	Forward.Tables.entry94	引式	Forward.Tables.entry61
+BTX+.R4/引式	Forward.Tables.entry95	引式	Forward.Tables.entry62
+BTX+.R5/引式	Forward.Tables.entry96	引式	Forward.Tables.entry63
+BTX+.R6/引式	Forward.Tables.entry97	引式	Forward.Tables.entry64
+BTX+.R7/引式	Forward.Tables.entry98	引式	Forward.Tables.entry65
+BTX+.R8/引式	Forward.Tables.entry99	引式	Forward.Tables.entry66
+BTX+.R9/引式	Forward.Tables.entry100	引式	Forward.Tables.entry67
+BTX+.R10/引式	Forward.Tables.entry101	引式	Forward.Tables.entry68
+BTX+.R11/引式	Forward.Tables.entry102	引式	Forward.Tables.entry69 Forward.Tables.entry43
+BTX+.R12/引式	Forward.Tables.entry103	引式	Forward.Tables.entry70
+BTX+.I1/引式	Forward.Tables.entry105	引式	Forward.Tables.entry71
+BTX+.I2/引式	Forward.Tables.entry106	引式	Forward.Tables.entry72 Forward.Tables.entry44
+BTX+.I3/引式	Forward.Tables.entry107	引式	Forward.Tables.entry73 Forward.Tables.entry45
+BTX+.I4/引式	Forward.Tables.entry108	引式	Forward.Tables.entry74 Forward.Tables.entry46
+BTX+.I5/引式	Forward.Tables.entry109	引式	Forward.Tables.entry75 Forward.Tables.entry47
+BTX+.I7/引式	Forward.Tables.entry111	引式	Forward.Tables.entry76
+BTX+.I8/引式	Forward.Tables.entry112	引式	Forward.Tables.entry77
+BTX+.I9/引式	Forward.Tables.entry113	引式	Forward.Tables.entry78 Forward.Tables.entry49
+BTX+.I10/引式	Forward.Tables.entry114	引式	Forward.Tables.entry79 Forward.Tables.entry50
+BTX+.I11/引式	Forward.Tables.entry115	引式	Forward.Tables.entry80
+BTX+.I12/引式	Forward.Tables.entry116	引式	Forward.Tables.entry81 Forward.Tables.entry51
+BTX+.I13/引式	Forward.Tables.entry117	引式	Forward.Tables.entry82
+BTX+.E1/引式	Forward.Tables.entry118	引式	Forward.Tables.entry83 Forward.Tables.entry52
+BTX+.E2/引式	Forward.Tables.entry119	引式	Forward.Tables.entry84 Forward.Tables.entry53
+BTX+.E3/引式	Forward.Tables.entry120	引式	Forward.Tables.entry85 Forward.Tables.entry54
+BTX+.E5/引式	Forward.Tables.entry122	引式	Forward.Tables.entry86 Forward.Tables.entry55
+BTX+.E7/引式	Forward.Tables.entry124	引式	Forward.Tables.entry87 Forward.Tables.entry56
+BTX+.E8/引式	Forward.Tables.entry125	引式	Forward.Tables.entry88
+BTX+.E9/引式	Forward.Tables.entry126	引式	Forward.Tables.entry89 Forward.Tables.entry57
+BTX+.E10/引式	Forward.Tables.entry127	引式	Forward.Tables.entry90 Forward.Tables.entry58
+BTX+.E11/引式	Forward.Tables.entry128	引式	Forward.Tables.entry91
+MZ.R4/引式	Forward.Tables.entry132	引式	Forward.Tables.entry62
+MZ.I1/引式	Forward.Tables.entry141	引式	Forward.Tables.entry71
+MZ.I2/引式	Forward.Tables.entry142	引式	Forward.Tables.entry72 Forward.Tables.entry44
+MZ.I3/引式	Forward.Tables.entry143	引式	Forward.Tables.entry73 Forward.Tables.entry45
+MZ.I4/引式	Forward.Tables.entry144	引式	Forward.Tables.entry74 Forward.Tables.entry46
+MZ.I5/引式	Forward.Tables.entry145	引式	Forward.Tables.entry75 Forward.Tables.entry47
+MZ.I8/引式	Forward.Tables.entry148	引式	Forward.Tables.entry49
+MZ.I10/引式	Forward.Tables.entry150	引式	Forward.Tables.entry51
+MZ.E1/引式	Forward.Tables.entry154	引式	Forward.Tables.entry52
+MZ.E4/引式	Forward.Tables.entry157	引式	Forward.Tables.entry53
+MZ.E5/引式	Forward.Tables.entry158	引式	Forward.Tables.entry54
+MZ.E8/引式	Forward.Tables.entry161	引式	Forward.Tables.entry56
+MZ.E10/引式	Forward.Tables.entry163	引式	Forward.Tables.entry57
+MC.I1/引式	Forward.Tables.entry177	引式	Forward.Tables.entry44
+MC.I2/引式	Forward.Tables.entry178	引式	Forward.Tables.entry45
+MC.I3/引式	Forward.Tables.entry179	引式	Forward.Tables.entry46
+MC.I6/引式	Forward.Tables.entry182	引式	Forward.Tables.entry47
+MC.I8/引式	Forward.Tables.entry184	引式	Forward.Tables.entry146
+MC.I12/引式	Forward.Tables.entry188	引式	Forward.Tables.entry49
+MC.I13/引式	Forward.Tables.entry189	引式	Forward.Tables.entry50
+MC.E1/引式	Forward.Tables.entry190	引式	Forward.Tables.entry154 Forward.Tables.entry52
+MC.E2/引式	Forward.Tables.entry191	引式	Forward.Tables.entry155
+MC.E4/引式	Forward.Tables.entry193	引式	Forward.Tables.entry157 Forward.Tables.entry53
+MC.E9/引式	Forward.Tables.entry198	引式	Forward.Tables.entry161 Forward.Tables.entry56
+MC.E10/引式	Forward.Tables.entry199	引式	Forward.Tables.entry163 Forward.Tables.entry57
+HSA.I2/引式	Forward.Tables.entry214	引式	Forward.Tables.entry46
+HSA.I3/引式	Forward.Tables.entry215	引式	Forward.Tables.entry47
+HSA.I4/引式	Forward.Tables.entry216	引式	Forward.Tables.entry50
+HSA.I5/引式	Forward.Tables.entry217	引式	Forward.Tables.entry76
+HSA.I6/引式	Forward.Tables.entry218	引式	Forward.Tables.entry49
+HSA.I8/引式	Forward.Tables.entry220	引式	Forward.Tables.entry80
+HSA.I13/引式	Forward.Tables.entry225	引式	Forward.Tables.entry82
+HSA.E1/引式	Forward.Tables.entry226	引式	Forward.Tables.entry52
+HSA.E3/引式	Forward.Tables.entry228	引式	Forward.Tables.entry54
+HSA.E11/引式	Forward.Tables.entry236	引式	Forward.Tables.entry91
+WM.R2/引式	Forward.Tables.entry238	引式	Forward.Tables.entry60
+WM.R9/引式	Forward.Tables.entry245	引式	Forward.Tables.entry43
+WM.I1/引式	Forward.Tables.entry249	引式	Forward.Tables.entry46
+WM.I2/引式	Forward.Tables.entry250	引式	Forward.Tables.entry181
+WM.I3/引式	Forward.Tables.entry251	引式	Forward.Tables.entry47
+WM.I6/引式	Forward.Tables.entry254	引式	Forward.Tables.entry77
+WM.I7/引式	Forward.Tables.entry255	引式	Forward.Tables.entry49
+WM.I8/引式	Forward.Tables.entry256	引式	Forward.Tables.entry149
+WM.I9/引式	Forward.Tables.entry257	引式	Forward.Tables.entry44
+WM.I12/引式	Forward.Tables.entry260	引式	Forward.Tables.entry51
+WM.I13/引式	Forward.Tables.entry261	引式	Forward.Tables.entry82
+WM.E1/引式	Forward.Tables.entry262	引式	Forward.Tables.entry52
+WM.E2/引式	Forward.Tables.entry263	引式	Forward.Tables.entry53
+WM.E4/引式	Forward.Tables.entry265	引式	Forward.Tables.entry54
+WM.E6/引式	Forward.Tables.entry267	引式	Forward.Tables.entry159
+WM.E9/引式	Forward.Tables.entry270	引式	Forward.Tables.entry235
+WM.E10/引式	Forward.Tables.entry271	引式	Forward.Tables.entry91
+AHR.R11/引式	Forward.Tables.entry283	引式	Forward.Tables.entry104
+AHR.I1/引式	Forward.Tables.entry285	引式	Forward.Tables.entry44
+AHR.I2/引式	Forward.Tables.entry286	引式	Forward.Tables.entry46
+AHR.I3/引式	Forward.Tables.entry287	引式	Forward.Tables.entry47
+AHR.I5/引式	Forward.Tables.entry289	引式	Forward.Tables.entry110
+AHR.I7/引式	Forward.Tables.entry291	引式	Forward.Tables.entry146
+AHR.I9/引式	Forward.Tables.entry293	引式	Forward.Tables.entry49
+AHR.E1/引式	Forward.Tables.entry298	引式	Forward.Tables.entry57
+AHR.E2/引式	Forward.Tables.entry299	引式	Forward.Tables.entry53
+AHR.E8/引式	Forward.Tables.entry305	引式	Forward.Tables.entry123
+LL.R3/引式	Forward.Tables.entry311	引式	Forward.Tables.entry60
+LL.R7/引式	Forward.Tables.entry315	引式	Forward.Tables.entry134
+LL.R12/引式	Forward.Tables.entry320	引式	Forward.Tables.entry104
+LL.I1/引式	Forward.Tables.entry321	引式	Forward.Tables.entry71
+LL.I2/引式	Forward.Tables.entry322	引式	Forward.Tables.entry44
+LL.I3/引式	Forward.Tables.entry323	引式	Forward.Tables.entry46
+LL.I4/引式	Forward.Tables.entry324	引式	Forward.Tables.entry47
+LL.I5/引式	Forward.Tables.entry325	引式	Forward.Tables.entry110
+LL.I8/引式	Forward.Tables.entry328	引式	Forward.Tables.entry49
+LL.I9/引式	Forward.Tables.entry329	引式	Forward.Tables.entry50
+LL.I12/引式	Forward.Tables.entry332	引式	Forward.Tables.entry82
+LL.E1/引式	Forward.Tables.entry333	引式	Forward.Tables.entry52
+LL.E3/引式	Forward.Tables.entry335	引式	Forward.Tables.entry53
+LL.E4/引式	Forward.Tables.entry336	引式	Forward.Tables.entry54
+LL.E5/引式	Forward.Tables.entry337	引式	Forward.Tables.entry121
+LL.E6/引式	Forward.Tables.entry338	引式	Forward.Tables.entry55
+LL.E7/引式	Forward.Tables.entry339	引式	Forward.Tables.entry123
+LL.E8/引式	Forward.Tables.entry340	引式	Forward.Tables.entry162
+LL.E9/引式	Forward.Tables.entry341	引式	Forward.Tables.entry57
+LL.E10/引式	Forward.Tables.entry342	引式	Forward.Tables.entry307

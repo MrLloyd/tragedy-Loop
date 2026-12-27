@@ -1,0 +1,109 @@
+{
+  "id": "7024076fc96e0d67",
+  "title": "暴徒",
+  "kind": "identities",
+  "scope": "First Steps",
+  "aliases": [],
+  "fields": {
+    "max": "",
+    "traits": "无视友好",
+    "abilities": []
+  },
+  "provenance": {
+    "max": {
+      "provider": "wiki",
+      "url": "https://tragedyrooper.fandom.com/zh/wiki/First_Steps",
+      "snapshot": "sources/wiki/pages/7bcd897f011ed91f.json",
+      "capturedAt": "2026-09-27T03:29:36.530Z",
+      "status": "reviewed",
+      "review": "canonical/identity-reviews.json"
+    },
+    "traits": {
+      "provider": "wiki",
+      "url": "https://tragedyrooper.fandom.com/zh/wiki/First_Steps",
+      "snapshot": "sources/wiki/pages/7bcd897f011ed91f.json",
+      "capturedAt": "2026-09-27T03:29:36.530Z",
+      "status": "reviewed",
+      "review": "canonical/identity-reviews.json"
+    },
+    "abilities": {
+      "provider": "wiki",
+      "url": "https://tragedyrooper.fandom.com/zh/wiki/First_Steps",
+      "snapshot": "sources/wiki/pages/7bcd897f011ed91f.json",
+      "capturedAt": "2026-09-27T03:29:36.530Z",
+      "status": "reviewed",
+      "review": "canonical/identity-reviews.json"
+    }
+  },
+  "sources": [
+    {
+      "provider": "wiki",
+      "url": "https://tragedyrooper.fandom.com/zh/wiki/First_Steps",
+      "snapshot": "sources/wiki/pages/7bcd897f011ed91f.json",
+      "capturedAt": "2026-09-27T03:29:36.530Z",
+      "status": "reviewed",
+      "review": "canonical/identity-reviews.json"
+    },
+    {
+      "provider": "lloyd",
+      "path": "sources/lunhui/tragedy_loop_appendix(3)(1).md",
+      "status": "reviewed",
+      "review": "canonical/identity-reviews.json"
+    },
+    {
+      "provider": "ricardo",
+      "path": "sources/ricardo/reference/module/modules/first-steps.md",
+      "status": "reviewed",
+      "review": "canonical/identity-reviews.json"
+    }
+  ],
+  "variants": [
+    {
+      "source": {
+        "provider": "wiki",
+        "url": "https://tragedyrooper.fandom.com/zh/wiki/First_Steps",
+        "snapshot": "sources/wiki/pages/7bcd897f011ed91f.json",
+        "capturedAt": "2026-09-27T03:29:36.530Z",
+        "status": "reviewed",
+        "review": "canonical/identity-reviews.json"
+      },
+      "fields": {
+        "max": "",
+        "traits": "无视友好",
+        "abilities": []
+      }
+    },
+    {
+      "source": {
+        "provider": "lloyd",
+        "path": "sources/lunhui/tragedy_loop_appendix(3)(1).md",
+        "status": "reviewed",
+        "review": "canonical/identity-reviews.json"
+      },
+      "fields": {
+        "max": "",
+        "traits": "无视友好",
+        "abilities": []
+      }
+    },
+    {
+      "source": {
+        "provider": "ricardo",
+        "path": "sources/ricardo/reference/module/modules/first-steps.md",
+        "status": "reviewed",
+        "review": "canonical/identity-reviews.json"
+      },
+      "fields": {
+        "max": "",
+        "traits": "无视友好",
+        "abilities": []
+      }
+    }
+  ],
+  "authority": "官方",
+  "classificationSource": "sources/wiki/pages/c81a236074b5a9e4.json",
+  "tags": [
+    "官方"
+  ],
+  "conflicts": []
+}

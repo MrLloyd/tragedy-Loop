@@ -1,0 +1,2389 @@
+冻结路径	行号	所属声明	去向表行号	定位标签（声明行留空）
+lean/Adapter.lean	8	instance : ToJson (Fin 3)	3	
+lean/Adapter.lean	9	instance : FromJson (Fin 3)	3	
+lean/Adapter.lean	15	instance : ToJson Card	3	
+lean/Adapter.lean	19	instance : ToJson Completion	3	
+lean/Adapter.lean	21	segmentText	4	
+lean/Adapter.lean	26	planArgs	4	
+lean/Adapter.lean	30	programView	4	
+lean/Adapter.lean	77	instance : ToJson Program	4	
+lean/Adapter.lean	83	exactKeys	5	
+lean/Adapter.lean	90	decode	5	
+lean/Adapter.lean	106	diagnostic	5	
+lean/Main.lean	5	Sessions	2	
+lean/Main.lean	6	Reply	2	
+lean/Main.lean	8	saveState	2	
+lean/Main.lean	11	requestLabel	2	
+lean/Main.lean	16	handle	2	
+lean/Main.lean	92	main	2	
+lean/Model/Actions.lean	4	combinations	6	
+lean/Model/Actions.lean	9	injections	6	
+lean/Model/Actions.lean	13	targets	7	
+lean/Model/Actions.lean	23	placed	7	
+lean/Model/Actions.lean	35	placing	7	
+lean/Model/Actions.lean	45	revealCards	8	
+lean/Model/Actions.lean	50	Board.faces	8	
+lean/Model/Actions.lean	53	Board.affected	8	
+lean/Model/Actions.lean	56	axes	8	
+lean/Model/Actions.lean	64	allSubsets	9	
+lean/Model/Actions.lean	68	cultChoices	10	
+lean/Model/Actions.lean	78	ignores	10	
+lean/Model/Actions.lean	82	counters	10	
+lean/Model/Actions.lean	99	collectCards	10	
+lean/Model/Algebra.lean	5	Clause	11	
+lean/Model/Algebra.lean	13	resolve	11	
+lean/Model/Algebra.lean	25	kinds	12	
+lean/Model/Algebra.lean	27	Board.count	12	
+lean/Model/Algebra.lean	30	Board.living	12	
+lean/Model/Algebra.lean	33	Board.live	12	
+lean/Model/Algebra.lean	35	Board.atArea	12	
+lean/Model/Algebra.lean	38	Board.total	12	
+lean/Model/Algebra.lean	39	Board.variety	12	
+lean/Model/Algebra.lean	41	Effective	13	
+lean/Model/Algebra.lean	47	effective	13	
+lean/Model/Algebra.lean	54	currentRole	13	
+lean/Model/Algebra.lean	65	traits	13	
+lean/Model/Algebra.lean	76	direction	14	
+lean/Model/Algebra.lean	81	Limits	14	
+lean/Model/Algebra.lean	91	Board.protectedCards	14	
+lean/Model/Algebra.lean	96	permitted	14	
+lean/Model/Algebra.lean	104	Movement	14	
+lean/Model/Algebra.lean	109	movementOptions	14	
+lean/Model/Algebra.lean	121	Move.key	14	
+lean/Model/Algebra.lean	123	Movement.actual	14	
+lean/Model/Automatic.lean	5	Program.weight	15	
+lean/Model/Automatic.lean	34	Frozen.pending	15	
+lean/Model/Automatic.lean	37	Frame.weight	15	
+lean/Model/Automatic.lean	46	autoRank	15	
+lean/Model/Automatic.lean	60	Fault	16	
+lean/Model/Automatic.lean	62	userLabels	16	
+lean/Model/Automatic.lean	64	Expansion	16	
+lean/Model/Automatic.lean	70	Expansion.cons	16	
+lean/Model/Automatic.lean	81	expand	16	
+lean/Model/Base.lean	5	Hero	17	
+lean/Model/Base.lean	6	Seats	17	
+lean/Model/Base.lean	7	heroes	17	
+lean/Model/Base.lean	8	allSeats	17	
+lean/Model/Base.lean	9	Key	17	
+lean/Model/Base.lean	11	Value	17	
+lean/Model/Base.lean	20	LetterOrder	17	
+lean/Model/Base.lean	24	LetterOrder.letters	17	
+lean/Model/Base.lean	32	Label	17	
+lean/Model/Base.lean	38	Message	17	
+lean/Model/Base.lean	44	announce	18	
+lean/Model/Base.lean	46	InitialView	18	
+lean/Model/Base.lean	59	firstView	18	
+lean/Model/Base.lean	64	Cursor	19	
+lean/Model/Base.lean	71	Board	19	
+lean/Model/Base.lean	84	Config.entities	20	
+lean/Model/Base.lean	87	Board.position	20	
+lean/Model/Base.lean	89	roleAt	20	
+lean/Model/Base.lean	93	Board.safe	21	
+lean/Model/Batch.lean	4	Effect	22	
+lean/Model/Batch.lean	16	Request	22	
+lean/Model/Batch.lean	22	Bag	23	
+lean/Model/Batch.lean	24	bag	23	
+lean/Model/Batch.lean	27	hospital	24	
+lean/Model/Batch.lean	34	intercepted	25	
+lean/Model/Batch.lean	37	mortalHits	25	
+lean/Model/Batch.lean	40	hits	25	
+lean/Model/Batch.lean	46	deaths	25	
+lean/Model/Batch.lean	49	guardCost	25	
+lean/Model/Batch.lean	52	available	25	
+lean/Model/Batch.lean	55	sent	25	
+lean/Model/Batch.lean	57	boundCell	25	
+lean/Model/Batch.lean	61	balances	25	
+lean/Model/Batch.lean	82	Commit	26	
+lean/Model/Batch.lean	88	meterAfter	26	
+lean/Model/Batch.lean	91	settle	26	
+lean/Model/Batch.lean	100	commit	26	
+lean/Model/Config.lean	4	Day	27	
+lean/Model/Config.lean	13	Source	27	
+lean/Model/Config.lean	15	Casting	27	
+lean/Model/Config.lean	22	Extras	27	
+lean/Model/Config.lean	34	Config	27	
+lean/Model/Config.lean	51	names	28	
+lean/Model/Config.lean	52	selected	28	
+lean/Model/Config.lean	53	roles	28	
+lean/Model/Config.lean	54	events	28	
+lean/Model/Config.lean	55	rules	28	
+lean/Model/Config.lean	56	find	28	
+lean/Model/Config.lean	57	base	28	
+lean/Model/Config.lean	62	originalRole	28	
+lean/Model/Config.lean	67	ordinary	29	
+lean/Model/Config.lean	68	common	29	
+lean/Model/Config.lean	70	needsAdded	29	
+lean/Model/Config.lean	73	commonCards	29	
+lean/Model/Config.lean	76	contributions	29	
+lean/Model/Config.lean	83	supplied	29	
+lean/Model/Config.lean	86	slots	29	
+lean/Model/Config.lean	98	options	29	
+lean/Model/Config.lean	101	slotSource	29	
+lean/Model/Config.lean	110	allocation	29	
+lean/Model/Config.lean	122	correctDay	30	
+lean/Model/Config.lean	130	calendarOK	30	
+lean/Model/Config.lean	134	castOK	30	
+lean/Model/Config.lean	155	hasSex	30	
+lean/Model/Config.lean	159	sexesOK	30	
+lean/Model/Config.lean	165	parameterDomain	31	
+lean/Model/Config.lean	174	parametersOK	31	
+lean/Model/Config.lean	183	inScope	31	
+lean/Model/Config.lean	184	missing	31	
+lean/Model/Config.lean	195	switchOK	31	
+lean/Model/Config.lean	199	rulesOK	31	
+lean/Model/Config.lean	204	castAll	31	
+lean/Model/Config.lean	206	Valid	31	
+lean/Model/Config.lean	212	Diagnosis	31	
+lean/Model/Config.lean	216	validate	31	
+lean/Model/Control.lean	4	Seat.name	32	
+lean/Model/Control.lean	7	job	32	
+lean/Model/Control.lean	9	Core.record	33	
+lean/Model/Control.lean	12	Core.past	33	
+lean/Model/Control.lean	17	Core.push	33	
+lean/Model/Control.lean	19	Core.batch	33	
+lean/Model/Control.lean	23	Core.origin	34	
+lean/Model/Control.lean	27	Core.attach	34	
+lean/Model/Control.lean	31	Core.leaderName	34	
+lean/Model/Control.lean	34	Core.traitors	34	
+lean/Model/Control.lean	42	Core.checkLock	34	
+lean/Model/Control.lean	51	choose	35	
+lean/Model/Control.lean	56	ai	35	
+lean/Model/Control.lean	58	Core.schedule	35	
+lean/Model/Control.lean	61	Core.write	36	
+lean/Model/Control.lean	91	skills	36	
+lean/Model/Control.lean	103	Effect.verb	37	
+lean/Model/Control.lean	113	Frozen.backstage	37	
+lean/Model/Control.lean	127	Core.applyCommit	37	
+lean/Model/Control.lean	145	frames	38	
+lean/Model/Ending.lean	4	Core.occurred	39	
+lean/Model/Ending.lean	7	fails	39	
+lean/Model/Ending.lean	41	loopEnd	39	
+lean/Model/Ending.lean	54	letterSeat	40	
+lean/Model/Ending.lean	57	branch	40	
+lean/Model/Ending.lean	70	endingInstruction	40	
+lean/Model/Engine.lean	4	instruction	41	
+lean/Model/Engine.lean	38	appendEdge	42	
+lean/Model/Engine.lean	41	enabled	42	
+lean/Model/Engine.lean	43	step	42	
+lean/Model/Engine.lean	52	successors	43	
+lean/Model/Engine.lean	56	Visible	43	
+lean/Model/Engine.lean	58	project	43	
+lean/Model/Engine.lean	61	observe	43	
+lean/Model/Engine.lean	66	replay	43	
+lean/Model/EventFlow.lean	4	zipParts	44	
+lean/Model/EventFlow.lean	9	EffectPlan.resume	44	
+lean/Model/EventFlow.lean	14	sharedMoves	44	
+lean/Model/EventFlow.lean	17	effectInstruction	45	
+lean/Model/EventFlow.lean	48	callIncident	46	
+lean/Model/EventFlow.lean	53	incidentInstruction	46	
+lean/Model/Frames.lean	4	Timing	47	
+lean/Model/Frames.lean	10	Job	47	
+lean/Model/Frames.lean	16	Use	47	
+lean/Model/Frames.lean	25	Use.args	47	
+lean/Model/Frames.lean	27	Segment	48	
+lean/Model/Frames.lean	85	Segment.text	48	
+lean/Model/Frames.lean	142	SegmentPair	48	
+lean/Model/Frames.lean	147	EffectPlan	48	
+lean/Model/Frames.lean	159	Completion	49	
+lean/Model/Frames.lean	166	Completion.record	49	
+lean/Model/Frames.lean	172	Completion.trigger	49	
+lean/Model/Frames.lean	176	ActionOp	50	
+lean/Model/Frames.lean	182	EndOp	50	
+lean/Model/Frames.lean	186	PhaseOp	50	
+lean/Model/Frames.lean	191	EventOp	50	
+lean/Model/Frames.lean	196	FollowOp	50	
+lean/Model/Frames.lean	206	FriendOp	50	
+lean/Model/Frames.lean	214	Program	50	
+lean/Model/Frames.lean	225	Delayed	51	
+lean/Model/Frames.lean	231	takeDue	51	
+lean/Model/Frames.lean	234	Frozen	51	
+lean/Model/Frames.lean	246	Frame	51	
+lean/Model/Frames.lean	254	Applied	51	
+lean/Model/Frames.lean	260	Frame.execute	51	
+lean/Model/Frames.lean	270	Frame.after	51	
+lean/Model/Frames.lean	274	Frame.resume	51	
+lean/Model/FriendFlow.lean	4	refusal	52	
+lean/Model/FriendFlow.lean	8	accepted	52	
+lean/Model/FriendFlow.lean	22	completedUse	53	
+lean/Model/FriendFlow.lean	43	Completion.after	53	
+lean/Model/FriendFlow.lean	52	Use.done	53	
+lean/Model/FriendFlow.lean	54	friendlyInstruction	54	
+lean/Model/Friendly.lean	4	abilities	55	
+lean/Model/Friendly.lean	7	Core.times	55	
+lean/Model/Friendly.lean	12	unused	55	
+lean/Model/Friendly.lean	16	ignoresFriend	55	
+lean/Model/Friendly.lean	19	authorized	55	
+lean/Model/Friendly.lean	27	appraise	56	
+lean/Model/Friendly.lean	33	parameters	56	
+lean/Model/Friendly.lean	73	friendly	56	
+lean/Model/Friendly.lean	87	publicTargets	57	
+lean/Model/Friendly.lean	91	declareUse	57	
+lean/Model/Friendly.lean	99	reviving	57	
+lean/Model/Friendly.lean	103	xTitle	57	
+lean/Model/Friendly.lean	105	disclose	57	
+lean/Model/Friendly.lean	110	friendlyPart	58	
+lean/Model/Incidents.lean	5	crowd	59	
+lean/Model/Incidents.lean	12	hit	59	
+lean/Model/Incidents.lean	34	segments	60	
+lean/Model/Incidents.lean	84	incidentJob	61	
+lean/Model/Incidents.lean	87	occurrence	61	
+lean/Model/Incidents.lean	108	eventArea	61	
+lean/Model/Incidents.lean	116	eventPart	62	
+lean/Model/Joint.lean	4	add	63	
+lean/Model/Joint.lean	5	sub	63	
+lean/Model/Joint.lean	6	kill	63	
+lean/Model/Joint.lean	7	loss	63	
+lean/Model/Joint.lean	8	gain	63	
+lean/Model/Joint.lean	10	Part	63	
+lean/Model/Joint.lean	21	options	64	
+lean/Model/Joint.lean	24	products	64	
+lean/Model/Joint.lean	30	joint	64	
+lean/Model/Joint.lean	46	Core.submitParts	65	
+lean/Model/Joint.lean	53	reveal	65	
+lean/Model/Joint.lean	56	abilityOrigins	65	
+lean/Model/Joint.lean	61	nearAt	65	
+lean/Model/Joint.lean	64	limitOf	65	
+lean/Model/Joint.lean	67	hasAttribute	65	
+lean/Model/Joint.lean	70	corpses	65	
+lean/Model/Movement.lean	4	Move	66	
+lean/Model/Movement.lean	10	compatible	66	
+lean/Model/Opening.lean	4	seats	67	
+lean/Model/Opening.lean	6	startingCards	67	
+lean/Model/Opening.lean	13	grants	67	
+lean/Model/Opening.lean	24	deal	67	
+lean/Model/Opening.lean	43	restore	67	
+lean/Model/Opening.lean	53	openingRequests	68	
+lean/Model/Opening.lean	65	openingForced	68	
+lean/Model/Opening.lean	79	openingMenu	68	
+lean/Model/Opening.lean	92	appear	68	
+lean/Model/Optional.lean	4	ordinary	69	
+lean/Model/Optional.lean	75	useAbility	70	
+lean/Model/Optional.lean	99	optionalInstruction	71	
+lean/Model/Panel.lean	4	Panel	72	
+lean/Model/Panel.lean	5	panel	72	
+lean/Model/Panel.lean	33	panelDelta	72	
+lean/Model/Panel.lean	39	differences	72	
+lean/Model/Phases.lean	5	adjacent	73	
+lean/Model/Phases.lean	8	treeChoices	73	
+lean/Model/Phases.lean	14	alonePart	73	
+lean/Model/Phases.lean	21	zombieTargets	73	
+lean/Model/Phases.lean	28	forcedParts	73	
+lean/Model/Phases.lean	65	cursed	74	
+lean/Model/Phases.lean	78	detach	74	
+lean/Model/Phases.lean	84	deathsTogether	74	
+lean/Model/Phases.lean	109	closeDay	75	
+lean/Model/Phases.lean	118	nextDay	75	
+lean/Model/Phases.lean	127	phaseInstruction	76	
+lean/Model/Plan.lean	4	Change	77	
+lean/Model/Plan.lean	6	guesses	77	
+lean/Model/Plan.lean	10	digitWord	77	
+lean/Model/Plan.lean	16	Instruction	78	
+lean/Model/Plan.lean	25	Live	78	
+lean/Model/Plan.lean	29	Live.auto	78	
+lean/Model/Plan.lean	30	Live.pick	78	
+lean/Model/Plan.lean	32	Live.grid	78	
+lean/Model/Plan.lean	34	Live.power	78	
+lean/Model/Plan.lean	37	orders	79	
+lean/Model/Plan.lean	39	Instruction.labels	79	
+lean/Model/Plan.lean	47	Instruction.apply?	79	
+lean/Model/Plan.lean	59	sliceBy	79	
+lean/Model/Plan.lean	62	Instruction.page	79	
+lean/Model/Plan.lean	72	discussion	80	
+lean/Model/Plan.lean	79	questionKeys	80	
+lean/Model/Plan.lean	83	correct	80	
+lean/Model/Plan.lean	88	unresolvedKeys	80	
+lean/Model/Plan.lean	90	finish	80	
+lean/Model/Plan.lean	93	prepare	80	
+lean/Model/Plan.lean	104	judgment	80	
+lean/Model/Plan.lean	111	discussionStart	80	
+lean/Model/Plan.lean	114	distribute	80	
+lean/Model/Plan.lean	118	discuss	80	
+lean/Model/Recovery.lean	4	Zone	81	
+lean/Model/Recovery.lean	8	actionKey	81	
+lean/Model/Recovery.lean	12	recover	81	
+lean/Model/Round.lean	5	actionInstruction	82	
+lean/Model/Round.lean	47	immediate	83	
+lean/Model/Round.lean	54	roundInstruction	83	
+lean/Model/Solitude.lean	4	Living	84	
+lean/Model/Solitude.lean	9	DeathRequest	84	
+lean/Model/Solitude.lean	16	neighbors	84	
+lean/Model/Solitude.lean	20	solitary	84	
+lean/Model/Solitude.lean	25	fsI6	84	
+lean/Model/Solitude.lean	26	btxI8	84	
+lean/Model/Solitude.lean	27	plusI9	84	
+lean/Model/Solitude.lean	29	forcedKiller	84	
+lean/Model/State.lean	4	Core	85	
+lean/Model/State.lean	25	Entry	85	
+lean/Model/State.lean	31	State	85	
+lean/Model/State.lean	37	clearBoard	86	
+lean/Model/State.lean	40	initial	86	
+lean/Model/State.lean	42	initializeGame	86	
+lean/Model/State.lean	44	outcome	86	
+lean/Model/State.lean	50	Program.inBounds	87	
+lean/Model/State.lean	55	Frozen.inBounds	87	
+lean/Model/State.lean	58	Frame.inBounds	87	
+lean/Model/State.lean	65	Core.references	87	
+lean/Model/State.lean	70	Core.control	87	
+lean/Model/State.lean	79	Board.keys	87	
+lean/Model/State.lean	87	Core.keys	87	
+lean/Model/State.lean	93	Inv	87	
+lean/Model/Tables.lean	6	entry1	88	
+lean/Model/Tables.lean	7	entry2	88	
+lean/Model/Tables.lean	8	entry3	88	
+lean/Model/Tables.lean	9	entry4	88	
+lean/Model/Tables.lean	10	entry5	88	
+lean/Model/Tables.lean	11	entry6	88	
+lean/Model/Tables.lean	12	entry7	88	
+lean/Model/Tables.lean	13	entry8	88	
+lean/Model/Tables.lean	14	entry9	88	
+lean/Model/Tables.lean	15	entry10	88	
+lean/Model/Tables.lean	16	entry11	88	
+lean/Model/Tables.lean	17	entry12	88	
+lean/Model/Tables.lean	18	entry13	88	
+lean/Model/Tables.lean	19	entry14	88	
+lean/Model/Tables.lean	20	entry15	88	
+lean/Model/Tables.lean	21	entry16	88	
+lean/Model/Tables.lean	22	entry17	88	
+lean/Model/Tables.lean	23	entry18	88	
+lean/Model/Tables.lean	24	entry19	88	
+lean/Model/Tables.lean	25	entry20	88	
+lean/Model/Tables.lean	26	entry21	88	
+lean/Model/Tables.lean	27	entry22	88	
+lean/Model/Tables.lean	28	entry23	88	
+lean/Model/Tables.lean	29	entry24	88	
+lean/Model/Tables.lean	30	entry25	88	
+lean/Model/Tables.lean	31	entry26	88	
+lean/Model/Tables.lean	32	entry27	88	
+lean/Model/Tables.lean	33	entry28	88	
+lean/Model/Tables.lean	34	entry29	88	
+lean/Model/Tables.lean	35	entry30	88	
+lean/Model/Tables.lean	36	entry31	88	
+lean/Model/Tables.lean	37	entry32	88	
+lean/Model/Tables.lean	38	entry33	88	
+lean/Model/Tables.lean	39	entry34	88	
+lean/Model/Tables.lean	40	entry35	88	
+lean/Model/Tables.lean	41	entry36	88	
+lean/Model/Tables.lean	42	entry37	88	
+lean/Model/Tables.lean	43	entry38	88	
+lean/Model/Tables.lean	44	entry39	88	
+lean/Model/Tables.lean	45	entry40	88	
+lean/Model/Tables.lean	46	entry41	88	
+lean/Model/Tables.lean	47	entry42	88	
+lean/Model/Tables.lean	48	entry43	88	
+lean/Model/Tables.lean	49	entry44	88	
+lean/Model/Tables.lean	50	entry45	88	
+lean/Model/Tables.lean	51	entry46	88	
+lean/Model/Tables.lean	52	entry47	88	
+lean/Model/Tables.lean	53	entry48	88	
+lean/Model/Tables.lean	54	entry49	88	
+lean/Model/Tables.lean	55	entry50	88	
+lean/Model/Tables.lean	56	entry51	88	
+lean/Model/Tables.lean	57	entry52	88	
+lean/Model/Tables.lean	58	entry53	88	
+lean/Model/Tables.lean	59	entry54	88	
+lean/Model/Tables.lean	60	entry55	88	
+lean/Model/Tables.lean	61	entry56	88	
+lean/Model/Tables.lean	62	entry57	88	
+lean/Model/Tables.lean	63	entry58	88	
+lean/Model/Tables.lean	64	entry59	88	
+lean/Model/Tables.lean	65	entry60	88	
+lean/Model/Tables.lean	66	entry61	88	
+lean/Model/Tables.lean	67	entry62	88	
+lean/Model/Tables.lean	68	entry63	88	
+lean/Model/Tables.lean	69	entry64	88	
+lean/Model/Tables.lean	70	entry65	88	
+lean/Model/Tables.lean	71	entry66	88	
+lean/Model/Tables.lean	72	entry67	88	
+lean/Model/Tables.lean	73	entry68	88	
+lean/Model/Tables.lean	74	entry69	88	
+lean/Model/Tables.lean	75	entry70	88	
+lean/Model/Tables.lean	76	entry71	88	
+lean/Model/Tables.lean	77	entry72	88	
+lean/Model/Tables.lean	78	entry73	88	
+lean/Model/Tables.lean	79	entry74	88	
+lean/Model/Tables.lean	80	entry75	88	
+lean/Model/Tables.lean	81	entry76	88	
+lean/Model/Tables.lean	82	entry77	88	
+lean/Model/Tables.lean	83	entry78	88	
+lean/Model/Tables.lean	84	entry79	88	
+lean/Model/Tables.lean	85	entry80	88	
+lean/Model/Tables.lean	86	entry81	88	
+lean/Model/Tables.lean	87	entry82	88	
+lean/Model/Tables.lean	88	entry83	88	
+lean/Model/Tables.lean	89	entry84	88	
+lean/Model/Tables.lean	90	entry85	88	
+lean/Model/Tables.lean	91	entry86	88	
+lean/Model/Tables.lean	92	entry87	88	
+lean/Model/Tables.lean	93	entry88	88	
+lean/Model/Tables.lean	94	entry89	88	
+lean/Model/Tables.lean	95	entry90	88	
+lean/Model/Tables.lean	96	entry91	88	
+lean/Model/Tables.lean	97	entry92	88	
+lean/Model/Tables.lean	98	entry93	88	
+lean/Model/Tables.lean	99	entry94	88	
+lean/Model/Tables.lean	100	entry95	88	
+lean/Model/Tables.lean	101	entry96	88	
+lean/Model/Tables.lean	102	entry97	88	
+lean/Model/Tables.lean	103	entry98	88	
+lean/Model/Tables.lean	104	entry99	88	
+lean/Model/Tables.lean	105	entry100	88	
+lean/Model/Tables.lean	106	entry101	88	
+lean/Model/Tables.lean	107	entry102	88	
+lean/Model/Tables.lean	108	entry103	88	
+lean/Model/Tables.lean	109	entry104	88	
+lean/Model/Tables.lean	110	entry105	88	
+lean/Model/Tables.lean	111	entry106	88	
+lean/Model/Tables.lean	112	entry107	88	
+lean/Model/Tables.lean	113	entry108	88	
+lean/Model/Tables.lean	114	entry109	88	
+lean/Model/Tables.lean	115	entry110	88	
+lean/Model/Tables.lean	116	entry111	88	
+lean/Model/Tables.lean	117	entry112	88	
+lean/Model/Tables.lean	118	entry113	88	
+lean/Model/Tables.lean	119	entry114	88	
+lean/Model/Tables.lean	120	entry115	88	
+lean/Model/Tables.lean	121	entry116	88	
+lean/Model/Tables.lean	122	entry117	88	
+lean/Model/Tables.lean	123	entry118	88	
+lean/Model/Tables.lean	124	entry119	88	
+lean/Model/Tables.lean	125	entry120	88	
+lean/Model/Tables.lean	126	entry121	88	
+lean/Model/Tables.lean	127	entry122	88	
+lean/Model/Tables.lean	128	entry123	88	
+lean/Model/Tables.lean	129	entry124	88	
+lean/Model/Tables.lean	130	entry125	88	
+lean/Model/Tables.lean	131	entry126	88	
+lean/Model/Tables.lean	132	entry127	88	
+lean/Model/Tables.lean	133	entry128	88	
+lean/Model/Tables.lean	134	entry129	88	
+lean/Model/Tables.lean	135	entry130	88	
+lean/Model/Tables.lean	136	entry131	88	
+lean/Model/Tables.lean	137	entry132	88	
+lean/Model/Tables.lean	138	entry133	88	
+lean/Model/Tables.lean	139	entry134	88	
+lean/Model/Tables.lean	140	entry135	88	
+lean/Model/Tables.lean	141	entry136	88	
+lean/Model/Tables.lean	142	entry137	88	
+lean/Model/Tables.lean	143	entry138	88	
+lean/Model/Tables.lean	144	entry139	88	
+lean/Model/Tables.lean	145	entry140	88	
+lean/Model/Tables.lean	146	entry141	88	
+lean/Model/Tables.lean	147	entry142	88	
+lean/Model/Tables.lean	148	entry143	88	
+lean/Model/Tables.lean	149	entry144	88	
+lean/Model/Tables.lean	150	entry145	88	
+lean/Model/Tables.lean	151	entry146	88	
+lean/Model/Tables.lean	152	entry147	88	
+lean/Model/Tables.lean	153	entry148	88	
+lean/Model/Tables.lean	154	entry149	88	
+lean/Model/Tables.lean	155	entry150	88	
+lean/Model/Tables.lean	156	entry151	88	
+lean/Model/Tables.lean	157	entry152	88	
+lean/Model/Tables.lean	158	entry153	88	
+lean/Model/Tables.lean	159	entry154	88	
+lean/Model/Tables.lean	160	entry155	88	
+lean/Model/Tables.lean	161	entry156	88	
+lean/Model/Tables.lean	162	entry157	88	
+lean/Model/Tables.lean	163	entry158	88	
+lean/Model/Tables.lean	164	entry159	88	
+lean/Model/Tables.lean	165	entry160	88	
+lean/Model/Tables.lean	166	entry161	88	
+lean/Model/Tables.lean	167	entry162	88	
+lean/Model/Tables.lean	168	entry163	88	
+lean/Model/Tables.lean	169	entry164	88	
+lean/Model/Tables.lean	170	entry165	88	
+lean/Model/Tables.lean	171	entry166	88	
+lean/Model/Tables.lean	172	entry167	88	
+lean/Model/Tables.lean	173	entry168	88	
+lean/Model/Tables.lean	174	entry169	88	
+lean/Model/Tables.lean	175	entry170	88	
+lean/Model/Tables.lean	176	entry171	88	
+lean/Model/Tables.lean	177	entry172	88	
+lean/Model/Tables.lean	178	entry173	88	
+lean/Model/Tables.lean	179	entry174	88	
+lean/Model/Tables.lean	180	entry175	88	
+lean/Model/Tables.lean	181	entry176	88	
+lean/Model/Tables.lean	182	entry177	88	
+lean/Model/Tables.lean	183	entry178	88	
+lean/Model/Tables.lean	184	entry179	88	
+lean/Model/Tables.lean	185	entry180	88	
+lean/Model/Tables.lean	186	entry181	88	
+lean/Model/Tables.lean	187	entry182	88	
+lean/Model/Tables.lean	188	entry183	88	
+lean/Model/Tables.lean	189	entry184	88	
+lean/Model/Tables.lean	190	entry185	88	
+lean/Model/Tables.lean	191	entry186	88	
+lean/Model/Tables.lean	192	entry187	88	
+lean/Model/Tables.lean	193	entry188	88	
+lean/Model/Tables.lean	194	entry189	88	
+lean/Model/Tables.lean	195	entry190	88	
+lean/Model/Tables.lean	196	entry191	88	
+lean/Model/Tables.lean	197	entry192	88	
+lean/Model/Tables.lean	198	entry193	88	
+lean/Model/Tables.lean	199	entry194	88	
+lean/Model/Tables.lean	200	entry195	88	
+lean/Model/Tables.lean	201	entry196	88	
+lean/Model/Tables.lean	202	entry197	88	
+lean/Model/Tables.lean	203	entry198	88	
+lean/Model/Tables.lean	204	entry199	88	
+lean/Model/Tables.lean	205	entry200	88	
+lean/Model/Tables.lean	206	entry201	88	
+lean/Model/Tables.lean	207	entry202	88	
+lean/Model/Tables.lean	208	entry203	88	
+lean/Model/Tables.lean	209	entry204	88	
+lean/Model/Tables.lean	210	entry205	88	
+lean/Model/Tables.lean	211	entry206	88	
+lean/Model/Tables.lean	212	entry207	88	
+lean/Model/Tables.lean	213	entry208	88	
+lean/Model/Tables.lean	214	entry209	88	
+lean/Model/Tables.lean	215	entry210	88	
+lean/Model/Tables.lean	216	entry211	88	
+lean/Model/Tables.lean	217	entry212	88	
+lean/Model/Tables.lean	218	entry213	88	
+lean/Model/Tables.lean	219	entry214	88	
+lean/Model/Tables.lean	220	entry215	88	
+lean/Model/Tables.lean	221	entry216	88	
+lean/Model/Tables.lean	222	entry217	88	
+lean/Model/Tables.lean	223	entry218	88	
+lean/Model/Tables.lean	224	entry219	88	
+lean/Model/Tables.lean	225	entry220	88	
+lean/Model/Tables.lean	226	entry221	88	
+lean/Model/Tables.lean	227	entry222	88	
+lean/Model/Tables.lean	228	entry223	88	
+lean/Model/Tables.lean	229	entry224	88	
+lean/Model/Tables.lean	230	entry225	88	
+lean/Model/Tables.lean	231	entry226	88	
+lean/Model/Tables.lean	232	entry227	88	
+lean/Model/Tables.lean	233	entry228	88	
+lean/Model/Tables.lean	234	entry229	88	
+lean/Model/Tables.lean	235	entry230	88	
+lean/Model/Tables.lean	236	entry231	88	
+lean/Model/Tables.lean	237	entry232	88	
+lean/Model/Tables.lean	238	entry233	88	
+lean/Model/Tables.lean	239	entry234	88	
+lean/Model/Tables.lean	240	entry235	88	
+lean/Model/Tables.lean	241	entry236	88	
+lean/Model/Tables.lean	242	entry237	88	
+lean/Model/Tables.lean	243	entry238	88	
+lean/Model/Tables.lean	244	entry239	88	
+lean/Model/Tables.lean	245	entry240	88	
+lean/Model/Tables.lean	246	entry241	88	
+lean/Model/Tables.lean	247	entry242	88	
+lean/Model/Tables.lean	248	entry243	88	
+lean/Model/Tables.lean	249	entry244	88	
+lean/Model/Tables.lean	250	entry245	88	
+lean/Model/Tables.lean	251	entry246	88	
+lean/Model/Tables.lean	252	entry247	88	
+lean/Model/Tables.lean	253	entry248	88	
+lean/Model/Tables.lean	254	entry249	88	
+lean/Model/Tables.lean	255	entry250	88	
+lean/Model/Tables.lean	256	entry251	88	
+lean/Model/Tables.lean	257	entry252	88	
+lean/Model/Tables.lean	258	entry253	88	
+lean/Model/Tables.lean	259	entry254	88	
+lean/Model/Tables.lean	260	entry255	88	
+lean/Model/Tables.lean	261	entry256	88	
+lean/Model/Tables.lean	262	entry257	88	
+lean/Model/Tables.lean	263	entry258	88	
+lean/Model/Tables.lean	264	entry259	88	
+lean/Model/Tables.lean	265	entry260	88	
+lean/Model/Tables.lean	266	entry261	88	
+lean/Model/Tables.lean	267	entry262	88	
+lean/Model/Tables.lean	268	entry263	88	
+lean/Model/Tables.lean	269	entry264	88	
+lean/Model/Tables.lean	270	entry265	88	
+lean/Model/Tables.lean	271	entry266	88	
+lean/Model/Tables.lean	272	entry267	88	
+lean/Model/Tables.lean	273	entry268	88	
+lean/Model/Tables.lean	274	entry269	88	
+lean/Model/Tables.lean	275	entry270	88	
+lean/Model/Tables.lean	276	entry271	88	
+lean/Model/Tables.lean	277	entry272	88	
+lean/Model/Tables.lean	278	entry273	88	
+lean/Model/Tables.lean	279	entry274	88	
+lean/Model/Tables.lean	280	entry275	88	
+lean/Model/Tables.lean	281	entry276	88	
+lean/Model/Tables.lean	282	entry277	88	
+lean/Model/Tables.lean	283	entry278	88	
+lean/Model/Tables.lean	284	entry279	88	
+lean/Model/Tables.lean	285	entry280	88	
+lean/Model/Tables.lean	286	entry281	88	
+lean/Model/Tables.lean	287	entry282	88	
+lean/Model/Tables.lean	288	entry283	88	
+lean/Model/Tables.lean	289	entry284	88	
+lean/Model/Tables.lean	290	entry285	88	
+lean/Model/Tables.lean	291	entry286	88	
+lean/Model/Tables.lean	292	entry287	88	
+lean/Model/Tables.lean	293	entry288	88	
+lean/Model/Tables.lean	294	entry289	88	
+lean/Model/Tables.lean	295	entry290	88	
+lean/Model/Tables.lean	296	entry291	88	
+lean/Model/Tables.lean	297	entry292	88	
+lean/Model/Tables.lean	298	entry293	88	
+lean/Model/Tables.lean	299	entry294	88	
+lean/Model/Tables.lean	300	entry295	88	
+lean/Model/Tables.lean	301	entry296	88	
+lean/Model/Tables.lean	302	entry297	88	
+lean/Model/Tables.lean	303	entry298	88	
+lean/Model/Tables.lean	304	entry299	88	
+lean/Model/Tables.lean	305	entry300	88	
+lean/Model/Tables.lean	306	entry301	88	
+lean/Model/Tables.lean	307	entry302	88	
+lean/Model/Tables.lean	308	entry303	88	
+lean/Model/Tables.lean	309	entry304	88	
+lean/Model/Tables.lean	310	entry305	88	
+lean/Model/Tables.lean	311	entry306	88	
+lean/Model/Tables.lean	312	entry307	88	
+lean/Model/Tables.lean	313	entry308	88	
+lean/Model/Tables.lean	314	entry309	88	
+lean/Model/Tables.lean	315	entry310	88	
+lean/Model/Tables.lean	316	entry311	88	
+lean/Model/Tables.lean	317	entry312	88	
+lean/Model/Tables.lean	318	entry313	88	
+lean/Model/Tables.lean	319	entry314	88	
+lean/Model/Tables.lean	320	entry315	88	
+lean/Model/Tables.lean	321	entry316	88	
+lean/Model/Tables.lean	322	entry317	88	
+lean/Model/Tables.lean	323	entry318	88	
+lean/Model/Tables.lean	324	entry319	88	
+lean/Model/Tables.lean	325	entry320	88	
+lean/Model/Tables.lean	326	entry321	88	
+lean/Model/Tables.lean	327	entry322	88	
+lean/Model/Tables.lean	328	entry323	88	
+lean/Model/Tables.lean	329	entry324	88	
+lean/Model/Tables.lean	330	entry325	88	
+lean/Model/Tables.lean	331	entry326	88	
+lean/Model/Tables.lean	332	entry327	88	
+lean/Model/Tables.lean	333	entry328	88	
+lean/Model/Tables.lean	334	entry329	88	
+lean/Model/Tables.lean	335	entry330	88	
+lean/Model/Tables.lean	336	entry331	88	
+lean/Model/Tables.lean	337	entry332	88	
+lean/Model/Tables.lean	338	entry333	88	
+lean/Model/Tables.lean	339	entry334	88	
+lean/Model/Tables.lean	340	entry335	88	
+lean/Model/Tables.lean	341	entry336	88	
+lean/Model/Tables.lean	342	entry337	88	
+lean/Model/Tables.lean	343	entry338	88	
+lean/Model/Tables.lean	344	entry339	88	
+lean/Model/Tables.lean	345	entry340	88	
+lean/Model/Tables.lean	346	entry341	88	
+lean/Model/Tables.lean	347	entry342	88	
+lean/Model/Tables.lean	348	entry343	88	
+lean/Model/Tables.lean	349	entry344	88	
+lean/Model/Tables.lean	350	entry345	88	
+lean/Model/Tables.lean	351	entry346	88	
+lean/Model/Tables.lean	352	entry347	88	
+lean/Model/Tables.lean	353	entry348	88	
+lean/Model/Tables.lean	354	entry349	88	
+lean/Model/Tables.lean	355	entry350	88	
+lean/Model/Tables.lean	356	entry351	88	
+lean/Model/Tables.lean	357	entry352	88	
+lean/Model/Tables.lean	358	entry353	88	
+lean/Model/Tables.lean	359	entry354	88	
+lean/Model/Tables.lean	360	entry355	88	
+lean/Model/Tables.lean	361	entry356	88	
+lean/Model/Tables.lean	362	entry357	88	
+lean/Model/Tables.lean	363	entry358	88	
+lean/Model/Tables.lean	364	entry359	88	
+lean/Model/Tables.lean	365	entry360	88	
+lean/Model/Tables.lean	366	entry361	88	
+lean/Model/Tables.lean	367	entry362	88	
+lean/Model/Tables.lean	368	entry363	88	
+lean/Model/Tables.lean	369	entry364	88	
+lean/Model/Tables.lean	371	characters	88	
+lean/Model/Tables.lean	378	rules	88	
+lean/Model/Tables.lean	393	identities	88	
+lean/Model/Tables.lean	409	incidents	88	
+lean/Model/Tables.lean	423	actions	88	
+lean/Model/Types.lean	3	Character	89	
+lean/Model/Types.lean	12	Role	89	
+lean/Model/Types.lean	17	Rule	89	
+lean/Model/Types.lean	24	Identity	89	
+lean/Model/Types.lean	31	EventName	89	
+lean/Model/Types.lean	82	EventName.text	89	
+lean/Model/Types.lean	132	Incident	89	
+lean/Model/Types.lean	137	Incident.name	89	
+lean/Model/Types.lean	139	Action	89	
+lean/Model/Types.lean	146	Seat	89	
+lean/Model/Types.lean	151	Card	89	
+lean/Model/Types.lean	159	multiplicity	90	
+lean/Model/Types.lean	161	bagEq	90	
+lean/Model/Types.lean	164	setEq	90	
+lean/Model/Types.lean	167	boards	90	
+lean/Model/Types.lean	168	modules	90	
+lean/Adapter.lean	12	instance : FromJson (Fin 3)	3	名称与分派
+lean/Adapter.lean	17	instance : ToJson Card	3	记录读写
+lean/Adapter.lean	19	instance : ToJson Completion	3	记录读写
+lean/Adapter.lean	22	segmentText	4	名称与分派
+lean/Adapter.lean	23	segmentText	4	名称与分派
+lean/Adapter.lean	24	segmentText	4	名称与分派
+lean/Adapter.lean	30	programView	4	记录读写
+lean/Adapter.lean	31	programView	4	名称与分派
+lean/Adapter.lean	32	programView	4	名称与分派
+lean/Adapter.lean	33	programView	4	名称与分派
+lean/Adapter.lean	34	programView	4	名称与分派
+lean/Adapter.lean	35	programView	4	名称与分派
+lean/Adapter.lean	36	programView	4	名称与分派
+lean/Adapter.lean	37	programView	4	名称与分派
+lean/Adapter.lean	38	programView	4	名称与分派
+lean/Adapter.lean	39	programView	4	名称与分派
+lean/Adapter.lean	40	programView	4	名称与分派
+lean/Adapter.lean	41	programView	4	名称与分派
+lean/Adapter.lean	42	programView	4	名称与分派
+lean/Adapter.lean	43	programView	4	名称与分派
+lean/Adapter.lean	44	programView	4	名称与分派
+lean/Adapter.lean	45	programView	4	名称与分派
+lean/Adapter.lean	46	programView	4	名称与分派
+lean/Adapter.lean	47	programView	4	名称与分派
+lean/Adapter.lean	48	programView	4	名称与分派
+lean/Adapter.lean	49	programView	4	名称与分派
+lean/Adapter.lean	50	programView	4	名称与分派
+lean/Adapter.lean	51	programView	4	名称与分派
+lean/Adapter.lean	52	programView	4	名称与分派
+lean/Adapter.lean	53	programView	4	名称与分派
+lean/Adapter.lean	54	programView	4	名称与分派
+lean/Adapter.lean	55	programView	4	名称与分派
+lean/Adapter.lean	56	programView	4	名称与分派
+lean/Adapter.lean	57	programView	4	名称与分派
+lean/Adapter.lean	58	programView	4	名称与分派
+lean/Adapter.lean	59	programView	4	名称与分派
+lean/Adapter.lean	60	programView	4	名称与分派
+lean/Adapter.lean	61	programView	4	名称与分派
+lean/Adapter.lean	62	programView	4	名称与分派
+lean/Adapter.lean	63	programView	4	名称与分派
+lean/Adapter.lean	64	programView	4	名称与分派
+lean/Adapter.lean	65	programView	4	名称与分派
+lean/Adapter.lean	66	programView	4	名称与分派
+lean/Adapter.lean	67	programView	4	名称与分派
+lean/Adapter.lean	68	programView	4	名称与分派
+lean/Adapter.lean	69	programView	4	名称与分派
+lean/Adapter.lean	70	programView	4	名称与分派
+lean/Adapter.lean	71	programView	4	名称与分派
+lean/Adapter.lean	72	programView	4	名称与分派
+lean/Adapter.lean	73	programView	4	名称与分派
+lean/Adapter.lean	74	programView	4	记录读写、名称与分派
+lean/Adapter.lean	75	programView	4	名称与分派
+lean/Adapter.lean	84	exactKeys	5	名称与分派
+lean/Adapter.lean	91	decode	5	名称与分派
+lean/Adapter.lean	92	decode	5	名称与分派
+lean/Adapter.lean	93	decode	5	名称与分派
+lean/Adapter.lean	94	decode	5	名称与分派
+lean/Adapter.lean	95	decode	5	名称与分派
+lean/Adapter.lean	99	decode	5	名称与分派
+lean/Adapter.lean	100	decode	5	名称与分派
+lean/Adapter.lean	101	decode	5	名称与分派
+lean/Adapter.lean	102	decode	5	名称与分派
+lean/Adapter.lean	103	decode	5	名称与分派
+lean/Adapter.lean	107	diagnostic	5	名称与分派
+lean/Adapter.lean	108	diagnostic	5	名称与分派
+lean/Adapter.lean	109	diagnostic	5	名称与分派
+lean/Adapter.lean	110	diagnostic	5	名称与分派
+lean/Main.lean	9	saveState	2	记录读写、名称与分派
+lean/Main.lean	13	requestLabel	2	名称与分派
+lean/Main.lean	17	handle	2	名称与分派
+lean/Main.lean	18	handle	2	名称与分派
+lean/Main.lean	19	handle	2	名称与分派
+lean/Main.lean	20	handle	2	名称与分派
+lean/Main.lean	21	handle	2	名称与分派
+lean/Main.lean	22	handle	2	名称与分派
+lean/Main.lean	25	handle	2	名称与分派
+lean/Main.lean	26	handle	2	名称与分派
+lean/Main.lean	28	handle	2	名称与分派
+lean/Main.lean	29	handle	2	名称与分派
+lean/Main.lean	31	handle	2	名称与分派
+lean/Main.lean	36	handle	2	名称与分派
+lean/Main.lean	37	handle	2	名称与分派
+lean/Main.lean	38	handle	2	名称与分派
+lean/Main.lean	39	handle	2	名称与分派
+lean/Main.lean	40	handle	2	名称与分派
+lean/Main.lean	42	handle	2	名称与分派
+lean/Main.lean	43	handle	2	名称与分派
+lean/Main.lean	44	handle	2	续点、名称与分派
+lean/Main.lean	45	handle	2	续点、名称与分派
+lean/Main.lean	46	handle	2	续点、名称与分派
+lean/Main.lean	47	handle	2	名称与分派
+lean/Main.lean	48	handle	2	名称与分派
+lean/Main.lean	49	handle	2	名称与分派
+lean/Main.lean	51	handle	2	名称与分派
+lean/Main.lean	52	handle	2	续点
+lean/Main.lean	53	handle	2	名称与分派
+lean/Main.lean	54	handle	2	名称与分派
+lean/Main.lean	55	handle	2	名称与分派
+lean/Main.lean	56	handle	2	名称与分派
+lean/Main.lean	57	handle	2	名称与分派
+lean/Main.lean	58	handle	2	名称与分派
+lean/Main.lean	60	handle	2	名称与分派
+lean/Main.lean	61	handle	2	名称与分派
+lean/Main.lean	62	handle	2	名称与分派
+lean/Main.lean	66	handle	2	记录读写
+lean/Main.lean	68	handle	2	名称与分派
+lean/Main.lean	69	handle	2	名称与分派
+lean/Main.lean	70	handle	2	名称与分派
+lean/Main.lean	71	handle	2	名称与分派
+lean/Main.lean	72	handle	2	名称与分派
+lean/Main.lean	73	handle	2	名称与分派
+lean/Main.lean	74	handle	2	名称与分派
+lean/Main.lean	75	handle	2	名称与分派
+lean/Main.lean	76	handle	2	名称与分派
+lean/Main.lean	79	handle	2	名称与分派
+lean/Main.lean	80	handle	2	记录读写
+lean/Main.lean	81	handle	2	名称与分派
+lean/Main.lean	82	handle	2	名称与分派
+lean/Main.lean	83	handle	2	名称与分派
+lean/Main.lean	84	handle	2	名称与分派
+lean/Main.lean	86	handle	2	名称与分派
+lean/Main.lean	87	handle	2	名称与分派
+lean/Main.lean	88	handle	2	名称与分派
+lean/Main.lean	89	handle	2	名称与分派
+lean/Main.lean	90	handle	2	名称与分派
+lean/Main.lean	99	main	2	名称与分派
+lean/Main.lean	100	main	2	名称与分派
+lean/Main.lean	102	main	2	名称与分派
+lean/Main.lean	103	main	2	名称与分派
+lean/Model/Actions.lean	5	combinations	6	名称与分派
+lean/Model/Actions.lean	6	combinations	6	名称与分派
+lean/Model/Actions.lean	7	combinations	6	名称与分派
+lean/Model/Actions.lean	10	injections	6	名称与分派
+lean/Model/Actions.lean	11	injections	6	名称与分派
+lean/Model/Actions.lean	15	targets	7	名称与分派
+lean/Model/Actions.lean	16	targets	7	名称与分派
+lean/Model/Actions.lean	17	targets	7	名称与分派
+lean/Model/Actions.lean	19	targets	7	名称与分派
+lean/Model/Actions.lean	20	targets	7	名称与分派
+lean/Model/Actions.lean	21	targets	7	记录读写、名称与分派
+lean/Model/Actions.lean	24	placed	7	名称与分派
+lean/Model/Actions.lean	26	placed	7	顺序或优化
+lean/Model/Actions.lean	27	placed	7	顺序或优化
+lean/Model/Actions.lean	29	placed	7	顺序或优化
+lean/Model/Actions.lean	32	placed	7	名称与分派
+lean/Model/Actions.lean	33	placed	7	名称与分派
+lean/Model/Actions.lean	36	placing	7	名称与分派、顺序或优化
+lean/Model/Actions.lean	37	placing	7	记录读写、名称与分派
+lean/Model/Actions.lean	42	placing	7	续点
+lean/Model/Actions.lean	43	placing	7	名称与分派
+lean/Model/Actions.lean	47	revealCards	8	名称与分派
+lean/Model/Actions.lean	51	Board.faces	8	名称与分派
+lean/Model/Actions.lean	54	Board.affected	8	名称与分派
+lean/Model/Actions.lean	60	axes	8	名称与分派
+lean/Model/Actions.lean	61	axes	8	名称与分派
+lean/Model/Actions.lean	62	axes	8	名称与分派
+lean/Model/Actions.lean	65	allSubsets	9	名称与分派
+lean/Model/Actions.lean	66	allSubsets	9	名称与分派
+lean/Model/Actions.lean	69	cultChoices	10	名称与分派
+lean/Model/Actions.lean	70	cultChoices	10	名称与分派
+lean/Model/Actions.lean	72	cultChoices	10	名称与分派、顺序或优化
+lean/Model/Actions.lean	73	cultChoices	10	参数函数、名称与分派
+lean/Model/Actions.lean	76	cultChoices	10	参数函数、名称与分派
+lean/Model/Actions.lean	80	ignores	10	名称与分派
+lean/Model/Actions.lean	84	counters	10	名称与分派、顺序或优化
+lean/Model/Actions.lean	87	counters	10	名称与分派
+lean/Model/Actions.lean	88	counters	10	名称与分派
+lean/Model/Actions.lean	89	counters	10	名称与分派
+lean/Model/Actions.lean	90	counters	10	名称与分派
+lean/Model/Actions.lean	92	counters	10	名称与分派
+lean/Model/Actions.lean	93	counters	10	名称与分派
+lean/Model/Actions.lean	94	counters	10	名称与分派
+lean/Model/Actions.lean	95	counters	10	名称与分派
+lean/Model/Actions.lean	96	counters	10	名称与分派
+lean/Model/Actions.lean	97	counters	10	名称与分派
+lean/Model/Actions.lean	100	collectCards	10	名称与分派
+lean/Model/Actions.lean	102	collectCards	10	名称与分派
+lean/Model/Actions.lean	104	collectCards	10	名称与分派
+lean/Model/Algebra.lean	20	resolve	11	顺序或优化
+lean/Model/Algebra.lean	22	resolve	11	顺序或优化
+lean/Model/Algebra.lean	25	kinds	12	名称与分派
+lean/Model/Algebra.lean	28	Board.count	12	顺序或优化
+lean/Model/Algebra.lean	31	Board.living	12	名称与分派
+lean/Model/Algebra.lean	49	effective	13	名称与分派
+lean/Model/Algebra.lean	50	effective	13	名称与分派
+lean/Model/Algebra.lean	51	effective	13	名称与分派
+lean/Model/Algebra.lean	52	effective	13	名称与分派
+lean/Model/Algebra.lean	56	currentRole	13	顺序或优化
+lean/Model/Algebra.lean	57	currentRole	13	顺序或优化
+lean/Model/Algebra.lean	58	currentRole	13	名称与分派
+lean/Model/Algebra.lean	60	currentRole	13	名称与分派
+lean/Model/Algebra.lean	61	currentRole	13	名称与分派
+lean/Model/Algebra.lean	62	currentRole	13	名称与分派
+lean/Model/Algebra.lean	65	traits	13	续点
+lean/Model/Algebra.lean	67	traits	13	顺序或优化
+lean/Model/Algebra.lean	68	traits	13	名称与分派
+lean/Model/Algebra.lean	69	traits	13	名称与分派
+lean/Model/Algebra.lean	70	traits	13	名称与分派
+lean/Model/Algebra.lean	71	traits	13	名称与分派
+lean/Model/Algebra.lean	72	traits	13	名称与分派
+lean/Model/Algebra.lean	73	traits	13	名称与分派
+lean/Model/Algebra.lean	74	traits	13	顺序或优化
+lean/Model/Algebra.lean	77	direction	14	名称与分派
+lean/Model/Algebra.lean	79	direction	14	顺序或优化
+lean/Model/Algebra.lean	92	Board.protectedCards	14	名称与分派
+lean/Model/Algebra.lean	93	Board.protectedCards	14	名称与分派
+lean/Model/Algebra.lean	98	permitted	14	名称与分派
+lean/Model/Algebra.lean	99	permitted	14	名称与分派
+lean/Model/Algebra.lean	112	movementOptions	14	名称与分派、顺序或优化
+lean/Model/Algebra.lean	113	movementOptions	14	顺序或优化
+lean/Model/Algebra.lean	115	movementOptions	14	名称与分派、顺序或优化
+lean/Model/Algebra.lean	118	movementOptions	14	名称与分派、顺序或优化
+lean/Model/Algebra.lean	119	movementOptions	14	名称与分派
+lean/Model/Algebra.lean	124	Movement.actual	14	顺序或优化
+lean/Model/Automatic.lean	6	Program.weight	15	名称与分派
+lean/Model/Automatic.lean	7	Program.weight	15	名称与分派
+lean/Model/Automatic.lean	8	Program.weight	15	名称与分派
+lean/Model/Automatic.lean	9	Program.weight	15	名称与分派
+lean/Model/Automatic.lean	10	Program.weight	15	名称与分派
+lean/Model/Automatic.lean	11	Program.weight	15	名称与分派
+lean/Model/Automatic.lean	12	Program.weight	15	名称与分派
+lean/Model/Automatic.lean	13	Program.weight	15	名称与分派
+lean/Model/Automatic.lean	14	Program.weight	15	名称与分派
+lean/Model/Automatic.lean	15	Program.weight	15	名称与分派
+lean/Model/Automatic.lean	16	Program.weight	15	名称与分派
+lean/Model/Automatic.lean	17	Program.weight	15	名称与分派
+lean/Model/Automatic.lean	18	Program.weight	15	名称与分派
+lean/Model/Automatic.lean	19	Program.weight	15	名称与分派
+lean/Model/Automatic.lean	20	Program.weight	15	名称与分派
+lean/Model/Automatic.lean	21	Program.weight	15	名称与分派
+lean/Model/Automatic.lean	22	Program.weight	15	名称与分派
+lean/Model/Automatic.lean	23	Program.weight	15	名称与分派
+lean/Model/Automatic.lean	24	Program.weight	15	名称与分派
+lean/Model/Automatic.lean	25	Program.weight	15	名称与分派
+lean/Model/Automatic.lean	26	Program.weight	15	名称与分派
+lean/Model/Automatic.lean	27	Program.weight	15	名称与分派
+lean/Model/Automatic.lean	28	Program.weight	15	名称与分派
+lean/Model/Automatic.lean	29	Program.weight	15	名称与分派
+lean/Model/Automatic.lean	30	Program.weight	15	名称与分派
+lean/Model/Automatic.lean	31	Program.weight	15	名称与分派
+lean/Model/Automatic.lean	32	Program.weight	15	名称与分派
+lean/Model/Automatic.lean	38	Frame.weight	15	续点、名称与分派
+lean/Model/Automatic.lean	39	Frame.weight	15	名称与分派
+lean/Model/Automatic.lean	40	Frame.weight	15	名称与分派
+lean/Model/Automatic.lean	41	Frame.weight	15	记录读写、名称与分派
+lean/Model/Automatic.lean	42	Frame.weight	15	名称与分派
+lean/Model/Automatic.lean	43	Frame.weight	15	名称与分派
+lean/Model/Automatic.lean	44	Frame.weight	15	名称与分派
+lean/Model/Automatic.lean	47	autoRank	15	名称与分派
+lean/Model/Automatic.lean	48	autoRank	15	名称与分派
+lean/Model/Automatic.lean	49	autoRank	15	名称与分派
+lean/Model/Automatic.lean	50	autoRank	15	名称与分派
+lean/Model/Automatic.lean	51	autoRank	15	名称与分派
+lean/Model/Automatic.lean	52	autoRank	15	名称与分派
+lean/Model/Automatic.lean	53	autoRank	15	名称与分派
+lean/Model/Automatic.lean	54	autoRank	15	名称与分派
+lean/Model/Automatic.lean	55	autoRank	15	名称与分派
+lean/Model/Automatic.lean	58	autoRank	15	名称与分派
+lean/Model/Automatic.lean	62	userLabels	16	续点
+lean/Model/Automatic.lean	72	Expansion.cons	16	续点
+lean/Model/Automatic.lean	82	expand	16	名称与分派
+lean/Model/Automatic.lean	83	expand	16	名称与分派
+lean/Model/Automatic.lean	84	expand	16	续点、名称与分派
+lean/Model/Automatic.lean	85	expand	16	续点、名称与分派
+lean/Model/Automatic.lean	86	expand	16	名称与分派
+lean/Model/Automatic.lean	87	expand	16	名称与分派
+lean/Model/Automatic.lean	90	expand	16	名称与分派
+lean/Model/Automatic.lean	91	expand	16	名称与分派
+lean/Model/Automatic.lean	92	expand	16	名称与分派
+lean/Model/Automatic.lean	93	expand	16	名称与分派
+lean/Model/Automatic.lean	94	expand	16	名称与分派
+lean/Model/Automatic.lean	95	expand	16	名称与分派
+lean/Model/Automatic.lean	96	expand	16	名称与分派
+lean/Model/Automatic.lean	97	expand	16	名称与分派
+lean/Model/Automatic.lean	98	expand	16	续点、名称与分派
+lean/Model/Base.lean	7	heroes	17	名称与分派
+lean/Model/Base.lean	8	allSeats	17	名称与分派
+lean/Model/Base.lean	12	Value	17	名称与分派
+lean/Model/Base.lean	13	Value	17	名称与分派
+lean/Model/Base.lean	14	Value	17	名称与分派
+lean/Model/Base.lean	15	Value	17	名称与分派
+lean/Model/Base.lean	16	Value	17	名称与分派
+lean/Model/Base.lean	17	Value	17	名称与分派
+lean/Model/Base.lean	21	LetterOrder	17	名称与分派
+lean/Model/Base.lean	25	LetterOrder.letters	17	名称与分派
+lean/Model/Base.lean	26	LetterOrder.letters	17	名称与分派
+lean/Model/Base.lean	27	LetterOrder.letters	17	名称与分派
+lean/Model/Base.lean	28	LetterOrder.letters	17	名称与分派
+lean/Model/Base.lean	29	LetterOrder.letters	17	名称与分派
+lean/Model/Base.lean	30	LetterOrder.letters	17	名称与分派
+lean/Model/Base.lean	33	Label	17	名称与分派
+lean/Model/Base.lean	34	Label	17	名称与分派
+lean/Model/Base.lean	35	Label	17	名称与分派
+lean/Model/Base.lean	62	firstView	18	名称与分派
+lean/Model/Base.lean	65	Cursor	19	名称与分派
+lean/Model/Base.lean	66	Cursor	19	名称与分派
+lean/Model/Base.lean	67	Cursor	19	名称与分派
+lean/Model/Base.lean	68	Cursor	19	名称与分派
+lean/Model/Base.lean	85	Config.entities	20	名称与分派
+lean/Model/Base.lean	87	Board.position	20	名称与分派、顺序或优化
+lean/Model/Base.lean	90	roleAt	20	顺序或优化
+lean/Model/Base.lean	91	roleAt	20	名称与分派
+lean/Model/Base.lean	95	Board.safe	21	名称与分派
+lean/Model/Base.lean	96	Board.safe	21	名称与分派
+lean/Model/Base.lean	97	Board.safe	21	名称与分派
+lean/Model/Base.lean	98	Board.safe	21	名称与分派
+lean/Model/Base.lean	100	Board.safe	21	名称与分派
+lean/Model/Base.lean	101	Board.safe	21	名称与分派、顺序或优化
+lean/Model/Base.lean	102	Board.safe	21	名称与分派、顺序或优化
+lean/Model/Base.lean	104	Board.safe	21	名称与分派
+lean/Model/Base.lean	105	Board.safe	21	名称与分派
+lean/Model/Base.lean	106	Board.safe	21	名称与分派
+lean/Model/Base.lean	107	Board.safe	21	名称与分派
+lean/Model/Batch.lean	5	Effect	22	名称与分派
+lean/Model/Batch.lean	6	Effect	22	名称与分派
+lean/Model/Batch.lean	7	Effect	22	名称与分派
+lean/Model/Batch.lean	8	Effect	22	名称与分派
+lean/Model/Batch.lean	9	Effect	22	名称与分派
+lean/Model/Batch.lean	10	Effect	22	名称与分派
+lean/Model/Batch.lean	11	Effect	22	名称与分派
+lean/Model/Batch.lean	12	Effect	22	名称与分派
+lean/Model/Batch.lean	13	Effect	22	名称与分派
+lean/Model/Batch.lean	27	hospital	24	名称与分派
+lean/Model/Batch.lean	30	hospital	24	顺序或优化
+lean/Model/Batch.lean	35	intercepted	25	名称与分派
+lean/Model/Batch.lean	38	mortalHits	25	名称与分派
+lean/Model/Batch.lean	41	hits	25	名称与分派
+lean/Model/Batch.lean	43	hits	25	名称与分派
+lean/Model/Batch.lean	47	deaths	25	名称与分派
+lean/Model/Batch.lean	50	guardCost	25	名称与分派
+lean/Model/Batch.lean	53	available	25	名称与分派
+lean/Model/Batch.lean	58	boundCell	25	名称与分派
+lean/Model/Batch.lean	59	boundCell	25	名称与分派
+lean/Model/Batch.lean	69	balances	25	名称与分派
+lean/Model/Batch.lean	72	balances	25	名称与分派
+lean/Model/Batch.lean	76	balances	25	名称与分派
+lean/Model/Batch.lean	79	balances	25	名称与分派
+lean/Model/Batch.lean	94	settle	26	名称与分派
+lean/Model/Batch.lean	96	settle	26	名称与分派
+lean/Model/Batch.lean	97	settle	26	名称与分派
+lean/Model/Config.lean	53	roles	28	名称与分派
+lean/Model/Config.lean	54	events	28	名称与分派
+lean/Model/Config.lean	55	rules	28	名称与分派
+lean/Model/Config.lean	56	find	28	顺序或优化
+lean/Model/Config.lean	58	base	28	名称与分派
+lean/Model/Config.lean	64	originalRole	28	名称与分派
+lean/Model/Config.lean	67	ordinary	29	名称与分派
+lean/Model/Config.lean	68	common	29	名称与分派
+lean/Model/Config.lean	71	needsAdded	29	名称与分派
+lean/Model/Config.lean	80	contributions	29	名称与分派、顺序或优化
+lean/Model/Config.lean	88	slots	29	顺序或优化
+lean/Model/Config.lean	91	slots	29	顺序或优化
+lean/Model/Config.lean	92	slots	29	顺序或优化
+lean/Model/Config.lean	94	slots	29	名称与分派
+lean/Model/Config.lean	95	slots	29	名称与分派
+lean/Model/Config.lean	96	slots	29	名称与分派
+lean/Model/Config.lean	98	options	29	参数函数
+lean/Model/Config.lean	99	options	29	顺序或优化
+lean/Model/Config.lean	103	slotSource	29	参数函数、顺序或优化
+lean/Model/Config.lean	105	slotSource	29	参数函数、名称与分派
+lean/Model/Config.lean	106	slotSource	29	名称与分派
+lean/Model/Config.lean	107	slotSource	29	名称与分派
+lean/Model/Config.lean	108	slotSource	29	参数函数、顺序或优化
+lean/Model/Config.lean	112	allocation	29	顺序或优化
+lean/Model/Config.lean	116	allocation	29	名称与分派
+lean/Model/Config.lean	117	allocation	29	名称与分派
+lean/Model/Config.lean	119	allocation	29	名称与分派
+lean/Model/Config.lean	124	correctDay	30	名称与分派
+lean/Model/Config.lean	125	correctDay	30	名称与分派
+lean/Model/Config.lean	128	correctDay	30	名称与分派
+lean/Model/Config.lean	132	calendarOK	30	名称与分派
+lean/Model/Config.lean	134	castOK	30	续点
+lean/Model/Config.lean	135	castOK	30	顺序或优化
+lean/Model/Config.lean	136	castOK	30	名称与分派
+lean/Model/Config.lean	137	castOK	30	名称与分派
+lean/Model/Config.lean	144	castOK	30	名称与分派、顺序或优化
+lean/Model/Config.lean	146	castOK	30	名称与分派
+lean/Model/Config.lean	147	castOK	30	名称与分派
+lean/Model/Config.lean	148	castOK	30	名称与分派
+lean/Model/Config.lean	149	castOK	30	名称与分派
+lean/Model/Config.lean	150	castOK	30	名称与分派
+lean/Model/Config.lean	151	castOK	30	名称与分派
+lean/Model/Config.lean	152	castOK	30	名称与分派
+lean/Model/Config.lean	153	castOK	30	名称与分派
+lean/Model/Config.lean	160	sexesOK	30	名称与分派
+lean/Model/Config.lean	161	sexesOK	30	名称与分派
+lean/Model/Config.lean	162	sexesOK	30	名称与分派
+lean/Model/Config.lean	163	sexesOK	30	名称与分派
+lean/Model/Config.lean	168	parameterDomain	31	名称与分派
+lean/Model/Config.lean	169	parameterDomain	31	名称与分派
+lean/Model/Config.lean	170	parameterDomain	31	名称与分派
+lean/Model/Config.lean	171	parameterDomain	31	名称与分派
+lean/Model/Config.lean	172	parameterDomain	31	名称与分派
+lean/Model/Config.lean	179	parametersOK	31	名称与分派
+lean/Model/Config.lean	180	parametersOK	31	名称与分派
+lean/Model/Config.lean	184	missing	31	续点
+lean/Model/Config.lean	185	missing	31	名称与分派
+lean/Model/Config.lean	189	missing	31	名称与分派
+lean/Model/Config.lean	190	missing	31	名称与分派
+lean/Model/Config.lean	191	missing	31	参数函数、顺序或优化
+lean/Model/Config.lean	192	missing	31	名称与分派
+lean/Model/Config.lean	196	switchOK	31	名称与分派
+lean/Model/Config.lean	200	rulesOK	31	名称与分派
+lean/Model/Config.lean	213	Diagnosis	31	名称与分派
+lean/Model/Config.lean	218	validate	31	顺序或优化
+lean/Model/Config.lean	219	validate	31	名称与分派
+lean/Model/Config.lean	220	validate	31	名称与分派
+lean/Model/Config.lean	221	validate	31	名称与分派
+lean/Model/Config.lean	222	validate	31	名称与分派
+lean/Model/Config.lean	223	validate	31	名称与分派
+lean/Model/Config.lean	224	validate	31	名称与分派
+lean/Model/Config.lean	225	validate	31	名称与分派
+lean/Model/Config.lean	226	validate	31	名称与分派
+lean/Model/Config.lean	227	validate	31	名称与分派
+lean/Model/Config.lean	228	validate	31	名称与分派
+lean/Model/Control.lean	5	Seat.name	32	名称与分派
+lean/Model/Control.lean	6	Seat.name	32	名称与分派
+lean/Model/Control.lean	7	job	32	续点
+lean/Model/Control.lean	9	Core.record	33	记录读写
+lean/Model/Control.lean	12	Core.past	33	记录读写、名称与分派
+lean/Model/Control.lean	14	Core.past	33	名称与分派
+lean/Model/Control.lean	15	Core.past	33	名称与分派
+lean/Model/Control.lean	17	Core.push	33	记录读写
+lean/Model/Control.lean	19	Core.batch	33	记录读写
+lean/Model/Control.lean	20	Core.batch	33	记录读写
+lean/Model/Control.lean	21	Core.batch	33	记录读写
+lean/Model/Control.lean	24	Core.origin	34	名称与分派
+lean/Model/Control.lean	25	Core.origin	34	名称与分派
+lean/Model/Control.lean	32	Core.leaderName	34	顺序或优化
+lean/Model/Control.lean	35	Core.traitors	34	名称与分派
+lean/Model/Control.lean	36	Core.traitors	34	名称与分派
+lean/Model/Control.lean	38	Core.traitors	34	顺序或优化
+lean/Model/Control.lean	39	Core.traitors	34	名称与分派
+lean/Model/Control.lean	42	Core.checkLock	34	续点
+lean/Model/Control.lean	43	Core.checkLock	34	名称与分派
+lean/Model/Control.lean	45	Core.checkLock	34	记录读写、名称与分派、顺序或优化
+lean/Model/Control.lean	46	Core.checkLock	34	记录读写、名称与分派、顺序或优化
+lean/Model/Control.lean	51	choose	35	续点、参数函数
+lean/Model/Control.lean	52	choose	35	名称与分派
+lean/Model/Control.lean	53	choose	35	名称与分派
+lean/Model/Control.lean	54	choose	35	续点、名称与分派
+lean/Model/Control.lean	56	ai	35	名称与分派
+lean/Model/Control.lean	58	Core.schedule	35	记录读写
+lean/Model/Control.lean	59	Core.schedule	35	记录读写
+lean/Model/Control.lean	61	Core.write	36	记录读写
+lean/Model/Control.lean	62	Core.write	36	记录读写
+lean/Model/Control.lean	63	Core.write	36	名称与分派
+lean/Model/Control.lean	64	Core.write	36	名称与分派
+lean/Model/Control.lean	67	Core.write	36	名称与分派
+lean/Model/Control.lean	68	Core.write	36	名称与分派
+lean/Model/Control.lean	69	Core.write	36	记录读写、名称与分派
+lean/Model/Control.lean	70	Core.write	36	记录读写、名称与分派
+lean/Model/Control.lean	71	Core.write	36	名称与分派
+lean/Model/Control.lean	72	Core.write	36	记录读写、名称与分派
+lean/Model/Control.lean	73	Core.write	36	记录读写、名称与分派
+lean/Model/Control.lean	74	Core.write	36	名称与分派
+lean/Model/Control.lean	76	Core.write	36	记录读写、名称与分派
+lean/Model/Control.lean	78	Core.write	36	名称与分派
+lean/Model/Control.lean	79	Core.write	36	名称与分派
+lean/Model/Control.lean	80	Core.write	36	名称与分派
+lean/Model/Control.lean	81	Core.write	36	名称与分派
+lean/Model/Control.lean	82	Core.write	36	名称与分派
+lean/Model/Control.lean	83	Core.write	36	名称与分派
+lean/Model/Control.lean	85	Core.write	36	名称与分派
+lean/Model/Control.lean	89	Core.write	36	名称与分派
+lean/Model/Control.lean	91	skills	36	续点
+lean/Model/Control.lean	94	skills	36	名称与分派
+lean/Model/Control.lean	95	skills	36	名称与分派
+lean/Model/Control.lean	96	skills	36	名称与分派
+lean/Model/Control.lean	97	skills	36	名称与分派
+lean/Model/Control.lean	98	skills	36	名称与分派、顺序或优化
+lean/Model/Control.lean	99	skills	36	名称与分派
+lean/Model/Control.lean	100	skills	36	名称与分派
+lean/Model/Control.lean	104	Effect.verb	37	名称与分派
+lean/Model/Control.lean	105	Effect.verb	37	名称与分派
+lean/Model/Control.lean	106	Effect.verb	37	名称与分派
+lean/Model/Control.lean	107	Effect.verb	37	名称与分派
+lean/Model/Control.lean	108	Effect.verb	37	名称与分派
+lean/Model/Control.lean	109	Effect.verb	37	名称与分派
+lean/Model/Control.lean	110	Effect.verb	37	名称与分派
+lean/Model/Control.lean	111	Effect.verb	37	名称与分派
+lean/Model/Control.lean	114	Frozen.backstage	37	名称与分派
+lean/Model/Control.lean	115	Frozen.backstage	37	顺序或优化
+lean/Model/Control.lean	117	Frozen.backstage	37	名称与分派
+lean/Model/Control.lean	118	Frozen.backstage	37	名称与分派
+lean/Model/Control.lean	119	Frozen.backstage	37	名称与分派
+lean/Model/Control.lean	120	Frozen.backstage	37	名称与分派
+lean/Model/Control.lean	122	Frozen.backstage	37	名称与分派
+lean/Model/Control.lean	123	Frozen.backstage	37	名称与分派
+lean/Model/Control.lean	124	Frozen.backstage	37	名称与分派、顺序或优化
+lean/Model/Control.lean	125	Frozen.backstage	37	名称与分派、顺序或优化
+lean/Model/Control.lean	127	Core.applyCommit	37	续点
+lean/Model/Control.lean	130	Core.applyCommit	37	记录读写、名称与分派
+lean/Model/Control.lean	131	Core.applyCommit	37	记录读写、名称与分派
+lean/Model/Control.lean	132	Core.applyCommit	37	记录读写、名称与分派、顺序或优化
+lean/Model/Control.lean	134	Core.applyCommit	37	记录读写、名称与分派
+lean/Model/Control.lean	136	Core.applyCommit	37	记录读写
+lean/Model/Control.lean	138	Core.applyCommit	37	记录读写
+lean/Model/Control.lean	140	Core.applyCommit	37	名称与分派
+lean/Model/Control.lean	142	Core.applyCommit	37	名称与分派
+lean/Model/Control.lean	143	Core.applyCommit	37	记录读写
+lean/Model/Control.lean	145	frames	38	续点、参数函数
+lean/Model/Control.lean	146	frames	38	名称与分派
+lean/Model/Control.lean	147	frames	38	名称与分派
+lean/Model/Control.lean	148	frames	38	参数函数
+lean/Model/Control.lean	149	frames	38	参数函数、名称与分派
+lean/Model/Control.lean	150	frames	38	续点
+lean/Model/Control.lean	151	frames	38	续点、参数函数、名称与分派
+lean/Model/Control.lean	152	frames	38	参数函数、顺序或优化
+lean/Model/Control.lean	153	frames	38	续点、顺序或优化
+lean/Model/Control.lean	154	frames	38	名称与分派
+lean/Model/Control.lean	156	frames	38	续点、记录读写
+lean/Model/Ending.lean	5	Core.occurred	39	记录读写、名称与分派、顺序或优化
+lean/Model/Ending.lean	9	fails	39	顺序或优化
+lean/Model/Ending.lean	14	fails	39	名称与分派
+lean/Model/Ending.lean	15	fails	39	名称与分派
+lean/Model/Ending.lean	16	fails	39	名称与分派
+lean/Model/Ending.lean	17	fails	39	名称与分派
+lean/Model/Ending.lean	18	fails	39	名称与分派
+lean/Model/Ending.lean	19	fails	39	名称与分派
+lean/Model/Ending.lean	20	fails	39	名称与分派
+lean/Model/Ending.lean	21	fails	39	名称与分派
+lean/Model/Ending.lean	22	fails	39	名称与分派
+lean/Model/Ending.lean	23	fails	39	记录读写、名称与分派
+lean/Model/Ending.lean	24	fails	39	名称与分派
+lean/Model/Ending.lean	25	fails	39	名称与分派
+lean/Model/Ending.lean	26	fails	39	名称与分派
+lean/Model/Ending.lean	27	fails	39	名称与分派
+lean/Model/Ending.lean	28	fails	39	名称与分派
+lean/Model/Ending.lean	29	fails	39	名称与分派
+lean/Model/Ending.lean	30	fails	39	名称与分派
+lean/Model/Ending.lean	31	fails	39	名称与分派
+lean/Model/Ending.lean	32	fails	39	记录读写、名称与分派
+lean/Model/Ending.lean	33	fails	39	名称与分派
+lean/Model/Ending.lean	34	fails	39	名称与分派
+lean/Model/Ending.lean	35	fails	39	名称与分派
+lean/Model/Ending.lean	36	fails	39	名称与分派
+lean/Model/Ending.lean	37	fails	39	名称与分派
+lean/Model/Ending.lean	38	fails	39	名称与分派
+lean/Model/Ending.lean	39	fails	39	名称与分派
+lean/Model/Ending.lean	42	loopEnd	39	记录读写、名称与分派、顺序或优化
+lean/Model/Ending.lean	44	loopEnd	39	名称与分派
+lean/Model/Ending.lean	45	loopEnd	39	名称与分派
+lean/Model/Ending.lean	46	loopEnd	39	名称与分派、顺序或优化
+lean/Model/Ending.lean	47	loopEnd	39	记录读写、名称与分派
+lean/Model/Ending.lean	48	loopEnd	39	名称与分派
+lean/Model/Ending.lean	51	loopEnd	39	名称与分派
+lean/Model/Ending.lean	52	loopEnd	39	记录读写、名称与分派、顺序或优化
+lean/Model/Ending.lean	57	branch	40	续点
+lean/Model/Ending.lean	60	branch	40	名称与分派
+lean/Model/Ending.lean	61	branch	40	名称与分派、顺序或优化
+lean/Model/Ending.lean	62	branch	40	名称与分派
+lean/Model/Ending.lean	64	branch	40	名称与分派
+lean/Model/Ending.lean	65	branch	40	名称与分派
+lean/Model/Ending.lean	66	branch	40	名称与分派
+lean/Model/Ending.lean	67	branch	40	名称与分派
+lean/Model/Ending.lean	71	endingInstruction	40	名称与分派
+lean/Model/Ending.lean	72	endingInstruction	40	续点、名称与分派
+lean/Model/Ending.lean	73	endingInstruction	40	名称与分派
+lean/Model/Ending.lean	74	endingInstruction	40	续点、名称与分派、顺序或优化
+lean/Model/Ending.lean	75	endingInstruction	40	续点、名称与分派
+lean/Model/Ending.lean	76	endingInstruction	40	顺序或优化
+lean/Model/Ending.lean	77	endingInstruction	40	名称与分派
+lean/Model/Ending.lean	78	endingInstruction	40	名称与分派
+lean/Model/Ending.lean	79	endingInstruction	40	续点、名称与分派
+lean/Model/Ending.lean	80	endingInstruction	40	续点、名称与分派
+lean/Model/Ending.lean	81	endingInstruction	40	名称与分派
+lean/Model/Ending.lean	82	endingInstruction	40	名称与分派
+lean/Model/Ending.lean	83	endingInstruction	40	顺序或优化
+lean/Model/Ending.lean	84	endingInstruction	40	名称与分派
+lean/Model/Ending.lean	85	endingInstruction	40	续点、名称与分派
+lean/Model/Ending.lean	87	endingInstruction	40	名称与分派
+lean/Model/Ending.lean	88	endingInstruction	40	名称与分派
+lean/Model/Engine.lean	7	instruction	41	名称与分派
+lean/Model/Engine.lean	8	instruction	41	名称与分派
+lean/Model/Engine.lean	9	instruction	41	续点
+lean/Model/Engine.lean	10	instruction	41	名称与分派
+lean/Model/Engine.lean	12	instruction	41	名称与分派
+lean/Model/Engine.lean	13	instruction	41	续点
+lean/Model/Engine.lean	14	instruction	41	名称与分派
+lean/Model/Engine.lean	16	instruction	41	名称与分派
+lean/Model/Engine.lean	17	instruction	41	续点、名称与分派
+lean/Model/Engine.lean	18	instruction	41	名称与分派
+lean/Model/Engine.lean	19	instruction	41	名称与分派
+lean/Model/Engine.lean	20	instruction	41	续点、名称与分派
+lean/Model/Engine.lean	21	instruction	41	名称与分派
+lean/Model/Engine.lean	23	instruction	41	续点
+lean/Model/Engine.lean	24	instruction	41	续点
+lean/Model/Engine.lean	25	instruction	41	续点、名称与分派
+lean/Model/Engine.lean	26	instruction	41	名称与分派
+lean/Model/Engine.lean	27	instruction	41	名称与分派、顺序或优化
+lean/Model/Engine.lean	29	instruction	41	名称与分派
+lean/Model/Engine.lean	30	instruction	41	续点
+lean/Model/Engine.lean	31	instruction	41	名称与分派
+lean/Model/Engine.lean	32	instruction	41	名称与分派
+lean/Model/Engine.lean	33	instruction	41	续点、名称与分派
+lean/Model/Engine.lean	34	instruction	41	名称与分派
+lean/Model/Engine.lean	35	instruction	41	续点、名称与分派
+lean/Model/Engine.lean	36	instruction	41	名称与分派
+lean/Model/Engine.lean	45	step	42	名称与分派
+lean/Model/Engine.lean	47	step	42	名称与分派
+lean/Model/Engine.lean	48	step	42	名称与分派
+lean/Model/Engine.lean	67	replay	43	名称与分派
+lean/Model/Engine.lean	68	replay	43	名称与分派
+lean/Model/Engine.lean	69	replay	43	名称与分派
+lean/Model/Engine.lean	70	replay	43	名称与分派
+lean/Model/Engine.lean	71	replay	43	名称与分派
+lean/Model/EventFlow.lean	5	zipParts	44	名称与分派
+lean/Model/EventFlow.lean	6	zipParts	44	名称与分派
+lean/Model/EventFlow.lean	7	zipParts	44	名称与分派
+lean/Model/EventFlow.lean	10	EffectPlan.resume	44	名称与分派
+lean/Model/EventFlow.lean	11	EffectPlan.resume	44	名称与分派
+lean/Model/EventFlow.lean	14	sharedMoves	44	参数函数、顺序或优化
+lean/Model/EventFlow.lean	20	effectInstruction	45	顺序或优化
+lean/Model/EventFlow.lean	25	effectInstruction	45	顺序或优化
+lean/Model/EventFlow.lean	27	effectInstruction	45	名称与分派
+lean/Model/EventFlow.lean	28	effectInstruction	45	续点、名称与分派
+lean/Model/EventFlow.lean	30	effectInstruction	45	顺序或优化
+lean/Model/EventFlow.lean	31	effectInstruction	45	参数函数、名称与分派、顺序或优化
+lean/Model/EventFlow.lean	33	effectInstruction	45	名称与分派
+lean/Model/EventFlow.lean	34	effectInstruction	45	名称与分派
+lean/Model/EventFlow.lean	35	effectInstruction	45	名称与分派
+lean/Model/EventFlow.lean	36	effectInstruction	45	记录读写
+lean/Model/EventFlow.lean	39	effectInstruction	45	续点、名称与分派
+lean/Model/EventFlow.lean	40	effectInstruction	45	顺序或优化
+lean/Model/EventFlow.lean	41	effectInstruction	45	顺序或优化
+lean/Model/EventFlow.lean	44	effectInstruction	45	名称与分派、顺序或优化
+lean/Model/EventFlow.lean	45	effectInstruction	45	名称与分派
+lean/Model/EventFlow.lean	46	effectInstruction	45	记录读写
+lean/Model/EventFlow.lean	49	callIncident	46	名称与分派、顺序或优化
+lean/Model/EventFlow.lean	50	callIncident	46	名称与分派
+lean/Model/EventFlow.lean	51	callIncident	46	名称与分派
+lean/Model/EventFlow.lean	57	incidentInstruction	46	名称与分派
+lean/Model/EventFlow.lean	58	incidentInstruction	46	名称与分派
+lean/Model/EventFlow.lean	59	incidentInstruction	46	续点、顺序或优化
+lean/Model/EventFlow.lean	60	incidentInstruction	46	名称与分派、顺序或优化
+lean/Model/EventFlow.lean	61	incidentInstruction	46	名称与分派
+lean/Model/EventFlow.lean	62	incidentInstruction	46	续点、名称与分派
+lean/Model/EventFlow.lean	63	incidentInstruction	46	名称与分派
+lean/Model/EventFlow.lean	64	incidentInstruction	46	续点
+lean/Model/EventFlow.lean	65	incidentInstruction	46	名称与分派
+lean/Model/EventFlow.lean	66	incidentInstruction	46	续点、名称与分派
+lean/Model/EventFlow.lean	67	incidentInstruction	46	记录读写、名称与分派
+lean/Model/EventFlow.lean	68	incidentInstruction	46	名称与分派
+lean/Model/EventFlow.lean	69	incidentInstruction	46	名称与分派
+lean/Model/EventFlow.lean	72	incidentInstruction	46	名称与分派
+lean/Model/EventFlow.lean	73	incidentInstruction	46	记录读写、名称与分派
+lean/Model/EventFlow.lean	74	incidentInstruction	46	续点、名称与分派
+lean/Model/EventFlow.lean	75	incidentInstruction	46	名称与分派
+lean/Model/EventFlow.lean	76	incidentInstruction	46	记录读写、名称与分派
+lean/Model/EventFlow.lean	77	incidentInstruction	46	名称与分派
+lean/Model/EventFlow.lean	78	incidentInstruction	46	名称与分派
+lean/Model/EventFlow.lean	80	incidentInstruction	46	记录读写、名称与分派、顺序或优化
+lean/Model/EventFlow.lean	81	incidentInstruction	46	记录读写、名称与分派
+lean/Model/EventFlow.lean	82	incidentInstruction	46	续点、记录读写、名称与分派
+lean/Model/EventFlow.lean	83	incidentInstruction	46	续点、名称与分派
+lean/Model/Frames.lean	10	Job	47	记录读写
+lean/Model/Frames.lean	28	Segment	48	名称与分派
+lean/Model/Frames.lean	29	Segment	48	名称与分派
+lean/Model/Frames.lean	30	Segment	48	名称与分派
+lean/Model/Frames.lean	31	Segment	48	名称与分派
+lean/Model/Frames.lean	32	Segment	48	名称与分派
+lean/Model/Frames.lean	33	Segment	48	名称与分派
+lean/Model/Frames.lean	34	Segment	48	名称与分派
+lean/Model/Frames.lean	35	Segment	48	名称与分派
+lean/Model/Frames.lean	36	Segment	48	名称与分派
+lean/Model/Frames.lean	37	Segment	48	名称与分派
+lean/Model/Frames.lean	38	Segment	48	名称与分派
+lean/Model/Frames.lean	39	Segment	48	名称与分派
+lean/Model/Frames.lean	40	Segment	48	名称与分派
+lean/Model/Frames.lean	41	Segment	48	名称与分派
+lean/Model/Frames.lean	42	Segment	48	名称与分派
+lean/Model/Frames.lean	43	Segment	48	名称与分派
+lean/Model/Frames.lean	44	Segment	48	名称与分派
+lean/Model/Frames.lean	45	Segment	48	名称与分派
+lean/Model/Frames.lean	46	Segment	48	名称与分派
+lean/Model/Frames.lean	47	Segment	48	名称与分派
+lean/Model/Frames.lean	48	Segment	48	名称与分派
+lean/Model/Frames.lean	49	Segment	48	名称与分派
+lean/Model/Frames.lean	50	Segment	48	名称与分派
+lean/Model/Frames.lean	51	Segment	48	名称与分派
+lean/Model/Frames.lean	52	Segment	48	名称与分派
+lean/Model/Frames.lean	53	Segment	48	名称与分派
+lean/Model/Frames.lean	54	Segment	48	名称与分派
+lean/Model/Frames.lean	55	Segment	48	名称与分派
+lean/Model/Frames.lean	56	Segment	48	名称与分派
+lean/Model/Frames.lean	57	Segment	48	名称与分派
+lean/Model/Frames.lean	58	Segment	48	名称与分派
+lean/Model/Frames.lean	59	Segment	48	名称与分派
+lean/Model/Frames.lean	60	Segment	48	名称与分派
+lean/Model/Frames.lean	61	Segment	48	名称与分派
+lean/Model/Frames.lean	62	Segment	48	名称与分派
+lean/Model/Frames.lean	63	Segment	48	名称与分派
+lean/Model/Frames.lean	64	Segment	48	名称与分派
+lean/Model/Frames.lean	65	Segment	48	名称与分派
+lean/Model/Frames.lean	66	Segment	48	名称与分派
+lean/Model/Frames.lean	67	Segment	48	名称与分派
+lean/Model/Frames.lean	68	Segment	48	名称与分派
+lean/Model/Frames.lean	69	Segment	48	名称与分派
+lean/Model/Frames.lean	70	Segment	48	名称与分派
+lean/Model/Frames.lean	71	Segment	48	名称与分派
+lean/Model/Frames.lean	72	Segment	48	名称与分派
+lean/Model/Frames.lean	73	Segment	48	名称与分派
+lean/Model/Frames.lean	74	Segment	48	名称与分派
+lean/Model/Frames.lean	75	Segment	48	名称与分派
+lean/Model/Frames.lean	76	Segment	48	名称与分派
+lean/Model/Frames.lean	77	Segment	48	名称与分派
+lean/Model/Frames.lean	78	Segment	48	名称与分派
+lean/Model/Frames.lean	79	Segment	48	名称与分派
+lean/Model/Frames.lean	80	Segment	48	名称与分派
+lean/Model/Frames.lean	81	Segment	48	名称与分派
+lean/Model/Frames.lean	82	Segment	48	名称与分派
+lean/Model/Frames.lean	86	Segment.text	48	名称与分派
+lean/Model/Frames.lean	87	Segment.text	48	名称与分派
+lean/Model/Frames.lean	88	Segment.text	48	名称与分派
+lean/Model/Frames.lean	89	Segment.text	48	名称与分派
+lean/Model/Frames.lean	90	Segment.text	48	名称与分派
+lean/Model/Frames.lean	91	Segment.text	48	名称与分派
+lean/Model/Frames.lean	92	Segment.text	48	名称与分派
+lean/Model/Frames.lean	93	Segment.text	48	名称与分派
+lean/Model/Frames.lean	94	Segment.text	48	名称与分派
+lean/Model/Frames.lean	95	Segment.text	48	名称与分派
+lean/Model/Frames.lean	96	Segment.text	48	名称与分派
+lean/Model/Frames.lean	97	Segment.text	48	名称与分派
+lean/Model/Frames.lean	98	Segment.text	48	名称与分派
+lean/Model/Frames.lean	99	Segment.text	48	名称与分派
+lean/Model/Frames.lean	100	Segment.text	48	名称与分派
+lean/Model/Frames.lean	101	Segment.text	48	名称与分派
+lean/Model/Frames.lean	102	Segment.text	48	名称与分派
+lean/Model/Frames.lean	103	Segment.text	48	名称与分派
+lean/Model/Frames.lean	104	Segment.text	48	名称与分派
+lean/Model/Frames.lean	105	Segment.text	48	名称与分派
+lean/Model/Frames.lean	106	Segment.text	48	名称与分派
+lean/Model/Frames.lean	107	Segment.text	48	名称与分派
+lean/Model/Frames.lean	108	Segment.text	48	名称与分派
+lean/Model/Frames.lean	109	Segment.text	48	名称与分派
+lean/Model/Frames.lean	110	Segment.text	48	名称与分派
+lean/Model/Frames.lean	111	Segment.text	48	名称与分派
+lean/Model/Frames.lean	112	Segment.text	48	名称与分派
+lean/Model/Frames.lean	113	Segment.text	48	名称与分派
+lean/Model/Frames.lean	114	Segment.text	48	名称与分派
+lean/Model/Frames.lean	115	Segment.text	48	名称与分派
+lean/Model/Frames.lean	116	Segment.text	48	名称与分派
+lean/Model/Frames.lean	117	Segment.text	48	名称与分派
+lean/Model/Frames.lean	118	Segment.text	48	名称与分派
+lean/Model/Frames.lean	119	Segment.text	48	名称与分派
+lean/Model/Frames.lean	120	Segment.text	48	名称与分派
+lean/Model/Frames.lean	121	Segment.text	48	名称与分派
+lean/Model/Frames.lean	122	Segment.text	48	名称与分派
+lean/Model/Frames.lean	123	Segment.text	48	名称与分派
+lean/Model/Frames.lean	124	Segment.text	48	名称与分派
+lean/Model/Frames.lean	125	Segment.text	48	名称与分派
+lean/Model/Frames.lean	126	Segment.text	48	名称与分派
+lean/Model/Frames.lean	127	Segment.text	48	名称与分派
+lean/Model/Frames.lean	128	Segment.text	48	名称与分派
+lean/Model/Frames.lean	129	Segment.text	48	名称与分派
+lean/Model/Frames.lean	130	Segment.text	48	名称与分派
+lean/Model/Frames.lean	131	Segment.text	48	名称与分派
+lean/Model/Frames.lean	132	Segment.text	48	名称与分派
+lean/Model/Frames.lean	133	Segment.text	48	名称与分派
+lean/Model/Frames.lean	134	Segment.text	48	名称与分派
+lean/Model/Frames.lean	135	Segment.text	48	名称与分派
+lean/Model/Frames.lean	136	Segment.text	48	名称与分派
+lean/Model/Frames.lean	137	Segment.text	48	名称与分派
+lean/Model/Frames.lean	138	Segment.text	48	名称与分派
+lean/Model/Frames.lean	139	Segment.text	48	名称与分派
+lean/Model/Frames.lean	140	Segment.text	48	名称与分派
+lean/Model/Frames.lean	160	Completion	49	名称与分派
+lean/Model/Frames.lean	161	Completion	49	名称与分派
+lean/Model/Frames.lean	162	Completion	49	名称与分派
+lean/Model/Frames.lean	163	Completion	49	名称与分派
+lean/Model/Frames.lean	166	Completion.record	49	记录读写
+lean/Model/Frames.lean	167	Completion.record	49	名称与分派
+lean/Model/Frames.lean	168	Completion.record	49	名称与分派
+lean/Model/Frames.lean	169	Completion.record	49	名称与分派
+lean/Model/Frames.lean	170	Completion.record	49	名称与分派
+lean/Model/Frames.lean	173	Completion.trigger	49	名称与分派
+lean/Model/Frames.lean	174	Completion.trigger	49	名称与分派
+lean/Model/Frames.lean	177	ActionOp	50	名称与分派
+lean/Model/Frames.lean	178	ActionOp	50	名称与分派
+lean/Model/Frames.lean	179	ActionOp	50	名称与分派
+lean/Model/Frames.lean	183	EndOp	50	名称与分派
+lean/Model/Frames.lean	187	PhaseOp	50	名称与分派
+lean/Model/Frames.lean	188	PhaseOp	50	名称与分派
+lean/Model/Frames.lean	192	EventOp	50	名称与分派
+lean/Model/Frames.lean	193	EventOp	50	名称与分派
+lean/Model/Frames.lean	197	FollowOp	50	名称与分派
+lean/Model/Frames.lean	198	FollowOp	50	名称与分派
+lean/Model/Frames.lean	199	FollowOp	50	名称与分派
+lean/Model/Frames.lean	200	FollowOp	50	名称与分派
+lean/Model/Frames.lean	201	FollowOp	50	名称与分派
+lean/Model/Frames.lean	202	FollowOp	50	名称与分派
+lean/Model/Frames.lean	203	FollowOp	50	名称与分派
+lean/Model/Frames.lean	207	FriendOp	50	名称与分派
+lean/Model/Frames.lean	208	FriendOp	50	名称与分派
+lean/Model/Frames.lean	209	FriendOp	50	名称与分派
+lean/Model/Frames.lean	210	FriendOp	50	名称与分派
+lean/Model/Frames.lean	211	FriendOp	50	名称与分派
+lean/Model/Frames.lean	215	Program	50	名称与分派
+lean/Model/Frames.lean	216	Program	50	名称与分派
+lean/Model/Frames.lean	217	Program	50	名称与分派
+lean/Model/Frames.lean	218	Program	50	名称与分派
+lean/Model/Frames.lean	219	Program	50	名称与分派
+lean/Model/Frames.lean	220	Program	50	名称与分派
+lean/Model/Frames.lean	221	Program	50	名称与分派
+lean/Model/Frames.lean	222	Program	50	名称与分派
+lean/Model/Frames.lean	228	Delayed	51	记录读写
+lean/Model/Frames.lean	231	takeDue	51	记录读写
+lean/Model/Frames.lean	232	takeDue	51	记录读写
+lean/Model/Frames.lean	243	Frozen	51	记录读写
+lean/Model/Frames.lean	247	Frame	51	续点、名称与分派
+lean/Model/Frames.lean	248	Frame	51	名称与分派
+lean/Model/Frames.lean	249	Frame	51	名称与分派
+lean/Model/Frames.lean	250	Frame	51	名称与分派
+lean/Model/Frames.lean	251	Frame	51	名称与分派
+lean/Model/Frames.lean	262	Frame.execute	51	名称与分派
+lean/Model/Frames.lean	263	Frame.execute	51	名称与分派
+lean/Model/Frames.lean	264	Frame.execute	51	参数函数
+lean/Model/Frames.lean	265	Frame.execute	51	参数函数、名称与分派
+lean/Model/Frames.lean	267	Frame.execute	51	参数函数
+lean/Model/Frames.lean	272	Frame.after	51	续点
+lean/Model/Frames.lean	274	Frame.resume	51	记录读写
+lean/Model/Frames.lean	275	Frame.resume	51	名称与分派
+lean/Model/Frames.lean	276	Frame.resume	51	名称与分派
+lean/Model/Frames.lean	278	Frame.resume	51	记录读写
+lean/Model/Frames.lean	280	Frame.resume	51	名称与分派
+lean/Model/Frames.lean	281	Frame.resume	51	续点、名称与分派
+lean/Model/Frames.lean	282	Frame.resume	51	续点、名称与分派
+lean/Model/Frames.lean	283	Frame.resume	51	名称与分派
+lean/Model/FriendFlow.lean	5	refusal	52	名称与分派
+lean/Model/FriendFlow.lean	6	refusal	52	名称与分派
+lean/Model/FriendFlow.lean	12	accepted	52	记录读写、名称与分派
+lean/Model/FriendFlow.lean	13	accepted	52	名称与分派
+lean/Model/FriendFlow.lean	16	accepted	52	记录读写、名称与分派、顺序或优化
+lean/Model/FriendFlow.lean	17	accepted	52	名称与分派
+lean/Model/FriendFlow.lean	19	accepted	52	记录读写、名称与分派
+lean/Model/FriendFlow.lean	20	accepted	52	记录读写
+lean/Model/FriendFlow.lean	22	completedUse	53	续点
+lean/Model/FriendFlow.lean	24	completedUse	53	顺序或优化
+lean/Model/FriendFlow.lean	25	completedUse	53	记录读写、名称与分派
+lean/Model/FriendFlow.lean	26	completedUse	53	记录读写、名称与分派
+lean/Model/FriendFlow.lean	28	completedUse	53	顺序或优化
+lean/Model/FriendFlow.lean	29	completedUse	53	记录读写、名称与分派
+lean/Model/FriendFlow.lean	30	completedUse	53	记录读写、名称与分派
+lean/Model/FriendFlow.lean	31	completedUse	53	记录读写、名称与分派
+lean/Model/FriendFlow.lean	32	completedUse	53	名称与分派、顺序或优化
+lean/Model/FriendFlow.lean	33	completedUse	53	记录读写、名称与分派
+lean/Model/FriendFlow.lean	34	completedUse	53	名称与分派
+lean/Model/FriendFlow.lean	35	completedUse	53	记录读写
+lean/Model/FriendFlow.lean	36	completedUse	53	名称与分派
+lean/Model/FriendFlow.lean	38	completedUse	53	记录读写、名称与分派
+lean/Model/FriendFlow.lean	39	completedUse	53	名称与分派
+lean/Model/FriendFlow.lean	40	completedUse	53	记录读写、名称与分派
+lean/Model/FriendFlow.lean	44	Completion.after	53	名称与分派
+lean/Model/FriendFlow.lean	45	Completion.after	53	名称与分派
+lean/Model/FriendFlow.lean	46	Completion.after	53	名称与分派
+lean/Model/FriendFlow.lean	48	Completion.after	53	名称与分派
+lean/Model/FriendFlow.lean	49	Completion.after	53	记录读写、名称与分派
+lean/Model/FriendFlow.lean	50	Completion.after	53	名称与分派
+lean/Model/FriendFlow.lean	58	friendlyInstruction	54	名称与分派
+lean/Model/FriendFlow.lean	59	friendlyInstruction	54	名称与分派
+lean/Model/FriendFlow.lean	61	friendlyInstruction	54	参数函数
+lean/Model/FriendFlow.lean	62	friendlyInstruction	54	续点、参数函数
+lean/Model/FriendFlow.lean	63	friendlyInstruction	54	续点、名称与分派
+lean/Model/FriendFlow.lean	64	friendlyInstruction	54	名称与分派
+lean/Model/FriendFlow.lean	65	friendlyInstruction	54	名称与分派
+lean/Model/FriendFlow.lean	66	friendlyInstruction	54	名称与分派
+lean/Model/FriendFlow.lean	68	friendlyInstruction	54	名称与分派
+lean/Model/FriendFlow.lean	69	friendlyInstruction	54	名称与分派
+lean/Model/FriendFlow.lean	70	friendlyInstruction	54	名称与分派
+lean/Model/FriendFlow.lean	71	friendlyInstruction	54	名称与分派
+lean/Model/FriendFlow.lean	72	friendlyInstruction	54	续点、记录读写
+lean/Model/FriendFlow.lean	73	friendlyInstruction	54	名称与分派
+lean/Model/FriendFlow.lean	74	friendlyInstruction	54	顺序或优化
+lean/Model/FriendFlow.lean	75	friendlyInstruction	54	名称与分派
+lean/Model/FriendFlow.lean	76	friendlyInstruction	54	续点、记录读写、名称与分派
+lean/Model/FriendFlow.lean	77	friendlyInstruction	54	名称与分派
+lean/Model/FriendFlow.lean	78	friendlyInstruction	54	续点
+lean/Model/FriendFlow.lean	79	friendlyInstruction	54	续点、记录读写、名称与分派
+lean/Model/FriendFlow.lean	80	friendlyInstruction	54	名称与分派
+lean/Model/FriendFlow.lean	81	friendlyInstruction	54	名称与分派
+lean/Model/FriendFlow.lean	82	friendlyInstruction	54	记录读写、名称与分派
+lean/Model/FriendFlow.lean	83	friendlyInstruction	54	续点
+lean/Model/FriendFlow.lean	84	friendlyInstruction	54	续点
+lean/Model/FriendFlow.lean	85	friendlyInstruction	54	续点、名称与分派
+lean/Model/FriendFlow.lean	86	friendlyInstruction	54	名称与分派、顺序或优化
+lean/Model/FriendFlow.lean	87	friendlyInstruction	54	续点、名称与分派
+lean/Model/FriendFlow.lean	88	friendlyInstruction	54	记录读写、名称与分派
+lean/Model/FriendFlow.lean	89	friendlyInstruction	54	名称与分派
+lean/Model/FriendFlow.lean	90	friendlyInstruction	54	续点、名称与分派
+lean/Model/FriendFlow.lean	91	friendlyInstruction	54	记录读写、名称与分派
+lean/Model/FriendFlow.lean	92	friendlyInstruction	54	名称与分派
+lean/Model/FriendFlow.lean	93	friendlyInstruction	54	续点、名称与分派
+lean/Model/FriendFlow.lean	94	friendlyInstruction	54	名称与分派
+lean/Model/FriendFlow.lean	95	friendlyInstruction	54	名称与分派
+lean/Model/FriendFlow.lean	96	friendlyInstruction	54	续点、名称与分派
+lean/Model/FriendFlow.lean	98	friendlyInstruction	54	记录读写、名称与分派
+lean/Model/FriendFlow.lean	99	friendlyInstruction	54	名称与分派
+lean/Model/FriendFlow.lean	100	friendlyInstruction	54	参数函数
+lean/Model/FriendFlow.lean	101	friendlyInstruction	54	名称与分派
+lean/Model/FriendFlow.lean	102	friendlyInstruction	54	续点、参数函数、名称与分派
+lean/Model/FriendFlow.lean	103	friendlyInstruction	54	记录读写、名称与分派
+lean/Model/Friendly.lean	5	abilities	55	顺序或优化
+lean/Model/Friendly.lean	7	Core.times	55	记录读写
+lean/Model/Friendly.lean	8	Core.times	55	记录读写、名称与分派
+lean/Model/Friendly.lean	9	Core.times	55	名称与分派、顺序或优化
+lean/Model/Friendly.lean	10	Core.times	55	名称与分派
+lean/Model/Friendly.lean	13	unused	55	顺序或优化
+lean/Model/Friendly.lean	14	unused	55	记录读写、名称与分派
+lean/Model/Friendly.lean	17	ignoresFriend	55	名称与分派
+lean/Model/Friendly.lean	21	authorized	55	顺序或优化
+lean/Model/Friendly.lean	22	authorized	55	名称与分派、顺序或优化
+lean/Model/Friendly.lean	23	authorized	55	名称与分派
+lean/Model/Friendly.lean	24	authorized	55	名称与分派
+lean/Model/Friendly.lean	25	authorized	55	名称与分派
+lean/Model/Friendly.lean	39	parameters	56	名称与分派、顺序或优化
+lean/Model/Friendly.lean	40	parameters	56	名称与分派
+lean/Model/Friendly.lean	41	parameters	56	名称与分派
+lean/Model/Friendly.lean	42	parameters	56	名称与分派
+lean/Model/Friendly.lean	43	parameters	56	名称与分派
+lean/Model/Friendly.lean	44	parameters	56	名称与分派
+lean/Model/Friendly.lean	45	parameters	56	名称与分派
+lean/Model/Friendly.lean	46	parameters	56	名称与分派
+lean/Model/Friendly.lean	49	parameters	56	名称与分派、顺序或优化
+lean/Model/Friendly.lean	50	parameters	56	名称与分派
+lean/Model/Friendly.lean	51	parameters	56	名称与分派
+lean/Model/Friendly.lean	52	parameters	56	名称与分派
+lean/Model/Friendly.lean	53	parameters	56	名称与分派
+lean/Model/Friendly.lean	54	parameters	56	名称与分派
+lean/Model/Friendly.lean	55	parameters	56	记录读写、名称与分派、顺序或优化
+lean/Model/Friendly.lean	56	parameters	56	名称与分派
+lean/Model/Friendly.lean	57	parameters	56	名称与分派
+lean/Model/Friendly.lean	58	parameters	56	名称与分派
+lean/Model/Friendly.lean	59	parameters	56	名称与分派
+lean/Model/Friendly.lean	60	parameters	56	名称与分派
+lean/Model/Friendly.lean	61	parameters	56	名称与分派
+lean/Model/Friendly.lean	62	parameters	56	名称与分派
+lean/Model/Friendly.lean	63	parameters	56	名称与分派
+lean/Model/Friendly.lean	65	parameters	56	名称与分派
+lean/Model/Friendly.lean	66	parameters	56	名称与分派
+lean/Model/Friendly.lean	67	parameters	56	名称与分派
+lean/Model/Friendly.lean	68	parameters	56	名称与分派
+lean/Model/Friendly.lean	69	parameters	56	名称与分派
+lean/Model/Friendly.lean	70	parameters	56	名称与分派
+lean/Model/Friendly.lean	71	parameters	56	名称与分派
+lean/Model/Friendly.lean	76	friendly	56	名称与分派
+lean/Model/Friendly.lean	82	friendly	56	名称与分派
+lean/Model/Friendly.lean	83	friendly	56	名称与分派
+lean/Model/Friendly.lean	85	friendly	56	名称与分派
+lean/Model/Friendly.lean	88	publicTargets	57	名称与分派
+lean/Model/Friendly.lean	92	declareUse	57	名称与分派
+lean/Model/Friendly.lean	93	declareUse	57	名称与分派
+lean/Model/Friendly.lean	95	declareUse	57	记录读写、名称与分派
+lean/Model/Friendly.lean	96	declareUse	57	名称与分派
+lean/Model/Friendly.lean	97	declareUse	57	名称与分派
+lean/Model/Friendly.lean	100	reviving	57	名称与分派、顺序或优化
+lean/Model/Friendly.lean	101	reviving	57	名称与分派、顺序或优化
+lean/Model/Friendly.lean	103	xTitle	57	顺序或优化
+lean/Model/Friendly.lean	106	disclose	57	名称与分派
+lean/Model/Friendly.lean	107	disclose	57	顺序或优化
+lean/Model/Friendly.lean	108	disclose	57	名称与分派
+lean/Model/Friendly.lean	112	friendlyPart	58	顺序或优化
+lean/Model/Friendly.lean	113	friendlyPart	58	顺序或优化
+lean/Model/Friendly.lean	114	friendlyPart	58	顺序或优化
+lean/Model/Friendly.lean	115	friendlyPart	58	名称与分派
+lean/Model/Friendly.lean	116	friendlyPart	58	名称与分派
+lean/Model/Friendly.lean	117	friendlyPart	58	名称与分派
+lean/Model/Friendly.lean	118	friendlyPart	58	名称与分派
+lean/Model/Friendly.lean	119	friendlyPart	58	名称与分派
+lean/Model/Friendly.lean	120	friendlyPart	58	名称与分派、顺序或优化
+lean/Model/Friendly.lean	121	friendlyPart	58	名称与分派
+lean/Model/Friendly.lean	122	friendlyPart	58	名称与分派
+lean/Model/Friendly.lean	123	friendlyPart	58	名称与分派
+lean/Model/Friendly.lean	124	friendlyPart	58	记录读写、名称与分派
+lean/Model/Friendly.lean	125	friendlyPart	58	名称与分派
+lean/Model/Friendly.lean	126	friendlyPart	58	名称与分派、顺序或优化
+lean/Model/Friendly.lean	127	friendlyPart	58	名称与分派
+lean/Model/Friendly.lean	128	friendlyPart	58	记录读写、名称与分派
+lean/Model/Friendly.lean	129	friendlyPart	58	名称与分派
+lean/Model/Friendly.lean	130	friendlyPart	58	记录读写、名称与分派
+lean/Model/Friendly.lean	131	friendlyPart	58	名称与分派
+lean/Model/Friendly.lean	132	friendlyPart	58	名称与分派
+lean/Model/Friendly.lean	133	friendlyPart	58	记录读写、名称与分派
+lean/Model/Friendly.lean	134	friendlyPart	58	名称与分派
+lean/Model/Friendly.lean	135	friendlyPart	58	名称与分派
+lean/Model/Friendly.lean	136	friendlyPart	58	记录读写、名称与分派
+lean/Model/Friendly.lean	137	friendlyPart	58	名称与分派
+lean/Model/Friendly.lean	138	friendlyPart	58	名称与分派
+lean/Model/Friendly.lean	139	friendlyPart	58	记录读写、名称与分派
+lean/Model/Friendly.lean	140	friendlyPart	58	名称与分派
+lean/Model/Friendly.lean	141	friendlyPart	58	名称与分派
+lean/Model/Friendly.lean	142	friendlyPart	58	名称与分派
+lean/Model/Friendly.lean	143	friendlyPart	58	顺序或优化
+lean/Model/Friendly.lean	145	friendlyPart	58	名称与分派
+lean/Model/Friendly.lean	147	friendlyPart	58	名称与分派
+lean/Model/Friendly.lean	148	friendlyPart	58	名称与分派
+lean/Model/Friendly.lean	149	friendlyPart	58	记录读写、名称与分派
+lean/Model/Friendly.lean	150	friendlyPart	58	名称与分派
+lean/Model/Friendly.lean	151	friendlyPart	58	名称与分派
+lean/Model/Friendly.lean	152	friendlyPart	58	名称与分派
+lean/Model/Friendly.lean	153	friendlyPart	58	名称与分派
+lean/Model/Friendly.lean	154	friendlyPart	58	名称与分派
+lean/Model/Friendly.lean	155	friendlyPart	58	名称与分派
+lean/Model/Incidents.lean	6	crowd	59	名称与分派
+lean/Model/Incidents.lean	7	crowd	59	名称与分派
+lean/Model/Incidents.lean	8	crowd	59	名称与分派
+lean/Model/Incidents.lean	9	crowd	59	名称与分派
+lean/Model/Incidents.lean	10	crowd	59	名称与分派
+lean/Model/Incidents.lean	12	hit	59	续点
+lean/Model/Incidents.lean	17	hit	59	记录读写、名称与分派
+lean/Model/Incidents.lean	18	hit	59	名称与分派
+lean/Model/Incidents.lean	19	hit	59	名称与分派
+lean/Model/Incidents.lean	20	hit	59	名称与分派
+lean/Model/Incidents.lean	21	hit	59	名称与分派
+lean/Model/Incidents.lean	23	hit	59	名称与分派
+lean/Model/Incidents.lean	24	hit	59	名称与分派、顺序或优化
+lean/Model/Incidents.lean	25	hit	59	名称与分派
+lean/Model/Incidents.lean	26	hit	59	名称与分派
+lean/Model/Incidents.lean	27	hit	59	名称与分派
+lean/Model/Incidents.lean	28	hit	59	名称与分派、顺序或优化
+lean/Model/Incidents.lean	29	hit	59	名称与分派
+lean/Model/Incidents.lean	30	hit	59	名称与分派
+lean/Model/Incidents.lean	31	hit	59	名称与分派
+lean/Model/Incidents.lean	32	hit	59	名称与分派
+lean/Model/Incidents.lean	35	segments	60	名称与分派
+lean/Model/Incidents.lean	36	segments	60	名称与分派
+lean/Model/Incidents.lean	37	segments	60	名称与分派
+lean/Model/Incidents.lean	38	segments	60	名称与分派
+lean/Model/Incidents.lean	39	segments	60	名称与分派
+lean/Model/Incidents.lean	40	segments	60	名称与分派
+lean/Model/Incidents.lean	41	segments	60	名称与分派
+lean/Model/Incidents.lean	42	segments	60	名称与分派
+lean/Model/Incidents.lean	43	segments	60	名称与分派
+lean/Model/Incidents.lean	44	segments	60	名称与分派
+lean/Model/Incidents.lean	45	segments	60	名称与分派
+lean/Model/Incidents.lean	46	segments	60	名称与分派
+lean/Model/Incidents.lean	47	segments	60	名称与分派
+lean/Model/Incidents.lean	48	segments	60	名称与分派
+lean/Model/Incidents.lean	49	segments	60	名称与分派
+lean/Model/Incidents.lean	50	segments	60	名称与分派
+lean/Model/Incidents.lean	51	segments	60	名称与分派
+lean/Model/Incidents.lean	52	segments	60	名称与分派
+lean/Model/Incidents.lean	53	segments	60	名称与分派
+lean/Model/Incidents.lean	54	segments	60	名称与分派
+lean/Model/Incidents.lean	55	segments	60	名称与分派
+lean/Model/Incidents.lean	56	segments	60	名称与分派
+lean/Model/Incidents.lean	57	segments	60	名称与分派
+lean/Model/Incidents.lean	58	segments	60	名称与分派
+lean/Model/Incidents.lean	59	segments	60	名称与分派
+lean/Model/Incidents.lean	60	segments	60	名称与分派
+lean/Model/Incidents.lean	61	segments	60	名称与分派
+lean/Model/Incidents.lean	62	segments	60	名称与分派
+lean/Model/Incidents.lean	63	segments	60	名称与分派
+lean/Model/Incidents.lean	64	segments	60	名称与分派
+lean/Model/Incidents.lean	65	segments	60	名称与分派
+lean/Model/Incidents.lean	66	segments	60	名称与分派
+lean/Model/Incidents.lean	67	segments	60	名称与分派
+lean/Model/Incidents.lean	68	segments	60	名称与分派
+lean/Model/Incidents.lean	69	segments	60	名称与分派
+lean/Model/Incidents.lean	70	segments	60	名称与分派
+lean/Model/Incidents.lean	71	segments	60	名称与分派
+lean/Model/Incidents.lean	72	segments	60	名称与分派
+lean/Model/Incidents.lean	73	segments	60	名称与分派
+lean/Model/Incidents.lean	74	segments	60	名称与分派
+lean/Model/Incidents.lean	75	segments	60	名称与分派
+lean/Model/Incidents.lean	76	segments	60	名称与分派
+lean/Model/Incidents.lean	77	segments	60	名称与分派
+lean/Model/Incidents.lean	78	segments	60	名称与分派
+lean/Model/Incidents.lean	79	segments	60	名称与分派
+lean/Model/Incidents.lean	80	segments	60	名称与分派
+lean/Model/Incidents.lean	81	segments	60	名称与分派
+lean/Model/Incidents.lean	82	segments	60	名称与分派
+lean/Model/Incidents.lean	85	incidentJob	61	名称与分派、顺序或优化
+lean/Model/Incidents.lean	87	occurrence	61	续点
+lean/Model/Incidents.lean	89	occurrence	61	名称与分派
+lean/Model/Incidents.lean	90	occurrence	61	名称与分派
+lean/Model/Incidents.lean	91	occurrence	61	名称与分派
+lean/Model/Incidents.lean	93	occurrence	61	名称与分派
+lean/Model/Incidents.lean	94	occurrence	61	名称与分派
+lean/Model/Incidents.lean	95	occurrence	61	记录读写、名称与分派
+lean/Model/Incidents.lean	97	occurrence	61	记录读写、名称与分派
+lean/Model/Incidents.lean	98	occurrence	61	名称与分派
+lean/Model/Incidents.lean	99	occurrence	61	名称与分派、顺序或优化
+lean/Model/Incidents.lean	101	occurrence	61	名称与分派
+lean/Model/Incidents.lean	102	occurrence	61	名称与分派
+lean/Model/Incidents.lean	103	occurrence	61	名称与分派
+lean/Model/Incidents.lean	104	occurrence	61	名称与分派
+lean/Model/Incidents.lean	105	occurrence	61	记录读写
+lean/Model/Incidents.lean	106	occurrence	61	名称与分派
+lean/Model/Incidents.lean	111	eventArea	61	名称与分派
+lean/Model/Incidents.lean	112	eventArea	61	名称与分派
+lean/Model/Incidents.lean	113	eventArea	61	名称与分派、顺序或优化
+lean/Model/Incidents.lean	117	eventPart	62	续点
+lean/Model/Incidents.lean	120	eventPart	62	名称与分派
+lean/Model/Incidents.lean	124	eventPart	62	名称与分派
+lean/Model/Incidents.lean	125	eventPart	62	名称与分派
+lean/Model/Incidents.lean	126	eventPart	62	名称与分派
+lean/Model/Incidents.lean	127	eventPart	62	参数函数
+lean/Model/Incidents.lean	131	eventPart	62	顺序或优化
+lean/Model/Incidents.lean	132	eventPart	62	记录读写、名称与分派
+lean/Model/Incidents.lean	133	eventPart	62	名称与分派
+lean/Model/Incidents.lean	134	eventPart	62	名称与分派
+lean/Model/Incidents.lean	135	eventPart	62	参数函数、名称与分派
+lean/Model/Incidents.lean	136	eventPart	62	参数函数、名称与分派
+lean/Model/Incidents.lean	137	eventPart	62	参数函数、名称与分派
+lean/Model/Incidents.lean	138	eventPart	62	参数函数、名称与分派
+lean/Model/Incidents.lean	139	eventPart	62	参数函数、名称与分派
+lean/Model/Incidents.lean	140	eventPart	62	名称与分派
+lean/Model/Incidents.lean	141	eventPart	62	名称与分派
+lean/Model/Incidents.lean	142	eventPart	62	参数函数、名称与分派
+lean/Model/Incidents.lean	143	eventPart	62	参数函数、名称与分派
+lean/Model/Incidents.lean	144	eventPart	62	参数函数、名称与分派
+lean/Model/Incidents.lean	145	eventPart	62	参数函数、名称与分派
+lean/Model/Incidents.lean	146	eventPart	62	名称与分派
+lean/Model/Incidents.lean	147	eventPart	62	名称与分派
+lean/Model/Incidents.lean	149	eventPart	62	名称与分派
+lean/Model/Incidents.lean	150	eventPart	62	参数函数、名称与分派
+lean/Model/Incidents.lean	151	eventPart	62	参数函数、名称与分派
+lean/Model/Incidents.lean	152	eventPart	62	记录读写、名称与分派
+lean/Model/Incidents.lean	153	eventPart	62	名称与分派
+lean/Model/Incidents.lean	154	eventPart	62	名称与分派
+lean/Model/Incidents.lean	156	eventPart	62	名称与分派
+lean/Model/Incidents.lean	157	eventPart	62	参数函数、名称与分派
+lean/Model/Incidents.lean	158	eventPart	62	名称与分派
+lean/Model/Incidents.lean	159	eventPart	62	顺序或优化
+lean/Model/Incidents.lean	160	eventPart	62	参数函数、名称与分派
+lean/Model/Incidents.lean	162	eventPart	62	名称与分派
+lean/Model/Incidents.lean	170	eventPart	62	参数函数、名称与分派
+lean/Model/Incidents.lean	171	eventPart	62	名称与分派
+lean/Model/Incidents.lean	173	eventPart	62	名称与分派
+lean/Model/Incidents.lean	174	eventPart	62	记录读写、名称与分派
+lean/Model/Incidents.lean	175	eventPart	62	记录读写、名称与分派
+lean/Model/Incidents.lean	176	eventPart	62	名称与分派
+lean/Model/Incidents.lean	177	eventPart	62	记录读写、名称与分派
+lean/Model/Incidents.lean	178	eventPart	62	记录读写、名称与分派
+lean/Model/Incidents.lean	179	eventPart	62	参数函数、名称与分派
+lean/Model/Incidents.lean	180	eventPart	62	名称与分派
+lean/Model/Incidents.lean	181	eventPart	62	名称与分派
+lean/Model/Incidents.lean	185	eventPart	62	名称与分派
+lean/Model/Incidents.lean	186	eventPart	62	名称与分派
+lean/Model/Incidents.lean	187	eventPart	62	参数函数、名称与分派
+lean/Model/Incidents.lean	188	eventPart	62	名称与分派
+lean/Model/Incidents.lean	189	eventPart	62	名称与分派
+lean/Model/Incidents.lean	190	eventPart	62	名称与分派
+lean/Model/Incidents.lean	191	eventPart	62	记录读写、名称与分派
+lean/Model/Incidents.lean	192	eventPart	62	记录读写、名称与分派
+lean/Model/Incidents.lean	193	eventPart	62	名称与分派
+lean/Model/Incidents.lean	194	eventPart	62	记录读写、名称与分派
+lean/Model/Incidents.lean	195	eventPart	62	名称与分派
+lean/Model/Incidents.lean	196	eventPart	62	名称与分派
+lean/Model/Incidents.lean	197	eventPart	62	名称与分派
+lean/Model/Incidents.lean	198	eventPart	62	顺序或优化
+lean/Model/Incidents.lean	199	eventPart	62	记录读写、顺序或优化
+lean/Model/Incidents.lean	200	eventPart	62	参数函数、记录读写、名称与分派
+lean/Model/Incidents.lean	201	eventPart	62	记录读写、名称与分派
+lean/Model/Incidents.lean	202	eventPart	62	名称与分派
+lean/Model/Incidents.lean	203	eventPart	62	记录读写、名称与分派
+lean/Model/Incidents.lean	204	eventPart	62	名称与分派
+lean/Model/Incidents.lean	205	eventPart	62	参数函数、名称与分派
+lean/Model/Incidents.lean	206	eventPart	62	记录读写、名称与分派
+lean/Model/Incidents.lean	207	eventPart	62	参数函数、名称与分派
+lean/Model/Incidents.lean	208	eventPart	62	参数函数、名称与分派
+lean/Model/Incidents.lean	209	eventPart	62	名称与分派
+lean/Model/Joint.lean	15	Part	63	记录读写
+lean/Model/Joint.lean	21	options	64	参数函数
+lean/Model/Joint.lean	25	products	64	名称与分派
+lean/Model/Joint.lean	26	products	64	名称与分派
+lean/Model/Joint.lean	30	joint	64	续点、参数函数
+lean/Model/Joint.lean	34	joint	64	名称与分派
+lean/Model/Joint.lean	36	joint	64	续点
+lean/Model/Joint.lean	38	joint	64	名称与分派
+lean/Model/Joint.lean	39	joint	64	续点
+lean/Model/Joint.lean	40	joint	64	顺序或优化
+lean/Model/Joint.lean	41	joint	64	续点
+lean/Model/Joint.lean	43	joint	64	名称与分派
+lean/Model/Joint.lean	46	Core.submitParts	65	记录读写
+lean/Model/Joint.lean	48	Core.submitParts	65	记录读写、名称与分派
+lean/Model/Joint.lean	49	Core.submitParts	65	记录读写
+lean/Model/Joint.lean	51	Core.submitParts	65	记录读写
+lean/Model/Joint.lean	54	reveal	65	记录读写、名称与分派
+lean/Model/Joint.lean	57	abilityOrigins	65	名称与分派
+lean/Model/Joint.lean	58	abilityOrigins	65	名称与分派
+lean/Model/Joint.lean	59	abilityOrigins	65	顺序或优化
+lean/Model/Joint.lean	65	limitOf	65	顺序或优化
+lean/Model/Joint.lean	72	corpses	65	名称与分派
+lean/Model/Joint.lean	73	corpses	65	名称与分派
+lean/Model/Opening.lean	8	startingCards	67	名称与分派
+lean/Model/Opening.lean	9	startingCards	67	名称与分派
+lean/Model/Opening.lean	14	grants	67	名称与分派
+lean/Model/Opening.lean	15	grants	67	名称与分派
+lean/Model/Opening.lean	19	grants	67	名称与分派、顺序或优化
+lean/Model/Opening.lean	20	grants	67	名称与分派
+lean/Model/Opening.lean	24	deal	67	续点
+lean/Model/Opening.lean	27	deal	67	名称与分派
+lean/Model/Opening.lean	35	deal	67	名称与分派
+lean/Model/Opening.lean	38	deal	67	名称与分派
+lean/Model/Opening.lean	40	deal	67	名称与分派
+lean/Model/Opening.lean	44	restore	67	名称与分派、顺序或优化
+lean/Model/Opening.lean	47	restore	67	名称与分派
+lean/Model/Opening.lean	48	restore	67	记录读写、名称与分派
+lean/Model/Opening.lean	49	restore	67	名称与分派
+lean/Model/Opening.lean	50	restore	67	记录读写、名称与分派、顺序或优化
+lean/Model/Opening.lean	51	restore	67	记录读写、名称与分派
+lean/Model/Opening.lean	53	openingRequests	68	续点
+lean/Model/Opening.lean	56	openingRequests	68	名称与分派
+lean/Model/Opening.lean	57	openingRequests	68	记录读写、名称与分派
+lean/Model/Opening.lean	58	openingRequests	68	名称与分派
+lean/Model/Opening.lean	60	openingRequests	68	名称与分派
+lean/Model/Opening.lean	61	openingRequests	68	名称与分派
+lean/Model/Opening.lean	62	openingRequests	68	名称与分派、顺序或优化
+lean/Model/Opening.lean	66	openingForced	68	名称与分派
+lean/Model/Opening.lean	69	openingForced	68	名称与分派
+lean/Model/Opening.lean	71	openingForced	68	续点
+lean/Model/Opening.lean	72	openingForced	68	名称与分派
+lean/Model/Opening.lean	73	openingForced	68	名称与分派
+lean/Model/Opening.lean	74	openingForced	68	记录读写、名称与分派
+lean/Model/Opening.lean	75	openingForced	68	记录读写、名称与分派
+lean/Model/Opening.lean	76	openingForced	68	续点
+lean/Model/Opening.lean	77	openingForced	68	续点、名称与分派
+lean/Model/Opening.lean	80	openingMenu	68	参数函数、名称与分派
+lean/Model/Opening.lean	81	openingMenu	68	记录读写、名称与分派
+lean/Model/Opening.lean	85	openingMenu	68	续点、参数函数、名称与分派
+lean/Model/Opening.lean	86	openingMenu	68	名称与分派
+lean/Model/Opening.lean	87	openingMenu	68	名称与分派
+lean/Model/Opening.lean	88	openingMenu	68	记录读写
+lean/Model/Opening.lean	89	openingMenu	68	记录读写、名称与分派
+lean/Model/Opening.lean	90	openingMenu	68	名称与分派
+lean/Model/Opening.lean	93	appear	68	名称与分派
+lean/Model/Opening.lean	94	appear	68	名称与分派
+lean/Model/Opening.lean	96	appear	68	记录读写、名称与分派
+lean/Model/Optional.lean	4	ordinary	69	续点
+lean/Model/Optional.lean	6	ordinary	69	名称与分派
+lean/Model/Optional.lean	9	ordinary	69	名称与分派
+lean/Model/Optional.lean	10	ordinary	69	名称与分派
+lean/Model/Optional.lean	11	ordinary	69	记录读写、名称与分派
+lean/Model/Optional.lean	12	ordinary	69	名称与分派
+lean/Model/Optional.lean	14	ordinary	69	记录读写、名称与分派
+lean/Model/Optional.lean	17	ordinary	69	名称与分派
+lean/Model/Optional.lean	18	ordinary	69	名称与分派
+lean/Model/Optional.lean	20	ordinary	69	名称与分派
+lean/Model/Optional.lean	21	ordinary	69	记录读写、名称与分派
+lean/Model/Optional.lean	23	ordinary	69	名称与分派
+lean/Model/Optional.lean	24	ordinary	69	名称与分派
+lean/Model/Optional.lean	25	ordinary	69	名称与分派
+lean/Model/Optional.lean	26	ordinary	69	记录读写、名称与分派
+lean/Model/Optional.lean	28	ordinary	69	名称与分派、顺序或优化
+lean/Model/Optional.lean	29	ordinary	69	记录读写、名称与分派
+lean/Model/Optional.lean	30	ordinary	69	记录读写、名称与分派
+lean/Model/Optional.lean	31	ordinary	69	名称与分派、顺序或优化
+lean/Model/Optional.lean	32	ordinary	69	名称与分派
+lean/Model/Optional.lean	33	ordinary	69	名称与分派
+lean/Model/Optional.lean	36	ordinary	69	顺序或优化
+lean/Model/Optional.lean	37	ordinary	69	记录读写、名称与分派
+lean/Model/Optional.lean	42	ordinary	69	名称与分派
+lean/Model/Optional.lean	43	ordinary	69	名称与分派
+lean/Model/Optional.lean	44	ordinary	69	名称与分派
+lean/Model/Optional.lean	45	ordinary	69	名称与分派
+lean/Model/Optional.lean	46	ordinary	69	名称与分派
+lean/Model/Optional.lean	48	ordinary	69	名称与分派
+lean/Model/Optional.lean	49	ordinary	69	名称与分派
+lean/Model/Optional.lean	50	ordinary	69	记录读写、名称与分派
+lean/Model/Optional.lean	51	ordinary	69	名称与分派
+lean/Model/Optional.lean	52	ordinary	69	记录读写、名称与分派
+lean/Model/Optional.lean	53	ordinary	69	名称与分派
+lean/Model/Optional.lean	54	ordinary	69	名称与分派、顺序或优化
+lean/Model/Optional.lean	57	ordinary	69	名称与分派
+lean/Model/Optional.lean	58	ordinary	69	名称与分派
+lean/Model/Optional.lean	59	ordinary	69	名称与分派
+lean/Model/Optional.lean	61	ordinary	69	名称与分派
+lean/Model/Optional.lean	62	ordinary	69	名称与分派
+lean/Model/Optional.lean	63	ordinary	69	名称与分派
+lean/Model/Optional.lean	64	ordinary	69	名称与分派
+lean/Model/Optional.lean	65	ordinary	69	名称与分派
+lean/Model/Optional.lean	66	ordinary	69	名称与分派
+lean/Model/Optional.lean	67	ordinary	69	名称与分派
+lean/Model/Optional.lean	68	ordinary	69	名称与分派、顺序或优化
+lean/Model/Optional.lean	69	ordinary	69	名称与分派
+lean/Model/Optional.lean	70	ordinary	69	记录读写、名称与分派、顺序或优化
+lean/Model/Optional.lean	71	ordinary	69	名称与分派
+lean/Model/Optional.lean	72	ordinary	69	名称与分派
+lean/Model/Optional.lean	75	useAbility	70	续点
+lean/Model/Optional.lean	77	useAbility	70	顺序或优化
+lean/Model/Optional.lean	78	useAbility	70	顺序或优化
+lean/Model/Optional.lean	79	useAbility	70	名称与分派
+lean/Model/Optional.lean	80	useAbility	70	名称与分派
+lean/Model/Optional.lean	81	useAbility	70	名称与分派
+lean/Model/Optional.lean	82	useAbility	70	名称与分派
+lean/Model/Optional.lean	83	useAbility	70	名称与分派
+lean/Model/Optional.lean	84	useAbility	70	名称与分派
+lean/Model/Optional.lean	85	useAbility	70	记录读写、名称与分派
+lean/Model/Optional.lean	86	useAbility	70	名称与分派
+lean/Model/Optional.lean	87	useAbility	70	顺序或优化
+lean/Model/Optional.lean	89	useAbility	70	名称与分派
+lean/Model/Optional.lean	90	useAbility	70	名称与分派
+lean/Model/Optional.lean	91	useAbility	70	名称与分派
+lean/Model/Optional.lean	92	useAbility	70	名称与分派
+lean/Model/Optional.lean	93	useAbility	70	名称与分派
+lean/Model/Optional.lean	95	useAbility	70	名称与分派
+lean/Model/Optional.lean	96	useAbility	70	记录读写
+lean/Model/Optional.lean	97	useAbility	70	名称与分派
+lean/Model/Optional.lean	101	optionalInstruction	71	名称与分派
+lean/Model/Optional.lean	102	optionalInstruction	71	名称与分派
+lean/Model/Optional.lean	103	optionalInstruction	71	续点、名称与分派
+lean/Model/Optional.lean	105	optionalInstruction	71	记录读写
+lean/Model/Optional.lean	106	optionalInstruction	71	名称与分派
+lean/Model/Optional.lean	107	optionalInstruction	71	名称与分派
+lean/Model/Optional.lean	109	optionalInstruction	71	名称与分派
+lean/Model/Optional.lean	110	optionalInstruction	71	名称与分派
+lean/Model/Optional.lean	112	optionalInstruction	71	名称与分派
+lean/Model/Optional.lean	114	optionalInstruction	71	名称与分派
+lean/Model/Panel.lean	5	panel	72	续点
+lean/Model/Panel.lean	7	panel	72	名称与分派
+lean/Model/Panel.lean	8	panel	72	名称与分派
+lean/Model/Panel.lean	10	panel	72	名称与分派
+lean/Model/Panel.lean	12	panel	72	名称与分派
+lean/Model/Panel.lean	13	panel	72	名称与分派
+lean/Model/Panel.lean	15	panel	72	名称与分派
+lean/Model/Panel.lean	16	panel	72	名称与分派
+lean/Model/Panel.lean	18	panel	72	顺序或优化
+lean/Model/Panel.lean	19	panel	72	名称与分派
+lean/Model/Panel.lean	20	panel	72	名称与分派、顺序或优化
+lean/Model/Panel.lean	22	panel	72	名称与分派
+lean/Model/Panel.lean	23	panel	72	名称与分派
+lean/Model/Panel.lean	24	panel	72	名称与分派
+lean/Model/Panel.lean	25	panel	72	名称与分派
+lean/Model/Panel.lean	26	panel	72	名称与分派
+lean/Model/Panel.lean	27	panel	72	名称与分派
+lean/Model/Panel.lean	28	panel	72	名称与分派
+lean/Model/Panel.lean	29	panel	72	记录读写、名称与分派、顺序或优化
+lean/Model/Panel.lean	30	panel	72	名称与分派
+lean/Model/Panel.lean	36	panelDelta	72	顺序或优化
+lean/Model/Panel.lean	37	panelDelta	72	名称与分派、顺序或优化
+lean/Model/Panel.lean	43	differences	72	名称与分派、顺序或优化
+lean/Model/Panel.lean	44	differences	72	名称与分派
+lean/Model/Panel.lean	45	differences	72	名称与分派
+lean/Model/Phases.lean	6	adjacent	73	名称与分派
+lean/Model/Phases.lean	9	treeChoices	73	名称与分派
+lean/Model/Phases.lean	12	treeChoices	73	名称与分派
+lean/Model/Phases.lean	16	alonePart	73	名称与分派
+lean/Model/Phases.lean	17	alonePart	73	名称与分派
+lean/Model/Phases.lean	18	alonePart	73	名称与分派、顺序或优化
+lean/Model/Phases.lean	25	zombieTargets	73	名称与分派
+lean/Model/Phases.lean	28	forcedParts	73	续点
+lean/Model/Phases.lean	30	forcedParts	73	顺序或优化
+lean/Model/Phases.lean	34	forcedParts	73	顺序或优化
+lean/Model/Phases.lean	36	forcedParts	73	名称与分派
+lean/Model/Phases.lean	37	forcedParts	73	名称与分派
+lean/Model/Phases.lean	38	forcedParts	73	参数函数、名称与分派
+lean/Model/Phases.lean	39	forcedParts	73	名称与分派
+lean/Model/Phases.lean	40	forcedParts	73	名称与分派
+lean/Model/Phases.lean	41	forcedParts	73	记录读写、名称与分派
+lean/Model/Phases.lean	42	forcedParts	73	名称与分派
+lean/Model/Phases.lean	43	forcedParts	73	名称与分派
+lean/Model/Phases.lean	44	forcedParts	73	名称与分派
+lean/Model/Phases.lean	45	forcedParts	73	参数函数、名称与分派
+lean/Model/Phases.lean	47	forcedParts	73	名称与分派
+lean/Model/Phases.lean	48	forcedParts	73	名称与分派
+lean/Model/Phases.lean	49	forcedParts	73	记录读写、名称与分派
+lean/Model/Phases.lean	50	forcedParts	73	参数函数、名称与分派、顺序或优化
+lean/Model/Phases.lean	52	forcedParts	73	名称与分派
+lean/Model/Phases.lean	53	forcedParts	73	记录读写、名称与分派、顺序或优化
+lean/Model/Phases.lean	54	forcedParts	73	参数函数、名称与分派
+lean/Model/Phases.lean	55	forcedParts	73	记录读写、名称与分派
+lean/Model/Phases.lean	56	forcedParts	73	名称与分派
+lean/Model/Phases.lean	58	forcedParts	73	名称与分派
+lean/Model/Phases.lean	59	forcedParts	73	参数函数、名称与分派
+lean/Model/Phases.lean	60	forcedParts	73	名称与分派
+lean/Model/Phases.lean	61	forcedParts	73	名称与分派
+lean/Model/Phases.lean	62	forcedParts	73	参数函数、名称与分派
+lean/Model/Phases.lean	71	cursed	74	记录读写、名称与分派
+lean/Model/Phases.lean	72	cursed	74	参数函数、记录读写、名称与分派
+lean/Model/Phases.lean	73	cursed	74	续点、名称与分派
+lean/Model/Phases.lean	76	cursed	74	记录读写、名称与分派
+lean/Model/Phases.lean	81	detach	74	名称与分派
+lean/Model/Phases.lean	88	deathsTogether	74	名称与分派、顺序或优化
+lean/Model/Phases.lean	90	deathsTogether	74	顺序或优化
+lean/Model/Phases.lean	91	deathsTogether	74	顺序或优化
+lean/Model/Phases.lean	93	deathsTogether	74	名称与分派
+lean/Model/Phases.lean	94	deathsTogether	74	名称与分派
+lean/Model/Phases.lean	95	deathsTogether	74	名称与分派
+lean/Model/Phases.lean	96	deathsTogether	74	名称与分派
+lean/Model/Phases.lean	97	deathsTogether	74	名称与分派
+lean/Model/Phases.lean	98	deathsTogether	74	参数函数、名称与分派
+lean/Model/Phases.lean	102	deathsTogether	74	名称与分派
+lean/Model/Phases.lean	103	deathsTogether	74	名称与分派
+lean/Model/Phases.lean	104	deathsTogether	74	名称与分派
+lean/Model/Phases.lean	105	deathsTogether	74	续点
+lean/Model/Phases.lean	106	deathsTogether	74	续点、记录读写、名称与分派
+lean/Model/Phases.lean	110	closeDay	75	名称与分派
+lean/Model/Phases.lean	115	closeDay	75	名称与分派
+lean/Model/Phases.lean	116	closeDay	75	记录读写、名称与分派
+lean/Model/Phases.lean	119	nextDay	75	名称与分派
+lean/Model/Phases.lean	123	nextDay	75	名称与分派、顺序或优化
+lean/Model/Phases.lean	124	nextDay	75	记录读写、名称与分派、顺序或优化
+lean/Model/Phases.lean	125	nextDay	75	名称与分派
+lean/Model/Phases.lean	130	phaseInstruction	76	名称与分派
+lean/Model/Phases.lean	131	phaseInstruction	76	名称与分派
+lean/Model/Phases.lean	132	phaseInstruction	76	顺序或优化
+lean/Model/Phases.lean	133	phaseInstruction	76	名称与分派
+lean/Model/Phases.lean	134	phaseInstruction	76	名称与分派
+lean/Model/Phases.lean	135	phaseInstruction	76	续点
+lean/Model/Phases.lean	136	phaseInstruction	76	续点、名称与分派
+lean/Model/Phases.lean	137	phaseInstruction	76	名称与分派
+lean/Model/Phases.lean	138	phaseInstruction	76	续点
+lean/Model/Phases.lean	139	phaseInstruction	76	名称与分派
+lean/Model/Phases.lean	140	phaseInstruction	76	记录读写、名称与分派
+lean/Model/Phases.lean	141	phaseInstruction	76	续点、记录读写、名称与分派
+lean/Model/Phases.lean	142	phaseInstruction	76	续点、名称与分派
+lean/Model/Phases.lean	143	phaseInstruction	76	名称与分派
+lean/Model/Phases.lean	144	phaseInstruction	76	续点
+lean/Model/Phases.lean	145	phaseInstruction	76	记录读写、名称与分派
+lean/Model/Phases.lean	147	phaseInstruction	76	名称与分派
+lean/Model/Phases.lean	149	phaseInstruction	76	续点、记录读写、名称与分派
+lean/Model/Phases.lean	150	phaseInstruction	76	名称与分派
+lean/Model/Phases.lean	151	phaseInstruction	76	名称与分派
+lean/Model/Phases.lean	152	phaseInstruction	76	续点、名称与分派
+lean/Model/Phases.lean	153	phaseInstruction	76	记录读写、名称与分派
+lean/Model/Plan.lean	7	guesses	77	名称与分派
+lean/Model/Plan.lean	8	guesses	77	名称与分派
+lean/Model/Plan.lean	10	digitWord	77	顺序或优化
+lean/Model/Plan.lean	11	digitWord	77	名称与分派
+lean/Model/Plan.lean	12	digitWord	77	名称与分派
+lean/Model/Plan.lean	14	digitWord	77	顺序或优化
+lean/Model/Plan.lean	17	Instruction	78	名称与分派
+lean/Model/Plan.lean	18	Instruction	78	续点、参数函数、名称与分派
+lean/Model/Plan.lean	19	Instruction	78	续点、参数函数、名称与分派
+lean/Model/Plan.lean	20	Instruction	78	续点、参数函数、名称与分派
+lean/Model/Plan.lean	21	Instruction	78	续点、参数函数、名称与分派
+lean/Model/Plan.lean	22	Instruction	78	续点、参数函数、名称与分派
+lean/Model/Plan.lean	29	Live.auto	78	续点、参数函数
+lean/Model/Plan.lean	30	Live.pick	78	续点、参数函数
+lean/Model/Plan.lean	31	Live.pick	78	续点
+lean/Model/Plan.lean	32	Live.grid	78	续点
+lean/Model/Plan.lean	33	Live.grid	78	续点、参数函数
+lean/Model/Plan.lean	34	Live.power	78	续点
+lean/Model/Plan.lean	35	Live.power	78	续点、参数函数
+lean/Model/Plan.lean	40	Instruction.labels	79	名称与分派
+lean/Model/Plan.lean	41	Instruction.labels	79	续点、名称与分派
+lean/Model/Plan.lean	42	Instruction.labels	79	续点、名称与分派
+lean/Model/Plan.lean	43	Instruction.labels	79	续点、名称与分派
+lean/Model/Plan.lean	44	Instruction.labels	79	续点、名称与分派
+lean/Model/Plan.lean	45	Instruction.labels	79	续点、名称与分派
+lean/Model/Plan.lean	48	Instruction.apply?	79	名称与分派
+lean/Model/Plan.lean	49	Instruction.apply?	79	续点、名称与分派
+lean/Model/Plan.lean	50	Instruction.apply?	79	续点、名称与分派
+lean/Model/Plan.lean	52	Instruction.apply?	79	续点、名称与分派
+lean/Model/Plan.lean	54	Instruction.apply?	79	续点、名称与分派
+lean/Model/Plan.lean	56	Instruction.apply?	79	续点、名称与分派
+lean/Model/Plan.lean	57	Instruction.apply?	79	名称与分派
+lean/Model/Plan.lean	59	sliceBy	79	参数函数、顺序或优化
+lean/Model/Plan.lean	63	Instruction.page	79	名称与分派
+lean/Model/Plan.lean	64	Instruction.page	79	续点、名称与分派
+lean/Model/Plan.lean	65	Instruction.page	79	参数函数、顺序或优化
+lean/Model/Plan.lean	66	Instruction.page	79	续点、顺序或优化
+lean/Model/Plan.lean	67	Instruction.page	79	续点、名称与分派
+lean/Model/Plan.lean	68	Instruction.page	79	参数函数、顺序或优化
+lean/Model/Plan.lean	69	Instruction.page	79	续点、顺序或优化
+lean/Model/Plan.lean	70	Instruction.page	79	名称与分派
+lean/Model/Plan.lean	73	discussion	80	名称与分派
+lean/Model/Plan.lean	74	discussion	80	名称与分派
+lean/Model/Plan.lean	75	discussion	80	名称与分派
+lean/Model/Plan.lean	76	discussion	80	名称与分派
+lean/Model/Plan.lean	77	discussion	80	名称与分派
+lean/Model/Plan.lean	81	questionKeys	80	名称与分派
+lean/Model/Plan.lean	85	correct	80	名称与分派
+lean/Model/Plan.lean	86	correct	80	名称与分派
+lean/Model/Plan.lean	91	finish	80	名称与分派
+lean/Model/Plan.lean	95	prepare	80	名称与分派
+lean/Model/Plan.lean	96	prepare	80	名称与分派
+lean/Model/Plan.lean	97	prepare	80	名称与分派
+lean/Model/Plan.lean	98	prepare	80	名称与分派
+lean/Model/Plan.lean	107	judgment	80	名称与分派
+lean/Model/Plan.lean	109	judgment	80	名称与分派
+lean/Model/Plan.lean	112	discussionStart	80	名称与分派
+lean/Model/Plan.lean	116	distribute	80	名称与分派
+lean/Model/Plan.lean	120	discuss	80	名称与分派
+lean/Model/Plan.lean	122	discuss	80	名称与分派
+lean/Model/Plan.lean	123	discuss	80	名称与分派
+lean/Model/Recovery.lean	5	Zone	81	名称与分派
+lean/Model/Recovery.lean	9	actionKey	81	名称与分派
+lean/Model/Recovery.lean	13	recover	81	顺序或优化
+lean/Model/Recovery.lean	14	recover	81	名称与分派
+lean/Model/Recovery.lean	15	recover	81	名称与分派
+lean/Model/Recovery.lean	16	recover	81	名称与分派
+lean/Model/Recovery.lean	17	recover	81	名称与分派
+lean/Model/Round.lean	9	actionInstruction	82	名称与分派
+lean/Model/Round.lean	10	actionInstruction	82	名称与分派
+lean/Model/Round.lean	11	actionInstruction	82	名称与分派
+lean/Model/Round.lean	12	actionInstruction	82	续点、名称与分派
+lean/Model/Round.lean	13	actionInstruction	82	名称与分派
+lean/Model/Round.lean	14	actionInstruction	82	名称与分派、顺序或优化
+lean/Model/Round.lean	15	actionInstruction	82	续点、名称与分派
+lean/Model/Round.lean	16	actionInstruction	82	名称与分派
+lean/Model/Round.lean	17	actionInstruction	82	记录读写、名称与分派
+lean/Model/Round.lean	18	actionInstruction	82	名称与分派
+lean/Model/Round.lean	19	actionInstruction	82	续点
+lean/Model/Round.lean	20	actionInstruction	82	续点、名称与分派
+lean/Model/Round.lean	21	actionInstruction	82	名称与分派、顺序或优化
+lean/Model/Round.lean	22	actionInstruction	82	续点、名称与分派
+lean/Model/Round.lean	23	actionInstruction	82	续点、记录读写、名称与分派
+lean/Model/Round.lean	24	actionInstruction	82	名称与分派
+lean/Model/Round.lean	25	actionInstruction	82	参数函数
+lean/Model/Round.lean	26	actionInstruction	82	续点、参数函数、记录读写
+lean/Model/Round.lean	27	actionInstruction	82	续点、参数函数、名称与分派
+lean/Model/Round.lean	29	actionInstruction	82	记录读写、名称与分派
+lean/Model/Round.lean	30	actionInstruction	82	续点、记录读写、名称与分派
+lean/Model/Round.lean	31	actionInstruction	82	续点、记录读写、名称与分派
+lean/Model/Round.lean	32	actionInstruction	82	名称与分派
+lean/Model/Round.lean	34	actionInstruction	82	续点
+lean/Model/Round.lean	35	actionInstruction	82	名称与分派
+lean/Model/Round.lean	36	actionInstruction	82	名称与分派
+lean/Model/Round.lean	37	actionInstruction	82	记录读写、名称与分派
+lean/Model/Round.lean	39	actionInstruction	82	名称与分派
+lean/Model/Round.lean	40	actionInstruction	82	续点、记录读写、名称与分派
+lean/Model/Round.lean	41	actionInstruction	82	续点
+lean/Model/Round.lean	42	actionInstruction	82	名称与分派
+lean/Model/Round.lean	43	actionInstruction	82	续点、名称与分派
+lean/Model/Round.lean	44	actionInstruction	82	续点
+lean/Model/Round.lean	47	immediate	83	续点、顺序或优化
+lean/Model/Round.lean	49	immediate	83	续点
+lean/Model/Round.lean	50	immediate	83	续点
+lean/Model/Round.lean	51	immediate	83	续点
+lean/Model/Round.lean	55	roundInstruction	83	名称与分派
+lean/Model/Round.lean	57	roundInstruction	83	名称与分派
+lean/Model/Round.lean	58	roundInstruction	83	续点、名称与分派
+lean/Model/Round.lean	59	roundInstruction	83	续点、名称与分派
+lean/Model/Round.lean	60	roundInstruction	83	续点、名称与分派
+lean/Model/Round.lean	61	roundInstruction	83	续点、名称与分派
+lean/Model/Round.lean	62	roundInstruction	83	续点、名称与分派
+lean/Model/Round.lean	64	roundInstruction	83	续点、记录读写、名称与分派
+lean/Model/Round.lean	65	roundInstruction	83	续点、名称与分派
+lean/Model/Round.lean	66	roundInstruction	83	续点、名称与分派
+lean/Model/Round.lean	67	roundInstruction	83	续点、名称与分派
+lean/Model/Round.lean	68	roundInstruction	83	名称与分派
+lean/Model/Round.lean	69	roundInstruction	83	名称与分派
+lean/Model/Round.lean	70	roundInstruction	83	续点、名称与分派
+lean/Model/Round.lean	71	roundInstruction	83	续点、名称与分派、顺序或优化
+lean/Model/Round.lean	72	roundInstruction	83	续点、名称与分派、顺序或优化
+lean/Model/Solitude.lean	21	solitary	84	名称与分派
+lean/Model/Solitude.lean	22	solitary	84	名称与分派
+lean/Model/Solitude.lean	23	solitary	84	名称与分派
+lean/Model/Solitude.lean	25	fsI6	84	名称与分派
+lean/Model/Solitude.lean	26	btxI8	84	名称与分派
+lean/Model/Solitude.lean	27	plusI9	84	名称与分派
+lean/Model/Solitude.lean	31	forcedKiller	84	顺序或优化
+lean/Model/Solitude.lean	32	forcedKiller	84	名称与分派
+lean/Model/Solitude.lean	33	forcedKiller	84	名称与分派
+lean/Model/Solitude.lean	34	forcedKiller	84	名称与分派
+lean/Model/Solitude.lean	35	forcedKiller	84	名称与分派
+lean/Model/Solitude.lean	36	forcedKiller	84	名称与分派
+lean/Model/State.lean	11	Core	85	名称与分派
+lean/Model/State.lean	16	Core	85	记录读写
+lean/Model/State.lean	38	clearBoard	86	名称与分派
+lean/Model/State.lean	45	outcome	86	名称与分派
+lean/Model/State.lean	46	outcome	86	名称与分派
+lean/Model/State.lean	47	outcome	86	名称与分派
+lean/Model/State.lean	51	Program.inBounds	87	名称与分派
+lean/Model/State.lean	52	Program.inBounds	87	名称与分派
+lean/Model/State.lean	53	Program.inBounds	87	名称与分派
+lean/Model/State.lean	59	Frame.inBounds	87	续点、名称与分派
+lean/Model/State.lean	60	Frame.inBounds	87	名称与分派
+lean/Model/State.lean	61	Frame.inBounds	87	名称与分派
+lean/Model/State.lean	62	Frame.inBounds	87	名称与分派
+lean/Model/State.lean	63	Frame.inBounds	87	名称与分派
+lean/Model/State.lean	71	Core.control	87	名称与分派
+lean/Model/State.lean	72	Core.control	87	名称与分派
+lean/Model/State.lean	73	Core.control	87	名称与分派
+lean/Model/State.lean	74	Core.control	87	名称与分派
+lean/Model/State.lean	75	Core.control	87	名称与分派
+lean/Model/State.lean	82	Board.keys	87	名称与分派
+lean/Model/State.lean	83	Board.keys	87	名称与分派
+lean/Model/State.lean	89	Core.keys	87	名称与分派
+lean/Model/State.lean	90	Core.keys	87	名称与分派
+lean/Model/State.lean	95	Inv	87	名称与分派
+lean/Model/State.lean	99	Inv	87	顺序或优化
+lean/Model/Types.lean	32	EventName	89	名称与分派
+lean/Model/Types.lean	33	EventName	89	名称与分派
+lean/Model/Types.lean	34	EventName	89	名称与分派
+lean/Model/Types.lean	35	EventName	89	名称与分派
+lean/Model/Types.lean	36	EventName	89	名称与分派
+lean/Model/Types.lean	37	EventName	89	名称与分派
+lean/Model/Types.lean	38	EventName	89	名称与分派
+lean/Model/Types.lean	39	EventName	89	名称与分派
+lean/Model/Types.lean	40	EventName	89	名称与分派
+lean/Model/Types.lean	41	EventName	89	名称与分派
+lean/Model/Types.lean	42	EventName	89	名称与分派
+lean/Model/Types.lean	43	EventName	89	名称与分派
+lean/Model/Types.lean	44	EventName	89	名称与分派
+lean/Model/Types.lean	45	EventName	89	名称与分派
+lean/Model/Types.lean	46	EventName	89	名称与分派
+lean/Model/Types.lean	47	EventName	89	名称与分派
+lean/Model/Types.lean	48	EventName	89	名称与分派
+lean/Model/Types.lean	49	EventName	89	名称与分派
+lean/Model/Types.lean	50	EventName	89	名称与分派
+lean/Model/Types.lean	51	EventName	89	名称与分派
+lean/Model/Types.lean	52	EventName	89	名称与分派
+lean/Model/Types.lean	53	EventName	89	名称与分派
+lean/Model/Types.lean	54	EventName	89	名称与分派
+lean/Model/Types.lean	55	EventName	89	名称与分派
+lean/Model/Types.lean	56	EventName	89	名称与分派
+lean/Model/Types.lean	57	EventName	89	名称与分派
+lean/Model/Types.lean	58	EventName	89	名称与分派
+lean/Model/Types.lean	59	EventName	89	名称与分派
+lean/Model/Types.lean	60	EventName	89	名称与分派
+lean/Model/Types.lean	61	EventName	89	名称与分派
+lean/Model/Types.lean	62	EventName	89	名称与分派
+lean/Model/Types.lean	63	EventName	89	名称与分派
+lean/Model/Types.lean	64	EventName	89	名称与分派
+lean/Model/Types.lean	65	EventName	89	名称与分派
+lean/Model/Types.lean	66	EventName	89	名称与分派
+lean/Model/Types.lean	67	EventName	89	名称与分派
+lean/Model/Types.lean	68	EventName	89	名称与分派
+lean/Model/Types.lean	69	EventName	89	名称与分派
+lean/Model/Types.lean	70	EventName	89	名称与分派
+lean/Model/Types.lean	71	EventName	89	名称与分派
+lean/Model/Types.lean	72	EventName	89	名称与分派
+lean/Model/Types.lean	73	EventName	89	名称与分派
+lean/Model/Types.lean	74	EventName	89	名称与分派
+lean/Model/Types.lean	75	EventName	89	名称与分派
+lean/Model/Types.lean	76	EventName	89	名称与分派
+lean/Model/Types.lean	77	EventName	89	名称与分派
+lean/Model/Types.lean	78	EventName	89	名称与分派
+lean/Model/Types.lean	79	EventName	89	名称与分派
+lean/Model/Types.lean	83	EventName.text	89	名称与分派
+lean/Model/Types.lean	84	EventName.text	89	名称与分派
+lean/Model/Types.lean	85	EventName.text	89	名称与分派
+lean/Model/Types.lean	86	EventName.text	89	名称与分派
+lean/Model/Types.lean	87	EventName.text	89	名称与分派
+lean/Model/Types.lean	88	EventName.text	89	名称与分派
+lean/Model/Types.lean	89	EventName.text	89	名称与分派
+lean/Model/Types.lean	90	EventName.text	89	名称与分派
+lean/Model/Types.lean	91	EventName.text	89	名称与分派
+lean/Model/Types.lean	92	EventName.text	89	名称与分派
+lean/Model/Types.lean	93	EventName.text	89	名称与分派
+lean/Model/Types.lean	94	EventName.text	89	名称与分派
+lean/Model/Types.lean	95	EventName.text	89	名称与分派
+lean/Model/Types.lean	96	EventName.text	89	名称与分派
+lean/Model/Types.lean	97	EventName.text	89	名称与分派
+lean/Model/Types.lean	98	EventName.text	89	名称与分派
+lean/Model/Types.lean	99	EventName.text	89	名称与分派
+lean/Model/Types.lean	100	EventName.text	89	名称与分派
+lean/Model/Types.lean	101	EventName.text	89	名称与分派
+lean/Model/Types.lean	102	EventName.text	89	名称与分派
+lean/Model/Types.lean	103	EventName.text	89	名称与分派
+lean/Model/Types.lean	104	EventName.text	89	名称与分派
+lean/Model/Types.lean	105	EventName.text	89	名称与分派
+lean/Model/Types.lean	106	EventName.text	89	名称与分派
+lean/Model/Types.lean	107	EventName.text	89	名称与分派
+lean/Model/Types.lean	108	EventName.text	89	名称与分派
+lean/Model/Types.lean	109	EventName.text	89	名称与分派
+lean/Model/Types.lean	110	EventName.text	89	名称与分派
+lean/Model/Types.lean	111	EventName.text	89	名称与分派
+lean/Model/Types.lean	112	EventName.text	89	名称与分派
+lean/Model/Types.lean	113	EventName.text	89	名称与分派
+lean/Model/Types.lean	114	EventName.text	89	名称与分派
+lean/Model/Types.lean	115	EventName.text	89	名称与分派
+lean/Model/Types.lean	116	EventName.text	89	名称与分派
+lean/Model/Types.lean	117	EventName.text	89	名称与分派
+lean/Model/Types.lean	118	EventName.text	89	名称与分派
+lean/Model/Types.lean	119	EventName.text	89	名称与分派
+lean/Model/Types.lean	120	EventName.text	89	名称与分派
+lean/Model/Types.lean	121	EventName.text	89	名称与分派
+lean/Model/Types.lean	122	EventName.text	89	名称与分派
+lean/Model/Types.lean	123	EventName.text	89	名称与分派
+lean/Model/Types.lean	124	EventName.text	89	名称与分派
+lean/Model/Types.lean	125	EventName.text	89	名称与分派
+lean/Model/Types.lean	126	EventName.text	89	名称与分派
+lean/Model/Types.lean	127	EventName.text	89	名称与分派
+lean/Model/Types.lean	128	EventName.text	89	名称与分派
+lean/Model/Types.lean	129	EventName.text	89	名称与分派
+lean/Model/Types.lean	130	EventName.text	89	名称与分派
+lean/Model/Types.lean	147	Seat	89	名称与分派
+lean/Model/Types.lean	148	Seat	89	名称与分派
+lean/Model/Types.lean	167	boards	90	名称与分派
+lean/Model/Types.lean	168	modules	90	名称与分派

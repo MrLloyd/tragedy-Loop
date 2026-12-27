@@ -1,0 +1,17 @@
+name = "forward"
+version = "0.1.0"
+defaultTargets = ["solver"]
+
+[[lean_lib]]
+name = "Calculus"
+[[lean_lib]]
+name = "Finite"
+[[lean_lib]]
+name = "Space"
+[[lean_lib]]
+name = "Rules"
+[[lean_lib]]
+name = "Inverse"
+[[lean_exe]]
+name = "solver"
+root = "SolverMain"

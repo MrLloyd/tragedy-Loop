@@ -1,0 +1,18 @@
+2026-12-26T12:22:19.9604734+08:00
+Python 3.12.10
+python -B -m verification
+数学基线一致，21 个文件
+exit 0
+Lake version 5.0.0-6caaee8 (Lean version 4.19.0)
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+python -B audit/gaps.py
+总缺口 741 {'来源引注': 7, '分支待核': 666, '记号与说明': 15, '证明与示例': 19, '类型与基础运算': 20, '可达性与不变量': 14}
+exit 0
+lake env lean audit/Induction.lean
+exit 0
+lake env lean audit/Acceptance.lean
+missing Forward.reachable_inv
+missing Forward.reachable_progress
+missing Forward.reachable_descent
+exit 0
+2026-12-26T12:22:27.8420874+08:00

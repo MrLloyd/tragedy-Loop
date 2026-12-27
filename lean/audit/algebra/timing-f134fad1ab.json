@@ -1,0 +1,569 @@
+{
+ "platform": "Windows-10-10.0.19045-SP0",
+ "forward": {
+  "hash": "88165639eb13ca57834af60e37dce03defe6fefa05df0613470033a8fc97cf7b",
+  "bytes": 137491968,
+  "LL": {
+   "cardinality": 827240261886336764177,
+   "width": 17,
+   "steps": 51,
+   "pageMs": [
+    [
+     0,
+     0.225
+    ],
+    [
+     1,
+     0.262
+    ],
+    [
+     413620130943168382088,
+     0.253
+    ],
+    [
+     18446744073709551617,
+     0.171
+    ],
+    [
+     827240261886336764175,
+     0.128
+    ],
+    [
+     827240261886336764176,
+     0.11
+    ],
+    [
+     827240261886336764177,
+     0.206
+    ]
+   ],
+   "peakWorkingBytes": 37654528,
+   "peakCommitBytes": 47923200
+  },
+  "FS": {
+   "count": 40320,
+   "medianFirstMs": 0.675,
+   "firstOnly": {
+    "peakWorkingBytes": 33665024,
+    "peakCommitBytes": 47845376
+   },
+   "fullMs": 520.713,
+   "pagesMs": 582.767,
+   "peakWorkingBytes": 75485184,
+   "peakCommitBytes": 81444864
+  },
+  "games": [
+   {
+    "case": [
+     "FS",
+     0,
+     false
+    ],
+    "expandMs": 42.724,
+    "replayMs": 25.626,
+    "peakWorkingBytes": 39972864,
+    "peakCommitBytes": 47845376
+   },
+   {
+    "case": [
+     "FS",
+     1,
+     false
+    ],
+    "expandMs": 49.885,
+    "replayMs": 25.41,
+    "peakWorkingBytes": 40800256,
+    "peakCommitBytes": 47841280
+   },
+   {
+    "case": [
+     "BTX",
+     0,
+     false
+    ],
+    "expandMs": 30.386,
+    "replayMs": 18.549,
+    "peakWorkingBytes": 38739968,
+    "peakCommitBytes": 47857664
+   },
+   {
+    "case": [
+     "BTX",
+     1,
+     false
+    ],
+    "expandMs": 33.64,
+    "replayMs": 19.13,
+    "peakWorkingBytes": 38723584,
+    "peakCommitBytes": 47853568
+   },
+   {
+    "case": [
+     "BTX+",
+     0,
+     false
+    ],
+    "expandMs": 31.009,
+    "replayMs": 18.074,
+    "peakWorkingBytes": 38944768,
+    "peakCommitBytes": 47857664
+   },
+   {
+    "case": [
+     "BTX+",
+     1,
+     false
+    ],
+    "expandMs": 30.644,
+    "replayMs": 18.679,
+    "peakWorkingBytes": 39383040,
+    "peakCommitBytes": 47853568
+   },
+   {
+    "case": [
+     "MZ",
+     0,
+     false
+    ],
+    "expandMs": 16.982,
+    "replayMs": 10.218,
+    "peakWorkingBytes": 36139008,
+    "peakCommitBytes": 47845376
+   },
+   {
+    "case": [
+     "MZ",
+     1,
+     false
+    ],
+    "expandMs": 20.745,
+    "replayMs": 10.946,
+    "peakWorkingBytes": 36110336,
+    "peakCommitBytes": 47865856
+   },
+   {
+    "case": [
+     "MC",
+     0,
+     false
+    ],
+    "expandMs": 37.432,
+    "replayMs": 22.972,
+    "peakWorkingBytes": 39137280,
+    "peakCommitBytes": 47878144
+   },
+   {
+    "case": [
+     "MC",
+     1,
+     false
+    ],
+    "expandMs": 48.638,
+    "replayMs": 23.712,
+    "peakWorkingBytes": 39383040,
+    "peakCommitBytes": 47845376
+   },
+   {
+    "case": [
+     "HSA",
+     0,
+     false
+    ],
+    "expandMs": 27.106,
+    "replayMs": 17.871,
+    "peakWorkingBytes": 36524032,
+    "peakCommitBytes": 47865856
+   },
+   {
+    "case": [
+     "HSA",
+     1,
+     false
+    ],
+    "expandMs": 37.575,
+    "replayMs": 21.385,
+    "peakWorkingBytes": 37580800,
+    "peakCommitBytes": 47849472
+   },
+   {
+    "case": [
+     "WM",
+     0,
+     false
+    ],
+    "expandMs": 62.217,
+    "replayMs": 28.645,
+    "peakWorkingBytes": 39968768,
+    "peakCommitBytes": 47861760
+   },
+   {
+    "case": [
+     "WM",
+     1,
+     false
+    ],
+    "expandMs": 64.88,
+    "replayMs": 31.959,
+    "peakWorkingBytes": 40394752,
+    "peakCommitBytes": 47837184
+   },
+   {
+    "case": [
+     "AHR",
+     0,
+     false
+    ],
+    "expandMs": 103.307,
+    "replayMs": 52.943,
+    "peakWorkingBytes": 41041920,
+    "peakCommitBytes": 47845376
+   },
+   {
+    "case": [
+     "AHR",
+     1,
+     false
+    ],
+    "expandMs": 104.604,
+    "replayMs": 48.354,
+    "peakWorkingBytes": 43139072,
+    "peakCommitBytes": 47857664
+   },
+   {
+    "case": [
+     "LL",
+     null,
+     false
+    ],
+    "expandMs": 27.273,
+    "replayMs": 16.472,
+    "peakWorkingBytes": 36343808,
+    "peakCommitBytes": 47853568
+   },
+   {
+    "case": [
+     "BTX",
+     1,
+     true
+    ],
+    "expandMs": 33.895,
+    "replayMs": 15.405,
+    "peakWorkingBytes": 38879232,
+    "peakCommitBytes": 47849472
+   },
+   {
+    "case": [
+     "LL",
+     null,
+     true
+    ],
+    "expandMs": 24.882,
+    "replayMs": 15.198,
+    "peakWorkingBytes": 36270080,
+    "peakCommitBytes": 47845376
+   },
+   {
+    "case": [
+     "FS",
+     0,
+     false,
+     true
+    ],
+    "expandMs": 36.432,
+    "replayMs": 22.385,
+    "peakWorkingBytes": 37171200,
+    "peakCommitBytes": 47865856
+   },
+   {
+    "case": "新增转校生",
+    "expandMs": 55.246,
+    "replayMs": 29.318,
+    "peakWorkingBytes": 39071744,
+    "peakCommitBytes": 47853568
+   }
+  ]
+ },
+ "algebra": {
+  "hash": "f134fad1ab29fd4e9c69d9900371d98756f915d332d04a30aec43085a2e96e92",
+  "bytes": 138252288,
+  "LL": {
+   "cardinality": 827240261886336764177,
+   "width": 17,
+   "steps": 51,
+   "pageMs": [
+    [
+     0,
+     3.693
+    ],
+    [
+     1,
+     2.295
+    ],
+    [
+     413620130943168382088,
+     2.097
+    ],
+    [
+     18446744073709551617,
+     2.074
+    ],
+    [
+     827240261886336764175,
+     2.326
+    ],
+    [
+     827240261886336764176,
+     1.6
+    ],
+    [
+     827240261886336764177,
+     2.575
+    ]
+   ],
+   "peakWorkingBytes": 41041920,
+   "peakCommitBytes": 48013312
+  },
+  "FS": {
+   "count": 40320,
+   "medianFirstMs": 6.453,
+   "firstOnly": {
+    "peakWorkingBytes": 36073472,
+    "peakCommitBytes": 47960064
+   },
+   "fullMs": 525.358,
+   "pagesMs": 1448.346,
+   "peakWorkingBytes": 78831616,
+   "peakCommitBytes": 81727488
+  },
+  "games": [
+   {
+    "case": [
+     "FS",
+     0,
+     false
+    ],
+    "expandMs": 2428.006,
+    "replayMs": 1407.183,
+    "peakWorkingBytes": 42283008,
+    "peakCommitBytes": 47968256
+   },
+   {
+    "case": [
+     "FS",
+     1,
+     false
+    ],
+    "expandMs": 2662.062,
+    "replayMs": 1617.77,
+    "peakWorkingBytes": 42893312,
+    "peakCommitBytes": 47960064
+   },
+   {
+    "case": [
+     "BTX",
+     0,
+     false
+    ],
+    "expandMs": 1800.318,
+    "replayMs": 1113.965,
+    "peakWorkingBytes": 40660992,
+    "peakCommitBytes": 47960064
+   },
+   {
+    "case": [
+     "BTX",
+     1,
+     false
+    ],
+    "expandMs": 1951.297,
+    "replayMs": 1152.401,
+    "peakWorkingBytes": 40718336,
+    "peakCommitBytes": 47980544
+   },
+   {
+    "case": [
+     "BTX+",
+     0,
+     false
+    ],
+    "expandMs": 1843.768,
+    "replayMs": 1015.653,
+    "peakWorkingBytes": 40722432,
+    "peakCommitBytes": 47972352
+   },
+   {
+    "case": [
+     "BTX+",
+     1,
+     false
+    ],
+    "expandMs": 2237.358,
+    "replayMs": 1183.765,
+    "peakWorkingBytes": 40980480,
+    "peakCommitBytes": 47964160
+   },
+   {
+    "case": [
+     "MZ",
+     0,
+     false
+    ],
+    "expandMs": 881.069,
+    "replayMs": 563.335,
+    "peakWorkingBytes": 38469632,
+    "peakCommitBytes": 47964160
+   },
+   {
+    "case": [
+     "MZ",
+     1,
+     false
+    ],
+    "expandMs": 1198.351,
+    "replayMs": 537.676,
+    "peakWorkingBytes": 38825984,
+    "peakCommitBytes": 47951872
+   },
+   {
+    "case": [
+     "MC",
+     0,
+     false
+    ],
+    "expandMs": 2309.601,
+    "replayMs": 1250.591,
+    "peakWorkingBytes": 41381888,
+    "peakCommitBytes": 47972352
+   },
+   {
+    "case": [
+     "MC",
+     1,
+     false
+    ],
+    "expandMs": 2626.821,
+    "replayMs": 1457.635,
+    "peakWorkingBytes": 41336832,
+    "peakCommitBytes": 47972352
+   },
+   {
+    "case": [
+     "HSA",
+     0,
+     false
+    ],
+    "expandMs": 1198.613,
+    "replayMs": 739.98,
+    "peakWorkingBytes": 38920192,
+    "peakCommitBytes": 47960064
+   },
+   {
+    "case": [
+     "HSA",
+     1,
+     false
+    ],
+    "expandMs": 1763.131,
+    "replayMs": 883.516,
+    "peakWorkingBytes": 39796736,
+    "peakCommitBytes": 47923200
+   },
+   {
+    "case": [
+     "WM",
+     0,
+     false
+    ],
+    "expandMs": 2257.213,
+    "replayMs": 1390.551,
+    "peakWorkingBytes": 41299968,
+    "peakCommitBytes": 47968256
+   },
+   {
+    "case": [
+     "WM",
+     1,
+     false
+    ],
+    "expandMs": 2837.359,
+    "replayMs": 1746.867,
+    "peakWorkingBytes": 42004480,
+    "peakCommitBytes": 47951872
+   },
+   {
+    "case": [
+     "AHR",
+     0,
+     false
+    ],
+    "expandMs": 2917.734,
+    "replayMs": 1914.89,
+    "peakWorkingBytes": 42500096,
+    "peakCommitBytes": 47964160
+   },
+   {
+    "case": [
+     "AHR",
+     1,
+     false
+    ],
+    "expandMs": 3707.555,
+    "replayMs": 2545.813,
+    "peakWorkingBytes": 43581440,
+    "peakCommitBytes": 47955968
+   },
+   {
+    "case": [
+     "LL",
+     null,
+     false
+    ],
+    "expandMs": 1387.791,
+    "replayMs": 793.114,
+    "peakWorkingBytes": 39264256,
+    "peakCommitBytes": 47960064
+   },
+   {
+    "case": [
+     "BTX",
+     1,
+     true
+    ],
+    "expandMs": 2194.85,
+    "replayMs": 1133.287,
+    "peakWorkingBytes": 40747008,
+    "peakCommitBytes": 47947776
+   },
+   {
+    "case": [
+     "LL",
+     null,
+     true
+    ],
+    "expandMs": 973.229,
+    "replayMs": 493.632,
+    "peakWorkingBytes": 38526976,
+    "peakCommitBytes": 47976448
+   },
+   {
+    "case": [
+     "FS",
+     0,
+     false,
+     true
+    ],
+    "expandMs": 2015.219,
+    "replayMs": 1199.335,
+    "peakWorkingBytes": 40935424,
+    "peakCommitBytes": 47968256
+   },
+   {
+    "case": "新增转校生",
+    "expandMs": 3044.643,
+    "replayMs": 1963.926,
+    "peakWorkingBytes": 43077632,
+    "peakCommitBytes": 48001024
+   }
+  ]
+ }
+}

@@ -1,0 +1,19 @@
+schema: spec-driven
+skillsScope: project
+context: |
+  Language: zh-CN
+  All artifacts must be written in zh-CN.
+  Keep OpenSpec structural headings and SHALL/MUST keywords in English.
+  项目为本地惨剧轮回辅助决策器。facts/ 只读，遵循 facts/canonical/source-policy.md。
+  架构见 docs/architecture/README.md。开发流程无需 Git、分支或远程服务。
+  按架构第 02 节，每次优化代码前先对全部适用输入完成与原始数学定义的双向等价证明和独立审查，再开始优化实现。解空间以 docs/inverse/solution-space.md 为基准，保留原定义。样例一致不得替代证明。
+rules:
+  proposal:
+    - 说明目标、范围外事项和涉及的规则出处。
+  specs:
+    - 用可验证的场景描述输入、可见信息和预期结果。
+  design:
+    - 涉及跨模块决策时记录备选方案及取舍，并关联架构决策记录。
+  tasks:
+    - 包含验收场景的验证任务和受影响文档的更新。
+    - 解空间优化须先核验 Lean 全称等价定理、假设适用性、执行入口对应和独立反例审查，再允许启用。缺任一项不得验收。

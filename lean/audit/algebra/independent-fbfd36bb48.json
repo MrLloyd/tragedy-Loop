@@ -1,0 +1,223 @@
+{
+ "sha256": "fbfd36bb4804cd048f5a7da597a0dcaca2a7402b627f86335b30aa8714035195",
+ "cases": [
+  {
+   "path": [
+    "FS",
+    0,
+    false
+   ],
+   "steps": 122,
+   "log": "32faabe4a3fb8fc9a5a8013f3955d1720863da2ce1faf4a18782bfcaa35fb013",
+   "domains": "6c85f19108f64585c2c77b87ef4b2b9fdafccda146f2cd3eac5af2360f7ca763",
+   "盘面": 0,
+   "事件": 38
+  },
+  {
+   "path": [
+    "FS",
+    1,
+    false
+   ],
+   "steps": 131,
+   "log": "e953d9b1d6260958f8c5bbd015dab814a7dd83b87737dd2da247aff3156ff029",
+   "domains": "b9a3147b0819f5b306983c61923bc1f1620ef409f4f1f7e06aa5a16689e59a74",
+   "error": "('FS', 1, False) 第122边 F4 商议 预期 [] 实际 ['0', '1', '2']"
+  },
+  {
+   "path": [
+    "BTX",
+    0,
+    false
+   ],
+   "steps": 96,
+   "log": "840158538e93bc3e9584d516103c2cf00e87c5eefdb41e1e7a740e39e348b1ef",
+   "domains": "09cc00b0439a026397dfe5e7ce646cbd10f5d9ead58a6fc06a0b94bf26e3dc51",
+   "盘面": 0,
+   "事件": 38
+  },
+  {
+   "path": [
+    "BTX",
+    1,
+    false
+   ],
+   "steps": 103,
+   "log": "a472eda722e02c3c69bcfbc55e672bb04ffe74063d65f05456d0a974e8de09b6",
+   "domains": "f3b545fd49f88c1c46e130754c0d88c38181b67c56770f77110e10cd24daba97",
+   "error": "('BTX', 1, False) 第96边 F4 商议 预期 [] 实际 ['0', '1', '2']"
+  },
+  {
+   "path": [
+    "BTX+",
+    0,
+    false
+   ],
+   "steps": 96,
+   "log": "f818ff519bd26ce22b17dec7f28da4a81d1b2e88923289163456783b8b79750b",
+   "domains": "64e0dbca12b6ad98e73da0b0be0849fdb27d8e7c3bd02f42357411959cccac14",
+   "盘面": 0,
+   "事件": 38
+  },
+  {
+   "path": [
+    "BTX+",
+    1,
+    false
+   ],
+   "steps": 103,
+   "log": "3d123ff8b73dc95a533ddfd6a8e6800a6f1196e88546257800dc2fd390afd589",
+   "domains": "dd05b79a77d66876868645a7ba7f2886f7b829bbb789137c543b173697c295f9",
+   "error": "('BTX+', 1, False) 第96边 F4 商议 预期 [] 实际 ['0', '1', '2']"
+  },
+  {
+   "path": [
+    "MZ",
+    0,
+    false
+   ],
+   "steps": 49,
+   "log": "b443a5af183048593facfef4f989faca1659c27fd1d35cc5d213631b1a5c0d5f",
+   "domains": "41a4b86a79cb93422f1dfa70120a751d98a0bbaf4da323151f4527141e2111c7",
+   "盘面": 0,
+   "事件": 38
+  },
+  {
+   "path": [
+    "MZ",
+    1,
+    false
+   ],
+   "steps": 58,
+   "log": "9c29f50b70c39170a9af1f338ca6fc0fa87e5cae8dbc93391ad5b80086078c5c",
+   "domains": "6672b80aff0fd83c19dfaf39f3804bb2c92f89c494a8c477c36ccd093df7fd67",
+   "error": "('MZ', 1, False) 第49边 F4 商议 预期 [] 实际 ['0', '1', '2']"
+  },
+  {
+   "path": [
+    "MC",
+    0,
+    false
+   ],
+   "steps": 100,
+   "log": "551ede4e1fe5f40c2c46ba0ffc89862c856fc48645aa90acdd75fc28a0bc81bc",
+   "domains": "aa308042e46e747b46860c13e551d647bc752e4d88658327b707994c5612aae2",
+   "盘面": 0,
+   "事件": 38
+  },
+  {
+   "path": [
+    "MC",
+    1,
+    false
+   ],
+   "steps": 111,
+   "log": "098c9dad37571c3a4dd492ac361efe99bcf7e042f9c8b8e795473e86c644a5ab",
+   "domains": "ce7e14a5ee22989af4cc39a82f4f325b1e6a5095151808fd8a6d57e10e90ff71",
+   "error": "('MC', 1, False) 第100边 F4 商议 预期 [] 实际 ['0', '1', '2']"
+  },
+  {
+   "path": [
+    "HSA",
+    0,
+    false
+   ],
+   "steps": 67,
+   "log": "706de6ea28d43544387e4403985b0ee4303c7614c22d73e905813a867ba5ce50",
+   "domains": "39153eb7d07f37ca94e71520a540c44b4833e4abfb02ffa8f91ea92f6c479efb",
+   "盘面": 0,
+   "事件": 43
+  },
+  {
+   "path": [
+    "HSA",
+    1,
+    false
+   ],
+   "steps": 78,
+   "log": "dab372c3d5c19b7ccff192c1aafbf3c37c17c044a328d0237c80de0599167759",
+   "domains": "f1b2ec2bb6b3eabc9a8e2c05c004c39de5f219be9f12a80f3811eb910b409b27",
+   "error": "('HSA', 1, False) 第67边 F4 商议 预期 [] 实际 ['0', '1', '2']"
+  },
+  {
+   "path": [
+    "WM",
+    0,
+    false
+   ],
+   "steps": 103,
+   "log": "048ad3248fd69c12c14363d0266b76f23a9ecbf8dd208884756a3fb5bc7ccab4",
+   "domains": "2255b372e34193d126ee6e4601a4689672b7e28f7480750b1b1a7e6575bc5346",
+   "盘面": 0,
+   "事件": 41
+  },
+  {
+   "path": [
+    "WM",
+    1,
+    false
+   ],
+   "steps": 116,
+   "log": "d169f8f7ff21627ae3c1c4cd54f0dca1d129ea8387743bed4289b6477213116a",
+   "domains": "3e86f0fab251e1ce2cde4a1622654e38bc4d091b8882ce45547705568e4cf1dd",
+   "error": "('WM', 1, False) 第103边 F4 商议 预期 [] 实际 ['0', '1', '2']"
+  },
+  {
+   "path": [
+    "AHR",
+    0,
+    false
+   ],
+   "steps": 128,
+   "log": "68c5eac242fa4b34ecf0fe0c8d4d47e31ad00145ac8071eba90f2bf36714b641",
+   "domains": "d8d4b6eff45bbaeb9cbfb52a9d331a56e6b2b9990ae9993a10cd86fd3484f053",
+   "盘面": 0,
+   "事件": 38
+  },
+  {
+   "path": [
+    "AHR",
+    1,
+    false
+   ],
+   "steps": 149,
+   "log": "4ffc17cfd66d388332589748768c7af9da22ec84fe6635a3986bf6d7f025a374",
+   "domains": "44b5c8dc78dec368ac5f21cb680fc1d9bf58cd9aa54ddec434ba9ac8de4747e6",
+   "error": "('AHR', 1, False) 第128边 F4 商议 预期 [] 实际 ['0', '1', '2']"
+  },
+  {
+   "path": [
+    "LL",
+    null,
+    false
+   ],
+   "steps": 64,
+   "log": "60ff45737015bdce165b6e541b8f315bc459a3f1c9bbece06e31fdf7a1f92f3e",
+   "domains": "67983ef3d9dcec6a0dafb728edae463b7b01b4d4762535f3633c78770619249e",
+   "error": "('LL', None, False) 第51边 F4 商议 预期 [] 实际 ['0', '1']"
+  },
+  {
+   "path": [
+    "BTX",
+    1,
+    true
+   ],
+   "steps": 99,
+   "log": "ddda04a54c74a590c24b8d6e513692f6863a10bba9eb0bf33fafdb317cdf348b",
+   "domains": "325fc7f0b58720b054e5c668e080d5a065bf8e0d506bb6b7beb8b1221b2c9f1e",
+   "error": "('BTX', 1, True) 第96边 F4 商议 预期 [] 实际 ['0', '1', '2']"
+  },
+  {
+   "path": [
+    "LL",
+    null,
+    true
+   ],
+   "steps": 51,
+   "log": "f8e2bd676c8686a13609ef53be862b52d18c9d6154ccba1fd087f42db56f889e",
+   "domains": "3cdaf094466806a5f6a58c53374d0f944d4ddf9868dbeebb7eec806dd9814a80",
+   "盘面": 0,
+   "事件": 39
+  }
+ ]
+}

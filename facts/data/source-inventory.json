@@ -1,0 +1,330 @@
+[
+  {
+    "path": "sources/lunhui/0b361f1647a9ed91fc6ed9194ded672e.jpg",
+    "provider": "lloyd",
+    "sha256": "f97244ae3cf30fb63c693789130c1cb824fbfd684119e7a91046615a2951479c",
+    "treatment": "source-attachment",
+    "entryId": "c2f7a727fc3ca849"
+  },
+  {
+    "path": "sources/lunhui/5e4d811055e32254199f84835b012043.jpg",
+    "provider": "lloyd",
+    "sha256": "9ecec366bb09b8885755ef3622fc16d9b8c1ca5403a6f14adf3c3f45a1154766",
+    "treatment": "source-attachment",
+    "entryId": "3ac3d2a69b3b80e5"
+  },
+  {
+    "path": "sources/lunhui/673edef27fa4262133139845cf71b248.jpg",
+    "provider": "lloyd",
+    "sha256": "d7489f8a02669267aff05615ae79614d7725118e66d0d8b9133e93f3fff5418a",
+    "treatment": "source-attachment",
+    "entryId": "4c92d6c6bd6ed414"
+  },
+  {
+    "path": "sources/lunhui/9481175a05593e803795714b31ff81f1.jpg",
+    "provider": "lloyd",
+    "sha256": "b9d56eb368d6ae515e83022c63c6a067f3e7c1a37fb94403f7b6115616fbeba6",
+    "treatment": "source-attachment",
+    "entryId": "c94381cf5c48fbe8"
+  },
+  {
+    "path": "sources/lunhui/appendix-data.json",
+    "provider": "lloyd",
+    "sha256": "0365dba8e0c5a62bf4bc70794987f667897422989d5b4fc1a66f3556687b3b59",
+    "treatment": "structured-source"
+  },
+  {
+    "path": "sources/lunhui/FAQ历史/在线FAQ流程复核（2026-09-22）.md",
+    "provider": "lloyd",
+    "sha256": "5087e0d12e29cfca34f30cc74eeb8d05994daa1217c235f8152afce153148e8d",
+    "treatment": "reader-entry",
+    "entryId": "671fb3821fa1a183"
+  },
+  {
+    "path": "sources/lunhui/tragedy_loop_appendix(3)(1).md",
+    "provider": "lloyd",
+    "sha256": "32349b653da1c04cd5a8938c4b894f9a2b03006818218d51644cebd90a7bb60e",
+    "treatment": "reader-entry",
+    "entryId": "b95c5cd736df73b2"
+  },
+  {
+    "path": "sources/lunhui/tragedy_loop_appendix_module_audit(1)(2).md",
+    "provider": "lloyd",
+    "sha256": "5ee42beb29d71494ef2e314f8483122e3a61b57e3070aa3a73cdc7fc35ac31f1",
+    "treatment": "reader-entry",
+    "entryId": "d1040408adbfbb41"
+  },
+  {
+    "path": "sources/lunhui/tragedy_loop_development(2)(1).md",
+    "provider": "lloyd",
+    "sha256": "4a9936ffc20b114672798dc43776a31b16be326187d63a8bce5ee5ee9dc61f80",
+    "treatment": "engineering-source-only"
+  },
+  {
+    "path": "sources/lunhui/tragedy_loop_game_rules(3)(1).md",
+    "provider": "lloyd",
+    "sha256": "72bf2d8cfd62f00763d18e9ddf091d37530dce8440d78b5f36a1af9a1ff76fab",
+    "treatment": "reader-entry",
+    "entryId": "156717aa7f6b1574"
+  },
+  {
+    "path": "sources/lunhui/主人公之书(3)(1).txt",
+    "provider": "lloyd",
+    "sha256": "0dbc31f8f3985b991d4670fe958ee7770e0983e767542b2ba20fb1309e57816e",
+    "treatment": "reader-entry",
+    "entryId": "f82c02b2ecd5e14e"
+  },
+  {
+    "path": "sources/lunhui/事件阶段逻辑样例.md",
+    "provider": "lloyd",
+    "sha256": "16885f098f62c032bbfd1dd8b4f5a44a7cce2365d379d58590e9f35a76d2cccd",
+    "treatment": "reader-entry",
+    "entryId": "6cda708f32f18238"
+  },
+  {
+    "path": "sources/lunhui/全阶段逻辑样例.md",
+    "provider": "lloyd",
+    "sha256": "f2f0907cfc5e3027fb39c781e6df7629770d28cfaf50b15a5b43f39bbca847ce",
+    "treatment": "reader-entry",
+    "entryId": "308fc73ab869b7c4"
+  },
+  {
+    "path": "sources/lunhui/在线FAQ流程复核（2026-09-22）.md",
+    "provider": "lloyd",
+    "sha256": "b2470182cef102798455f45a9534edc0b68d58aefa7ccb4f74d1935aefa58119",
+    "treatment": "reader-entry",
+    "entryId": "671fb3821fa1a183"
+  },
+  {
+    "path": "sources/lunhui/开发框架-01-工具选型.md",
+    "provider": "lloyd",
+    "sha256": "aff652a15e72b944fc44385d108c47f8bbe57ce5148c091e1152065c52d45dc6",
+    "treatment": "engineering-source-only"
+  },
+  {
+    "path": "sources/lunhui/开发框架-02-规则引擎模板.md",
+    "provider": "lloyd",
+    "sha256": "397915c34d01e4d27f3a8eca6694dd99e3cd9f4c5859cf2e218821e0b8c0a065",
+    "treatment": "engineering-source-only"
+  },
+  {
+    "path": "sources/lunhui/开发框架-03-开发流程.md",
+    "provider": "lloyd",
+    "sha256": "15e0e7618bbf242bef7906dd6b9cf6802a32693274dec7601620458a72c10aa5",
+    "treatment": "engineering-source-only"
+  },
+  {
+    "path": "sources/lunhui/既有规则裁定摘录.md",
+    "provider": "lloyd",
+    "sha256": "4afa8fda6a993989255f2eaa8e54fb13087d630f0fbc22ab96dfbcc46723c5e9",
+    "treatment": "reader-entry",
+    "entryId": "e0c74efbf4909132"
+  },
+  {
+    "path": "sources/lunhui/步骤结算流程（独立稿）.md",
+    "provider": "lloyd",
+    "sha256": "bb3daec937922dbd6b9cb7fe143208f6f08e7bb53bb6ec90eef834978c6b9432",
+    "treatment": "reader-entry",
+    "entryId": "b0829b595b77aa65"
+  },
+  {
+    "path": "sources/lunhui/轮回术语修改计划(1).md",
+    "provider": "lloyd",
+    "sha256": "49f4c6faacc713849cd3c83de5a091a40bed2c534828aeaac3a0c2ce56767599",
+    "treatment": "reader-entry",
+    "entryId": "07e7322795e9c687"
+  },
+  {
+    "path": "sources/ricardo/reference/character-cards/cards.md",
+    "provider": "ricardo",
+    "sha256": "0633d37c148b50e008cc89beae10221bd732a447832486eef0f9ef6360acae4c",
+    "treatment": "reader-entry",
+    "entryId": "5fb57ba1d9cf1f47"
+  },
+  {
+    "path": "sources/ricardo/reference/module/identity-traits.md",
+    "provider": "ricardo",
+    "sha256": "446997a12bf169247e37c674d50c2d8bdf83a657e91b6033c3e9e234426095fb",
+    "treatment": "reader-entry",
+    "entryId": "d25d0f797965378b"
+  },
+  {
+    "path": "sources/ricardo/reference/module/modules/another-horizon-r.md",
+    "provider": "ricardo",
+    "sha256": "bffa3944287ae110070403313c18269ef28daa857b0ffdb095c3128f33fc2bfe",
+    "treatment": "reader-entry",
+    "entryId": "dcc8d351794e56f5"
+  },
+  {
+    "path": "sources/ricardo/reference/module/modules/basic-tragedy-x.md",
+    "provider": "ricardo",
+    "sha256": "c29636719541a1c17461eb264ecb48cddd7eba85af02dd5ed61aec763ec40c0d",
+    "treatment": "reader-entry",
+    "entryId": "5591c3336674bda0"
+  },
+  {
+    "path": "sources/ricardo/reference/module/modules/first-steps.md",
+    "provider": "ricardo",
+    "sha256": "7d3e9dedf8ca3939939d878a4f6be5165e051961613e0a4a5e53bc6ffc53bab1",
+    "treatment": "reader-entry",
+    "entryId": "62a1a4734d559e10"
+  },
+  {
+    "path": "sources/ricardo/reference/module/modules/haunted-stage-a.md",
+    "provider": "ricardo",
+    "sha256": "3151d9e90bbe23c79b1b2a5f8c7a156f12021c9fee6598781c7930b24f681e23",
+    "treatment": "reader-entry",
+    "entryId": "1bfa535200f4e08b"
+  },
+  {
+    "path": "sources/ricardo/reference/module/modules/last-liar.md",
+    "provider": "ricardo",
+    "sha256": "e4b31004037ff4d42522dfbee093a29825b0b5249576cde476bc9f559d37c858",
+    "treatment": "reader-entry",
+    "entryId": "de417edd3a792366"
+  },
+  {
+    "path": "sources/ricardo/reference/module/modules/midnight-zone.md",
+    "provider": "ricardo",
+    "sha256": "221f0d3946daa804f77763aa3c4450d0a9f26b18ab76ec795f6d4d9f01faaf16",
+    "treatment": "reader-entry",
+    "entryId": "64bf59670575d54d"
+  },
+  {
+    "path": "sources/ricardo/reference/module/modules/mystery-circle.md",
+    "provider": "ricardo",
+    "sha256": "b7b4c2a6152afafa22b1e2dcd4ee26e8e9176d38421cf6308958ce8fe797e050",
+    "treatment": "reader-entry",
+    "entryId": "6335a554f4582f65"
+  },
+  {
+    "path": "sources/ricardo/reference/module/modules/weird-mythology.md",
+    "provider": "ricardo",
+    "sha256": "ff3062505c58ca25363ba793dfc4ad4902dc655ae9c3bd2725d6b53f48aaaa91",
+    "treatment": "reader-entry",
+    "entryId": "b82967fa65d7ea99"
+  },
+  {
+    "path": "working/ricardo/FAQ.md",
+    "provider": "ricardo",
+    "sha256": "04f91d0aff7f61a6286c183736b68c4d23782ccf04065542a45daf47d8c0bbe9",
+    "treatment": "reader-entry",
+    "entryId": "5d1ec028d9ca8bc2"
+  },
+  {
+    "path": "working/ricardo/modules/first-steps.json",
+    "provider": "ricardo",
+    "sha256": "e2e156808f8235ba46d0ef255fd45509fa0b04d3a009e864271136ef5e6fe361",
+    "treatment": "structured-source"
+  },
+  {
+    "path": "working/ricardo/modules/module-index.json",
+    "provider": "ricardo",
+    "sha256": "a0a683f621ac536cabf7b692b603930575780f3f70a56a03d8e86a354f2c3e90",
+    "treatment": "structured-source"
+  },
+  {
+    "path": "working/ricardo/rules/protagonist-book-state-machine.md",
+    "provider": "ricardo",
+    "sha256": "0f70553d71e3082959e88029790797aa919abda41edf295211f30b2b8e9bd20b",
+    "treatment": "reader-entry",
+    "entryId": "49f9c22ef4c98632"
+  },
+  {
+    "path": "working/ricardo/scenario-drafts/current-play.md",
+    "provider": "ricardo",
+    "sha256": "b6afdfc309f194d09393431932aed552f9c7e8e8b1e7c2920b098f8c716af741",
+    "treatment": "reader-entry",
+    "entryId": "50097f09c77e5bc8"
+  },
+  {
+    "path": "sources/faq-sheet/ahr.json",
+    "provider": "wiki",
+    "sha256": "23759e2a9edf093f031232bba297e5edea80b610b610e9e7d910d21be1da18ae",
+    "treatment": "faq-source"
+  },
+  {
+    "path": "sources/faq-sheet/basic.json",
+    "provider": "wiki",
+    "sha256": "54cf99519628ac0c240cf5a5b428030bd468f1a15c3d40a53714bdf75f1bc226",
+    "treatment": "faq-source"
+  },
+  {
+    "path": "sources/faq-sheet/characters.json",
+    "provider": "wiki",
+    "sha256": "45d8f635c382d6ccbc37c4ea590fab7be32b1e029b24dbe96cbbf3a7cb177f37",
+    "treatment": "faq-source"
+  },
+  {
+    "path": "sources/faq-sheet/discussion.json",
+    "provider": "wiki",
+    "sha256": "e9483b1ab145ce96bd9bcc44438fb4a3be348ff1b87c9209c6e7e5175edaccaa",
+    "treatment": "faq-source"
+  },
+  {
+    "path": "sources/faq-sheet/fs-btx.json",
+    "provider": "wiki",
+    "sha256": "36809051e8b3b010535d207d19e413d7c8a41dd65aac8f5d4d67f9ea97b77c1f",
+    "treatment": "faq-source"
+  },
+  {
+    "path": "sources/faq-sheet/hsa.json",
+    "provider": "wiki",
+    "sha256": "ffc607f021665f3a91f0a03e43f9ec5c4592319fc0e5d4f3deaa051bc1ecc9ea",
+    "treatment": "faq-source"
+  },
+  {
+    "path": "sources/faq-sheet/ll.json",
+    "provider": "wiki",
+    "sha256": "fc739e58400bd9e5a53464a8adeecf03b4e7bd4a8837d41cee272fdc6b33cb4d",
+    "treatment": "faq-source"
+  },
+  {
+    "path": "sources/faq-sheet/mc.json",
+    "provider": "wiki",
+    "sha256": "c14cf80b884889359ed5692768b5480e5b221fb6920849eb8b94487f448e2a89",
+    "treatment": "faq-source"
+  },
+  {
+    "path": "sources/faq-sheet/mz.json",
+    "provider": "wiki",
+    "sha256": "f6b074fa4b14274a86474680c2c811993c39a90897afd31aa0428aa7e0db2bcd",
+    "treatment": "faq-source"
+  },
+  {
+    "path": "sources/faq-sheet/preface.json",
+    "provider": "wiki",
+    "sha256": "2ad5a10c223e9f2074af53f3f1f1fbe985a2a03b64fbd320f383f34d3a353406",
+    "treatment": "faq-source"
+  },
+  {
+    "path": "sources/faq-sheet/promo.json",
+    "provider": "wiki",
+    "sha256": "32ab94dec3eb7a4fd43bc3a8ae5f56eb85d822caf870aa3cda812f8e73885085",
+    "treatment": "faq-source"
+  },
+  {
+    "path": "sources/faq-sheet/wm.json",
+    "provider": "wiki",
+    "sha256": "d972eb6854c5a38f1c11b6ad3b1b3978c9eb5e1ddb20b7ffa9af334bc6048d28",
+    "treatment": "faq-source"
+  },
+  {
+    "path": "sources/paper-faq/anniversary.json",
+    "provider": "lloyd",
+    "sha256": "7ddd2769771b1219ee60b8c64489e0d7cd1856443fca3cb81d9de770090f47a3",
+    "treatment": "faq-source"
+  },
+  {
+    "path": "sources/paper-faq/another-horizon-revised.json",
+    "provider": "lloyd",
+    "sha256": "a7b80203bca3c526f6c4d9221f23e72965f7f23dd37a4366fb242b03d831b1e7",
+    "treatment": "faq-source"
+  },
+  {
+    "path": "sources/paper-faq/last-liar.json",
+    "provider": "lloyd",
+    "sha256": "78b4be418dc8ea4d4797c7a88a8b50b9dd388d7651aee86c588f7ca83e54c0af",
+    "treatment": "faq-source"
+  }
+]

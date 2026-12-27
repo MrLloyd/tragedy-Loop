@@ -1,0 +1,213 @@
+{
+ "checker": "fd2366f7dcf76f849315f04141c31181d59040d54eb9257a62c96dee586f76a7",
+ "input": "92db43da9a95765991859f20715df5c18c55e6ae5768c72b08907c869a8a8e20",
+ "cases": [
+  {
+   "steps": 122,
+   "extra": 176,
+   "case": [
+    "FS",
+    0,
+    false
+   ],
+   "branches": 34
+  },
+  {
+   "steps": 131,
+   "extra": 340,
+   "case": [
+    "FS",
+    1,
+    false
+   ],
+   "branches": 122
+  },
+  {
+   "steps": 96,
+   "extra": 186,
+   "case": [
+    "BTX",
+    0,
+    false
+   ],
+   "branches": 36
+  },
+  {
+   "steps": 103,
+   "extra": 328,
+   "case": [
+    "BTX",
+    1,
+    false
+   ],
+   "branches": 113
+  },
+  {
+   "steps": 96,
+   "extra": 186,
+   "case": [
+    "BTX+",
+    0,
+    false
+   ],
+   "branches": 36
+  },
+  {
+   "steps": 103,
+   "extra": 340,
+   "case": [
+    "BTX+",
+    1,
+    false
+   ],
+   "branches": 119
+  },
+  {
+   "steps": 49,
+   "extra": 91,
+   "case": [
+    "MZ",
+    0,
+    false
+   ],
+   "branches": 17
+  },
+  {
+   "steps": 58,
+   "extra": 353,
+   "case": [
+    "MZ",
+    1,
+    false
+   ],
+   "branches": 154
+  },
+  {
+   "steps": 100,
+   "extra": 156,
+   "case": [
+    "MC",
+    0,
+    false
+   ],
+   "branches": 30
+  },
+  {
+   "steps": 111,
+   "extra": 558,
+   "case": [
+    "MC",
+    1,
+    false
+   ],
+   "branches": 237
+  },
+  {
+   "steps": 67,
+   "extra": 105,
+   "case": [
+    "HSA",
+    0,
+    false
+   ],
+   "branches": 20
+  },
+  {
+   "steps": 78,
+   "extra": 505,
+   "case": [
+    "HSA",
+    1,
+    false
+   ],
+   "branches": 226
+  },
+  {
+   "steps": 103,
+   "extra": 211,
+   "case": [
+    "WM",
+    0,
+    false
+   ],
+   "branches": 54
+  },
+  {
+   "steps": 116,
+   "extra": 773,
+   "case": [
+    "WM",
+    1,
+    false
+   ],
+   "branches": 344
+  },
+  {
+   "steps": 128,
+   "extra": 156,
+   "case": [
+    "AHR",
+    0,
+    false
+   ],
+   "branches": 30
+  },
+  {
+   "steps": 149,
+   "extra": 1668,
+   "case": [
+    "AHR",
+    1,
+    false
+   ],
+   "branches": 792
+  },
+  {
+   "steps": 64,
+   "extra": 672,
+   "case": [
+    "LL",
+    null,
+    false
+   ],
+   "branches": 297
+  },
+  {
+   "steps": 99,
+   "extra": 254,
+   "case": [
+    "BTX",
+    1,
+    true
+   ],
+   "branches": 76
+  },
+  {
+   "steps": 51,
+   "extra": 139,
+   "case": [
+    "LL",
+    null,
+    true
+   ],
+   "branches": 30
+  },
+  {
+   "steps": 99,
+   "extra": 176,
+   "case": [
+    "FS",
+    0,
+    false,
+    true
+   ],
+   "branches": 34
+  },
+  {
+   "steps": 142,
+   "extra": 211,
+   "case": "新增转校生",
+   "branches": 41
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+F1	5.7 7.10 9.6	values.Frozen values.Card config.Config tables.character	values.values values.tables
+F2	16.5 23.1 25.1 26.1 27.1 28.1 29.1 30.1 33.4 36.3	config._validate config.slots config.assign config.fixed_roles config.calendar	config.diagnostics config.copy config.slot_cap config.ll config.parameters
+F2	18.4	config.slots	config.diagnostics config.copy config.slot_cap config.ll config.parameters
+F2	19.7 20.6 32.5	config.assign	config.diagnostics config.copy config.slot_cap config.ll config.parameters
+F2	21.11	config.fixed_roles	config.diagnostics config.copy config.slot_cap config.ll config.parameters
+F2	34.7	config.calendar	config.diagnostics config.copy config.slot_cap config.ll config.parameters
+F9	43.5 45.1 47.1 48.1 49.1 50.1 51.1 52.1 53.1 54.1 55.1 57.4	config._validate ending.branch	config.opening ending.exit
+F3	7.1 9.4 10.1 11.2 12.1 13.4 14.3 15.2 16.5 17.3 18.3 19.3 21.3	state.initial state.record state.prefix state.State.records	state.initial state.record_lifetime
+F4	28.6	engine.enabled	observe.initial observe.batches frontiers.actual_flip
+F4	30.1 31.1 32.1	observe.observe observe.changes observe.public observe.project engine._consume	observe.initial observe.batches frontiers.actual_flip
+F4	34.11	observe.public observe.changes observe.opening	observe.initial observe.batches frontiers.actual_flip
+F4	36.6	observe.changes	observe.initial observe.batches frontiers.actual_flip
+F4	38.5	observe.project observe.observe	observe.initial observe.batches frontiers.actual_flip
+F5	45.2 47.1 48.2 49.4 51.3	state.prefix engine.replay	frontiers.exhaust state.record_lifetime
+F7	58.6 60.7 62.1 64.1 65.1 66.1 67.1 68.1 69.1 71.7	values.monus values.choices values.freeze	values.values
+F8	76.12 78.1 79.1 80.1 81.1 82.1 84.8 86.7	engine.enabled engine.step engine.successors state.invariant engine.Domain.__contains__	engine.negative engine.opening state.invalid_states
+G1	7.4 9.1 11.1 12.1 13.1 14.1 15.1 16.1 18.8	algebra.resolve algebra.features	algebra.priority modules.ahr_r6
+G2	25.6	algebra.at algebra.neighbours	algebra.move algebra.follow algebra.counts
+G2	27.7	algebra.adjacent algebra.direction algebra.move_options	algebra.move algebra.follow algebra.counts
+G2	29.1	algebra.move_options	algebra.move algebra.follow algebra.counts
+G2	30.1 34.2 36.3 38.1	algebra.move_options algebra.effective algebra.features algebra.role algebra.direction	algebra.move algebra.follow algebra.counts
+G2	32.6	algebra.compatible algebra.move_options	algebra.move algebra.follow algebra.counts
+G2	40.10	algebra.features algebra.effective	algebra.move algebra.follow algebra.counts
+G3	47.9	algebra.amounts	algebra.hospital algebra.protection algebra.counts frontiers.guard_twice
+G3	49.1 50.2 51.1 53.7 59.1 60.1 61.1 62.1 63.1 65.7	algebra.commit algebra.mortality algebra.amounts algebra.protected	algebra.hospital algebra.protection algebra.counts frontiers.guard_twice
+G3	55.6	algebra.protected algebra.move_options	algebra.hospital algebra.protection algebra.counts frontiers.guard_twice
+G3	57.3	algebra.mortality	algebra.hospital algebra.protection algebra.counts frontiers.guard_twice
+G4	70.6 72.1 74.1 75.1 76.3 77.1 78.1 79.2 80.2 81.2 82.3 83.2 84.4 85.3 86.3 88.11	combine.step combine.batch combine.schedule combine.due phases.trigger combine.exit_step	combine.batch combine.delays combine.cutoff interactions.wizard_return
+G10	95.5 97.1 98.1 99.1 101.7 103.10	algebra.hospital algebra.mortality algebra.commit	algebra.hospital frontiers.hospital_visible interactions.call
+G12	108.5	bindings.route combine.domains combine.joint combine.parts_messages events.valid_tuple	combine.parameters multiday.audit_q3 frontiers.joint_event
+G12	110.6	bindings.route	combine.parameters multiday.audit_q3 frontiers.joint_event
+G12	111.8	combine.domains friendly.params events.options	combine.parameters multiday.audit_q3 frontiers.joint_event
+G12	112.6	combine.parts_messages events.effect_domain	combine.parameters multiday.audit_q3 frontiers.joint_event
+G12	113.6	algebra.role phases.trigger	combine.parameters multiday.audit_q3 frontiers.joint_event
+G12	114.7	algebra.commit observe.changes	combine.parameters multiday.audit_q3 frontiers.joint_event
+G12	115.5	optional.options opening.optional	combine.parameters multiday.audit_q3 frontiers.joint_event
+G12	116.3	combine.step	combine.parameters multiday.audit_q3 frontiers.joint_event
+G5	7.8 9.1 10.1 12.7 14.4	opening.restore opening.forced opening.optional opening.step engine.execute	actions.round paths.replay
+G6	21.6 23.1 25.1 26.1 28.8 30.1 32.1 33.1 34.1 35.1 36.1 40.9	actions.step actions.placing actions.counters actions.movement actions.deal actions.collect actions.cult	actions.day actions.hope actions.bans frontiers.scope
+G6	38.5	actions.placing actions.targets	actions.day actions.hope actions.bans frontiers.scope
+G6	42.6	actions.movement	actions.day actions.hope actions.bans frontiers.scope
+G6	43.6	actions.cult actions.counters	actions.day actions.hope actions.bans frontiers.scope
+G6	44.7	actions.counters	actions.day actions.hope actions.bans frontiers.scope
+G6	45.6	actions.collect	actions.day actions.hope actions.bans frontiers.scope
+G7	52.5 54.1 55.1 57.7 59.2 70.6	optional.options optional.step friendly.authorized friendly.refusal friendly.menu friendly.step phases.forced	interactions.refuse_and_retry cards.all frontiers.reselect
+G7	61.1 62.1	friendly.authorized	interactions.refuse_and_retry cards.all frontiers.reselect
+G7	64.7	friendly.params friendly.menu friendly.domain friendly.step	interactions.refuse_and_retry cards.all frontiers.reselect
+G7	66.1 67.1 68.1	friendly.refusal	interactions.refuse_and_retry cards.all frontiers.reselect
+G8	77.5 79.1	events.step events.hit events.passed events.event events.call events.effect_domain events.apply_effect	modules.event_rows modules.mz interactions.call interactions.hunt
+G8	81.4 82.7 83.4	events.hit	modules.event_rows modules.mz interactions.call interactions.hunt
+G8	85.6	events.passed events.step	modules.event_rows modules.mz interactions.call interactions.hunt
+G8	87.19	events.event events.options events.apply_effect events.step	modules.event_rows modules.mz interactions.call interactions.hunt
+G8	89.6	events.call events.apply_effect	modules.event_rows modules.mz interactions.call interactions.hunt
+G9	96.2 98.1 100.1 101.1 102.1 103.1 104.1 105.1 106.1 107.1 108.2 110.4 112.6	phases.step ending.step ending.questions ending.correct ending.prepare	ending.q1 multiday.audit_q3 paths.replay
+G9	114.1 115.1	ending.prepare	ending.q1 multiday.audit_q3 paths.replay
+G9	116.1 117.1	ending.questions	ending.q1 multiday.audit_q3 paths.replay
+G9	118.1	ending.correct	ending.q1 multiday.audit_q3 paths.replay
+G9	119.1	ending.domain	ending.q1 multiday.audit_q3 paths.replay
+G9	121.10	ending.step	ending.q1 multiday.audit_q3 paths.replay
+G11	130.8 132.1 133.1 135.6 137.7	ending.branch ending.traitors ending.check_lock engine.execute	ending.exit ending.ll_answer interactions.ll_lock
+K1	9.1 11.1 12.1 13.2 14.1 15.1 16.1 17.1 18.1 19.1	friendly.effect config.assign opening.restore opening.step events.call	cards.all actions.round config.copy
+K2	23.1 25.2 26.1 27.2 28.2 29.3 30.1 31.1 32.2 33.2 34.2 35.2 36.2 37.2 38.1 39.1 40.2	friendly.effect friendly.params phases.forced algebra.move_options	cards.all algebra.follow frontiers.reselect
+K3	44.1 46.1 47.1 48.1 49.1 50.1 51.2 52.1 53.2 54.1 55.2 56.2	friendly.effect friendly.params	cards.all cards.empty
+K4	60.8 61.9 62.6 63.8 64.5 67.4	friendly.menu friendly.step phases.origins	cards.all interactions.wizard_return frontiers.reselect
+K5	72.1 74.1 75.1 76.1 77.1	ending.questions ending.correct ending.prepare	ending.q1 cards.derived frontiers.exhaust
+记法与共同证明	7.13 9.7	bindings.route phases.abilities	modules.identity_rows modules.rule_rows modules.event_rows
+FS	13.6	ending.failures opening.forced tables.contributions	modules.rule_rows
+FS	15.1 17.1 18.2 19.1 20.1 21.1 22.1 23.2 24.1	ending.failures opening.forced phases.abilities phases.forced optional.ordinary phases.trigger friendly.completed	modules.identity_rows
+FS	28.1 30.1 31.1 32.1 33.1 34.1 35.1 36.1	events.hit events.apply_effect events.options	modules.event_rows
+BTX	43.9	algebra.role opening.forced tables.contributions	modules.rule_rows
+BTX	45.1 47.1 48.2 49.1 50.2 51.2 52.1	algebra.role opening.forced phases.abilities phases.forced optional.ordinary phases.trigger friendly.completed	modules.identity_rows
+BTX	56.7	events.hit events.apply_effect events.options	modules.event_rows
+BTX+	60.6 62.1	config.assign actions.deal ending.correct	paths.replay
+BTX+	64.1 65.1	config.assign actions.deal ending.correct tables.contributions	modules.rule_rows
+BTX+	66.1 67.1	config.assign actions.deal ending.correct phases.abilities phases.forced optional.ordinary phases.trigger friendly.completed	modules.identity_rows
+BTX+	68.1 69.1 70.1	events.hit events.apply_effect events.options	modules.event_rows
+MZ	77.15	algebra.role opening.forced_domains actions.targets events.call tables.contributions	modules.rule_rows
+MZ	79.11	algebra.role opening.forced_domains actions.targets events.call phases.abilities phases.forced optional.ordinary phases.trigger friendly.completed	modules.identity_rows
+MZ	83.1 85.1 86.1 87.1 88.1 89.1 90.1 91.1 92.1	events.hit events.apply_effect events.options	modules.event_rows
+MC	98.3	events.step phases.trigger tables.contributions	modules.rule_rows
+MC	100.1 102.1 103.1 104.1 105.2 106.1 107.1 108.2	events.step phases.trigger phases.abilities phases.forced optional.ordinary phases.trigger friendly.completed	modules.identity_rows
+MC	112.1 114.1 115.1 116.1 117.1 118.1 119.1 120.1	events.hit events.apply_effect events.options	modules.event_rows
+HSA	127.11	events.corpses phases.curse phases.forced tables.contributions	modules.rule_rows
+HSA	129.1 131.8 132.1 133.2 134.2 135.2 136.1 137.1 138.1	events.corpses phases.curse phases.forced phases.abilities phases.forced optional.ordinary phases.trigger friendly.completed	modules.identity_rows
+HSA	142.1 144.1 145.1 146.1 147.1 148.1 149.1 150.1 151.1 152.1	events.hit events.apply_effect events.options	modules.event_rows
+HSA	154.12	phases.curse phases.step	interactions.curse
+WM	162.13	friendly.step opening.restore ending.branch tables.contributions	modules.rule_rows
+WM	164.1 166.1 167.2 168.1 169.2 170.1 171.2	friendly.step opening.restore ending.branch phases.abilities phases.forced optional.ordinary phases.trigger friendly.completed	modules.identity_rows
+WM	175.6	events.hit events.apply_effect events.options	modules.event_rows
+AHR	182.7 221.5	friendly.completed phases.step algebra.role	paths.replay
+AHR	184.12	friendly.completed phases.step algebra.role tables.contributions	modules.rule_rows
+AHR	186.1 188.1 189.2 190.2 191.1 192.2 193.2 194.3 195.2	friendly.completed phases.step algebra.role phases.abilities phases.forced optional.ordinary phases.trigger friendly.completed	modules.identity_rows
+AHR	201.6 223.13	friendly.completed phases.step	interactions.ahr
+AHR	203.1 205.1 206.1 207.2 208.1 209.1 210.1 211.1 212.1 213.1 214.1 215.1 217.6	events.hit events.apply_effect events.options	modules.event_rows
+LL	228.2 230.1 232.1 233.1 234.1 235.1 236.1 237.1	engine.execute observe.letters	engine.ll
+LL	239.12 266.1 267.1 268.1 269.1 270.1 272.14	engine.execute ending.traitors ending.check_lock ending.step	paths.replay
+LL	241.1 243.2 244.2 245.1 246.2 247.1 248.1 249.1 250.1 251.2 252.1 253.1 254.1	engine.execute ending.traitors ending.check_lock ending.step tables.contributions	modules.rule_rows
+LL	256.1 258.1 259.2 260.2 261.1 262.2	engine.execute ending.traitors ending.check_lock ending.step phases.abilities phases.forced optional.ordinary phases.trigger friendly.completed	modules.identity_rows
+LL	264.5	events.hit events.apply_effect events.options	modules.event_rows

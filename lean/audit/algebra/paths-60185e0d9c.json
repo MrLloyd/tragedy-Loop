@@ -1,0 +1,488 @@
+{
+ "sha256": "60185e0d9c1d5e592c61ea786ec1db67f956308cff530f08541de4b10caefa3d",
+ "inputSHA": "92db43da9a95765991859f20715df5c18c55e6ae5768c72b08907c869a8a8e20",
+ "cases": [
+  {
+   "case": [
+    "FS",
+    0,
+    false
+   ],
+   "baselineSteps": 122,
+   "issue": null,
+   "steps": 122,
+   "history": "9f2930556dfbfc6f2cc94d1a57920bb25e8e39f173cbf4385521bb3225782e3d",
+   "views": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "outcome": [
+    "J"
+   ]
+  },
+  {
+   "case": [
+    "FS",
+    1,
+    false
+   ],
+   "baselineSteps": 131,
+   "issue": null,
+   "steps": 131,
+   "history": "5d73e60eeb6d97065796bd9bccf1ae777744ad9276f7e18dddade8a6c79b56c2",
+   "views": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "outcome": [
+    "0",
+    "1",
+    "2"
+   ]
+  },
+  {
+   "case": [
+    "BTX",
+    0,
+    false
+   ],
+   "baselineSteps": 96,
+   "issue": null,
+   "steps": 96,
+   "history": "6fbb077d6d06d3d981f399460ea713ad613bd4dbcb561be3abe2586b807cd026",
+   "views": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "outcome": [
+    "J"
+   ]
+  },
+  {
+   "case": [
+    "BTX",
+    1,
+    false
+   ],
+   "baselineSteps": 103,
+   "issue": null,
+   "steps": 103,
+   "history": "dfa0eb629426915a1d5d9325b0041df1bef605832f761a5891771542da155326",
+   "views": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "outcome": [
+    "0",
+    "1",
+    "2"
+   ]
+  },
+  {
+   "case": [
+    "BTX+",
+    0,
+    false
+   ],
+   "baselineSteps": 96,
+   "issue": null,
+   "steps": 96,
+   "history": "60d91c56791981c165a6fda9f0c14d95791b06bef537aa821b51c0636680ba0d",
+   "views": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "outcome": [
+    "J"
+   ]
+  },
+  {
+   "case": [
+    "BTX+",
+    1,
+    false
+   ],
+   "baselineSteps": 103,
+   "issue": null,
+   "steps": 103,
+   "history": "dc589084c0813f2ce7a1debe37efcc088549256631629aaa071b57d74ca82570",
+   "views": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "outcome": [
+    "0",
+    "1",
+    "2"
+   ]
+  },
+  {
+   "case": [
+    "MZ",
+    0,
+    false
+   ],
+   "baselineSteps": 49,
+   "issue": null,
+   "steps": 49,
+   "history": "8bd5c06ddd9405253baa2b595be8f6985184633c2c131a08313767b5ca76a360",
+   "views": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "outcome": [
+    "J"
+   ]
+  },
+  {
+   "case": [
+    "MZ",
+    1,
+    false
+   ],
+   "baselineSteps": 58,
+   "issue": null,
+   "steps": 58,
+   "history": "5107782eb7e6c1546ef2a2163ce164ad5507346fdf08efc7f9a6ceb14cb3c99c",
+   "views": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "outcome": [
+    "0",
+    "1",
+    "2"
+   ]
+  },
+  {
+   "case": [
+    "MC",
+    0,
+    false
+   ],
+   "baselineSteps": 100,
+   "issue": null,
+   "steps": 100,
+   "history": "ce6d4d1d9f55f65e02073bab15f7ce3ac4e8bbbe1357be99c0f4dc809e2593ce",
+   "views": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "outcome": [
+    "J"
+   ]
+  },
+  {
+   "case": [
+    "MC",
+    1,
+    false
+   ],
+   "baselineSteps": 111,
+   "issue": null,
+   "steps": 111,
+   "history": "f18290513f84e32ed5e0940f2f486fd44f402f724a0cdfb91f96f8bbbd44023a",
+   "views": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "outcome": [
+    "0",
+    "1",
+    "2"
+   ]
+  },
+  {
+   "case": [
+    "HSA",
+    0,
+    false
+   ],
+   "baselineSteps": 67,
+   "issue": [
+    56,
+    "label",
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "地缚",
+        "args": [
+         "J",
+         "职员",
+         ";"
+        ]
+       }
+      }
+     }
+    },
+    "auto",
+    "九地缚"
+   ],
+   "steps": 67,
+   "history": "00775b0dc726c8287253e60270902eed6cd558c5d5ab849b05b151cc9f207b5f",
+   "views": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "outcome": [
+    "J"
+   ]
+  },
+  {
+   "case": [
+    "HSA",
+    1,
+    false
+   ],
+   "baselineSteps": 78,
+   "issue": [
+    56,
+    "label",
+    {
+     "pick": {
+      "group": [
+       "J"
+      ],
+      "arg": {
+       "choice": {
+        "name": "地缚",
+        "args": [
+         "J",
+         "职员",
+         ";"
+        ]
+       }
+      }
+     }
+    },
+    "auto",
+    "九地缚"
+   ],
+   "steps": 78,
+   "history": "ad661a91d705c421dd078d92ec47ab4c1442d9a1afb00e779849447091c21420",
+   "views": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "outcome": [
+    "0",
+    "1",
+    "2"
+   ]
+  },
+  {
+   "case": [
+    "WM",
+    0,
+    false
+   ],
+   "baselineSteps": 103,
+   "issue": null,
+   "steps": 103,
+   "history": "c227369b3d518bea7377d592ef1f540c8e56dbc6608fbc9bd52e3b7e44c147e3",
+   "views": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "outcome": [
+    "J"
+   ]
+  },
+  {
+   "case": [
+    "WM",
+    1,
+    false
+   ],
+   "baselineSteps": 116,
+   "issue": null,
+   "steps": 116,
+   "history": "b5607dfcec7c59410497eb11fd5b4e355dfe08a149c39941a46eb98052e4c6cb",
+   "views": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "outcome": [
+    "0",
+    "1",
+    "2"
+   ]
+  },
+  {
+   "case": [
+    "AHR",
+    0,
+    false
+   ],
+   "baselineSteps": 128,
+   "issue": null,
+   "steps": 128,
+   "history": "72e2d1ba26c36c40cdf7326e799d8b688dae85441b857069db03faa1b903861f",
+   "views": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "outcome": [
+    "J"
+   ]
+  },
+  {
+   "case": [
+    "AHR",
+    1,
+    false
+   ],
+   "baselineSteps": 149,
+   "issue": null,
+   "steps": 149,
+   "history": "3abf31217fb7a1651d8f3d8d698412c6ad118c523a016f15d765ec592cb1645b",
+   "views": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "outcome": [
+    "0",
+    "1",
+    "2"
+   ]
+  },
+  {
+   "case": [
+    "LL",
+    null,
+    false
+   ],
+   "baselineSteps": 64,
+   "issue": null,
+   "steps": 64,
+   "history": "20f038206d5bf89b30ae961dd2e1aaeb574fd8fb520ebc69d00c21e674cf41c5",
+   "views": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "outcome": [
+    "0",
+    "1"
+   ]
+  },
+  {
+   "case": [
+    "BTX",
+    1,
+    true
+   ],
+   "baselineSteps": 99,
+   "issue": null,
+   "steps": 99,
+   "history": "06bf4735a31e4fc80e7fb63aa1ac56b8245a1eb1ffdbc3c43ce649bda5ac885b",
+   "views": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "outcome": [
+    "J"
+   ]
+  },
+  {
+   "case": [
+    "LL",
+    null,
+    true
+   ],
+   "baselineSteps": 51,
+   "issue": null,
+   "steps": 51,
+   "history": "f6a62f8c35c03fe7f541513635b85daad700e895dc360764232a2d90e1ad5a0b",
+   "views": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "outcome": [
+    "2"
+   ]
+  },
+  {
+   "case": [
+    "FS",
+    0,
+    false,
+    true
+   ],
+   "baselineSteps": 99,
+   "issue": null,
+   "steps": 99,
+   "history": "16f60d1fc4a7b14af76cb25cf323b1bfe365ed580673794f1342c20c1be7030c",
+   "views": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "outcome": [
+    "0",
+    "1",
+    "2"
+   ]
+  },
+  {
+   "case": "新增转校生",
+   "baselineSteps": 142,
+   "issue": null,
+   "steps": 142,
+   "history": "252c5df7e901ae4ab5790c601aa3a05ce68d323a092430b00159174eb597ee49",
+   "views": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "outcome": [
+    "0",
+    "1",
+    "2"
+   ]
+  }
+ ]
+}

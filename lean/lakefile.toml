@@ -1,0 +1,53 @@
+name = "forward"
+version = "0.1.0"
+defaultTargets = ["forward", "algebra", "algebraBranches", "algebraSources", "CertifiedRules"]
+
+[[lean_lib]]
+name = "Model"
+
+[[lean_lib]]
+name = "Proof"
+
+[[lean_exe]]
+name = "forward"
+root = "AlgebraMain"
+moreLinkArgs = ["-Wl,--no-insert-timestamp"]
+
+[[lean_lib]]
+name = "Adapter"
+
+[[lean_lib]]
+name = "Calculus"
+
+[[lean_lib]]
+name = "Finite"
+
+[[lean_lib]]
+name = "Space"
+
+[[lean_lib]]
+name = "Rules"
+
+
+[[lean_exe]]
+name = "algebra"
+root = "AlgebraMain"
+moreLinkArgs = ["-Wl,--no-insert-timestamp"]
+
+[[lean_exe]]
+name = "algebraBranches"
+root = "AlgebraBranches"
+moreLinkArgs = ["-Wl,--no-insert-timestamp"]
+
+[[lean_exe]]
+name = "algebraSources"
+root = "AlgebraSources"
+moreLinkArgs = ["-Wl,--no-insert-timestamp"]
+
+[[lean_lib]]
+name = "CertifiedRules"
+
+[[lean_exe]]
+name = "legacyForward"
+root = "Main"
+moreLinkArgs = ["-Wl,--no-insert-timestamp"]

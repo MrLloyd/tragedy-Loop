@@ -1,0 +1,194 @@
+{
+ "构建": {
+  "clean.log": [
+   "✔ [501/501] Built Rules.ReachableInvariant",
+   "Build completed successfully."
+  ],
+  "rebuild.log": [
+   "✔ [502/502] Built Rules.PrefixLaws",
+   "Build completed successfully."
+  ],
+  "ship/ship.log": [
+   "✔ [186/186] Built algebraSources",
+   "Build completed successfully."
+  ],
+  "final.log": [
+   "✔ [509/510] Built CertifiedRules",
+   "Build completed successfully."
+  ],
+  "current.log": [
+   "✔ [507/507] Built Rules.PrefixLaws",
+   "Build completed successfully."
+  ],
+  "default.log": [
+   "✔ [509/510] Built CertifiedRules",
+   "Build completed successfully."
+  ]
+ },
+ "发布清单": "901310ce589cf10ab773dc471eb41003b30798b3eb4d6be8a49732e107b58075",
+ "程序": {
+  "algebra": "9186e1269e7ab51b46cee3ff37bc0269964f3fdd7293d9428c3e968af1521a8b",
+  "algebraBranches": "ad24c9679c6282a08a4e218ee8395d97f6c766b24619a71bf31f6918e4645c01",
+  "algebraSources": "6e9d8325387209b9a4964fbf434d2707f37734a21f884e4f7b29923bdee97ff2",
+  "forward": "002e9199d332ac867597a2b7f179421f6643e0550ddd21b930e6aa57ef9f3574"
+ },
+ "旧候选": "88165639eb13ca57834af60e37dce03defe6fefa05df0613470033a8fc97cf7b",
+ "切换前": "严格验收通过 43 个声明根 47 项公理核验 002e9199d332ac867597a2b7f179421f6643e0550ddd21b930e6aa57ef9f3574",
+ "切换后": [
+  "Lean 接口已拒绝漏证、缩小量化和占位三份独立副本",
+  "原任务 33/39，六项交接完整，三项原全称定理仍缺",
+  "可编译副本已拒绝 同值回调 受审定义漂移 Calculus.Eval",
+  "e83f45e0ebe241fb9dddaf72d06f387a5ccada39742ba90f02862ea73bb0daaf [297, 257] 语法节点 163373 引用边 2058",
+  "来源、实装及反查表一致 e83f45e0ebe241fb9dddaf72d06f387a5ccada39742ba90f02862ea73bb0daaf",
+  "全体 {'静态核验': 869, '局部代入': 1367, '合法历史': 135, '构造': 29, '定理': 77} 旧待核 {'局部代入': 572, '定理': 61, '合法历史': 88, '构造': 20} 旧分支 {'局部代入': 530, '定理': 35, '合法历史': 84, '构造': 17}",
+  "已拒绝 缺少可推进定理",
+  "已拒绝 缩小量词",
+  "已拒绝 同值替身",
+  "已拒绝 占位",
+  "已拒绝 更换依赖",
+  "已拒绝 程序异版",
+  "已拒绝 源码异版",
+  "已拒绝 记录异版",
+  "已拒绝 输入异版",
+  "已拒绝 传递公理异版",
+  "严格验收通过 43 个声明根 47 项公理核验 002e9199d332ac867597a2b7f179421f6643e0550ddd21b930e6aa57ef9f3574"
+ ],
+ "独立验收": {
+  "History": [
+   "'Rule.History.launch' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "'Rule.History.from_log' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "'Rule.History.cut' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "'Rule.History.domain' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "'Rule.Machine.deterministic' depends on axioms: [propext, Quot.sound]",
+   "'Rule.Machine.exclusive' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "'Rule.Machine.terminal' depends on axioms: [propext, Quot.sound]",
+   "'Rule.Space.Safety.exact_event' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "'Rule.Protocol.StateView.read_append' depends on axioms: [propext, Quot.sound]"
+  ],
+  "Invariant": [
+   "def Rule.GameReach : Lean.Json → State → Prop :=",
+   "fun c s => ∃ first, Flow.beginGame program extra c = Except.ok first ∧ Reach program first s",
+   "inductive Rule.Machine.Reach : Program → State → State → Prop",
+   "number of parameters: 2",
+   "constructors:",
+   "Rule.Machine.Reach.initial : ∀ {p : Program} {start : State}, Reach p start start",
+   "Rule.Machine.Reach.extend : ∀ {p : Program} {start s t : State} {l : Label},",
+   "  Reach p start s → step p s l = Except.ok t → Reach p start t",
+   "'Rule.Invariant.initial_H' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "'Rule.Position.reachable_position' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "'Rule.Absence.reachable_inactive' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "'Rule.Ledger.reachable_stock' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "'Rule.legal_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "'Rule.reachable_H' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "'Rule.reachable_inv' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "Progress": [
+   "def Rule.GameReach : Lean.Json → State → Prop :=",
+   "fun c s => ∃ first, Flow.beginGame program extra c = Except.ok first ∧ Reach program first s",
+   "def Rule.Space.Safety.Progress : Program → State → Prop :=",
+   "fun p s => ∃ ls, Machine.enabled p s = Except.ok ls ∧ ls ≠ [] ∧ ∀ (l : Label), l ∈ ls ↔ ∃ u, step p s l = Except.ok u",
+   "def Rule.Friendly.Evidence.ReviewedProgress : State → Prop :=",
+   "fun s =>",
+   "  ∃ n m,",
+   "    normalize program s = Except.ok (some n) ∧",
+   "      effective program s policy = Except.ok (some m) ∧",
+   "        m.labels ≠ [] ∧",
+   "          m.labels.Sublist n.labels ∧ ∀ (l : Label), l ∈ m.labels ↔ ∃ u, reviewStep program s policy l = Except.ok u",
+   "'Rule.Invariant.installed_verify' depends on axioms: [propext, Quot.sound]",
+   "'Rule.Installed.starts' depends on axioms: [propext, Quot.sound]",
+   "'Rule.reachable_progress' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "'Rule.reachable_modes' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "'Rule.reachable_effective' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "'Rule.reachable_descent' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "'Rule.shrinking_questions' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "'Rule.Progress.letters_H' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "'Rule.Progress.tail_H' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "Termination": [
+   "def Rule.Progress.LocalEdge : State → State → Prop :=",
+   "fun s t => ∃ l, reviewStep program s policy l = Except.ok t",
+   "'Rule.effective_well_founded' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "'Rule.effective_stuck_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "'Rule.effective_no_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "'Rule.every_game_ends' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "Effective": [
+   "def Rule.Retry.excluded : Retry.Context → List Retry.Record → Retry.Intent → Prop :=",
+   "fun c history intent =>",
+   "  c.wm = true ∧ 30 ≤ c.now.ex ∧ intent.onlyRaise = true ∨",
+   "    (c.wm = true → 30 ≤ c.now.ex) ∧ ∃ k, intent.request = some k ∧ Retry.refused c history k",
+   "def Rule.Retry.refused : Retry.Context → List Retry.Record → V → Prop :=",
+   "fun c history key => ∃ r, r ∈ List.takeWhile (Retry.same c) history.reverse ∧ r.refused = some key",
+   "'Rule.Friendly.Evidence.Log.witness_history' depends on axioms: [propext, Quot.sound]",
+   "'Rule.Friendly.Evidence.unmarked' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "'Rule.Friendly.Evidence.full_scan' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "'Rule.Friendly.Evidence.reviewed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "Replay": [
+   "'Rule.Driver.successors_page' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "'Rule.Driver.pages_join' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "'Rule.Driver.explicit_exact' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "'Rule.Driver.expanded_replay' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "ReviewPrefix": [
+   "'Rule.PrefixReview.first' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "'Rule.PrefixReview.secret' depends on axioms: [propext, Quot.sound]",
+   "'Rule.PrefixReview.private_config' depends on axioms: [propext, Quot.sound]",
+   "'Rule.PrefixReview.silent' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "'Rule.PrefixReview.exact_cut' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "'Rule.PrefixReview.same_trace' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "ReviewTransfer": [
+   "'Rule.TransferReview.generated' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "'Rule.TransferReview.reachable' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "'Rule.TransferReview.transfers' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "ReviewFailure": [
+   "'Rule.FailureReview.reachable' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+ },
+ "示例": {
+  "FS": {
+   "输入": "126b55f881cd376b9d5960d26823854f948192c7b9ae4a4ab39d075b0b38505f",
+   "输出": "dfd7bb276923fd6e25c0c60f681ecce46b52ca7b92ad5bf81c76597d4752d1a5",
+   "行数": 4
+  },
+  "LL": {
+   "输入": "f67bf2a75dac2106bea8a875cd407c5abf2567244e8b22bc4c83cee6c083a38e",
+   "输出": "747a311785d94a3a57fd40c7ac1ad781d3f282dc84d591100102587986bc625e",
+   "行数": 4
+  },
+  "paging": {
+   "输入": "233766707dee32b1ec9f3093c558763b22fc2a04a7299aa03f7b2e0eda4e8ff0",
+   "输出": "7782696dccb2cff19609f416bf143f8b3e0058bba74a16fd126326bf02739786",
+   "行数": 6
+  }
+ },
+ "发狂回归": [
+  "exe 002e9199d332ac867597a2b7f179421f6643e0550ddd21b930e6aa57ef9f3574",
+  "WM d=0 共 71 步，日末入口 53，刑警死 56，EX 3→4 及揭示 57，J 结束 62，发狂 63，轮末 66，J 胜",
+  "时间旅者中断，无日末补死，跳过余轮 d=0，71 步",
+  "WM d=1 共 74 步，日末入口 53，刑警死 56，EX 3→4 及揭示 57，J 结束 62，发狂 63，轮末 66，J 胜",
+  "时间旅者中断，无日末补死，跳过余轮 d=1，72 步",
+  "灭绝之火 首轮发生=True 另日同名=False，109 步",
+  "灭绝之火 首轮发生=False 另日同名=False，103 步",
+  "灭绝之火 首轮发生=True 另日同名=True，145 步",
+  "AI 已完成但未占首发，同日真实事件三死及主死，107 步"
+ ],
+ "Python回归": [
+  "Ran 92 tests in 7.725s",
+  "",
+  "OK"
+ ],
+ "Python原版演练": "封存包 18 文件与工作区相同，FS 首答错误后 J 胜，切换前后均通过",
+ "正式查询": {
+  "九配置协议": 9,
+  "轨迹": 21,
+  "步": 2065,
+  "对照复跑": [
+   0,
+   20
+  ]
+ },
+ "规格": "Totals: 8 passed, 0 failed (8 items)"
+}

@@ -1,0 +1,741 @@
+F2/16.1	来源引注	foundation/config:16	B67–117、[基础 FAQ](../../../facts/text/references/2db1b5d63b2bcd80.txt) 第 19–35、68–70、110–112 行及各 R/I/E 行
+F2/16.4	分支待核	foundation/config:16	若证据对所需命题未定且影响真值，报告规则未定，不产生初态
+F2/16.5	分支待核	foundation/config:16	该诊断在推演之外
+F2/18.4	分支待核	foundation/config:18	制作由 J 在锁定前给定，玩家推演不得重选
+F2/19.2	分支待核	foundation/config:19	①②为 1、2，无、表、里为 0，∞ 仅表示不截断
+F2/19.4	分支待核	foundation/config:19	每个有表里标记的规则另加一个有序对槽，未填的一侧取平民（B596，AHR.R6=(平民,杀人狂)，FAQ fb5755）
+F2/21.8	记号与说明	foundation/config:21	规则指定的槽条件见表
+F2/21.10	证明与示例	foundation/config:21	例如模仿犯是少年，无少女、男性属性，不能复制 BTX.R1 指定的关键人物或 MZ.R2 指定的忍者
+F2/32.5	记号与说明	foundation/config:32	称结果为 f₀
+F2/33.4	分支待核	foundation/config:33	LL 不预填秘密排列
+F2/36.2	分支待核	foundation/config:36	外部输入仅为初队长等规则表所列选择与 LL 首轮的双射 H→{A,B,C}，随机只列支持集，无概率假设
+F9/43.1	分支待核	foundation/config:43	依[项目裁定 D](../coverage/index.md)，pub 的末两项之前的决战字段是依 m 取的和类型
+F9/43.4	记号与说明	foundation/config:43	内部可记作专属
+F9/43.5	记号与说明	foundation/config:43	下表每个格是“制作/初见/复原后”，其余字段须满足 F2
+F3/9.2	分支待核	foundation/state:9	时点为本阶段程序中的指令位置，控制方由 F8 取
+F3/9.3	分支待核	foundation/state:9	选队长后仅阶段 8 左移，跨轮保留
+F3/9.4	分支待核	foundation/state:9	轮末若继续 l+1，复原 j=1，换日 j+1|
+F3/10.1	分支待核	foundation/state:10	|b.loc:C→Z⊎{候场,移除}，dead⊆C，origin:C→Z∪{⊥}|全候场、∅、制作初区（手下⊥）|登场、移动写位置，移除仅改位置，死亡并集、复活差集，轮复原重置并放置，手下选择写 origin|
+F3/11.1	分支待核	foundation/state:11	|b.role:C→Id(m)⊎Id(m)²，修正集合|f₀，临时工？复制原配，修正∅|轮复原重装并覆盖临时工，身份更新不换卡，世界和常驻按当前值取派生投影，不反写制作表
+F3/11.2	分支待核	foundation/state:11	修正为 (来源,对象,属性或能力或禁行或身份或限制,值,到期界) 的有限集，边界删除|
+F3/12.1	分支待核	foundation/state:12	|b.n:(C⊎B)×{友,不安,密,护,希,绝}→ℕ，领地∈B∪{⊥}|全 0、制作领地或⊥|批提交改实数枚，复原或决战清零，死亡不清，领地按原值复位|
+F3/13.1	分支待核	foundation/state:13	|b.x∈ℕ∪{⊥}，EX去向为实例到 B⊎C⊎H⊎{库存} 的有限映射|槽在 MC、AHR、WM 取 0，其余⊥，牌未用在库存|槽变化截零
+F3/13.2	分支待核	foundation/state:13	MC、AHR 每轮清，WM 保留，决战清适用槽
+F3/13.3	分支待核	foundation/state:13	世界=x mod 2 仅 AHR
+F3/13.4	分支待核	foundation/state:13	附着轮清，LL 字母局存|
+F3/14.1	分支待核	foundation/state:14	|b.zone:行动实例→库存⊎手中⊎暗置(位置)⊎明置(位置)⊎已用⊎除外|全库存|发、置、翻、回收、授予写唯一去向
+F3/14.2	分支待核	foundation/state:14	除外不随轮清恢复
+F3/14.3	分支待核	foundation/state:14	新授实例用同种最小未用正序号|
+F3/15.1	分支待核	foundation/state:15	|h.log:有限序列，h.prev:快照或⊥|空、⊥|log 追加标签、输出及状态变动，含登场、揭露的实际名字、声明对象、拒绝、批前后、完成、死亡、发生、EX 上升、规则来源和到期信息
+F3/15.2	分支待核	foundation/state:15	prev 在轮末最后一次提交后取 (p,b,本轮记录,跨轮任务)，覆盖旧值，不嵌套 prev|
+F3/16.1	分支待核	foundation/state:16	|h.阶段/日/轮/局记录|全空|按 log 中对应起点后筛选，次数为匹配记录长度
+F3/16.2	分支待核	foundation/state:16	轮初前不丢上一轮结果
+F3/16.3	分支待核	foundation/state:16	阶段完成键=(使用方,阶段实例,卡或规则,能力号)，日/轮共用键去使用方和阶段，指定共享组再以组替换卡
+F3/16.4	分支待核	foundation/state:16	事件计数按预定实例，日世界移动为出现谓词
+F3/16.5	分支待核	foundation/state:16	首次标志为局记录中相应卡集合，局内只增|
+F3/17.1	分支待核	foundation/state:17	|h.LL分配、最终资格、曾登场、已答|⊥、⊥、∅、∅|LL 抽取时同时置 h.LL分配=f、b.EX(字母 u)=f⁻¹(u)，两字段保持一致，字母去向不属公开 EX，J 也无权读取
+F3/17.2	分支待核	foundation/state:17	资格为 H 的子集，决战清盘前锁定
+F3/17.3	分支待核	foundation/state:17	后两项分别对登场卡、正确回答的题键取并|
+F3/18.1	分支待核	foundation/state:18	|q.控制栈，任务多重集，终止要求集合|选队长，空，∅|栈帧=(程序位置,来源实例,阶段,局部参数,冻结盘,请求袋,剩余段序列,已提交与已完成位)，程序及参数取本配置有限式、相应值域
+F3/18.2	分支待核	foundation/state:18	任务=(到期轮日时点,来源,冻结实参,效果)，入队、到期移出、轮清删除非跨轮项
+F3/18.3	分支待核	foundation/state:18	轮要求⊆{主人公死亡,失败,立即结束,最终日完}，并入后仅复原清|
+F3/19.1	分支待核	foundation/state:19	|q.锁胜、W∈{⊥}⊎(2ᴾ∖{∅})|均⊥|首次特殊胜利锁胜，在应做后续结束后复制为 W
+F3/19.2	分支待核	foundation/state:19	普通终局直接写 W
+F3/19.3	分支待核	foundation/state:19	W≠⊥ 清栈，阶段终局，无后继|
+F3/21.1	分支待核	foundation/state:21	log 的变动仅存非 log 字段差分，帧冻结盘只存当时 p,b 和记录前缀长度，故无对象自含
+F3/21.2	分支待核	foundation/state:21	记录依长度递归可还原
+F3/21.3	分支待核	foundation/state:21	执行历史是数学参照，不授予玩家读权
+F4/28.1	分支待核	foundation/state:28	E_c={τ}⊎{选(G,v) | ∅≠G⊆P，v 为当前指令参数域的值}⊎{抽(f) | f 为 F2 双射}
+F4/28.2	分支待核	foundation/state:28	消息为 (可见席集,种类,有限值)，O_c 为有限消息序列，ε 为空
+F4/28.3	分支待核	foundation/state:28	同时结果是一条集合或重数映射消息，不通过排列产生额外信息
+F4/32.1	分支待核	foundation/state:32	g ≡ᵢ h  ⇔  Oᵢ(g)=Oᵢ(h)
+F4/34.1	分支待核	foundation/state:34	输出生成式：取相邻公开盘投影之差 Δ(u,v)={(键,v[键]) | u[键]≠v[键]}，删除用专用值“撤下”
+F4/34.2	分支待核	foundation/state:34	差为空则发 ε
+F4/34.3	分支待核	foundation/state:34	盘投影为轮日阶段队长、已登场卡正面与位置生死、可见实物、领地、槽与世界、公开 EX 附着和标志、牌背原主与位置、明牌面、公开消耗/除外及显式授牌
+F4/34.4	分支待核	foundation/state:34	移除区可查，未登场者不列（FAQ 4239b3、基础 FAQ 行35）
+F4/34.5	分支待核	foundation/state:34	同时结果不输出内部来源
+F4/34.6	分支待核	foundation/state:34	附加公开记录为规则要求的声明、拒绝、揭示、授牌公告、事件是否发生及公开名、无现象、主人公死亡或失败（同批死亡优先）、答题及对错（含 LL.C 整组回答）、公开终结
+F4/34.7	分支待核	foundation/state:34	选择标签本身不自动成为公开消息
+F4/34.8	分支待核	foundation/state:34	秘密决定只向作出者记录其值，群体选择记入参与者，手中与暗置牌面仅原主持有，LL 分配只发各自一个字母
+F4/34.9	分支待核	foundation/state:34	J 可见实际配置与幕后效果和身份变化，不取得其他席的私牌
+F4/34.10	分支待核	foundation/state:34	π 不输出未命中消息、索引、内部 τ、诊断、候选菜单或等待步数
+F4/34.11	分支待核	foundation/state:34	商议权是独立集合，推演不编码自由谈话
+F4/36.1	分支待核	foundation/state:36	同一提交内对同一可见事实只发一次
+F4/36.2	分支待核	foundation/state:36	显式授牌以 (原主,牌种,数量) 进入盘差分，不再重复发送该公告
+F4/36.3	分支待核	foundation/state:36	每次 G4 提交只检查当批新增的主人公死亡、失败要求，二者同时新增仅报死亡
+F4/36.4	分支待核	foundation/state:36	后续触发属于另一提交，例如主死同批杀关键人物，先报主死，死时强制再报失败
+F4/36.5	分支待核	foundation/state:36	已登记的要求不因轮末检查再次发送
+F4/36.6	分支待核	foundation/state:36	轮末分流以公开阶段变化或终结给出
+F4/38.1	分支待核	foundation/state:38	非字母 EX 以历史中新建序号的最大值（空取0）加 1 起连续编号
+F4/38.2	分支待核	foundation/state:38	若同一批新建多张，按来源实例的固定键 (配置码,规则或卡或事件类别,条目号,持有卡 ID,文本项号,本项副本号) 的字典序分配，缺位用空串
+F4/38.3	分支待核	foundation/state:38	此键只给同时产生的实例命名，不规定处理次序
+F4/38.4	分支待核	foundation/state:38	回库存仍留在映射中，序号不外发
+F4/38.5	分支待核	foundation/state:38	非 LL 的通用 EX 按卡记录，MZ 和 HSA 取各自作用，LL 的通用 EX 与字母不同型
+F7/58.1	类型与基础运算	foundation/state:58	基础值为真、假、整数、有限字母表的有限串和区分标签
+F7/58.2	类型与基础运算	foundation/state:58	ℕ 含零，[a,b] 为闭整数区间，a>b 时为空
+F7/58.3	类型与基础运算	foundation/state:58	用等号、比较、布尔联结、分情况、指示函数 [命题]、整数加减乘、正除数整除与余数、有限求和、非空有限极值
+F7/58.4	类型与基础运算	foundation/state:58	允许有限积、互斥和 ⊎、有限集合的成员、并交差、基数、幂集、笛卡尔积、有限筛选与量化
+F7/58.5	类型与基础运算	foundation/state:58	映射为首坐标唯一的有序对集，dom、ran 分别投影第一、二坐标，f[a↦b] 删除首坐标为 a 的对后添 (a,b)，⊥ 为域外标志
+F7/58.6	分支待核	foundation/state:58	缺项不得当零，显式零扩展的计数除外
+F7/60.1	类型与基础运算	foundation/state:60	序列是从 [1,n] 的映射，拼接将后段下标平移 n，筛选保持原序
+F7/60.2	类型与基础运算	foundation/state:60	多重集为有限支撑 ℕ 值映射，袋和 ⊎ 在袋上下文逐点加，截减 a∸b=max(0,a−b)
+F7/60.3	类型与基础运算	foundation/state:60	单元素袋 δₓ(y)=[x=y]
+F7/60.4	类型与基础运算	foundation/state:60	Π 为有限选择元组集合，空积含空元组
+F7/60.5	类型与基础运算	foundation/state:60	min(∞,n)=n
+F7/60.6	证明与示例	foundation/state:60	有限式和历史按长度归纳，空串、空袋、空集合分别为基例
+F7/60.7	证明与示例	foundation/state:60	可达集的可数并仅作数学刻画，单步不枚举无限并
+F7/64.1	类型与基础运算	foundation/state:64	|M,U,P,H,J,B,Z,K,A,C,Id,Y,X,E|F1 常量与有限集|常量表|
+F7/65.1	类型与基础运算	foundation/state:65	|c,pub,sec,L,N,talk,d,f₀,Valid|F1、F2、F9 记录与谓词|F1 与身份槽表|
+F7/66.1	类型与基础运算	foundation/state:66	|s,p,b,h,q,W|F3 记录及结果|c、有限积、有限式语法|
+F7/67.1	类型与基础运算	foundation/state:67	|ℓ,o,πᵢ,Oᵢ,≡ᵢ|F4 标签、串、投影、等价关系|F3 差分、历史串|
+F7/68.1	类型与基础运算	foundation/state:68	|En,T,I,S,R,Reach|F8 集合、关系|F3、F4 消息及指令局部等式|
+F7/69.1	类型与基础运算	foundation/state:69	|σ|F5 历史→状态|合法历史归纳|
+F7/71.1	证明与示例	foundation/state:71	对每个式子列出自由符号减去局部绑定和基础集，逐边检查类型与前提
+F7/71.2	证明与示例	foundation/state:71	无定义节点为缺口，反向遍历报告影响域
+F7/71.3	证明与示例	foundation/state:71	递归强连通分量须有覆盖最小输入的基例及每次调用严格下降的良基度量
+F7/71.4	证明与示例	foundation/state:71	转移迭代另验自动终止
+F7/71.5	证明与示例	foundation/state:71	负测一，删去死亡式后“医院事故→死亡→缺失”在死亡处退出，不能用已知死亡人数消去该边
+F7/71.6	证明与示例	foundation/state:71	负测二，定义 a(n)=b(n), b(n)=a(n) 于 ℕ，{a,b} 在 n=0 仍内调且不下降，拒绝
+F7/71.7	证明与示例	foundation/state:71	改成 a(0)=0，a(n+1)=b(n)，b(n)=a(n) 后按 (n,[当前为b]) 字典序递减
+F8/76.1	类型与基础运算	foundation/state:76	D₁…D₄ 分别取 F3 对 p,b,h,q 各行的类型积
+F8/76.2	记号与说明	foundation/state:76	Inv 为以下合取
+F8/76.3	可达性与不变量	foundation/state:76	所有键属于 c 的对象域，未激活量用对应空值
+F8/76.4	可达性与不变量	foundation/state:76	候场不在死亡集，入场位置唯一
+F8/76.5	可达性与不变量	foundation/state:76	版图非密枚为零，密≤3，全场护≤1
+F8/76.6	可达性与不变量	foundation/state:76	牌去向函数单值，置牌属本阶段合法位置的放置时快照，同阵营占位互斥
+F8/76.7	可达性与不变量	foundation/state:76	LL 分配若存在是双射
+F8/76.8	可达性与不变量	foundation/state:76	日志引用只向前
+F8/76.9	可达性与不变量	foundation/state:76	W≠⊥ 当且仅当终局且栈空，锁胜若已兑现则 W 等于它
+F8/76.10	可达性与不变量	foundation/state:76	终局之外栈须非空，来源游标在段界内，不重复提交
+F8/76.11	可达性与不变量	foundation/state:76	轮内 j≥1，开局和首次商议允许 j=0
+F8/76.12	记号与说明	foundation/state:76	位置与计数不要求在某局历史中已共同出现
+F8/78.1	可达性与不变量	foundation/state:78	S_c={s∈D₁×D₂×D₃×D₄ | Inv(s)}
+F8/80.1	可达性与不变量	foundation/state:80	R₀=I_c
+F8/81.1	可达性与不变量	foundation/state:81	Rₙ₊₁=Rₙ ∪ {v | ∃u∈Rₙ,ℓ,o. (u,ℓ,o,v)∈T_c}
+F8/82.1	可达性与不变量	foundation/state:82	Reach(c)=⋃_{n∈ℕ}Rₙ
+F8/84.2	类型与基础运算	foundation/state:84	式为由规则展开的 (s,输入值)→(更新,消息) 的有限表达式
+F8/84.3	类型与基础运算	foundation/state:84	程序位置是栈帧的和类型标签
+F8/84.5	可达性与不变量	foundation/state:84	空域须有规则写明的独立自动分支才可化为 Auto，不能靠正规化添加
+G1/7.1	分支待核	forward/algebra:7	按字段取第一个有明确值的来源层 wiki, lloyd, ricardo，保留同层不一致供审计
+G1/7.2	分支待核	forward/algebra:7	项目 D、Q1–Q3 适用[已确认值](../coverage/index.md)，不参加事实库字段合并
+G1/7.3	分支待核	forward/algebra:7	牌、身份、事件的候选集由 m 定，触发索引为 (时点,持有卡或规则,分句号)
+G1/7.4	分支待核	forward/algebra:7	生效集由以下谓词筛选
+G1/11.1	分支待核	forward/algebra:11	|1|剧本特规|F2 范围内恒假，仅对抽象比较开放|
+G1/12.1	分支待核	forward/algebra:12	|2|模组|作用域=m|
+G1/13.1	分支待核	forward/algebra:13	|3|Y/X|条目∈R，含局内明确替换的子条件|
+G1/14.1	分支待核	forward/algebra:14	|4|身份/能力、角色、事件|当前身份或获授能力匹配、卡在相应对象域、真实发生或被效果调用，分别取对应谓词|
+G1/15.1	分支待核	forward/algebra:15	|5|牌|实例为本次处理的牌|
+G1/16.1	分支待核	forward/algebra:16	|6|通用|时点及前提成立|
+G1/18.1	分支待核	forward/algebra:18	对每个基本命题键 k=(时点,主体,属性,条件交集)，筛去不适用项
+G1/18.2	分支待核	forward/algebra:18	把复合写入拆成各键，兼容性取可同时满足（约束交非空
+G1/18.3	分支待核	forward/algebra:18	可加请求按袋和，不是互斥赋值）
+G1/18.4	分支待核	forward/algebra:18	按 1…6 扫描，从空集开始，每层删除与已保留高层结论相冲突的分句
+G1/18.5	分支待核	forward/algebra:18	层内明文例外在其覆盖域替换一般项，禁止或必须拒绝覆盖同层一般许可
+G1/18.6	分支待核	forward/algebra:18	若余项联合可满足则并入，否则输出审计反例 (k,冲突子集)，不产生一条任意转移
+G1/18.7	分支待核	forward/algebra:18	每次只推进一层，六次结束
+G1/18.8	分支待核	forward/algebra:18	非确定性不得包装为玩家输入
+G2/25.2	分支待核	forward/algebra:25	若位置不在 Z，邻域为空
+G2/27.1	分支待核	forward/algebra:27	医院、神社、都市、学校分别编码 00,01,10,11
+G2/27.5	分支待核	forward/algebra:27	合法指定目的版图 z∈B，指定“其他”再删现处，禁行在执行时判
+G2/34.2	分支待核	forward/algebra:34	配置、移除和指示物转移不调用 M
+G3/47.1	类型与基础运算	forward/algebra:47	请求类型为 (来源号,种类,对象,参数)，参数为数量、原物种与去向、目的地、有限记录或显式选择
+G3/47.4	分支待核	forward/algebra:47	普通放置/移除量 a,r≥0，替换与转移各占用原格一个实际枚
+G3/53.1	分支待核	forward/algebra:53	放置不以达到上限为选取禁令
+G3/53.3	分支待核	forward/algebra:53	只读类型变化不改实体
+G3/53.4	分支待核	forward/algebra:53	赋值按键并集，重复相同赋值幂等，矛盾由 G1 判断
+G3/55.5	分支待核	forward/algebra:55	移除不入集合
+G3/57.3	分支待核	forward/algebra:57	没有在场从者时引入虚拟 v，k=g=0，S=∅，最后丢弃该项
+G3/65.2	分支待核	forward/algebra:65	死亡与复活的批前对象域不交
+G3/65.3	分支待核	forward/algebra:65	提交后按 F4 产生公开差分，死因不发
+G3/65.5	证明与示例	forward/algebra:65	大小姐不死时 tᵥ=1，K=∅
+G3/65.6	证明与示例	forward/algebra:65	医院事故把目标袋与主人公请求反向相加，k、S、g、要求集合均不变，故死亡、护卫、标志、触发与观察均不变
+G4/70.1	分支待核	forward/algebra:70	记测试为 S→布尔，参数域为 S→有限集，原子为 (S,参数)→请求袋，公布为 (S,参数)→消息串
+G4/70.2	分支待核	forward/algebra:70	程序是下列构造的有限树
+G4/70.3	分支待核	forward/algebra:70	记 ⟨s;程序·尾栈⟩ —ℓ/o→ ⟨v;新栈⟩
+G4/70.4	分支待核	forward/algebra:70	省略的边为 τ/ε，省略的盘为 s，省略尾栈保持
+G4/70.5	分支待核	forward/algebra:70	所有边同时按 F3 记录，自动控制仅在显式选取、抽取处让出
+G4/70.6	分支待核	forward/algebra:70	以下写法展开到 F8
+G4/74.1	分支待核	forward/algebra:74	|空段|弹出|
+G4/75.1	分支待核	forward/algebra:75	|若 b 则 A 否则 B|换入 b(s) 唯一选中的子式|
+G4/76.2	分支待核	forward/algebra:76	可选才加“放弃”→空段
+G4/76.3	分支待核	forward/algebra:76	强制无目标用空段保留完成点|
+G4/77.1	分支待核	forward/algebra:77	|抽 D,λv.A|每个 v∈D(s) 一条 抽(v) 边，换入 A(v)，仅按 F4 发私有消息|
+G4/79.2	分支待核	forward/algebra:79	各自来源号与余段分存|
+G4/80.2	分支待核	forward/algebra:80	资源竞争和死亡用 G3 的联合式，不逐项改盘|
+G4/82.2	分支待核	forward/algebra:82	先登记，再以同时式处理同一时点所有强制项，空集弹出
+G4/82.3	分支待核	forward/algebra:82	内部返回到保存的来源尾|
+G4/84.2	分支待核	forward/algebra:84	无余段且未中断、未标完成则置完成位、增加对应次数 1，并压入触发(完成(来源号))
+G4/84.3	分支待核	forward/algebra:84	已完成或中断则弹出
+G4/85.2	分支待核	forward/algebra:85	无额外效果
+G4/85.3	分支待核	forward/algebra:85	G=P 为公开，单席即私有|
+G4/86.2	分支待核	forward/algebra:86	否则锁胜优先兑现，再按轮结束要求转轮末，最后才返回通常流程
+G4/86.3	分支待核	forward/algebra:86	轮末本身不重复入轮末|
+G4/88.2	分支待核	forward/algebra:88	以原始数据重算，不迭代改写自身
+G4/88.3	分支待核	forward/algebra:88	同一触发实例只登记一次
+G4/88.4	分支待核	forward/algebra:88	LL 阶段胜利在阶段入口及每批变化后先于新声明检查
+G4/88.5	分支待核	forward/algebra:88	已经触发的强制子程序处理其当前步骤及必然后续，内部只并回要求，不能清空外层栈
+G4/88.6	分支待核	forward/algebra:88	被拒绝的声明不入来源尾
+G4/88.7	分支待核	forward/algebra:88	一次同时批次收齐所有同点来源的完成记录后合并相应触发
+G4/88.8	分支待核	forward/algebra:88	一个来源的相邻段用续连接，同批的多条段列按段序对齐，短列在自己的末段登记完成，已完成者不再参与下一段
+G4/88.9	分支待核	forward/algebra:88	内调以调用点为续点，保留外帧
+G4/88.10	分支待核	forward/algebra:88	复合事件的子事件没有独立发生或完成点
+G10/95.2	分支待核	forward/algebra:95	类型为 (冻结盘,事件位置函数)→请求袋，参数域为单位集
+G10/101.2	分支待核	forward/algebra:101	仅 LL 在转换前并入 K
+G10/101.3	分支待核	forward/algebra:101	把同一提交的卡死亡、护卫减少、首次标志及主人公死亡作为一组公开差分，不公开 k 或替代链
+G10/101.4	分支待核	forward/algebra:101	按死亡边取触发项，G4 来源无余段，完成一次，清后续栈
+G10/101.7	分支待核	forward/algebra:101	当前自动段除具体后续触发要求选人外控制为 τ
+G12/108.1	分支待核	forward/algebra:108	本节给出 G4 在表内的参数绑定
+G12/108.2	分支待核	forward/algebra:108	记条件式为布尔表达式，效果行解析为有限列 (C₁,…,Cₙ)
+G12/108.3	分支待核	forward/algebra:108	独立的时点或能力号各有自己的列，列内“再”“随后”分段
+G12/108.4	分支待核	forward/algebra:108	每段为条件、参数和请求的有限族
+G12/108.5	分支待核	forward/algebra:108	S 为 F8 状态集，Unit={空元组}
+G12/110.1	分支待核	forward/algebra:110	1. 对来源 e，取当前帧的 (m,a,j,使用方,冻结盘,先前参数)
+G12/110.3	分支待核	forward/algebra:110	引式只展开指定分句，局部号先按被引配置解析为名称，再把持有者、触发实例及盘绑定到调用配置
+G12/110.6	分支待核	forward/algebra:110	检验式中不存在的模组条件恒假
+G12/111.2	分支待核	forward/algebra:111	分支选择加分支号作互斥和
+G12/111.3	分支待核	forward/algebra:111	无参数效果取 Unit
+G12/111.4	分支待核	forward/algebra:111	对象单选是集合元素，多选是受限子集，分别指定是从目标到各自允许集合的函数
+G12/111.5	分支待核	forward/algebra:111	强制项逐个处理空选择域，替换该项为 Unit 上的空袋，保留其他项
+G12/111.6	分支待核	forward/algebra:111	可选整段无首项合法赋值则不入菜单
+G12/111.7	分支待核	forward/algebra:111	已发动来源的后续按 G7、G8 重新构域
+G12/111.8	分支待核	forward/algebra:111	所有显式“可”内项取 {放弃} 与执行域的互斥和
+G12/112.1	分支待核	forward/algebra:112	3. 同点取所有非空域的积再按 G2 的 Dₘ 和 G3 过滤
+G12/112.2	分支待核	forward/algebra:112	一个控制方选择其各分量构成的元组
+G12/112.3	分支待核	forward/algebra:112	若有多个控制方，各自仅能填自己的坐标，同步输入的标签为选(控制方并集,带控制方的元组)，第 i 坐标的可见席仅为其控制方并显式公开受众，不把其余坐标一同揭示
+G12/112.4	分支待核	forward/algebra:112	后续若依赖某一选择的结果（跟随、拒绝、补选），在该值确定后单独进入对应的 Pick，先前参数保留
+G12/112.5	分支待核	forward/algebra:112	封闭的纯测试或无参数强制式为 Auto，不能把玩家必须作出的单目标指定略成任意值
+G12/112.6	分支待核	forward/algebra:112	G7 的单值拒绝例外自动执行
+G12/113.1	分支待核	forward/algebra:113	4. 普通身份项须持有者在 A⁺，初次放置、固定制作、尸体、死亡边、按卡计数、跨轮、领地及临时工等明确例外依其专式
+G12/113.2	分支待核	forward/algebra:113	死亡边在移出活卡域前取身份和能力，在提交后筛其余目标
+G12/113.3	分支待核	forward/algebra:113	引用物理版图的位置先取 {z}∩B，空时没有可写版图
+G12/113.4	分支待核	forward/algebra:113	相邻集合为 {b∈B ∣ z∈B 且恰一位不同}
+G12/113.5	分支待核	forward/algebra:113	成对身份投影先于覆盖
+G12/113.6	分支待核	forward/algebra:113	事件视作域仅作用于本事件的位置查询，实际移动从实体盘写回
+G12/114.2	分支待核	forward/algebra:114	计数增减 t 对应正负两类请求各 t 的重数，清零取原值作减量，替换、移交、护、死亡、复活用 G3
+G12/114.3	分支待核	forward/algebra:114	真假位取析取，名单及标志取并，取消限制取差，封锁/保护/禁置/禁移按各自区间存记录，到期删对应来源
+G12/114.4	分支待核	forward/algebra:114	区域和牌区用函数覆盖
+G12/114.5	分支待核	forward/algebra:114	揭示为 F4 显式消息并在日志存实际所报值
+G12/114.6	分支待核	forward/algebra:114	任务以当前提交的来源键区分，截止日期超出本轮且非跨轮时无到期点，跨轮任务超出总轮数时无执行边
+G12/114.7	分支待核	forward/algebra:114	盘差分、声明和新增公告按提交点取一组，依 G4 的程序顺序连接，不引入同批内排序
+G12/115.1	分支待核	forward/algebra:115	6. 轮初和阶段 9 的 J 任意返回点，域为 {结束} 加 G7 普通任意式在本时点的实例，结束转下一入口，执行则回到该点，次数先更新
+G12/115.2	分支待核	forward/algebra:115	阶段 4 每个适用邪教徒有一次取舍
+G12/115.3	分支待核	forward/algebra:115	阶段 1 的 WM、轮末 WM 和逐处明示的单次可选只访问一次
+G12/115.4	分支待核	forward/algebra:115	日限、轮限按卡和能力号筛日志，共享组以组名代卡名
+G12/115.5	分支待核	forward/algebra:115	强制无目标仍到完成点，未经许可或被截断不记完成
+G12/116.1	分支待核	forward/algebra:116	7. 将第 k 段的请求按 G4 提交后，后继帧为第 k+1 段或来源尾，空列直接返回
+G12/116.2	分支待核	forward/algebra:116	每个阶段保留一个下一入口的续帧，非终局弹出最后的子帧时直接接此续帧，不能产生空栈
+G12/116.3	分支待核	forward/algebra:116	主动选择的返回点可以重访，空栈只由终局写入
+G5/7.1	来源引注	forward/flow:7	B67–74、120–159、318–328
+G5/7.2	分支待核	forward/flow:7	锁定 c 后向各席发 F4 初始观察，四版图坐标如 G2，流程标记为 l 和 dom(日历)
+G5/7.3	分支待核	forward/flow:7	选(H,λ∈H) 公开首队长
+G5/7.4	分支待核	forward/flow:7	每轮开始前手下∈A 时 J 选 B 一项作为该轮初区
+G5/7.7	分支待核	forward/flow:7	开局选队长可协商
+G5/7.8	分支待核	forward/flow:7	只有 G11 指定的提前入口可跳过轮初
+G5/10.1	分支待核	forward/flow:10	loc′(a)=origin(a) 若 a∈Ready(l)，否则候场
+G5/12.1	分支待核	forward/flow:12	谓词只对有相应卡的局求值
+G5/12.2	分支待核	forward/flow:12	继续时照 F3 清轮字段，dead=∅，重装 f₀ 并写临时工=平民，复原布局，j=1，G6 发牌，轮初同批强制，轮初任意，转 1
+G5/12.3	分支待核	forward/flow:12	涉及 h.prev 的正条件统一前缀 h.prev≠⊥
+G5/12.4	分支待核	forward/flow:12	普通施加目标与 Ready(l) 相交
+G5/12.7	分支待核	forward/flow:12	亲友的公开历史、LL 标志和局次数不清空
+G5/14.2	分支待核	forward/flow:14	已在场（含尸体）不重复
+G5/14.3	分支待核	forward/flow:14	第一天的 WM 队长选择在该阶段
+G5/14.4	分支待核	forward/flow:14	完成转 2
+G6/21.2	来源引注	forward/flow:21	[基础 FAQ](../../../facts/text/references/2db1b5d63b2bcd80.txt) 行 35–46、93–99
+G6/21.3	来源引注	forward/flow:21	[全阶段稿](../../../facts/text/references/308fc73ab869b7c4.txt) 行动结算执行注
+G6/21.4	记号与说明	forward/flow:21	下表遍历全部 21 种持有方与牌种，横、竖、斜对应 G2，纵即竖
+G6/21.5	记号与说明	forward/flow:21	未写重数为 1
+G6/21.6	记号与说明	forward/flow:21	轮限写 *
+G6/38.2	分支待核	forward/flow:38	R-006 对照：不安+2 的 oncePerLoop=是，基础 FAQ 多来源仅一张，单希单绝不受禁止，多希转友可禁
+G6/38.3	分支待核	forward/flow:38	行动牌明确列“所有人的希望+1”，据此解释 B391 的除外范围
+G6/38.4	分支待核	forward/flow:38	只取 AHR、LL 自带授予与 BTX+
+G6/38.5	分支待核	forward/flow:38	UM 除外条件不引入
+G6/43.1	记号与说明	forward/flow:43	- 增减前
+G6/44.1	记号与说明	forward/flow:44	- 增加批和减少批
+G6/44.7	分支待核	forward/flow:44	禁牌不跨出行动牌
+G7/52.1	来源引注	forward/flow:52	B409–445、B727–764
+G7/52.2	分支待核	forward/flow:52	设 u=J 或 λ
+G7/52.3	分支待核	forward/flow:52	阶段 5 先合并强制，含有有效无视的御神木
+G7/52.4	分支待核	forward/flow:52	阶段 6 先查 LL.B 再合并强制
+G7/52.5	记号与说明	forward/flow:52	返回点的选择为
+G7/57.1	分支待核	forward/flow:57	结束分别到 6、7
+G7/57.2	分支待核	forward/flow:57	其他输入由 u 作出，按 G4 执行后重取集合
+G7/59.2	分支待核	forward/flow:59	具体条件和首段目标域同时满足且次数未满时，下式取真才可提议
+G7/61.1	分支待核	forward/flow:61	许可(λ)=v≥t
+G7/62.1	分支待核	forward/flow:62	许可(J)=(有效傀儡∧v≥t)∨(有效无视∧((医生1∧F≥2)∨(上位存在1∧F≥1)))
+G7/64.1	分支待核	forward/flow:64	多个许可只给一个动作
+G7/64.3	分支待核	forward/flow:64	无参数取单位元，不能把空集当单位元
+G7/67.1	分支待核	forward/flow:67	{是} 否则若有必定
+G7/68.1	分支待核	forward/flow:68	{是,否} 其余
+G7/70.1	分支待核	forward/flow:70	单值自动，多值由 J 选
+G7/70.3	分支待核	forward/flow:70	否→LL 首次沟通加 a，先查阶段胜利，无锁胜才开始效果
+G7/70.6	分支待核	forward/flow:70	普通强制与主动友好都区分“无首步合法对象”和“合法对象上效果为零”
+G8/77.1	来源引注	forward/flow:77	B447–483，[全阶段稿](../../../facts/text/references/308fc73ab869b7c4.txt) 行 205–274
+G9/96.1	来源引注	forward/flow:96	B164–180、487–534、[全阶段稿 342–362](../../../facts/text/references/308fc73ab869b7c4.txt)
+G9/96.2	分支待核	forward/flow:96	阶段入口为上一阶段正常出口（第 1 阶段为轮初或换日），正常边顺序如下
+G9/101.1	分支待核	forward/flow:101	|2|J 完成 q 张暗置→3|
+G9/102.1	分支待核	forward/flow:102	|3|H 依次完成三张→4|
+G9/103.1	分支待核	forward/flow:103	|4|同时翻牌、移动、修正、增加、减少、回收→5|
+G9/104.1	分支待核	forward/flow:104	|5|强制后 J 结束→6|
+G9/105.1	分支待核	forward/flow:105	|6|强制后 λ 结束→7|
+G9/106.1	分支待核	forward/flow:106	|7|G8 含无预定路线，阶段尾完成→8|
+G9/108.1	分支待核	forward/flow:108	|9|先 LL.A 检查，再 HSA 诅咒或 AHR 日槽，再同时强制含临时工实枚≥3 的死亡请求，再 J 任意
+G9/110.2	分支待核	forward/flow:110	军人 2 的有效期内删去主人公死亡请求，不删失败或直接结束，军人死亡不解除（FAQ 4285e0）
+G9/110.3	分支待核	forward/flow:110	轮末保留要求，按轮末批同时收集各失败谓词和强制揭露，即使已有失败也不短路，执行适用任意项，写 prev，取 fail=[要求含死亡或失败]，应用 G11
+G9/110.4	分支待核	forward/flow:110	立即结束本身不推出 fail
+G9/112.1	分支待核	forward/flow:112	**决战准备及项目裁定 Q1**
+G9/112.2	分支待核	forward/flow:112	G5 的当轮初区选择先于商议中的 G11 选择
+G9/112.3	分支待核	forward/flow:112	进入决战向 P 公告
+G9/112.4	分支待核	forward/flow:112	普通参与集 U₀=H，LL 在清盘前按 LL 式锁 U₀=H∖T 并执行 C 分支，C 独胜时直接终局
+G9/112.6	分支待核	forward/flow:112	对所有 c 定义
+G9/114.1	分支待核	forward/flow:114	题卡=A，loc′(a)=若 a∈A 则 origin(a) 否则候场，dead′=∅
+G9/115.1	分支待核	forward/flow:115	n′=0，适用槽 x′=0，修正′=∅，非字母 EX 全回库存，role′=F3 的制作初值
+G9/116.1	分支待核	forward/flow:116	side(a)={单} 若 f₀(a)∈Id(m)，否则 {表,里}
+G9/117.1	分支待核	forward/flow:117	K₀=⋃_{a∈A} ({a}×side(a))，已答′=∅
+G9/118.1	分支待核	forward/flow:118	正解(a,u)={f₀(a) 的 u 分量}∪{平民 | m=BTX+ 且 a=t}
+G9/121.1	分支待核	forward/flow:121	单分量即值本身
+G9/121.2	分支待核	forward/flow:121	未指定 t 时第二集合为空
+G9/121.3	分支待核	forward/flow:121	复原沿用制作领地，保留日志、私有分配和资格，停止轮内常驻、延迟与触发，不发牌
+G9/121.4	分支待核	forward/flow:121	若 D 为空则 W=U₀
+G9/121.5	分支待核	forward/flow:121	否则由 U₀ 共同选 ((a,u),r)∈D 并公开，自动公开 [r∈正解(a,u)]，不公开答案
+G9/121.7	分支待核	forward/flow:121	每次正确使剩余数减一，至多 |A|+成对卡数 次，不能返回
+G9/121.8	分支待核	forward/flow:121	题键从制作表取，绝不以曾登场记录筛选
+G9/121.9	分支待核	forward/flow:121	未到登场时点的神灵和转校生也复原
+G9/121.10	分支待核	forward/flow:121	临时工？不属 A，临时工仅按制作卡计一次，若制作槽本身成对，仍分别回答其两面
+G11/130.2	分支待核	forward/flow:130	以下限定无该结果
+G11/130.3	分支待核	forward/flow:130	商议和轮末互斥
+G11/130.4	分支待核	forward/flow:130	商议若 d=0 仅自动继续
+G11/130.6	分支待核	forward/flow:130	不生成可见的逐人票
+G11/130.7	分支待核	forward/flow:130	轮末先判 ¬fail→W=H
+G11/130.8	分支待核	forward/flow:130	失败时定义
+G11/132.1	分支待核	forward/flow:132	r=L−l，skip=若 m=WM 则 [x≥4] 否则 0
+G11/133.1	分支待核	forward/flow:133	remain=r·(1−skip)
+G11/135.2	分支待核	forward/flow:135	remain=0 则 d=0 直接 W={J}，d=1 进决战
+G11/135.3	分支待核	forward/flow:135	LL 依[专属规则](modules.md)无 d
+G11/135.4	分支待核	forward/flow:135	若未锁胜且 ¬fail 则 W=H∖T，若 fail 且 l<L 则 l←l+1 并转商议，若 fail 且 l=L 则进入 G9 的 LL 资格和 C 支线
+G11/135.5	分支待核	forward/flow:135	所有其他时点没有直接进入边
+G11/135.6	分支待核	forward/flow:135	决战准备、先行推理、答题和终局的边目标均在此集合内
+G11/137.1	分支待核	forward/flow:137	每次仅以布尔补集或非负数的零与正划分，因此入口既无交叠也无遗漏
+G11/137.2	分支待核	forward/flow:137	检验：r=1，普通或 WM x=3 续轮
+G11/137.3	分支待核	forward/flow:137	WM x=4 置零，按 0/1 直胜或进决战
+G11/137.4	分支待核	forward/flow:137	r=0 同后者
+G11/137.5	分支待核	forward/flow:137	若 ¬fail 则两值均 H 胜，包括未触发 WM 日末死亡的情形
+G11/137.6	分支待核	forward/flow:137	提前入口仅商议 d=1 且一致
+G11/137.7	分支待核	forward/flow:137	此分类不依赖入场后题数
+K1/11.1	分支待核	forward/cards:11	|局外人|F2 独立固定槽|① l≥2，揭(a)，不可拒|
+K1/12.1	分支待核	forward/cards:12	|模仿犯|F2 整项复制|① l≥2，公布 {b∈L∖{a}:身份(b)=身份(a)}，空报不存在，不可拒|
+K1/13.1	分支待核	forward/cards:13	|神灵|G5 闭区间登场|①选真实日历日 j 公布制作当事人
+K1/13.2	分支待核	forward/cards:13	②选 N∪({loc(a)}∩B) 减密1|
+K1/14.1	分支待核	forward/cards:14	|转校生|G5 指定日|① b∈O，移除 b 的密1成功才加友1|
+K1/15.1	分支待核	forward/cards:15	|临时工|F2、G5、G9 覆盖平民、实枚检查与次日登场|无|
+K1/16.1	分支待核	forward/cards:16	|临时工？|G5、G8 单例复制原配及事件|①揭(a)，b∈N 加友2|
+K1/17.1	分支待核	forward/cards:17	|手下|每轮 J 指定初区|①轮内将 a 加入事件禁止集|
+K1/18.1	分支待核	forward/cards:18	|妹妹|F2 禁无视身份|①选 O 中成人及其友好号，调用 K4|
+K1/19.1	分支待核	forward/cards:19	|AI|F2 非平民，G8 不安读总数|①选公开日历一项，执行 G8 Call|
+K2/25.1	分支待核	forward/cards:25	|大人物|制作领地
+K2/25.2	分支待核	forward/cards:25	自身能力区域见 K4|①揭(b)，b∈At(领地,L)∖{a}|
+K2/26.1	分支待核	forward/cards:26	|从者|F2 选初区，G3 跟随与替死|① b∈L∖{a}，轮保护集并入 b|
+K2/27.1	分支待核	forward/cards:27	|幻想|G6 受版图牌，不能被直接放牌|① b∈N，换位(b,z∈B)
+K2/27.2	分支待核	forward/cards:27	②移除 a，移去附身诅咒|
+K2/28.1	分支待核	forward/cards:28	|仙人|F2、G8
+K2/28.2	分支待核	forward/cards:28	事件时 J 可取顺时针版图作虚位|①换位(a,z∈Z)，再 b∈尸(loc(a)) 复活并对实际卡加友 X|
+K2/29.1	分支待核	forward/cards:29	|UP主|初始远方
+K2/29.2	分支待核	forward/cards:29	本轮首个真实事件之日阶段9强制 J 取 L 中少年或少女附 EX
+K2/29.3	分支待核	forward/cards:29	视作区域见 K4|① b∈O，加友1且减不安1，再可选将 b 所附一张 EX 转至 N(b)∖{a,b} 中另一卡|
+K2/30.1	分支待核	forward/cards:30	|御神木|阶段 6 主人公可、阶段 5 有无视时 J 必，各每日一次，取自身一种实有物移1至 b∈O|无|
+K2/31.1	分支待核	forward/cards:31	|住院患者|仅有 K 禁行|无|
+K2/32.1	分支待核	forward/cards:32	|小女孩|—|①本轮 F(a)=∅（禁行）
+K2/32.2	分支待核	forward/cards:32	②换位至相邻版图|
+K2/33.1	分支待核	forward/cards:33	|医生|—|① b∈O，不安±1，J 许可见 G7
+K2/33.2	分支待核	forward/cards:33	②轮内取消住院患者所有禁行|
+K2/34.1	分支待核	forward/cards:34	|刑警|—|①选本轮已发生实例公开其当事人
+K2/34.2	分支待核	forward/cards:34	② b∈N，加护1|
+K2/35.1	分支待核	forward/cards:35	|军人|—|① b∈N 加不安2
+K2/35.2	分支待核	forward/cards:35	②置轮内主人公免死|
+K2/36.1	分支待核	forward/cards:36	|异界人|—|① b∈O 死
+K2/36.2	分支待核	forward/cards:36	② b∈尸(loc(a)) 复活|
+K2/37.1	分支待核	forward/cards:37	|鉴别员|—|①选 O 中两个不同角色，从其全部实有物中选一枚移至另一人，无物则空效果
+K2/37.2	分支待核	forward/cards:37	②选任一尸体揭示|
+K2/38.1	分支待核	forward/cards:38	|学者|G5 三选一|①自身全部 n 清零，再若有槽必选 ±1，截零|
+K2/39.1	分支待核	forward/cards:39	|黑猫|G5 神社密，G8 空效果|无|
+K2/40.1	分支待核	forward/cards:40	|教主|G8 重复效果|① b∈L∖{a} 且达限，加友1
+K2/40.2	分支待核	forward/cards:40	② b∈O 且达限，揭(b)|
+K3/46.1	分支待核	forward/cards:46	|男学生、女学生|各① b∈O∩学生，减不安1|
+K3/47.1	分支待核	forward/cards:47	|班长|①收回使用方本轮已用的一张轮限行动牌（主人公侧为 λ）|
+K3/48.1	分支待核	forward/cards:48	|情报商|①声明 x∈X(m)，J 从本局已选且不等于 x 的 X 中公开一项，若此集合空则无可公开项，声明本身仍合法|
+K3/49.1	分支待核	forward/cards:49	|职员|①揭(a)|
+K3/50.1	分支待核	forward/cards:50	|上位存在|① b∈N，加希或绝1，J 许可见 G7|
+K3/51.1	分支待核	forward/cards:51	|巫女|① loc(a)=神社时神社减密1
+K3/51.2	分支待核	forward/cards:51	② b∈N，揭(b)|
+K3/52.1	分支待核	forward/cards:52	|大小姐|① loc(a)∈{学校,都市}，b∈N 加友1|
+K3/53.1	分支待核	forward/cards:53	|偶像|① b∈O 减不安1
+K3/53.2	分支待核	forward/cards:53	② b∈O 加友1|
+K3/54.1	分支待核	forward/cards:54	|护士|① b∈O 且达限，减不安1，不可拒|
+K3/55.1	分支待核	forward/cards:55	|教师|① b∈N∩学生，不安±1
+K3/55.2	分支待核	forward/cards:55	② b∈N∩学生，揭(b)|
+K3/56.1	分支待核	forward/cards:56	|媒体人|① b∈L∖{a} 加不安1
+K3/56.2	分支待核	forward/cards:56	② b∈N∪({loc(a)}∩B) 加密1|
+K4/60.1	分支待核	forward/cards:60	- G2 的 F(a) 在移动上下文表示禁行，在数量上下文表示有效友好
+K4/60.2	分支待核	forward/cards:60	仙人指定远方为显式例外，G2 的 z∈B 换为 z∈Z，仍检查封锁
+K4/60.3	分支待核	forward/cards:60	J 在大人物自身能力中可将一次查询原点设为领地，受他人指向、触发自己的事件、规则以其为对象、一般尸体时均取实位
+K4/60.4	分支待核	forward/cards:60	大人物布道者死亡触发仍可二选一
+K4/60.5	分支待核	forward/cards:60	UP主在自身能力时可取任一附 EX 活卡的位置
+K4/60.6	分支待核	forward/cards:60	UP主友好项的后段以原受益者 b 为源，目的域为 N(b)∖{a,b}
+K4/60.7	分支待核	forward/cards:60	一次能力只取一个原点
+K4/60.8	分支待核	forward/cards:60	目标集合据原点替换自己的位置，含自身时不重复
+K4/61.1	分支待核	forward/cards:61	- 妹妹按 G7 检查自身
+K4/61.2	分支待核	forward/cards:61	用相同使用方另建成人能力帧，仅免数量和内层拒绝，阶段与轮次数独检
+K4/61.3	分支待核	forward/cards:61	无首步对象时内层不发动，外层仍能完成
+K4/61.4	分支待核	forward/cards:61	目标有效时成人同样有沟通、完成和 G4 触发
+K4/61.5	分支待核	forward/cards:61	成人域不含妹妹，不能自递归
+K4/61.6	分支待核	forward/cards:61	医生有绝望且友2 时 J 可用①，使用后 H 的阶段次数仍空
+K4/61.7	分支待核	forward/cards:61	上位存在任一方完成就令轮次数为1，拒绝则仍0
+K4/61.8	分支待核	forward/cards:61	AI 选公开名无匹配仍记友好完成，调用不重复事件次数
+K4/67.1	分支待核	forward/cards:67	核对结果：[角色介绍](../../../facts/text/articles/dc94d82bf12c5a26.txt) 基础 24、剧本集 6、十周年 4、PROMO 3，逐项与 K 和 K1–3 行名取对称差为空
+K4/67.2	分支待核	forward/cards:67	四张无友好、二十张一项、十三张两项，逐行编号对应 46 项
+K4/67.3	分支待核	forward/cards:67	18 张特性另核
+K4/67.4	分支待核	forward/cards:67	六张民间数据条目见来源表，目录仅有名称的其他民间角色按同一归属排除
+K5/74.1	分支待核	forward/cards:74	|局外人|F2 额外分配，不占规则槽|一键，正解为其制作身份|
+K5/75.1	分支待核	forward/cards:75	|模仿犯|复制原槽，按本人检查约束|用本人的卡键，复制单槽得一键，复制表里槽得两键，均不与原卡合并|
+K5/76.1	分支待核	forward/cards:76	|神灵、转校生|G5 依轮、日判定，未到则候场|无论从未登场、曾登场后缺席或在场，键数都是相应制作槽宽度|
+K5/77.1	分支待核	forward/cards:77	|临时工、临时工？|原卡通常复原作平民，衍生卡重回候场|原卡读原配，衍生卡仍候场且无键，二者同场也不增加题数|
+记法与共同证明/7.1	记号与说明	forward/modules:7	本页的 L 为 G2 活卡集（轮数在本页用总轮数表示），a 为持有卡或事件当事人，b∈S 表示选且仅选 S 一个元素，N、O、揭、再、死、复用 K 表记法
+记法与共同证明/7.2	记号与说明	forward/modules:7	B 为四版图，z 为所指对象位置，版(z)={z}∩B
+记法与共同证明/7.3	分支待核	forward/modules:7	密(z)=P(z)，友=F，不安=U
+记法与共同证明/7.4	分支待核	forward/modules:7	写入和移除总取实际种类
+记法与共同证明/7.5	分支待核	forward/modules:7	远方的版图查询返回空集，非存在的版图条件不成立
+记法与共同证明/7.6	分支待核	forward/modules:7	未指定选参者为 J，λ 为队长
+记法与共同证明/7.7	记号与说明	forward/modules:7	J5、J9、J初、J4 表示对应时点可选，F5、F9、初、死时、完成后为强制
+记法与共同证明/7.8	分支待核	forward/modules:7	“末”在轮末判，真即登记失败，显式“败”立即加失败要求，“主死”请求主人公死亡
+记法与共同证明/7.9	分支待核	forward/modules:7	轮限、日限均附加于 G7 的阶段约束
+记法与共同证明/7.10	分支待核	forward/modules:7	身份主动默认持有者在 L
+记法与共同证明/7.11	分支待核	forward/modules:7	死亡边按死亡时持有的能力只触发一次，其他角色目标按批后检查
+记法与共同证明/7.12	分支待核	forward/modules:7	全称和存在量词空域分别为真、假
+记法与共同证明/7.13	分支待核	forward/modules:7	动作体未写量保持，输出、返回、延迟和中断统一按 F4、G3–4
+记法与共同证明/9.1	证明与示例	forward/modules:9	验证采用逐行代入：对每个无目标测试 b，分 b 与非 b
+记法与共同证明/9.2	证明与示例	forward/modules:9	阈值 t 在非负整数域分 [0,t−1] 与 [max(0,t),∞)，t≤0 时前者空
+记法与共同证明/9.3	证明与示例	forward/modules:9	单选 S 的分支与 S 逐点双射，空域按 G7 区分主动与强制
+记法与共同证明/9.4	证明与示例	forward/modules:9	多个参数取受约束积，批次以加法交换律、独立键并集和共同快照证明无枚举次序
+记法与共同证明/9.5	证明与示例	forward/modules:9	顺序段在首段后的新快照上归纳，余段被截断不写完成
+记法与共同证明/9.6	证明与示例	forward/modules:9	以下共式对每个引用实例保留这些验证条件
+记法与共同证明/9.7	证明与示例	forward/modules:9	该引理不解决规则间矛盾
+FS/13.1	分支待核	forward/modules:13	R1 末：存在制作主谋的初始版图密≥2
+FS/13.2	分支待核	forward/modules:13	R2 末：学校密≥2
+FS/13.3	分支待核	forward/modules:13	R3、4 仅槽
+FS/13.4	分支待核	forward/modules:13	R5 取 b 暴徒
+FS/13.5	分支待核	forward/modules:13	R6 J5 选 B 加密1，轮限
+FS/13.6	分支待核	forward/modules:13	X 长度严格为一
+FS/17.1	分支待核	forward/modules:17	|1 主谋|J5 b∈N∪版(z)，加密1|
+FS/18.1	分支待核	forward/modules:18	|2 亲友|末 a∈dead ⇒ 揭(a)且败
+FS/18.2	分支待核	forward/modules:18	初 a 在场且局揭露史含 (a,亲友) ⇒ 加友1|
+FS/19.1	分支待核	forward/modules:19	|3 传谣人|J5 b∈N 加不安1|
+FS/20.1	分支待核	forward/modules:20	|4 关键人物|死时败|
+FS/21.1	分支待核	forward/modules:21	|5 暴徒|空|
+FS/23.1	分支待核	forward/modules:23	|7 杀手|J9 b∈N 且为关键人物且密≥2，死(b)
+FS/23.2	分支待核	forward/modules:23	另 J9 自身密≥4 则主死|
+FS/24.1	分支待核	forward/modules:24	|8 邪教徒|J4 按 G6 忽略所选禁密|
+FS/30.1	分支待核	forward/modules:30	|1 不安扩散|b∈L 加不安2，再 c∈L∖{b} 加密1|
+FS/31.1	分支待核	forward/modules:31	|2 医院事故|G10(医院)|
+FS/32.1	分支待核	forward/modules:32	|3 失踪|换位(a,z′∈B)，再对实际所在版图加密1|
+FS/33.1	分支待核	forward/modules:33	|4 散播|b∈L 减友2，再 c∈L∖{b} 加友2|
+FS/34.1	分支待核	forward/modules:34	|5 自杀|死(a)|
+FS/35.1	分支待核	forward/modules:35	|6 谋杀|b∈O，死(b)|
+FS/36.1	分支待核	forward/modules:36	|7 远距离杀人|b∈L 且密≥2，死(b)|
+BTX/43.1	分支待核	forward/modules:43	R1 关键人物须少女，末存在存活关键人物密≥2
+BTX/43.2	分支待核	forward/modules:43	R2 末存在魔女初区密≥2（按制作槽和本轮初区，不要求登场）
+BTX/43.3	分支待核	forward/modules:43	R3 末本轮真实发生过蝴蝶效应
+BTX/43.4	分支待核	forward/modules:43	R4 末神社密≥2
+BTX/43.5	分支待核	forward/modules:43	R5 仅槽
+BTX/43.6	分支待核	forward/modules:43	R6 初为 Ready 中 prev 存在且其前轮有效友好>0 的每张卡加不安2
+BTX/43.7	分支待核	forward/modules:43	R7 仅槽
+BTX/43.8	分支待核	forward/modules:43	R8 常驻：底层为平民且在 L 且不安≥3 则派生杀人狂，否则取底层
+BTX/43.9	分支待核	forward/modules:43	R9、10、12 仅槽，R11=FS.R6
+BTX/47.1	分支待核	forward/modules:47	|2,3,4,5,8,9,11|依次用 FS.I1,2,3,4,6,7,8|
+BTX/48.1	分支待核	forward/modules:48	|1 不安定因子|常驻，学校密≥2 加 I4 能力，都市密≥2 加 I5 能力
+BTX/48.2	分支待核	forward/modules:48	身份不改|
+BTX/49.1	分支待核	forward/modules:49	|6 心上人|每次求爱者死亡，仍活则自身加不安6|
+BTX/50.1	分支待核	forward/modules:50	|7 时间旅者|G6 忽略自身禁友
+BTX/50.2	分支待核	forward/modules:50	最终日 J9 自友≤2 可败|
+BTX/51.1	分支待核	forward/modules:51	|10 求爱者|每次心上人死亡，仍活则自身加不安6
+BTX/51.2	分支待核	forward/modules:51	J9 自密≥1 且不安≥3 可主死|
+BTX/52.1	分支待核	forward/modules:52	|12 魔女|空|
+BTX/56.1	分支待核	forward/modules:56	E1–5=FS.E1–5，E6 蝴蝶效应取 b∈N、k∈{友,不安,密} 加1，E7–8=FS.E6–7，E9 邪气污染为神社加密2
+BTX/56.3	分支待核	forward/modules:56	黑猫替换后仍有 R3 记录
+BTX/56.4	分支待核	forward/modules:56	AI 调用即使放置成功也无 R3 记录
+BTX/56.5	分支待核	forward/modules:56	E7 指时间旅者不死则发生、无现象
+BTX/56.6	分支待核	forward/modules:56	神社已有密2 时 E9 实增1
+BTX+/60.1	分支待核	forward/modules:60	设 Δ 为[十周年增量](../../../facts/text/articles/cddea332129b696d.txt)
+BTX+/60.2	分支待核	forward/modules:60	逐类按标题一一匹配 BTX 旧项，比较完整 fields（含规则人数、效果、特性、上限、能力序列），分别 12/12、12/12、9/9 相等
+BTX+/60.3	分支待核	forward/modules:60	差集为 R13、I6、E4、E6
+BTX+/60.4	分支待核	forward/modules:60	反向差为空
+BTX+/60.5	分支待核	forward/modules:60	R13 的 identityConfigurationText=传谣人1，归为一个普通槽
+BTX+/60.6	分支待核	forward/modules:60	只执行下面的并集一次，不对独立表再应用 Δ
+BTX+/64.1	分支待核	forward/modules:64	|R1–12|BTX.R1–12|
+BTX+/65.1	分支待核	forward/modules:65	|R13 超越世界线|初 l 偶授 J 绝望，l=总轮数授 H 希望，可同时成立|
+BTX+/66.1	分支待核	forward/modules:66	|I1–5、I7–13|分别 BTX.I1–5、6–12|
+BTX+/67.1	分支待核	forward/modules:67	|I6 因果残片|F2 第5步、G6 Give 两谓词、G9 接受平民或本名|
+BTX+/68.1	分支待核	forward/modules:68	|E1–3、5、7–11|分别 BTX.E1–3、4、5–9|
+BTX+/69.1	分支待核	forward/modules:69	|E4 希望之光|用 F 判定，λ 取 b∈L 加希1|
+BTX+/70.1	分支待核	forward/modules:70	|E6 绝望之暗|J 取 b∈L 加绝1|
+MZ/77.1	分支待核	forward/modules:77	EX 为公开附着实例，取 F4 未用正序号，附着对象改变不复制，轮清
+MZ/77.2	分支待核	forward/modules:77	无指定常驻时仅为牌
+MZ/77.3	分支待核	forward/modules:77	R1 或 R11 初取 S=Ready∩prev.dead（无 prev 为空）
+MZ/77.4	分支待核	forward/modules:77	若 S 非空，J 选一条所选来源和一张 S 中卡附一张 EX，两来源合计一次
+MZ/77.5	分支待核	forward/modules:77	R1 常驻使所有附 EX 卡当前身份为关键人物，失去原身份特性与能力，覆盖临时工平民，脱附重算
+MZ/77.6	分支待核	forward/modules:77	与亲友加友同批，按批前确定
+MZ/77.7	分支待核	forward/modules:77	R2 男性条件见 F2，末有在场忍者或其尸体密≥2
+MZ/77.8	分支待核	forward/modules:77	R3 末本轮揭露的身份名与 {主谋,不安定因子,魔术师} 交非空
+MZ/77.9	分支待核	forward/modules:77	R4=BTX.R4
+MZ/77.10	分支待核	forward/modules:77	R5 仅槽
+MZ/77.11	分支待核	forward/modules:77	R6 J5 轮限，选存活不安定因子的实际所在版图加密1
+MZ/77.12	分支待核	forward/modules:77	R7 G6 禁友兼禁移
+MZ/77.13	分支待核	forward/modules:77	R8 末 |L|≤6
+MZ/77.14	分支待核	forward/modules:77	R9 制作有真实自杀，G8 平民门槛生效仅当存活预言家存在
+MZ/77.15	分支待核	forward/modules:77	R10、12 仅槽
+MZ/79.1	分支待核	forward/modules:79	I1–5=BTX.I1–5
+MZ/79.2	分支待核	forward/modules:79	I6 强迫症须为当事人，G8 force
+MZ/79.3	分支待核	forward/modules:79	I7 忍者 J9 选 N 中密≥2 者死
+MZ/79.4	分支待核	forward/modules:79	揭示该活身份时 J 可选以非公开表中的任一非平民身份名替换公告，只记录所报名字，不改身份
+MZ/79.5	分支待核	forward/modules:79	I8=FS.I6
+MZ/79.6	分支待核	forward/modules:79	I9 永生者仅不死
+MZ/79.7	分支待核	forward/modules:79	I10=FS.I8
+MZ/79.8	分支待核	forward/modules:79	I11 预言家用 G6 禁置、G8 ban
+MZ/79.9	分支待核	forward/modules:79	I12 魔女空
+MZ/79.10	分支待核	forward/modules:79	I13 魔术师 J5 选 N 中不安≥1 者换位至相邻版图，全体共轮限1
+MZ/79.11	分支待核	forward/modules:79	死时自身实不安清零
+MZ/85.1	分支待核	forward/modules:85	|1,4,5,8|依次 FS.E1,2,3,5|
+MZ/86.1	分支待核	forward/modules:86	|2 伪装自杀|a 附 EX，同时置本轮主人公禁向附 EX 者放牌|
+MZ/87.1	分支待核	forward/modules:87	|3 伪造事件|origin(a) 对应版图密≥2 ⇒ 主死，w 可自由指定|
+MZ/88.1	分支待核	forward/modules:88	|6 暴乱|对 z∈{都市,学校}，密(z)≥1 则 At(z,L) 全死，两处同批|
+MZ/89.1	分支待核	forward/modules:89	|7 破局|λ 取 L∪B 一项减密2|
+MZ/90.1	分支待核	forward/modules:90	|9 自白|揭(a)，含角色名|
+MZ/91.1	分支待核	forward/modules:91	|10 连续杀人|FS.E6，重复当事人仅适用 F2 的真实同类|
+MZ/92.1	分支待核	forward/modules:92	|11 阴谋活动|密判定，选 E10 或 E5 调用效果，不另计发生|
+MC/98.1	分支待核	forward/modules:98	轮复原 x=0
+MC/98.2	分支待核	forward/modules:98	G8 发生增量在效果之前，x 无上界
+MC/98.3	分支待核	forward/modules:98	R1 末 x≥3，R2 末 x≤1，R3 对真实连续杀人、自杀并计密，R4 仅槽，R5 末学校密≥l−1，R6–9 仅槽，R10 末 Σ_{a∈L}U(a)≥12，R11 仅槽，R12 初若 prev 存在且 prev.x≤2 则 x+1
+MC/102.1	分支待核	forward/modules:102	|1,2,3,6,8,12,13|依次 FS.I1,2,3,4，MZ.I6，FS.I6,7|
+MC/103.1	分支待核	forward/modules:103	|4 侦探|F2 禁当事人，G8 x=0 同区强制|
+MC/104.1	分支待核	forward/modules:104	|5 偏执狂|J5 自加密或不安1|
+MC/105.1	分支待核	forward/modules:105	|7 双胞胎|F2 必为当事人
+MC/105.2	分支待核	forward/modules:105	其事件效果的所有区域查询把该卡投影至实位对角，远方不变，实体和死亡落点不变|
+MC/106.1	分支待核	forward/modules:106	|9 心理医生|F5 x≥1 ⇒ b∈O 减不安1|
+MC/107.1	分支待核	forward/modules:107	|10 愚者|F2 必为当事人，其事件完成后清该卡全部实不安，可为尸体|
+MC/108.1	分支待核	forward/modules:108	|11 投毒者|F9 x≥2 ⇒ b∈N 死，轮限
+MC/108.2	分支待核	forward/modules:108	独立 F9 x≥4 ⇒ 主死|
+MC/114.1	分支待核	forward/modules:114	|1,2,4,9,10|依次 MZ.E1,2,4,8,10|
+MC/115.1	分支待核	forward/modules:115	|3 前兆|门槛−1，b∈N 加不安1|
+MC/116.1	分支待核	forward/modules:116	|5 可疑信件|b∈N 换位至 B，实移到其他版图才登记同轮次日 b 不可移动|
+MC/117.1	分支待核	forward/modules:117	|6 封锁|公开当事人所在版图，加入 G2 封锁集，期限 [j,min(j+2,N)]，AI 调用无效|
+MC/118.1	分支待核	forward/modules:118	|7 恐怖袭击|G10 把医院换为都市|
+MC/119.1	分支待核	forward/modules:119	|8 猎奇杀人|门槛+1，发生改为 x+2，效果 E10 再 E1|
+MC/120.1	分支待核	forward/modules:120	|11 银色子弹|发生改为 x+0，登记事件阶段结束时立即结束本轮，不自动失败|
+HSA/127.1	分支待核	forward/modules:127	令 T_z={(z,i):1≤i≤n_p(z)} 为每次查询时的版图实密索引，非版图为空
+HSA/127.2	分支待核	forward/modules:127	尸(z)=At(z,D)⊎T_z，身份初判平民，位置 z，无卡面、无自身指示物
+HSA/127.3	分支待核	forward/modules:127	R1 常驻对尸体中底层为平民、胆小鬼、纸老虎者改判丧尸，含 T_z
+HSA/127.4	分支待核	forward/modules:127	复活 T_z 扣版图实密1，仙人不放友
+HSA/127.5	分支待核	forward/modules:127	复活真卡只删 dead 成员
+HSA/127.6	分支待核	forward/modules:127	鉴别员揭示当前尸体身份
+HSA/127.7	分支待核	forward/modules:127	R2、4、6、8、10、11 仅槽
+HSA/127.8	分支待核	forward/modules:127	R3 J初选鬼魂初始版图加诅咒1，J9 若本次前置有地缚灵无可附着目标则可主死
+HSA/127.9	分支待核	forward/modules:127	R5 异性、R7 少女按 F2
+HSA/127.10	分支待核	forward/modules:127	R9 J5 选有效无视者所在版图加密1，日限1轮限2
+HSA/127.11	分支待核	forward/modules:127	R12 J初在魔女初始版图加诅咒1
+HSA/131.1	分支待核	forward/modules:131	|1 丧尸|F9 取丧尸数>非丧尸活人数且有活人的一块 B，选其一活人死
+HSA/131.2	分支待核	forward/modules:131	J9 选一丧尸尸体移到相邻版图
+HSA/131.3	分支待核	forward/modules:131	两项分别全体共享日限1
+HSA/131.4	分支待核	forward/modules:131	令 Zₐ 为活丧尸与丧尸尸体（含密尸）的并，Zₐ 非空时各只建立一个群组来源，不按持有者重复
+HSA/131.5	分支待核	forward/modules:131	第一项版图 z 的不等式为 \|At(z,L∩Zₐ)\|+\|尸(z)∩Zₐ\|>\|At(z,L∖Zₐ)\|，另检 \|At(z,L)\|≥1
+HSA/131.6	分支待核	forward/modules:131	第二项以尸体所在版图取邻接，远方无邻接项
+HSA/131.7	分支待核	forward/modules:131	密尸移动扣源1、目标加密1
+HSA/131.8	分支待核	forward/modules:131	真尸无视禁行|
+HSA/132.1	分支待核	forward/modules:132	|2,3,5,6,8,13|依次 FS.I3,4，BTX.I6，FS.I6，BTX.I10,12|
+HSA/133.1	分支待核	forward/modules:133	|4 吸血鬼|FS.I7 第一项
+HSA/133.2	分支待核	forward/modules:133	J9 初区尸数≥2 ⇒ 主死|
+HSA/134.1	分支待核	forward/modules:134	|7 梦魇|J9 选 N 一人死
+HSA/134.2	分支待核	forward/modules:134	另 J9 全部尸体上的密合计≥3 ⇒ 主死|
+HSA/135.1	分支待核	forward/modules:135	|9 狼人|J9 今日发生疯狂之夜 ⇒ 主死
+HSA/135.2	分支待核	forward/modules:135	G6 禁 J 放牌|
+HSA/136.1	分支待核	forward/modules:136	|10 纸老虎|不安≥2 时移除自身不死并加必定无视，再用 G2 的希望优先|
+HSA/137.1	分支待核	forward/modules:137	|11 胆小鬼|F5 不安≥2 时换位至一相邻版图|
+HSA/138.1	分支待核	forward/modules:138	|12 鬼魂|F5 a∈D 时选实区或初区中一个活人加不安1|
+HSA/144.1	分支待核	forward/modules:144	|1,3,11|FS.E1,3，BTX.E9|
+HSA/145.1	分支待核	forward/modules:145	|2 亵渎杀人|取可行分支之一：死(b∈O)，或所在版图加密1|
+HSA/147.1	分支待核	forward/modules:147	|5 死者默示录|群众2，At(z,L) 全死，再若尸(z)数≥5 则主死|
+HSA/148.1	分支待核	forward/modules:148	|6 污秽溢出|群众2，b∈L 加不安2，再选一版图加密1|
+HSA/149.1	分支待核	forward/modules:149	|7 疯狂之夜|群众0，发生时全场丧尸≥6 则延迟至当日 F9 主死|
+HSA/150.1	分支待核	forward/modules:150	|8 言灵诅咒|a 附诅咒1|
+HSA/151.1	分支待核	forward/modules:151	|9 诅咒活化|群众1，指定版图加诅咒1|
+HSA/152.1	分支待核	forward/modules:152	|10 送葬|门槛−1，λ 选 L 一人死|
+HSA/154.2	分支待核	forward/modules:154	阶段9前置冻结地缚集合 G 和附身集合 H₀
+HSA/154.3	分支待核	forward/modules:154	对每个 g∈G，J 选该版图一活人，空则保持原位并记无目标
+HSA/154.4	分支待核	forward/modules:154	允许多牌同人
+HSA/154.5	分支待核	forward/modules:154	对每个 h∈H₀ 请求其宿主死亡，以上同批
+HSA/154.6	分支待核	forward/modules:154	随后按项目裁定 Q2 同时取下 H₀
+HSA/154.7	分支待核	forward/modules:154	定义 host(h) 为冻结的宿主，z(h)=取下段入口的 loc(host(h))，EX′(h)=z(h) 若 z(h)∈B，否则为库存
+HSA/154.8	分支待核	forward/modules:154	与杀害是否成功无关
+HSA/154.9	分支待核	forward/modules:154	新附牌不入 H₀
+HSA/154.10	分支待核	forward/modules:154	若死亡导致立即结束，按 G4 不启动未开始的随后段
+HSA/154.11	分支待核	forward/modules:154	诅咒随宿主移动，幻想移除时解除
+WM/162.1	分支待核	forward/modules:162	x 初0，跨轮保留
+WM/162.2	分支待核	forward/modules:162	每次主人公友好拒绝 x+1
+WM/162.3	分支待核	forward/modules:162	x≥1 时第一天阶段1 λ 可选 L 一人加友2
+WM/162.4	分支待核	forward/modules:162	末 x≥2 时 H 共同选放弃或获得，后者向 H 公布 x₁ 名称
+WM/162.5	分支待核	forward/modules:162	x≥3 旧印按 G6
+WM/162.7	分支待核	forward/modules:162	阈值随时重算，不因曾经达到而保持
+WM/162.8	分支待核	forward/modules:162	R1 末 |{b∈L:P(b)≥1}|≥5
+WM/162.9	分支待核	forward/modules:162	R2=BTX.R2
+WM/162.10	分支待核	forward/modules:162	R3 末 |D|≥x
+WM/162.11	分支待核	forward/modules:162	R4 末神社密≥x
+WM/162.12	分支待核	forward/modules:162	R5 末本轮有 x 上升边
+WM/162.13	分支待核	forward/modules:162	R6–8、12 仅槽，R9=FS.R6，R10 偏执狂得关键人物能力，R11 要求情报商并另选 Y，轮初 x≥2 时只替换本轮 Y 失败谓词，不换槽或其他能力
+WM/166.1	分支待核	forward/modules:166	|1,2,3,6,7,8,12,13|依次 FS.I3，MC.I5，FS.I4，BTX.I7，FS.I6，MZ.I9，FS.I8，BTX.I12|
+WM/167.1	分支待核	forward/modules:167	|4 巫师|末卡死亡则败
+WM/167.2	分支待核	forward/modules:167	自身友好完成后仍活，揭(a)再 λ 可令 x+1|
+WM/168.1	分支待核	forward/modules:168	|5 无面者|x≤1 得 I1 能力，x≥2 得 I9 能力，保留身份|
+WM/169.1	分支待核	forward/modules:169	|9 深潜者|J5 用 FS.I1 能力
+WM/169.2	分支待核	forward/modules:169	死时揭(a)且 x+1|
+WM/170.1	分支待核	forward/modules:170	|10 目击者|F9 不安≥4 则死(a)且 x+1|
+WM/171.1	分支待核	forward/modules:171	|11 祭品|制作须当事人，G8 并计密
+WM/171.2	分支待核	forward/modules:171	J9 自密≥2 且不安≥2 则 L 全死且主死|
+WM/175.1	分支待核	forward/modules:175	E1,2,4,6,9,10 依次 FS.E1,2,3，MZ.E6，HSA.E10，BTX.E9
+WM/175.2	分支待核	forward/modules:175	E3 发现 x+1
+WM/175.3	分支待核	forward/modules:175	E5 廷达罗斯之嗅以密判，记本轮生效序号，之后本轮每个含其他真实事件的阶段7尾主死，之前的发生和本次本身不计
+WM/175.4	分支待核	forward/modules:175	E7 灭绝之火仅真实且 k=0 才 L 全死与主死
+WM/175.5	分支待核	forward/modules:175	E8 疯狂杀人取 b∈N 死，可含自己
+WM/175.6	分支待核	forward/modules:175	E11 集体自杀 a 密≥1 时 N 全死
+AHR/182.1	分支待核	forward/modules:182	轮复原 x=0，w=x mod 2，0 表、1 里
+AHR/182.2	分支待核	forward/modules:182	对固定槽恒取原值，双槽取第 w+1 项（含尸体查询）
+AHR/182.3	分支待核	forward/modules:182	I 表和手牌读 G2、G6，通常事件量、友好门槛量分别在 w=0 取 (U,F)、在 w=1 取 (F,U)
+AHR/182.4	分支待核	forward/modules:182	特指其他判定量见 G7–8
+AHR/182.5	分支待核	forward/modules:182	傀儡可由 J 在 5 声明卡和目标，主人公在 6 仍经拒绝
+AHR/182.6	分支待核	forward/modules:182	轮限共享
+AHR/182.7	分支待核	forward/modules:182	不死与希望不因里世界互换
+AHR/184.1	分支待核	forward/modules:184	R1 末本轮真实发生过遗言或遗失物
+AHR/184.2	分支待核	forward/modules:184	R2 仅槽
+AHR/184.3	分支待核	forward/modules:184	R3 末本条直接追加的强迫症所在卡 a∈V 且 P(a)+x≥3，不跟复制体
+AHR/184.4	分支待核	forward/modules:184	R4 末 w=0
+AHR/184.5	分支待核	forward/modules:184	R5 末 |D|≥min(l,3)
+AHR/184.6	分支待核	forward/modules:184	R6 G2 全无视转傀儡
+AHR/184.7	分支待核	forward/modules:184	R7、8 仅槽
+AHR/184.8	分支待核	forward/modules:184	R9 爱丽丝须少女
+AHR/184.9	分支待核	forward/modules:184	R10 常驻 w=1 且实物种数≥2 的活平民或因果残片派生杀人狂
+AHR/184.10	分支待核	forward/modules:184	R11=BTX+.R13
+AHR/184.11	分支待核	forward/modules:184	R12 J9 x≥3 可主死
+AHR/184.12	分支待核	forward/modules:184	成对槽按来源依次 R4 强迫症/关键人物、R6 平民/杀人狂、R7 关键人物/主谋、R8 魔笛手/布道者、R9 传谣人/杀人狂、R12 传谣人/强迫症
+AHR/188.1	分支待核	forward/modules:188	|1,2,3,5,7,9|FS.I1,3,4，BTX+.I6 仅授牌，MZ.I6，FS.I6|
+AHR/189.1	分支待核	forward/modules:189	|4 叙述者|J5 x≥1 选 O 中不同二人，在两者间移一枚实物
+AHR/189.2	分支待核	forward/modules:189	初 prev.x≥3 授希望|
+AHR/190.1	分支待核	forward/modules:190	|6 布道者|J5 b∈N 加友1
+AHR/190.2	分支待核	forward/modules:190	死时给同区一个活人加绝1，再可世界移动|
+AHR/191.1	分支待核	forward/modules:191	|8 提线木偶|友好完成后仍活且种数≥2 ⇒ 自死与世界移动同时|
+AHR/192.1	分支待核	forward/modules:192	|10 次元旅者|忽略自身禁友
+AHR/192.2	分支待核	forward/modules:192	最终日 J9 自身种数≤2 则主死|
+AHR/193.1	分支待核	forward/modules:193	|11 爱丽丝|末卡死亡则败
+AHR/193.2	分支待核	forward/modules:193	友好完成后仍活且 x≥1 ⇒ O 每人加希1，轮限|
+AHR/194.1	分支待核	forward/modules:194	|12 童谣|自身友好完成后仍活，死(该友好明确指定的每一仍活角色)
+AHR/194.2	分支待核	forward/modules:194	J5 b∈N 加友或不安1，轮限
+AHR/194.3	分支待核	forward/modules:194	J9 自身种数≥4 则主死|
+AHR/195.1	分支待核	forward/modules:195	|13 魔笛手|F9 x≥2，b∈N 死，轮限
+AHR/195.2	分支待核	forward/modules:195	J9 可选同区尸体加密1，再全尸体密合计≥3 则主死|
+AHR/201.1	分支待核	forward/modules:201	设 mⱼ 为今日世界移动记录存在位，日初0
+AHR/201.2	分支待核	forward/modules:201	每次移动 Wm 只写 mⱼ←1，x 不变
+AHR/201.3	分支待核	forward/modules:201	每项卡面轮限友好正常完成触发一次 Wm，拒绝或中断不触发
+AHR/201.4	分支待核	forward/modules:201	阶段9入口只执行一次 x←x+mⱼ，再重算世界及身份，随后才是普通 F9
+AHR/201.5	分支待核	forward/modules:201	入口后新移动不补加也不结转
+AHR/201.6	分支待核	forward/modules:201	学者直接改槽与此独立
+AHR/205.1	分支待核	forward/modules:205	|1 冲动杀人|门槛−1，FS.E6|
+AHR/206.1	分支待核	forward/modules:206	|2 医院事故|FS.E2|
+AHR/207.1	分支待核	forward/modules:207	|3 奇点|表且真实首次则主死，否则 Wm
+AHR/207.2	分支待核	forward/modules:207	另里且初区密≥1 则主死|
+AHR/208.1	分支待核	forward/modules:208	|4 次元断层|J 可 Wm，再若种数(a)≥3 则主死|
+AHR/209.1	分支待核	forward/modules:209	|5 次元歪曲|J 可 Wm，同时 b∈L 加不安2，再 c∈L∖{b} 加友2|
+AHR/210.1	分支待核	forward/modules:210	|6 次元转换|G8 强制，Wm|
+AHR/211.1	分支待核	forward/modules:211	|7 空想事件|密判，选 E1、E5、E9 之一调用体|
+AHR/212.1	分支待核	forward/modules:212	|8 绝望之暗|BTX+.E6|
+AHR/213.1	分支待核	forward/modules:213	|9 遗失物|b∈N 加密1，再换位(a,z′∈B)|
+AHR/214.1	分支待核	forward/modules:214	|10 遗言|死(a)且登记下轮初授希望|
+AHR/215.1	分支待核	forward/modules:215	|11 隙间的阳光|λ 取一活人加希1，通常判定|
+AHR/217.1	分支待核	forward/modules:217	E7 的“遗失事件”保留原字，取 E9 依据[记录行42](../../../facts/text/references/07e7322795e9c687.txt)与[附录行534](../../../facts/text/references/b95c5cd736df73b2.txt)
+AHR/217.3	分支待核	forward/modules:217	次轮表同日 k=1 仍仅移动，另一日 k=0 则主死
+AHR/217.4	分支待核	forward/modules:217	AI 调用表奇点不占首次
+AHR/217.5	分支待核	forward/modules:217	手下已禁时 E6 不发生
+AHR/221.1	分支待核	forward/modules:221	[B710–711](../../../facts/text/articles/156717aa7f6b1574.txt) 两列不能当成同等肯定
+AHR/221.2	分支待核	forward/modules:221	R-006 已确定初授、转友、公告
+AHR/221.3	分支待核	forward/modules:221	余项中不安+2 每轮一次由行动牌字段支持，多来源只一张由 FAQ b93e40 支持，禁止不作用于本色希望、绝望由纸本 1faf4e 和[基础 FAQ 行93–98](../../../facts/text/references/2db1b5d63b2bcd80.txt)支持
+AHR/221.4	分支待核	forward/modules:221	改色例外看 G6
+AHR/221.5	分支待核	forward/modules:221	无自由参数
+AHR/223.1	分支待核	forward/modules:223	R-007 已定入口只加一次，0、1、2 次移动把 x=0 分别送至 0、1、1
+AHR/223.2	分支待核	forward/modules:223	入口后处理见[既有裁定](../../../facts/text/references/e0c74efbf4909132.txt)
+AHR/223.3	分支待核	forward/modules:223	对“多个完成后效果”检查读写
+AHR/223.4	分支待核	forward/modules:223	单张卡完成的同点身份后续只可能是 I8、I11、I12 之一：当前身份单值，R10 只会改为杀人狂，本配置不存在授予这三项能力的其他规则
+AHR/223.5	分支待核	forward/modules:223	妹妹调用成人在内帧先完成，外帧后完成，二者不是同一完成边
+AHR/223.6	分支待核	forward/modules:223	三个后续分别读实物种数、槽与轮次数、声明目标，均不读 mⱼ，写死亡请求/希望/移动位，均不直接改 x
+AHR/223.7	分支待核	forward/modules:223	Wm 与其非移动部分写集不交，重复写 mⱼ 以析取合并
+AHR/223.8	分支待核	forward/modules:223	故对同点选择元组，变换为 (b,mⱼ)↦(f(b),mⱼ∨1∨w附加)，与枚举次序无关，G4 一次提交，输出为非移动部分差分，身份触发不泄露
+AHR/223.9	分支待核	forward/modules:223	移动引起的日末变化在不同阶段，任何即时强制后续都不能插入日末入口
+AHR/223.10	分支待核	forward/modules:223	即使死亡引起结束，已成立的移动仍记录，未到入口则无加槽
+AHR/223.11	分支待核	forward/modules:223	故该先后不产生不同后继或观察
+AHR/223.12	分支待核	forward/modules:223	x=0 的爱丽丝此时不触发，x≥1 且 O=∅ 仍耗身份轮限
+LL/228.1	分支待核	forward/modules:228	四席 H={0,1,2} 与 J，talk=0，只有轮初商议和决战指定参与者可讨论
+LL/232.1	分支待核	forward/modules:232	|ABC|A|B|C|ε|
+LL/233.1	分支待核	forward/modules:233	|ACB|A|C|B|ε|
+LL/234.1	分支待核	forward/modules:234	|BAC|B|A|C|ε|
+LL/235.1	分支待核	forward/modules:235	|BCA|B|C|A|ε|
+LL/236.1	分支待核	forward/modules:236	|CAB|C|A|B|ε|
+LL/237.1	分支待核	forward/modules:237	|CBA|C|B|A|ε|
+LL/239.2	分支待核	forward/modules:239	R5 生效且有关键人物（含死卡）带希望时 T=∅，否则 T=T₀
+LL/239.3	分支待核	forward/modules:239	一般常驻更新后才判阶段胜利
+LL/239.4	分支待核	forward/modules:239	主人公方普通胜者 H∖T
+LL/239.5	分支待核	forward/modules:239	最终轮进入决战锁定此 T，不因清盘恢复
+LL/239.6	分支待核	forward/modules:239	LL 无通用提前开关，最终失败后，若 p_C∈T，先由 p_C 单独提交 dom(日历)→A 的当事人推理，逐日期与真实制作表相等则 W={p_C}，否则转普通答题
+LL/239.7	分支待核	forward/modules:239	若 p_C∉T 直接普通答题，参与者 H∖T，失败 W={J}
+LL/239.8	分支待核	forward/modules:239	按[全阶段稿行346–353](../../../facts/text/references/308fc73ab869b7c4.txt)先内部锁定资格
+LL/239.9	分支待核	forward/modules:239	C 有机会时仅 C 作答，商议集为空，按 F4 的答题规则公开其席位、所报整组推理及是否全对，未全对不逐项反馈
+LL/239.10	分支待核	forward/modules:239	只有进入普通答题准备才向 P 公布 U₀
+LL/239.11	分支待核	forward/modules:239	推理声明不公开真实制作表，分配时不公开资格
+LL/239.12	分支待核	forward/modules:239	不把“不能”解作最终计划下剥夺普通资格，FAQ 427aaa 对照纸本 0bd60c 与[复核行190](../../../facts/text/references/671fb3821fa1a183.txt)，取消的是 C 的特殊机会
+LL/243.1	分支待核	forward/modules:243	|1|F2 少女
+LL/243.2	分支待核	forward/modules:243	末有活关键人物密≥2|
+LL/244.1	分支待核	forward/modules:244	|2|判版图密时取 max(0,n_p(z)+Σ_{a∈At(z,L)}(n_d(a)−n_h(a)))，不改实物
+LL/244.2	分支待核	forward/modules:244	J9 神社密≥2 则主死|
+LL/245.1	分支待核	forward/modules:245	|3|BTX.R2|
+LL/246.1	分支待核	forward/modules:246	|4|末本轮真实发生遗言或代行者
+LL/246.2	分支待核	forward/modules:246	最终日 J9 存活监视者实枚≤1 则主死|
+LL/247.1	分支待核	forward/modules:247	|5|上述 T 修正|
+LL/248.1	分支待核	forward/modules:248	|6|仅槽|
+LL/249.1	分支待核	forward/modules:249	|7|MZ.R6|
+LL/250.1	分支待核	forward/modules:250	|8|C 推理|
+LL/251.1	分支待核	forward/modules:251	|9|F2 条件追加
+LL/251.2	分支待核	forward/modules:251	有密钥则给该身份无视友好|
+LL/252.1	分支待核	forward/modules:252	|10|阶段9检查 A|
+LL/253.1	分支待核	forward/modules:253	|11|阶段6检查 B|
+LL/254.1	分支待核	forward/modules:254	|12|BTX+.R13|
+LL/258.1	分支待核	forward/modules:258	|1,2,3,4,5,8,9,12|BTX.I1，FS.I1,3,4，BTX+.I6 仅授牌，FS.I6,7，BTX.I12|
+LL/259.1	分支待核	forward/modules:259	|6 密钥|死时或仍在场存活且自身友好完成后揭(a)
+LL/259.2	分支待核	forward/modules:259	每次公开该身份且 l≤2，登记同轮 j+1 若存在则 J 仅放1，另在 min(j+1,N) 的阶段9主死|
+LL/260.1	分支待核	forward/modules:260	|7 怪杰|须为当事人
+LL/260.2	分支待核	forward/modules:260	3 整除 j 时得 I3、I2、I8 能力|
+LL/261.1	分支待核	forward/modules:261	|10 监视者|G8 同区实绝强制|
+LL/262.1	分支待核	forward/modules:262	|11 网络名流|死时给同初区其他活人各不安1
+LL/262.2	分支待核	forward/modules:262	友好完成后仍活给同初区其他活人各友1和不安1，后项每卡轮限|
+LL/264.1	分支待核	forward/modules:264	E1,3,4,5,6,7,8,9,10 依次 FS.E1,2,3，BTX+.E4，FS.E4，BTX+.E6，MZ.E9，FS.E6，AHR.E10
+LL/264.2	分支待核	forward/modules:264	E2 代行者为 J 选 i∈H，不查看 f，i 取 b∈L，死(b)
+LL/264.3	分支待核	forward/modules:264	E11 骤变按初区版图有效密≥2 主死，≤1 在初区版图加实密2
+LL/264.4	分支待核	forward/modules:264	无对应版图不产生版图效果
+LL/264.5	分支待核	forward/modules:264	R2 的计数修正适用，初区不随移动改变，手下按本轮、从者按制作
+LL/266.1	分支待核	forward/modules:266	已死′=已死∪实际死亡集
+LL/267.1	分支待核	forward/modules:267	沟通′=沟通∪{a | 合法友好获准，尚未执行效果}
+LL/268.1	分支待核	forward/modules:268	lock = {p_A} 若 φ=9 且 p_A∈T 且 |已死|≥5
+LL/269.1	分支待核	forward/modules:269	{p_B} 若 φ=6 且 p_B∈T 且 |沟通|≥6
+LL/270.1	分支待核	forward/modules:270	⊥ 其余
+LL/272.2	分支待核	forward/modules:272	按 G4 在阶段入口及阶段内每个相关提交后检查
+LL/272.3	分支待核	forward/modules:272	A 和 B 阶段不交
+LL/272.4	分支待核	forward/modules:272	A 与关键人物失败同点时先锁 A，完成强制后终局
+LL/272.5	分支待核	forward/modules:272	B 取得第六枚时若仍有资格，在上位存在能给关键人物希望之前锁胜
+LL/272.6	分支待核	forward/modules:272	若先已有希望，两者均不能锁，下一轮清盘后按各自入口复查
+LL/272.7	分支待核	forward/modules:272	拒绝不增沟通，复活再死不增已死，标志不入种数
+LL/272.9	分支待核	forward/modules:272	C 在席1，独答全对得 {1}，错后席2 普通全对得 {2}
+LL/272.10	分支待核	forward/modules:272	最终计划压制则普通全对得 H
+LL/272.11	分支待核	forward/modules:272	若阶段5末已有6沟通，未压制则阶段6入口得 {0}
+LL/272.12	分支待核	forward/modules:272	密钥最后日揭示限同日，不给次轮放牌限制
+LL/272.13	分支待核	forward/modules:272	网络名流两卡可各发动

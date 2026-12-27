@@ -1,0 +1,870 @@
+{
+ "sha256": "dbec1ad4847dde274dbd92f08887bc9f9b40c44b486f6c592a726719447d5b84",
+ "inputSHA": "92db43da9a95765991859f20715df5c18c55e6ae5768c72b08907c869a8a8e20",
+ "cases": [
+  {
+   "case": [
+    "FS",
+    0,
+    false
+   ],
+   "baselineSteps": 122,
+   "issue": null,
+   "steps": 122,
+   "history": "1db70ef34d8a71273d6d8247e492aa2502ae62d13fb7506074eaea9c1400c406",
+   "views": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "outcome": [
+    "J"
+   ]
+  },
+  {
+   "case": [
+    "FS",
+    1,
+    false
+   ],
+   "baselineSteps": 131,
+   "issue": null,
+   "steps": 131,
+   "history": "c97bc483b0a3decd297636324795835fd970e1279aced8b0c9e30d504bc6306d",
+   "views": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "outcome": [
+    "0",
+    "1",
+    "2"
+   ]
+  },
+  {
+   "case": [
+    "BTX",
+    0,
+    false
+   ],
+   "baselineSteps": 96,
+   "issue": [
+    44,
+    "messages",
+    [
+     {
+      "kind": "盘面",
+      "audience": [
+       "J",
+       "0",
+       "1",
+       "2"
+      ],
+      "args": [
+       "阶段",
+       "=",
+       "轮末",
+       ";"
+      ]
+     }
+    ],
+    [],
+    "事件尾"
+   ],
+   "steps": 104,
+   "history": "b177046da88d69bde4dd1e06c105e467bdf6fc702f7411d7b41ed51b23ac5850",
+   "views": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "outcome": [
+    "J"
+   ]
+  },
+  {
+   "case": [
+    "BTX",
+    1,
+    false
+   ],
+   "baselineSteps": 103,
+   "issue": [
+    44,
+    "messages",
+    [
+     {
+      "kind": "盘面",
+      "audience": [
+       "J",
+       "0",
+       "1",
+       "2"
+      ],
+      "args": [
+       "阶段",
+       "=",
+       "轮末",
+       ";"
+      ]
+     }
+    ],
+    [],
+    "事件尾"
+   ],
+   "steps": 111,
+   "history": "96e724778f67659edd4265befeacf3f49b419a024c6fc60093f05fa0b204ad61",
+   "views": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "outcome": [
+    "0",
+    "1",
+    "2"
+   ]
+  },
+  {
+   "case": [
+    "BTX+",
+    0,
+    false
+   ],
+   "baselineSteps": 96,
+   "issue": [
+    44,
+    "messages",
+    [
+     {
+      "kind": "盘面",
+      "audience": [
+       "J",
+       "0",
+       "1",
+       "2"
+      ],
+      "args": [
+       "阶段",
+       "=",
+       "轮末",
+       ";"
+      ]
+     }
+    ],
+    [],
+    "事件尾"
+   ],
+   "steps": 104,
+   "history": "893c623b0cbba7963d7e13d5c7910f6fea542233a103ab25e4949371f2857f79",
+   "views": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "outcome": [
+    "J"
+   ]
+  },
+  {
+   "case": [
+    "BTX+",
+    1,
+    false
+   ],
+   "baselineSteps": 103,
+   "issue": [
+    44,
+    "messages",
+    [
+     {
+      "kind": "盘面",
+      "audience": [
+       "J",
+       "0",
+       "1",
+       "2"
+      ],
+      "args": [
+       "阶段",
+       "=",
+       "轮末",
+       ";"
+      ]
+     }
+    ],
+    [],
+    "事件尾"
+   ],
+   "steps": 111,
+   "history": "340c478359f8190f680f2d22547a6a35b9213a63e11471c4a539957775a7fa28",
+   "views": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "outcome": [
+    "0",
+    "1",
+    "2"
+   ]
+  },
+  {
+   "case": [
+    "MZ",
+    0,
+    false
+   ],
+   "baselineSteps": 49,
+   "issue": [
+    44,
+    "messages",
+    [
+     {
+      "kind": "盘面",
+      "audience": [
+       "J",
+       "0",
+       "1",
+       "2"
+      ],
+      "args": [
+       "阶段",
+       "=",
+       "轮末",
+       ";"
+      ]
+     }
+    ],
+    [],
+    "事件尾完成"
+   ],
+   "steps": 51,
+   "history": "6e3f2d7ec7a0fea0e460a5101488e692a349ed3af6ceb503bd167a988484327d",
+   "views": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "outcome": [
+    "J"
+   ]
+  },
+  {
+   "case": [
+    "MZ",
+    1,
+    false
+   ],
+   "baselineSteps": 58,
+   "issue": [
+    44,
+    "messages",
+    [
+     {
+      "kind": "盘面",
+      "audience": [
+       "J",
+       "0",
+       "1",
+       "2"
+      ],
+      "args": [
+       "阶段",
+       "=",
+       "轮末",
+       ";"
+      ]
+     }
+    ],
+    [],
+    "事件尾完成"
+   ],
+   "steps": 60,
+   "history": "c6435baa21d2c882b53a6c0e9249a01b414fc5216767eef856a667b899c79f5b",
+   "views": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "outcome": [
+    "0",
+    "1",
+    "2"
+   ]
+  },
+  {
+   "case": [
+    "MC",
+    0,
+    false
+   ],
+   "baselineSteps": 100,
+   "issue": [
+    43,
+    "messages",
+    [
+     {
+      "kind": "盘面",
+      "audience": [
+       "J",
+       "0",
+       "1",
+       "2"
+      ],
+      "args": [
+       "实物",
+       "医生",
+       "不安",
+       "=",
+       "撤下",
+       ";"
+      ]
+     },
+     {
+      "kind": "幕后效果",
+      "audience": [
+       "J"
+      ],
+      "args": [
+       "医生/愚者/减"
+      ]
+     }
+    ],
+    [
+     {
+      "kind": "盘面",
+      "audience": [
+       "J",
+       "0",
+       "1",
+       "2"
+      ],
+      "args": [
+       "实物",
+       "医生",
+       "不安",
+       "=",
+       "撤下",
+       ";"
+      ]
+     }
+    ],
+    "七现象"
+   ],
+   "steps": 104,
+   "history": "20ff54b9d6af1582dc9359538a0e44740c65919ef5727e8442b81caf4487984e",
+   "views": [
+    false,
+    true,
+    true,
+    true
+   ],
+   "outcome": [
+    "J"
+   ]
+  },
+  {
+   "case": [
+    "MC",
+    1,
+    false
+   ],
+   "baselineSteps": 111,
+   "issue": [
+    43,
+    "messages",
+    [
+     {
+      "kind": "盘面",
+      "audience": [
+       "J",
+       "0",
+       "1",
+       "2"
+      ],
+      "args": [
+       "实物",
+       "医生",
+       "不安",
+       "=",
+       "撤下",
+       ";"
+      ]
+     },
+     {
+      "kind": "幕后效果",
+      "audience": [
+       "J"
+      ],
+      "args": [
+       "医生/愚者/减"
+      ]
+     }
+    ],
+    [
+     {
+      "kind": "盘面",
+      "audience": [
+       "J",
+       "0",
+       "1",
+       "2"
+      ],
+      "args": [
+       "实物",
+       "医生",
+       "不安",
+       "=",
+       "撤下",
+       ";"
+      ]
+     }
+    ],
+    "七现象"
+   ],
+   "steps": 115,
+   "history": "daa8a788a26e1eed5cee936af31d61a79bda75563007cf3893f46d10912e6aac",
+   "views": [
+    false,
+    true,
+    true,
+    true
+   ],
+   "outcome": [
+    "0",
+    "1",
+    "2"
+   ]
+  },
+  {
+   "case": [
+    "HSA",
+    0,
+    false
+   ],
+   "baselineSteps": 67,
+   "issue": [
+    52,
+    "messages",
+    [],
+    [
+     {
+      "kind": "盘面",
+      "audience": [
+       "J",
+       "0",
+       "1",
+       "2"
+      ],
+      "args": [
+       "阶段",
+       "=",
+       "8",
+       ";"
+      ]
+     }
+    ],
+    "交替"
+   ],
+   "steps": 65,
+   "history": "95948debd8aaa6f09ff8dc2200ce4d618c76d4d62f8b6f8e3ff804365854add4",
+   "views": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "outcome": [
+    "J"
+   ]
+  },
+  {
+   "case": [
+    "HSA",
+    1,
+    false
+   ],
+   "baselineSteps": 78,
+   "issue": [
+    52,
+    "messages",
+    [],
+    [
+     {
+      "kind": "盘面",
+      "audience": [
+       "J",
+       "0",
+       "1",
+       "2"
+      ],
+      "args": [
+       "阶段",
+       "=",
+       "8",
+       ";"
+      ]
+     }
+    ],
+    "交替"
+   ],
+   "steps": 76,
+   "history": "c2d0e8f3852289a7bcd9ce36cd3f36671534bbd0e557488212269edab7345d67",
+   "views": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "outcome": [
+    "0",
+    "1",
+    "2"
+   ]
+  },
+  {
+   "case": [
+    "WM",
+    0,
+    false
+   ],
+   "baselineSteps": 103,
+   "issue": [
+    49,
+    "messages",
+    [
+     {
+      "kind": "盘面",
+      "audience": [
+       "J",
+       "0",
+       "1",
+       "2"
+      ],
+      "args": [
+       "阶段",
+       "=",
+       "轮末",
+       ";"
+      ]
+     }
+    ],
+    [],
+    "事件尾完成"
+   ],
+   "steps": 107,
+   "history": "338ccbf04205f71908f0289336a54694149c8f63b08efbabdb222c3fe3c4ad65",
+   "views": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "outcome": [
+    "J"
+   ]
+  },
+  {
+   "case": [
+    "WM",
+    1,
+    false
+   ],
+   "baselineSteps": 116,
+   "issue": [
+    49,
+    "messages",
+    [
+     {
+      "kind": "盘面",
+      "audience": [
+       "J",
+       "0",
+       "1",
+       "2"
+      ],
+      "args": [
+       "阶段",
+       "=",
+       "轮末",
+       ";"
+      ]
+     }
+    ],
+    [],
+    "事件尾完成"
+   ],
+   "steps": 120,
+   "history": "6a920d1c65333d09deaadaca63b735d07a29ea7536d1681c4e6f51817944b448",
+   "views": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "outcome": [
+    "0",
+    "1",
+    "2"
+   ]
+  },
+  {
+   "case": [
+    "AHR",
+    0,
+    false
+   ],
+   "baselineSteps": 128,
+   "issue": [
+    42,
+    "messages",
+    [],
+    [
+     {
+      "kind": "无现象",
+      "audience": [
+       "J",
+       "0",
+       "1",
+       "2"
+      ],
+      "args": [
+       "次元转换"
+      ]
+     }
+    ],
+    "事件尾"
+   ],
+   "steps": 124,
+   "history": "57df1d3104d998de0714caf692b71765af57f6a56f364f5a1d6bb7cc147df8ec",
+   "views": [
+    false,
+    true,
+    true,
+    true
+   ],
+   "outcome": [
+    "J"
+   ]
+  },
+  {
+   "case": [
+    "AHR",
+    1,
+    false
+   ],
+   "baselineSteps": 149,
+   "issue": [
+    42,
+    "messages",
+    [],
+    [
+     {
+      "kind": "无现象",
+      "audience": [
+       "J",
+       "0",
+       "1",
+       "2"
+      ],
+      "args": [
+       "次元转换"
+      ]
+     }
+    ],
+    "事件尾"
+   ],
+   "steps": 145,
+   "history": "596e8d1b877ac57011df310717be579673703b9515407f61da456d17c520e8db",
+   "views": [
+    false,
+    true,
+    true,
+    true
+   ],
+   "outcome": [
+    "0",
+    "1",
+    "2"
+   ]
+  },
+  {
+   "case": [
+    "LL",
+    null,
+    false
+   ],
+   "baselineSteps": 64,
+   "issue": [
+    45,
+    "messages",
+    [
+     {
+      "kind": "盘面",
+      "audience": [
+       "J",
+       "0",
+       "1",
+       "2"
+      ],
+      "args": [
+       "阶段",
+       "=",
+       "轮末",
+       ";"
+      ]
+     }
+    ],
+    [],
+    "事件尾完成"
+   ],
+   "steps": 66,
+   "history": "d79c5791e6124488671ff307ee0b7e42c2186b66d426f6f9d8eddf7e6ca0083a",
+   "views": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "outcome": [
+    "0",
+    "1"
+   ]
+  },
+  {
+   "case": [
+    "BTX",
+    1,
+    true
+   ],
+   "baselineSteps": 99,
+   "issue": [
+    44,
+    "messages",
+    [
+     {
+      "kind": "盘面",
+      "audience": [
+       "J",
+       "0",
+       "1",
+       "2"
+      ],
+      "args": [
+       "阶段",
+       "=",
+       "轮末",
+       ";"
+      ]
+     }
+    ],
+    [],
+    "事件尾"
+   ],
+   "steps": 107,
+   "history": "5ba2b608a2f18d19fde2043aac587987a1ee1a611fd89fee372570d99ad363f6",
+   "views": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "outcome": [
+    "J"
+   ]
+  },
+  {
+   "case": [
+    "LL",
+    null,
+    true
+   ],
+   "baselineSteps": 51,
+   "issue": [
+    45,
+    "messages",
+    [
+     {
+      "kind": "盘面",
+      "audience": [
+       "J",
+       "0",
+       "1",
+       "2"
+      ],
+      "args": [
+       "阶段",
+       "=",
+       "轮末",
+       ";"
+      ]
+     }
+    ],
+    [],
+    "事件尾完成"
+   ],
+   "steps": 53,
+   "history": "34db11276a5b8b34a1bfe3b3cacd077dc255bc247683ace0c6227e7f04d94330",
+   "views": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "outcome": [
+    "2"
+   ]
+  },
+  {
+   "case": [
+    "FS",
+    0,
+    false,
+    true
+   ],
+   "baselineSteps": 99,
+   "issue": null,
+   "steps": 99,
+   "history": "16f60d1fc4a7b14af76cb25cf323b1bfe365ed580673794f1342c20c1be7030c",
+   "views": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "outcome": [
+    "0",
+    "1",
+    "2"
+   ]
+  },
+  {
+   "case": "新增转校生",
+   "baselineSteps": 142,
+   "issue": null,
+   "steps": 142,
+   "history": "252c5df7e901ae4ab5790c601aa3a05ce68d323a092430b00159174eb597ee49",
+   "views": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "outcome": [
+    "0",
+    "1",
+    "2"
+   ]
+  }
+ ]
+}

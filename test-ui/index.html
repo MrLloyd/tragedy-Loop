@@ -1,0 +1,154 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>惨剧轮回 · 测试台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#242931;background:#f2f0e9;font:15px/1.65 "Microsoft YaHei",sans-serif;--red:#ad372e;--line:#dedbd1}main,header{max-width:1240px;margin:auto;padding:0 4%}header,.row,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{padding-block:20px}b.brand{font:900 24px serif;letter-spacing:4px}.seal{background:var(--red);color:white;font:24px serif;padding:6px 8px;transform:rotate(-5deg)}small,.muted{font-size:13px;color:#716f69}.push{margin-left:auto}button,select,input,textarea{font:inherit;color:inherit;padding:8px 13px;background:#fffdf7;border:1px solid #cfcbc1;border-radius:6px;max-width:100%;min-width:0}button,select{cursor:pointer}button:hover:not(:disabled),button.active{border-color:var(--red);color:var(--red);background:#fbebe2}button:disabled{opacity:.45;cursor:default}.primary{color:white;background:var(--red);border-color:var(--red)}.hero{background:#202934;color:white;position:relative;overflow:hidden;padding:26px 30px;border-radius:12px}.hero svg{height:100%;position:absolute;right:0;top:0}.hero div{position:relative}.hero small{color:#e2c59c;letter-spacing:2px}h1,h2,h3,p{margin:0}h1,h2,h3{font-family:SimSun,serif}h1{font-size:32px;margin:5px 0}.hero span{color:#ebdfce}.grid{display:grid;grid-template-columns:1.55fr 1fr;gap:18px;margin:18px 0}.box,dialog{background:#fffef9;border:1px solid var(--line);padding:22px;border-radius:12px;box-shadow:0 3px 12px #2221}.box+.box{margin-top:18px}h2{font-size:21px}h3{font-size:18px;margin:16px 0 8px}.tag{display:inline-block;font-size:13px;padding:3px 10px;background:#f8e7df;color:#942c27;border-radius:5px}#options{margin:16px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:10px}#options button{min-height:58px;overflow-wrap:anywhere}#options .row{grid-column:1/-1}#options select{flex:1}.board{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.zone{background:#f4f2eb;min-height:92px;border-radius:8px;padding:12px}.zone b{display:block;font: bold 17px serif;color:#505f63}.chip{display:inline-block;background:white;border:1px solid var(--line);padding:4px 10px;border-radius:4px;margin:8px 6px 0 0}.feed{max-height:470px;overflow:auto;overflow-wrap:anywhere}.entry{padding:13px 0;border-bottom:1px solid var(--line);font-size:14px}.entry small{display:block;color:var(--red);font-weight:bold}summary{cursor:pointer;padding:10px 0;color:#755944}dialog{width:min(820px,96%);max-height:90vh;color:inherit}dialog::backdrop{background:#17202799}label{display:grid;font-size:13px;gap:4px}input[type=number]{width:80px}textarea{width:100%;font-family:monospace}.editrow{display:flex;gap:6px;flex-wrap:wrap;margin:7px 0}.editrow select{flex:1;min-width:105px}.foot{position:sticky;bottom:-22px;background:#fffef9;padding:14px 0;border-top:1px solid var(--line)}#err,#error{color:#a32c21;overflow-wrap:anywhere}footer{padding:0 0 25px}#mask{position:fixed;inset:0;background:#1c2531;color:#fff;display:grid;place-content:center;text-align:center;z-index:3}#mask[hidden]{display:none}#mask p{color:#dbbe9a;margin:14px}button:focus-visible{outline:3px solid #c98250}
+@media(max-width:780px){.grid{grid-template-columns:1fr}.hero svg{opacity:.38;right:-90px}header{gap:6px}.hero,.box{padding:16px}header button{padding:7px}h1{font-size:25px}.board{gap:6px}.zone{padding:8px}.brand+small{display:none}}
+.zone{border-top:3px solid #788886;background:#f6f5ef}.zone .person{border-top:1px solid #dedbd1;padding-top:8px;margin-top:8px}.person strong{font-size:16px}.person small{float:right}.dead{opacity:.67;text-decoration:line-through}.stat{font-size:12px;display:inline-block;padding:2px 5px;margin:4px 3px 0 0;background:#e8e7df;border-radius:4px}.stat.友{background:#dceae0;color:#176449}.stat.不安{color:#ad372e;background:#f7ded7}.stat.密{background:#e7e1ef;color:#5d4380}.zone b{display:inline-block;margin-right:7px}.zone .stat{font-family:"Microsoft YaHei",sans-serif}.role{display:block;color:#994433;font-size:13px}.zone .empty{display:block;margin-top:12px}#marks{overflow-wrap:anywhere}.step{margin:10px 0;color:#795737}button[hidden]{display:none!important}#conn{color:#ad372e}
+#perspective{display:flex;align-items:center;gap:12px;margin:0 0 14px;flex-wrap:wrap}
+#perspective label{display:flex;align-items:center;gap:8px}
+#characters .entry:last-child{border:0;padding-bottom:0}
+#characters .entry>strong{font-size:16px}
+#characters .entry>small{font-weight:400;color:#716f69}
+#characters .hint{margin-top:5px;line-height:1.5}
+#secret{overflow-wrap:anywhere;margin-top:14px}
+#secret[open]{border-top:1px solid var(--line)}
+aside,.grid>div{min-width:0}
+</style>
+<header><span class="seal">輪</span><b class="brand">惨剧轮回</b><small>Lean 正向引擎  /  离线测试台</small><!--solo--><button class="push" onclick="$('multi').showModal()">多人分席</button><dialog id="multi"><h2>剧作家与主人公分席</h2><p>在项目目录双击「启动分席房间.cmd」。选择仅此电脑或可信局域网，把四个个人链接分别交给对应席位。每位玩家用自己的浏览器打开个人链接。</p><p>此单机页可以查看完整剧本。分席房间另开新局，主持端保管秘密，请勿共享主持端屏幕。</p><button onclick="$('multi').close()">知道了</button></dialog><!--/solo--><button class="push" onclick="reset()">重新开局</button><button class="primary" onclick="editor()">剧作家编剧 ↗</button></header>
+<main><div id="conn" role="alert"></div><!--solo--><div id="perspective">
+<label>单机视角 <select id="viewer" onchange="switchSeat()">
+<option value="">跟随输入席</option><option value="J">剧作家</option>
+<option value="0">主人公 1</option><option value="1">主人公 2</option><option value="2">主人公 3</option>
+</select></label><small id="viewNote"></small></div><!--/solo--><section class="hero">
+<svg viewBox="0 0 490 170" aria-hidden="true"><circle cx="335" cy="85" r="72" fill="#cc5441"/><circle cx="335" cy="85" r="80" stroke="#d5a56c" fill="none" opacity=".5"/><path fill="#384852" d="M0 170L104 79 139 99 242 41 369 134 450 66 490 81V170"/><path fill="#151d27" d="M0 170L148 112 197 135 254 110 314 146 490 87V170"/><g fill="#141c25"><path d="M275 43Q336 54 398 43L394 52Q336 63 279 52ZM283 67H391V73H283Z"/><path d="M299 52H310L304 153H291ZM361 52H372L381 153H368ZM332 55H340V71H332Z"/></g><g stroke="#d7b382" opacity=".65"><path d="M85 64h92m-52 6h90M390 102h90m-120 5h62M200 91h69"/></g></svg>
+<div id="hero"></div></section>
+<div class="grid"><div><section class="box"><div class="row"><span class="tag" id="who"></span><small id="talk"></small><button class="push" id="undo" onclick="go('undo')">↶ 撤回</button></div>
+<h2 id="task"></h2><div id="options"></div><div id="error" role="alert"></div><div class="row"><button id="demo" onclick="go('demo')">按样例走一步</button><button class="push primary" id="submit" onclick="send()">确认输入 →</button></div><details><summary>当前席位的私信</summary><div id="letters"></div></details></section>
+<section class="box"><div class="row"><h2 id="boardTitle">公开盘面</h2><small class="push" id="leader"></small></div><div id="board" class="board"></div><small id="marks"></small></section></div>
+<aside><section class="box"><div class="row"><h2>公共公告</h2><small class="push">最新在前</small></div><div id="feed" class="feed" aria-live="polite"></div></section><section class="box"><h2>公开日历</h2><div id="calendar"></div><details><summary>可选规则、身份与事件</summary><div id="key"></div></details></section></aside></div>
+<footer><small>单机调试 · 此页可查看剧本秘密。换席前请收起私信，勿共享本机链接。刷新页面会重置对局，关闭启动窗口会结束服务。</small></footer></main>
+<dialog id="edit" onclose="$('form').replaceChildren();draft=null"><div class="row"><h2>剧作家 · 剧本工坊</h2><button class="push" onclick="$('edit').close()">关闭</button></div><p class="muted">仅供剧作家查看。切换模组将载入对应的测试剧本，可在此基础上修改。</p><div id="form"></div><div class="foot row"><span id="err" role="alert"></span><button class="push" onclick="preset()">还原预设</button><button id="launch" class="primary" onclick="launch()">校验并开局 →</button></div></dialog>
+<div id="mask"><h1>惨剧轮回</h1><p id="loading">正在启动离线规则引擎…</p></div>
+<script>
+const $=id=>document.getElementById(id),esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+let cat,data,v,choice,draft
+let online=false,me=null
+/*offline-start*/
+const token=location.hash.slice(1)||sessionStorage.getItem('solo')
+if(token){
+ try{sessionStorage.setItem('solo',token);history.replaceState(null,'','/')}catch{}
+}
+let pinned=null
+async function switchSeat(){
+ const val=$('viewer').value
+ const viewer=val===''?null:val==='J'?'J':Number(val)
+ const result=await ask({op:'page',page:0,viewer})
+ if(result.error){$('viewer').value=pinned??'';$('error').textContent=result.error;return}
+ pinned=viewer;v=result;render()
+}
+async function ask(req){
+ if(!token)return {error:'请双击「启动测试台.cmd」，使用启动窗口中的完整链接进入。'}
+ document.body.inert=true
+ try{
+  const res=await fetch('/solo',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({viewer:pinned,...req})})
+  if(res.status===403)return {error:'链接已失效，请用启动窗口中的完整链接重新进入。'}
+  if(!res.ok)return {error:'请求无效，请检查输入。'}
+  return await res.json()
+ }catch{
+  return {error:'无法连接单机测试台，请确认本机启动窗口仍在运行。'}
+ }finally{document.body.inert=false}
+}
+/*offline-end*/
+function seat(i){return i==='J'?'剧作家':'主人公 '+(+i+1)}
+function opts(list,val){return list.map(x=>{let [k,t]=Array.isArray(x)?x:[x,x];return '<option value="'+esc(k)+'" '+(k===val?'selected':'')+'>'+esc(t)+'</option>'}).join('')}
+function entries(items){return items.slice().reverse().map(([k,t],i)=>'<div class="entry"><small>'+String(items.length-i).padStart(2,'0')+'　'+esc(k)+'</small>'+esc(t)+'</div>').join('')}
+/*local-start*/
+async function start(d){
+ let r=await ask({op:'start',data:d})
+ if(r.error){$('err').textContent=$('loading').textContent=$('error').textContent=r.error;return}
+ v=r;data=d
+ $('edit').close();$('mask').hidden=true;render()
+}
+function reset(){if(confirm('清空当前对局并按相同剧本重开？'))start(data)}
+async function go(op,args={}){
+ let r=await ask({op,...args})
+ if(r.error){$('error').textContent=r.error;return}
+ v=r;render()
+}
+/*local-end*/
+function browse(page,skill=v.skill){go('page',{page,skill})}
+function selectSkill(i){
+ const direct=v.skills[i].direct
+ if(direct===null)return browse(0,i)
+ choose(i)
+}
+function choose(i){choice=i;document.querySelectorAll('#options button[data-i]').forEach(b=>b.classList.toggle('active',+b.dataset.i===i));$('submit').disabled=false}
+function send(){
+ if(v.cards){
+ let pairs=Array.from(document.querySelectorAll('.pair'),row=>[+row.children[0].value,row.children[2].value])
+ go('cards',{pairs})
+ }else if(v.days)go('answer',{answers:Object.fromEntries(v.days.map(d=>[d,$('day'+d).value]))})
+ else go('pick',{index:v.skills?v.skills[choice].direct:v.indices?v.indices[choice]:v.offset+choice})
+}
+function tokens(a,counts=v.stats[a]||{}){
+ const names={友:'友好',不安:'不安',密:'密谋',护:'保护',希:'希望',绝:'绝望'}
+ return Object.entries(counts).map(([k,n])=>'<span class="stat '+(n?esc(k):'')+'">'+esc(names[k]||k)+' '+esc(n)+'</span>').join('')
+}
+function zone([z,people]){
+ return '<div class="zone"><b>'+esc(z)+'</b><div>'+tokens(z)+'</div>'+ (people.map(([a,_,dead])=>'<div class="person"><small>'+(dead?'死亡':'存活')+'</small><strong class="'+(dead?'dead':'')+'">'+esc(a)+'</strong>'+(v.characters?.[a]?'<span class="role">当前身份 · '+esc(v.characters[a].role)+'</span>':'')+'<div>'+tokens(a)+'</div></div>').join('')||'<small class="empty">'+(v.board.length?'无人':'等待登场')+'</small>')+'</div>'
+}
+function characterPanel(){
+ $('boardTitle').textContent=v.characters?'剧作家盘面':'公开盘面'
+ if(!v.characters){$('authorPanel')?.remove();return}
+ if(!$('authorPanel'))document.querySelector('aside').insertAdjacentHTML('afterbegin',
+  '<section class="box" id="authorPanel"><div class="row"><h2>全部角色</h2><span class="tag push">剧作家专属</span></div><div id="characters"></div><details id="secret"></details></section>')
+ $('characters').innerHTML=Object.entries(v.characters).map(([a,c])=>{
+  const made=!c.made?'衍生卡':c.made.back?'制作身份 · 表 '+c.made.front+' / 里 '+c.made.back:'制作身份 · '+c.made.front
+  const status=[c.loc,c.dead?'死亡':c.live?'存活':'',...c.flags].filter(Boolean)
+  return '<div class="entry"><strong>'+esc(a)+'</strong>　<span class="tag">当前身份 · '+esc(c.role)+'</span>'+
+   '<small>'+esc(made)+'</small><p>'+esc(status.join(' · '))+'　无视友好 · '+(c.ignore?'有效':'无')+'</p>'+
+   '<div>'+tokens(a,c.tokens)+'</div></div>'
+ }).join('')
+ const sec=data.sec, m=cat.modules[data.pub.m]
+ $('secret').innerHTML='<summary>剧本秘密 · '+esc(sec.title)+'</summary><p>'+[sec.y,...sec.x].map(k=>esc(m.rules[k][1])).join(' · ')+'</p>'+
+  Object.entries(sec.events).map(([d,[k,a]])=>'第 '+esc(d)+' 日　'+esc(m.events[k])+' / '+esc(a)).join('<br>')
+}
+function render(){
+ choice=null
+ let p=data.pub,m=cat.modules[p.m],over=v.winner.length,group=v.group.map(seat).join('、')
+ $('hero').innerHTML='<small>'+esc(p.m)+'　/　'+(online?seat(me):(v.preset?'预设测试':'自选剧本'))+'</small><h1>第 '+v.loop+' 轮　'+(v.day?'第 '+v.day+' 日':'轮前准备')+'</h1><span>'+esc(typeof v.phase==='number'?'阶段 '+v.phase:v.phase)+'　·　共 '+p.loops+' 轮，每轮 '+p.days+' 日</span>'
+ $('who').textContent=over?'对局结束':v.pc==='等待'?'等待其他席位':group||'测试员抽取'
+ $('talk').textContent=v.pc==='等待'?(online?'盘面自动更新':'切换至「跟随输入席」继续'):v.discussion.length?'可商议 · '+v.discussion.map(i=>i+1).join(' / '):'不可商议'
+ $('task').textContent=over?v.winner.join('、')+' 获胜':({选队长:'请选择首任队长',商议:'是否一致放弃本轮？',放置:'请放置 '+v.size+' 张行动牌',答题:'决战 · 选择角色与身份',C推理:'决战 · 为每一日选择答案',字母:'抽取字母（依次为三席）',任意:'选择发动的能力或结束'})[v.pc]||v.pc
+ if(v.skills)$('task').textContent='① 选择能力或结束'
+ if(v.indices)$('task').textContent='② 选择合法目标或选项'
+ if(v.pc==='等待')$('task').textContent='当前无需你输入'
+ $('task').style.marginTop='14px'
+ $('error').textContent=''
+ $('demo').hidden=!v.canDemo
+ $('undo').disabled=!v.canUndo
+ $('submit').hidden=!!over||v.pc==='等待'
+ $('submit').disabled=!v.cards&&!v.days
+ $('options').innerHTML=v.cards?Array.from({length:v.size},(_,i)=>'<div class="row pair"><select>'+opts(v.cards.map((x,j)=>[j,x]),i)+'</select><span>→</span><select>'+opts(v.targets,v.targets[i])+'</select></div>').join(''):v.days?v.days.map(d=>'<div class="row">第 '+d+' 日<select id="day'+d+'">'+opts(v.people)+'</select></div>').join(''):v.options.map((x,i)=>'<button data-i="'+i+'" onclick="choose('+i+')">'+esc(x)+'</button>').join('')+((v.page||v.more)?'<div class="row"><button onclick="browse(v.page-1)" '+(!v.page?'disabled':'')+'>上一页</button>第 '+(v.page+1)+' 页<button onclick="browse(v.page+1)" '+(!v.more?'disabled':'')+'>下一页</button></div>':'')
+ if(v.skills)$('options').innerHTML=v.skills.map((a,i)=>'<button data-i="'+i+'" onclick="selectSkill('+i+')">'+esc(a.name)+(a.direct===null?'　›':'')+'</button>').join('')
+ if(v.indices)$('options').insertAdjacentHTML('afterbegin','<div class="row step"><button onclick="browse(0,null)">← 重选能力</button>'+esc(v.skillName)+'</div>')
+ if(!online){
+  $('letters').parentElement.open=false
+  $('letters').previousElementSibling.textContent=v.viewer===null?'当前无输入席位':seat(v.viewer)+'的私信'
+  $('viewNote').textContent=(v.viewer===null?'当前无输入席位':'当前查看 · '+seat(v.viewer))+(v.characters?'　含全员身份与状态':'　仅显示公开信息和本席私信')
+  document.querySelector('header .primary').hidden=pinned!==null&&pinned!=='J'
+ }
+ $('letters').innerHTML=entries(v.private[v.viewer]||[])||'暂无私信'
+ characterPanel()
+ $('leader').textContent=v.leader===null?'尚未选出队长':'队长 · '+seat(v.leader)
+ $('board').innerHTML=v.publicAreas.map(zone).join('')
+ $('marks').textContent=v.marks.join(' ｜ ')
+ $('feed').innerHTML=entries(v.news);$('feed').scrollTop=0
+ $('calendar').innerHTML=Object.entries(p.calendar).map(([d,[name,note]])=>'<p class="entry">第 '+d+' 日　'+esc(name)+'　'+esc(note)+'</p>').join('')||'无预定事件'
+ $('key').innerHTML=[Object.values(m.rules).map(x=>x[1]),m.roles,Object.values(m.events)].map((a,i)=>'<h3>'+['规则','身份','事件'][i]+'</h3>'+esc(a.join('、'))).join('')
+}
+/*boot-start*/
+async function boot(){cat=await ask({op:'catalog'});if(cat.error){$('loading').textContent=cat.error;return}start(cat.modules.FS.sample)}
+boot()
+/*boot-end*/
+/*editor*/
+</script></html>

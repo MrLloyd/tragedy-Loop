@@ -1,0 +1,874 @@
+actions.deal/1	prev
+actions.deal/2	role(s, a) == '因果残片'
+actions.deal/3	role(s, a) == '叙述者' and prev.b.x >= 3
+actions.deal/4	card.owner == J
+actions.deal/5	special
+actions.deal/6	where == '除外'
+actions.deal/7	despair if owner == J else hope
+actions.deal/8	owner == J
+actions.deal/9	owner == J
+actions.deal/10	Card(owner, name, i) in zone
+actions.deal/11	w == '手中' and c.owner == owner
+actions.targets/1	owner == J
+actions.targets/2	role(s, a) in {'狼人', '预言家'}
+actions.targets/3	('禁附着', True) in s.b.modifiers
+actions.targets/4	isinstance(z, tuple) and c.owner in H
+actions.placing/1	s.p.phase == 2
+actions.placing/2	owner == J and ('密钥', s.p.day) not in s.b.modifiers
+actions.placing/3	c.owner == owner and w == '手中'
+actions.faces/1	isinstance(y, tuple) and y[1] == w[1]
+actions.faces/2	isinstance(w, tuple) and w[0] == '明置'
+actions.affecting/1	a == '幻想'
+actions.movement/1	not axes or '禁止移动' in names or ('MZ.R7' in s.c.rules and '禁止友好' in names)
+actions.movement/2	z in B
+actions.cult/1	any((c.kind == '禁止密谋' for c in cards))
+actions.cult/2	role(s, a) != '邪教徒'
+actions.cult/3	a == '大人物'
+actions.counters/1	decrease != (kind == '不安-1')
+actions.counters/2	kind == '希望+1' and total['希望+1'] >= 2
+actions.counters/3	not key or (obj in B and key != '密') or (key == '友' and ban_friend) or (key == '不安' and count['禁止不安']) or (key == '密' and ban_plot)
+actions.counters/4	decrease
+actions.collect/1	k == 1 and c.kind == '希望+1'
+actions.collect/2	isinstance(z, tuple)
+actions.collect/3	c.owner == J
+actions.collect/4	ACTIONS[key].limited
+actions.domain/1	pc == '放置'
+actions.domain/2	pc == '邪教徒'
+actions.domain/3	groups
+actions.step/1	f.pc == '放置'
+actions.step/2	who == J
+actions.step/3	i < 3
+actions.step/4	i < 3
+actions.step/5	f.pc == '翻开'
+actions.step/6	isinstance(z, tuple)
+actions.step/7	f.pc == '方向'
+actions.step/8	f.pc == '邪教徒'
+actions.step/9	label.group
+actions.step/10	f.pc in ('增加', '减少')
+actions.step/11	f.pc == '增加'
+actions.step/12	f.pc == '回收'
+algebra.resolve/1	not 1 <= c.priority <= 6
+algebra.resolve/2	c.active
+algebra.resolve/3	priority != level
+algebra.resolve/4	key not in result or result[key] & c.allowed
+algebra.resolve/5	not live
+algebra.resolve/6	c.exception
+algebra.resolve/7	key in result
+algebra.resolve/8	not values
+algebra.at/1	z in Z and b.loc[a] == z
+algebra.adjacent/1	z in B
+algebra.direction/1	z in B
+algebra.effective/1	a in B and 'LL.R2' in s.c.rules
+algebra.role/1	isinstance(r, tuple)
+algebra.role/2	'MZ.R1' in s.c.rules and a in b.ex.values()
+algebra.role/3	a in b.live
+algebra.role/4	r == '平民' and {'BTX.R8', 'BTX+.R8'} & set(s.c.rules) and (effective(s, a)[1] >= 3)
+algebra.role/5	'AHR.R10' in s.c.rules and b.x % 2 and (r in ('平民', '因果残片')) and (sum((b.count(a, k) > 0 for k in KINDS)) >= 2)
+algebra.role/6	'HSA.R1' in s.c.rules and a in b.dead and (r in ('平民', '胆小鬼', '纸老虎'))
+algebra.features/1	r == '纸老虎' and effective(s, a)[1] >= 2
+algebra.features/2	r == '密钥' and 'LL.R9' in s.c.rules
+algebra.features/3	s.b.count(a, '绝')
+algebra.features/4	'AHR.R6' in s.c.rules and flags & IGNORE
+algebra.features/5	s.b.count(a, '希')
+algebra.protected/1	'从者' not in b.live
+algebra.protected/2	kind == '从者保护'
+algebra.compatible/1	targets.setdefault(move.actor, move.destination) != move.destination
+algebra.move_options/1	not compatible(moves)
+algebra.move_options/2	kind == '封锁'
+algebra.move_options/3	('取消禁行', a) in b.modifiers or (a in b.dead and role(s, a) == '丧尸')
+algebra.move_options/4	z not in (Z if hermit and a == '仙人' else B) or ('禁移', a) in b.modifiers or z in forbidden or {b.loc[a], z} & blocked
+algebra.move_options/5	hermit and a == '仙人'
+algebra.move_options/6	m.actor in protected(b) and (m.origin or b.loc[m.actor]) == b.loc['从者'] and (targets[m.actor] != b.loc[m.actor])
+algebra.move_options/7	who
+algebra.hospital/1	locations is None
+algebra.hospital/2	density >= 1 and loc[a] == area
+algebra.hospital/3	density >= 2
+algebra.mortality/1	r.kind == '死亡' and r.target in b.live
+algebra.mortality/2	not n or '不死' in features(s, a)
+algebra.mortality/3	used
+algebra.mortality/4	b.loc[a] == b.loc[servant]
+algebra.mortality/5	a == servant
+algebra.mortality/6	a in substitute
+algebra.mortality/7	left
+algebra.mortality/8	servant in b.live and residual(servant, hits[servant] + redirected)
+algebra.amounts/1	req.kind in ('加', '减')
+algebra.amounts/2	type(req.value) is not int or req.value < 0
+algebra.amounts/3	req.kind == '加'
+algebra.amounts/4	req.kind == '转移'
+algebra.amounts/5	len(targets) > 1 and remaining < targets.total()
+algebra.amounts/6	k == '护' and n and (a not in B)
+algebra.amounts/7	guard_capacity and len(guards) > 1
+algebra.amounts/8	a in B
+algebra.amounts/9	k == '密'
+algebra.amounts/10	k == '护'
+algebra.commit/1	r.kind == '移动'
+algebra.commit/2	r.kind == '复活'
+algebra.commit/3	r.target in s.b.dead and s.b.loc[r.target] in Z
+algebra.commit/4	r.kind in ('失败', '立即结束', '最终日完', '主人公死亡')
+algebra.commit/5	r.kind != '主人公死亡' or ('军人保护', True) not in s.b.modifiers
+algebra.commit/6	r.kind == '槽'
+algebra.commit/7	r.kind == 'EX'
+algebra.commit/8	ex.setdefault(r.target, r.value) != r.value
+algebra.commit/9	r.kind == '修正'
+algebra.commit/10	r.kind == '密钥时限'
+algebra.commit/11	s.p.loop <= 2
+algebra.commit/12	s.p.day < last
+algebra.commit/13	day == s.p.day and s.p.phase == 9
+algebra.commit/14	('军人保护', True) not in mods
+algebra.commit/15	r.kind == '移除'
+algebra.commit/16	r.kind == '收回'
+algebra.commit/17	s.b.zone.get(r.target) != '已用'
+algebra.commit/18	r.kind not in ('死亡', '加', '减', '转移')
+algebra.commit/19	not options
+algebra.commit/20	len(options) == 1
+algebra.commit/21	follow not in options
+algebra.commit/22	s.b.x is not None
+algebra.commit/23	s.c.module == 'LL'
+bindings.bindings/1	item != '-'
+bindings.route/1	key not in DATA
+bindings.route/2	key in REF
+bindings.route/3	key in result or key not in DATA
+combine.domains/1	condition(values)
+combine.domains/2	p.options
+combine.joint/1	p.options
+combine.joint/2	group
+combine.bind/1	key in mapping
+combine.bind/2	key in route
+combine.due/1	t.due == timing
+combine.due/2	t.due != timing
+combine.options/1	r.kind == '移动'
+combine.domain/1	f.pc == '提交'
+combine.domain/2	not opts
+combine.domain/3	len(opts) > 1
+combine.exit_step/1	s.q.lock
+combine.exit_step/2	s.q.demands and s.p.phase != '轮末'
+combine.step/1	f.pc == '步骤尾'
+combine.step/2	f.pc == '随后'
+combine.step/3	s.q.lock or s.q.demands
+combine.step/4	f.pc == '公告'
+combine.step/5	f.pc == '延迟'
+combine.step/6	f.pc == '提交'
+combine.step/7	f.committed or f.frozen[:2] != (s.p, s.b) or f.frozen[2] > len(s.log)
+combine.step/8	s.b.x is not None and v.b.x > s.b.x
+combine.step/9	f.source and f.source[0] in ('触发', '轮初', '阶段强制') and f.requests
+combine.step/10	label.group
+combine.step/11	f.pc == '来源尾'
+combine.step/12	f.completed
+combine.step/13	f.remaining
+combine.step/14	not done
+combine.step/15	f.pc == '完成后'
+config.check/1	not predicate
+config.Config.entities/1	'临时工' in self.roles
+config.slots/1	isinstance(role, tuple)
+config.slots/2	limit is not None and sum(group.values()) > limit
+config.calendar/1	code in {'HSA.E5', 'HSA.E6', 'HSA.E7', 'HSA.E9'}
+config.fixed_roles/1	isinstance(role, tuple)
+config.fixed_roles/2	card == '妹妹'
+config.fixed_roles/3	role in ('强迫症', '双胞胎', '愚者', '祭品', '怪杰')
+config.fixed_roles/4	role == '侦探'
+config.fixed_roles/5	role == '关键人物' and source & {'BTX.R1', 'BTX+.R1', 'HSA.R7'} or ('LL.R1' in source and role in ('关键人物', '因果残片')) or ('AHR.R9' in source and role == '爱丽丝')
+config.fixed_roles/6	'MZ.R2' in source and role == '忍者'
+config.fixed_roles/7	'HSA.R5' in rules
+config.fixed_roles/8	r == role
+config.fixed_roles/9	K[card].attributes & group
+config.assign/1	isinstance(role, tuple)
+config.assign/2	'局外人' in roster
+config.assign/3	'LL.R9' in rules and '密钥' not in roles.values()
+config.assign/4	card == '局外人' or role == '平民'
+config.assign/5	r == role
+config.assign/6	len(options) > 1
+config.assign/7	'模仿犯' in roster
+config.assign/8	v == '平民'
+config.assign/9	m == 'BTX+' and common
+config._validate/1	pub.get('m') != 'LL'
+config._validate/2	card in roster
+config._validate/3	'FS.R5' in rules
+config._validate/4	'WM.R11' in rules
+config._validate/5	m != 'LL'
+config._validate/6	i
+config._validate/7	'b' in keys
+config._validate/8	'y2' in keys
+config._validate/9	field in keys
+config._validate/10	'limit' in keys
+config._validate/11	'territory' in keys
+config._validate/12	card != '手下'
+config._validate/13	'MZ.R9' in rules
+config._validate/14	unresolved
+ending.traitors/1	s.c.module != 'LL' or not s.h.letters
+ending.traitors/2	'LL.R5' in s.c.rules and any((role(s, a) == '关键人物' and s.b.count(a, '希') for a in s.c.entities))
+ending.traitors/3	keys[k] in s.c.rules
+ending.check_lock/1	s.c.module == 'LL' and (not s.q.lock) and (s.p.phase in (6, 9))
+ending.check_lock/2	s.p.phase == 9
+ending.check_lock/3	condition and s.h.letters
+ending.check_lock/4	who in traitors(s)
+ending.questions/1	isinstance(r, tuple)
+ending.correct/1	side != '单'
+ending.correct/2	side == '表'
+ending.failures/1	b.loc[a] not in {'移除', '候场'}
+ending.failures/2	a in B or a in s.c.entities
+ending.failures/3	domain is None
+ending.failures/4	r[0] == '发生'
+ending.failures/5	r[0] == '揭示'
+ending.failures/6	case 'FS.R1'
+ending.failures/7	case 'FS.R2'
+ending.failures/8	case 'BTX.R1' | 'LL.R1'
+ending.failures/9	case 'BTX.R2'
+ending.failures/10	case 'BTX.R3'
+ending.failures/11	case 'BTX.R4'
+ending.failures/12	case 'MZ.R2'
+ending.failures/13	case 'MZ.R3'
+ending.failures/14	case 'MZ.R8'
+ending.failures/15	case 'MC.R1'
+ending.failures/16	case 'MC.R2'
+ending.failures/17	case 'MC.R5'
+ending.failures/18	case 'MC.R10'
+ending.failures/19	case 'WM.R1'
+ending.failures/20	case 'WM.R3'
+ending.failures/21	case 'WM.R4'
+ending.failures/22	case 'WM.R5'
+ending.failures/23	case 'AHR.R1'
+ending.failures/24	case 'AHR.R3'
+ending.failures/25	case 'AHR.R4'
+ending.failures/26	case 'AHR.R5'
+ending.failures/27	case 'LL.R4'
+ending.failures/28	case _
+ending.failures/29	k == '替换Y'
+ending.failures/30	failed(code)
+ending.failures/31	r in ('亲友', '巫师', '爱丽丝')
+ending.failures/32	r == '亲友'
+ending.branch/1	s.q.lock
+ending.branch/2	not failed
+ending.branch/3	s.p.loop < s.c.pub['loops'] and (not (s.c.module == 'WM' and s.b.x >= 4))
+ending.branch/4	'手下' in s.c.roster
+ending.branch/5	s.c.pub.get('d') == 0
+ending.branch/6	s.c.module == 'LL' and s.h.letters.index('C') not in eligible
+ending.prepare/1	'临时工？' in s.c.entities
+ending.prepare/2	u in ('A', 'B', 'C')
+ending.prepare/3	not questions(s.c)
+ending.domain/1	pc == '轮末取舍' and s.c.module == 'WM' and (s.b.x >= 2)
+ending.domain/2	pc == '答题'
+ending.domain/3	pc == 'C推理'
+ending.step/1	f.pc == '轮末'
+ending.step/2	reasons
+ending.step/3	reasons
+ending.step/4	f.pc == '轮末取舍'
+ending.step/5	label.group
+ending.step/6	label.value == '获得'
+ending.step/7	f.pc == '快照'
+ending.step/8	f.pc == '分流'
+ending.step/9	f.pc == '决战准备'
+ending.step/10	f.pc == 'C推理'
+ending.step/11	ok
+ending.step/12	f.pc == '答题'
+ending.step/13	f.pc == '判题'
+ending.step/14	not ok
+ending.step/15	h.answered == questions(s.c)
+engine.Label.__post_init__/1	self.kind not in ('选', '抽', 'τ')
+engine.same_value/1	type(a) is not type(b) or a != b
+engine.same_value/2	isinstance(a, tuple)
+engine.same_value/3	isinstance(a, (Frozen, frozenset))
+engine.same_value/4	is_dataclass(a)
+engine.Domain.__contains__/1	not isinstance(label, Label) or self.mode != label.kind or (not same_value(self.group, label.group))
+engine.Domain.__contains__/2	self.member
+engine.advance/1	isinstance(f, str)
+engine.discussion/1	phase == '答题'
+engine.discussion/2	phase in ('终局', 'C推理', '决战准备')
+engine.discussion/3	phase in ('开局', '商议') or s.c.pub['talk']
+engine.enabled/1	s.q.winner
+engine.enabled/2	pc == '选队长'
+engine.enabled/3	pc == '轮前'
+engine.enabled/4	pc == '手下初区'
+engine.enabled/5	pc == '字母'
+engine.enabled/6	pc == '商议'
+engine.enabled/7	s.c.pub.get('d')
+engine.phase_domain/1	s.q.stack[0].pc in module.PCS
+engine.phase_domain/2	s.q.stack[0].pc == '开始放置'
+engine.enter_discussion/1	s.c.module == 'LL' and s.p.loop == 1
+engine.execute/1	pc == '选队长'
+engine.execute/2	'手下' in s.c.roster
+engine.execute/3	pc == '轮前'
+engine.execute/4	pc == '手下初区'
+engine.execute/5	pc == '字母'
+engine.execute/6	pc == '商议'
+engine.execute/7	label.group
+engine.execute/8	v == '一致放弃'
+engine.phase_step/1	pc in combine.PCS
+engine.phase_step/2	pc in module.PCS
+engine.phase_step/3	pc == '开始放置'
+engine._consume/1	role(s, a) != role(new, a)
+engine._consume/2	changes_j
+engine._consume/3	new.q.winner or s.q.stack[0].pc == '事件'
+engine.step/1	label not in enabled(s)
+engine.replay/1	True
+engine.replay/2	not explicit and enabled(s).mode == 'τ'
+events.corpses/1	z not in B
+events.corpses/2	s.c.module == 'HSA'
+events.hit/1	a not in b.live or ('禁事件', a) in b.modifiers
+events.hit/2	any((role(s, t) == '预言家' for t in same - {a}))
+events.hit/3	identity == '强迫症' or code == 'AHR.E6'
+events.hit/4	b.x == 0 and any((role(s, t) == '侦探' and (detective if t == '大人物' and detective else b.loc[t]) == b.loc[a] for t in b.live))
+events.hit/5	t == '大人物' and detective
+events.hit/6	b.count(a, '绝') and any((role(s, t) == '监视者' for t in same))
+events.hit/7	name in ('阴谋活动', '廷达罗斯之嗅', '空想事件')
+events.hit/8	name == '希望之光' or (s.c.module == 'AHR' and b.x % 2)
+events.hit/9	a == 'AI'
+events.hit/10	identity == '祭品' or ('MC.R3' in s.c.rules and name in ('连续杀人', '自杀'))
+events.hit/11	a != '仙人'
+events.passed/1	code in CROWD
+events.passed/2	len(corpses(s, a)) >= CROWD[code]
+events.passed/3	a == '临时工'
+events.passed/4	hit(s, t, code, detective)
+events.event/1	real and actors == ('黑猫',)
+events.event/2	real and actors == ('教主',)
+events.call/1	title(k) == public_name
+events.call/2	not code
+events.call/3	code in CROWD
+events.event_zone/1	a in B
+events.event_zone/2	a not in s.b.live
+events.event_zone/3	role(s, a) == '双胞胎'
+events.event_zone/4	a == '仙人' and e.virtual and (z in B)
+events.options/1	a in b.live
+events.options/2	e.previous
+events.options/3	case '加二不安' | '减二友' | '希望之光' | '绝望之暗' | '送葬' | '隙间的阳光' | '代理死亡'
+events.options/4	case '歪曲'
+events.options/5	case '他人密' | '他人友'
+events.options/6	isinstance(prev, tuple)
+events.options/7	case '自移' | '版图密'
+events.options/8	case '谋杀' | '连续杀人' | '冲动杀人'
+events.options/9	case '远距离杀人'
+events.options/10	effective(s, t)[2] >= 2
+events.options/11	case '蝴蝶效应'
+events.options/12	case '破局'
+events.options/13	case '阴谋活动'
+events.options/14	case '空想事件'
+events.options/15	case '前兆' | '疯狂杀人' | '同区密'
+events.options/16	case '可疑信件'
+events.options/17	case '自白' if a in b.live and role(s, a) == '忍者'
+events.options/18	r != '平民'
+events.options/19	case '亵渎杀人'
+events.options/20	z in B
+events.options/21	case '可移动世界'
+events.options/22	case '代理'
+events.options/23	case _
+events.part_name/1	isinstance(part, tuple)
+events.valid_tuple/1	e.segments[0] == '孤守'
+events.valid_tuple/2	v
+events.valid_tuple/3	e.segments[0] == '可疑信件'
+events.valid_tuple/4	v
+events.isolation/1	not dest
+events.isolation/2	group
+events.isolation/3	type(v) is not tuple or len(v) != len(parts)
+events.isolation/4	group
+events.isolation/5	not isinstance(assign, Frozen) or assign.keys() != group
+events.isolation/6	not all((type(z) is str and z in dest[t] for t, z in assign.items()))
+events.isolation/7	assign is not None
+events.effect_domain/1	not e.real or e.code in LEADER
+events.effect_domain/2	e.segments[0] == '孤守'
+events.effect_domain/3	not any(parts)
+events.effect_domain/4	part_name(e, 0) == '代理死亡'
+events.effect_domain/5	len(set(e.previous)) > 1
+events.effect_domain/6	valid_tuple(e, item)
+events.apply_effect/1	obj in B or obj in s.c.entities
+events.apply_effect/2	n > 0
+events.apply_effect/3	t in b.live
+events.apply_effect/4	t in b.live
+events.apply_effect/5	t in B or t in s.c.entities
+events.apply_effect/6	v is None and name in ('加二不安', '减二友', '他人密', '他人友', '希望之光', '绝望之暗', '送葬', '隙间的阳光', '代理死亡', '谋杀', '连续杀人', '冲动杀人', '远距离杀人', '蝴蝶效应', '破局', '前兆', '疯狂杀人', '同区密', '可疑信件', '亵渎杀人', '孤守', '歪曲')
+events.apply_effect/7	case '空'
+events.apply_effect/8	case '加二不安'
+events.apply_effect/9	case '他人密' | '版图密' | '同区密'
+events.apply_effect/10	case '减二友'
+events.apply_effect/11	case '他人友'
+events.apply_effect/12	case '自移'
+events.apply_effect/13	case '实区密'
+events.apply_effect/14	a in b.live
+events.apply_effect/15	case '自杀'
+events.apply_effect/16	case '谋杀' | '连续杀人' | '冲动杀人' | '疯狂杀人' | '送葬' | '远距离杀人' | '代理死亡'
+events.apply_effect/17	case '医院事故' | '恐怖袭击'
+events.apply_effect/18	name == '医院事故'
+events.apply_effect/19	case '蝴蝶效应'
+events.apply_effect/20	case '邪气污染'
+events.apply_effect/21	case '希望之光' | '隙间的阳光'
+events.apply_effect/22	case '绝望之暗'
+events.apply_effect/23	case '伪装自杀'
+events.apply_effect/24	case '伪造事件'
+events.apply_effect/25	plot(b.origin[a]) >= 2
+events.apply_effect/26	case '暴乱'
+events.apply_effect/27	t == a
+events.apply_effect/28	zone in ('都市', '学校') and plot(zone) >= 1
+events.apply_effect/29	case '破局'
+events.apply_effect/30	case '自白'
+events.apply_effect/31	v is not None
+events.apply_effect/32	actual == '密钥'
+events.apply_effect/33	case '阴谋活动' | '空想事件'
+events.apply_effect/34	case '前兆'
+events.apply_effect/35	case '可疑信件'
+events.apply_effect/36	case '禁移登记'
+events.apply_effect/37	prev is not None and s.p.day < s.c.pub['days']
+events.apply_effect/38	moved
+events.apply_effect/39	case '封锁'
+events.apply_effect/40	e.real and z in B
+events.apply_effect/41	case '银色子弹'
+events.apply_effect/42	case '亵渎杀人'
+events.apply_effect/43	v in B
+events.apply_effect/44	case '孤守'
+events.apply_effect/45	case '群众死亡'
+events.apply_effect/46	case '五尸'
+events.apply_effect/47	len(corpses(s, a)) >= 5
+events.apply_effect/48	case '疯狂之夜'
+events.apply_effect/49	b.loc[t] in Z
+events.apply_effect/50	'HSA.R1' in s.c.rules
+events.apply_effect/51	n >= 6
+events.apply_effect/52	case '言灵诅咒' | '诅咒活化'
+events.apply_effect/53	case '发现'
+events.apply_effect/54	case '廷达罗斯之嗅'
+events.apply_effect/55	case '灭绝之火'
+events.apply_effect/56	e.first and e.real
+events.apply_effect/57	case '集体自杀'
+events.apply_effect/58	plot(a) >= 1
+events.apply_effect/59	case '奇点'
+events.apply_effect/60	b.x % 2 == 0 and e.real and e.first
+events.apply_effect/61	b.x % 2 and plot(b.origin[a]) >= 1
+events.apply_effect/62	case '可移动世界' | '次元转换' | '歪曲'
+events.apply_effect/63	name == '次元转换' or (v[0] if name == '歪曲' else v)
+events.apply_effect/64	name == '歪曲'
+events.apply_effect/65	name == '歪曲'
+events.apply_effect/66	case '三种'
+events.apply_effect/67	sum((b.count(a, k) > 0 for k in KINDS)) >= 3
+events.apply_effect/68	case '遗言'
+events.apply_effect/69	case '代理'
+events.apply_effect/70	case '骤变'
+events.apply_effect/71	plot(b.origin[a]) >= 2
+events.apply_effect/72	case _
+events.apply_effect/73	calls
+events.apply_effect/74	next_parts
+events.apply_effect/75	e.real
+events.domain/1	pc == '效果'
+events.domain/2	pc == '事件位置'
+events.domain/3	pc == '事件' and s.p.day in s.c.sec['events'] and (s.b.x == 0) and ('大人物' in s.b.live) and (role(s, '大人物') == '侦探')
+events.step/1	label.group
+events.step/2	f.pc == '事件'
+events.step/3	j not in s.c.sec['events']
+events.step/4	not actors
+events.step/5	actor == '仙人' and s.b.loc[actor] in B
+events.step/6	s.c.module == 'MC'
+events.step/7	actor == '黑猫'
+events.step/8	f.pc == '事件位置'
+events.step/9	f.pc == '效果'
+events.step/10	part_name(e, 0) == '代理死亡' and len(label.group) > 1
+events.step/11	f.pc == '现象'
+events.step/12	not changed and complete
+events.step/13	f.pc == '事件尾'
+events.step/14	any((r[0] == '廷达罗斯' and r[1] < s.p.day for r in s.records('轮'))) and any((r[0] == '发生' for r in s.records('日')))
+events.step/15	f.pc == '进入交替'
+friendly.authorized/1	s.c.module == 'AHR' and s.b.x % 2
+friendly.authorized/2	user != J
+friendly.refusal/1	user == J or use.actor in {'护士', '局外人', '模仿犯'} or (not tags & IGNORE)
+friendly.refusal/2	'必定无视友好' in tags
+friendly.params/1	'学生' in K[t].attributes
+friendly.params/2	case ['局外人' | '模仿犯', _]
+friendly.params/3	s.p.loop >= 2
+friendly.params/4	case ['神灵' | 'AI', 1]
+friendly.params/5	case ['神灵' | '媒体人', 2]
+friendly.params/6	z in B
+friendly.params/7	case ['转校生' | '偶像' | '异界人', 1]
+friendly.params/8	case ['手下' | '职员' | '学者' | '小女孩', 1]
+friendly.params/9	case ['妹妹', 1]
+friendly.params/10	'成人' in K[t].attributes
+friendly.params/11	unused(s, user, t, n)
+friendly.params/12	case ['大人物', 1]
+friendly.params/13	case ['从者' | '媒体人', 1]
+friendly.params/14	case ['幻想', 1]
+friendly.params/15	case ['幻想' | '医生' | '军人', 2]
+friendly.params/16	case ['仙人', 1]
+friendly.params/17	case ['UP主', 1]
+friendly.params/18	case ['小女孩', 2]
+friendly.params/19	case ['医生', 1]
+friendly.params/20	case ['刑警', 1]
+friendly.params/21	r[0] == '发生'
+friendly.params/22	case ['刑警' | '巫女', 2]
+friendly.params/23	case ['军人' | '临时工？', 1]
+friendly.params/24	case ['异界人', 2]
+friendly.params/25	case ['鉴别员', 1]
+friendly.params/26	b.count(x, k)
+friendly.params/27	case ['鉴别员', 2]
+friendly.params/28	b.loc[t] == '远方'
+friendly.params/29	case ['教主', 1]
+friendly.params/30	threshold(s, t)
+friendly.params/31	case ['教主', 2] | ['护士', 1]
+friendly.params/32	threshold(s, t)
+friendly.params/33	case ['男学生' | '女学生', 1]
+friendly.params/34	case ['班长', 1]
+friendly.params/35	v == '已用' and c.owner == user
+friendly.params/36	case ['情报商', 1]
+friendly.params/37	DATA[k][2] == 'X'
+friendly.params/38	case ['上位存在', 1]
+friendly.params/39	case ['巫女', 1]
+friendly.params/40	z == '神社'
+friendly.params/41	case ['大小姐', 1]
+friendly.params/42	z in ('学校', '都市')
+friendly.params/43	case ['偶像', 2]
+friendly.params/44	case ['教师', 1]
+friendly.params/45	case ['教师', 2]
+friendly.params/46	case _
+friendly.menu/1	inner and inner[0] != a
+friendly.menu/2	a == 'UP主'
+friendly.menu/3	not unused(s, user, a, i) or (inner and i != inner[1])
+friendly.menu/4	not inner and (not authorized(s, user, a, i))
+friendly.menu/5	a == '仙人'
+friendly.menu/6	a == '学者' and s.b.x is not None
+friendly.menu/7	len(origins) > 1
+friendly.targets/1	a == '鉴别员' and use.number == 1
+friendly.targets/2	t in s.c.entities or t in B
+friendly.declaration/1	inner
+friendly.declaration/2	use.later is None
+friendly.completed/1	s.c.module == 'AHR' and K[a].abilities[i - 1][1]
+friendly.completed/2	a not in b.live
+friendly.completed/3	r == '提线木偶' and sum((b.count(a, k) > 0 for k in KINDS)) >= 2
+friendly.completed/4	r == '爱丽丝' and b.x >= 1 and (not s.completions('轮', user, a, r))
+friendly.completed/5	r == '童谣'
+friendly.completed/6	t in b.live
+friendly.completed/7	r == '网络名流' and (not s.completions('轮', user, a, r))
+friendly.completed/8	b.origin[t] == b.origin[a]
+friendly.completed/9	r == '巫师'
+friendly.completed/10	r == '密钥'
+friendly.effect/1	args
+friendly.effect/2	n >= 0
+friendly.effect/3	isinstance(target, tuple)
+friendly.effect/4	'HSA.R1' in s.c.rules
+friendly.effect/5	r == '忍者' and target in b.live
+friendly.effect/6	r == '密钥'
+friendly.effect/7	isinstance(target, tuple)
+friendly.effect/8	case ['职员' | '局外人', 1]
+friendly.effect/9	case ['模仿犯', 1]
+friendly.effect/10	role(s, a) == role(s, x)
+friendly.effect/11	case ['神灵', 1]
+friendly.effect/12	case ['神灵', 2]
+friendly.effect/13	case ['转校生', 1]
+friendly.effect/14	b.count(t, '密')
+friendly.effect/15	case ['临时工？', 1]
+friendly.effect/16	case ['手下', 1]
+friendly.effect/17	case ['妹妹', 1]
+friendly.effect/18	list(menu(s, user, args))
+friendly.effect/19	case ['AI', 1]
+friendly.effect/20	case ['大人物', 1] | ['巫女', 2] | ['教师', 2] | ['鉴别员', 2] | ['教主', 2]
+friendly.effect/21	case ['从者', 1]
+friendly.effect/22	case ['幻想', 1]
+friendly.effect/23	case ['幻想', 2]
+friendly.effect/24	s.c.module == 'HSA'
+friendly.effect/25	value == a
+friendly.effect/26	case ['仙人', 1]
+friendly.effect/27	case ['UP主', 1]
+friendly.effect/28	case ['小女孩', 1]
+friendly.effect/29	case ['小女孩', 2]
+friendly.effect/30	case ['医生' | '教师', 1]
+friendly.effect/31	case ['医生', 2]
+friendly.effect/32	case ['刑警', 1]
+friendly.effect/33	case ['刑警', 2]
+friendly.effect/34	case ['军人', 1]
+friendly.effect/35	case ['军人', 2]
+friendly.effect/36	case ['异界人', 1]
+friendly.effect/37	case ['异界人', 2]
+friendly.effect/38	case ['鉴别员', 1]
+friendly.effect/39	args[2]
+friendly.effect/40	case ['学者', 1]
+friendly.effect/41	b.x is not None
+friendly.effect/42	case ['教主', 1] | ['大小姐', 1] | ['偶像', 2]
+friendly.effect/43	case ['男学生' | '女学生' | '偶像' | '护士', 1]
+friendly.effect/44	case ['班长', 1]
+friendly.effect/45	case ['情报商', 1]
+friendly.effect/46	set(s.c.rules[1:]) - {t}
+friendly.effect/47	case ['上位存在', 1]
+friendly.effect/48	case ['巫女', 1]
+friendly.effect/49	case ['媒体人', 1]
+friendly.effect/50	case ['媒体人', 2]
+friendly.effect/51	case _
+friendly.effect/52	after
+friendly.domain/1	f.pc in ('友好执行', '友好尾')
+friendly.domain/2	f.pc == '巫师'
+friendly.domain/3	f.pc == '拒绝'
+friendly.domain/4	f.args[0]
+friendly.domain/5	len(opts) == 1
+friendly.domain/6	f.pc == '复活选择'
+friendly.domain/7	use.later in opts
+friendly.domain/8	opts
+friendly.domain/9	f.pc == '代用'
+friendly.domain/10	f.pc == '调槽'
+friendly.domain/11	f.pc == '公开X'
+friendly.domain/12	f.pc == '忍者'
+friendly.domain/13	f.pc == '转附'
+friendly.domain/14	v == b
+friendly.step/1	label.group
+friendly.step/2	f.pc in ('调槽', '巫师')
+friendly.step/3	f.pc == '调槽'
+friendly.step/4	f.pc == '拒绝'
+friendly.step/5	v is None
+friendly.step/6	refused
+friendly.step/7	s.c.module == 'WM'
+friendly.step/8	b.x != s.b.x
+friendly.step/9	s.c.module == 'LL'
+friendly.step/10	t.q.lock
+friendly.step/11	f.pc == '友好执行'
+friendly.step/12	f.pc == '友好尾'
+friendly.step/13	any((r[0] == '中断' for edge in s.log[f.source[0]:] for r in edge.records if edge.source.source == f.source or (use.actor == 'AI' and edge.source.remaining and (edge.source.remaining[0].pc == '效果'))))
+friendly.step/14	edge.source.source == f.source or (use.actor == 'AI' and edge.source.remaining and (edge.source.remaining[0].pc == '效果'))
+friendly.step/15	f.pc == '代用'
+friendly.step/16	f.pc == '公开X'
+friendly.step/17	f.pc == '忍者'
+friendly.step/18	f.pc == '复活选择'
+friendly.step/19	use.later in corpses(s, s.b.loc['仙人'])
+friendly.step/20	v is None
+friendly.step/21	isinstance(v, tuple)
+friendly.step/22	f.pc == '转附'
+friendly.step/23	v == '放弃'
+observe.project/1	type(seat) not in (int, str) or seat not in P
+observe.project/2	seat in m.audience
+observe.observe/1	length is None
+observe.observe/2	type(length) is not int or not 0 <= length <= len(s.log)
+observe.coalesce/1	len(messages) < 2
+observe.coalesce/2	m.kind == kind and m.audience == P
+observe.coalesce/3	values.total() > 1
+observe.coalesce/4	m.kind == kind and m.audience == P
+observe.coalesce/5	merged not in items
+observe.public/1	z in (*Z, '移除')
+observe.public/2	n and (a in visible or a in B)
+observe.public/3	b.territory is not None
+observe.public/4	b.x is not None
+observe.public/5	s.c.module == 'AHR'
+observe.public/6	type(key) is int and dest != '库存'
+observe.public/7	marks
+observe.public/8	isinstance(zone, tuple)
+observe.public/9	mode == '暗置'
+observe.public/10	zone in ('已用', '除外')
+observe.changes/1	key not in right or key not in left or right[key] != left[key]
+observe.changes/2	'主人公死亡' in new
+observe.changes/3	'失败' in new
+observe.changes/4	v.q.winner and (not s.q.winner)
+observe.changes/5	delta
+opening.restore/1	s.p.loop < c.sec['extras'].get('loop', 1)
+opening.restore/2	'临时工' in c.roster
+opening.restore/3	k in ('A', 'B', 'C')
+opening.restore/4	c.module == 'WM'
+opening.restore/5	t.cross_loop and t.due[0] >= s.p.loop and (t.due != (s.p.loop, 1, '发牌'))
+opening.restore/6	'WM.R11' in c.rules and b.x >= 2
+opening.forced_domains/1	'学者' in s.b.live
+opening.forced_domains/2	rules and s.h.prev
+opening.forced_domains/3	targets
+opening.next_ex/1	type(i) is int
+opening.forced/1	'黑猫' in b.live
+opening.forced/2	role(s, a) == '亲友' and ('揭示', a, '亲友') in s.records()
+opening.forced/3	s.h.prev
+opening.forced/4	{'BTX.R6', 'BTX+.R6'} & set(s.c.rules)
+opening.forced/5	effective(prev, a)[0] > 0
+opening.forced/6	'MC.R12' in s.c.rules and prev.b.x <= 2
+opening.forced/7	src == '学者'
+opening.optional/1	key in s.c.rules and (not s.completions('阶段', J, key, 1))
+opening.optional/2	role(s, a) == r
+opening.domain/1	pc == '轮初强制'
+opening.domain/2	parts
+opening.domain/3	pc == '轮初任意'
+opening.domain/4	pc == '日初' and s.c.module == 'WM' and (s.b.x >= 1) and (s.p.day == 1)
+opening.step/1	label.group
+opening.step/2	pc == '复原'
+opening.step/3	pc == '轮初强制'
+opening.step/4	pc == '轮初任意'
+opening.step/5	label.value == '结束'
+opening.step/6	pc == '登场'
+opening.step/7	p.day == s.c.sec['extras'].get('day')
+opening.step/8	'临时工' in b.dead and b.loc.get('临时工？') == '候场'
+opening.step/9	pc == '日初'
+opening.step/10	label.group and label.value != '放弃'
+optional.ordinary/1	p.phase == 6
+optional.ordinary/2	'御神木' in live and (not features(s, '御神木') & IGNORE) and (not s.completions('日', p.leader, '御神木', '移交'))
+optional.ordinary/3	b.count('御神木', k)
+optional.ordinary/4	p.phase == 9 and s.c.module == 'HSA' and (not s.completions('日', J, '丧尸', '尸移'))
+optional.ordinary/5	'HSA.R1' in s.c.rules if isinstance(t, tuple) else role(s, t) == '丧尸'
+optional.ordinary/6	isinstance(t, tuple)
+optional.ordinary/7	p.phase == 5
+optional.ordinary/8	common(key) == 'FS.R6' and available(key, '密', True)
+optional.ordinary/9	common(key) == 'MZ.R6' and available(key, '密', True)
+optional.ordinary/10	role(s, a) == '不安定因子'
+optional.ordinary/11	key == 'HSA.R9' and available(key, '密') and (not s.completions('日', J, key, '密')) and (s.completions('轮', J, key, '密') < 2)
+optional.ordinary/12	features(s, a) & IGNORE
+optional.ordinary/13	p.phase == 9 and available(key, '主死')
+optional.ordinary/14	key == 'HSA.R3' and any((r[0] == '无目标' for r in s.records('日'))) or (key == 'AHR.R12' and b.x >= 3) or (key == 'LL.R2' and plot('神社') >= 2) or (key == 'LL.R4' and p.day == s.c.pub['days'] and any((role(s, a) == '监视者' and total(a) <= 1 for a in live)))
+optional.ordinary/15	len(origins) > 1
+optional.ordinary/16	p.phase == 5
+optional.ordinary/17	'主谋' in skills and available(a, '密')
+optional.ordinary/18	z in B
+optional.ordinary/19	'传谣人' in skills and available(a, '不安')
+optional.ordinary/20	'偏执狂' in skills and available(a, '偏执狂')
+optional.ordinary/21	'魔术师' in skills and (not s.completions('轮', J, a, '移动', '魔术师'))
+optional.ordinary/22	effective(s, t)[1] >= 1
+optional.ordinary/23	'布道者' in skills and available(a, '友')
+optional.ordinary/24	'童谣' in skills and available(a, '童谣', True)
+optional.ordinary/25	'叙述者' in skills and b.x >= 1 and available(a, '移交')
+optional.ordinary/26	b.count(t, k)
+optional.ordinary/27	p.phase == 9
+optional.ordinary/28	available(a, '杀害')
+optional.ordinary/29	'忍者' in skills and plot(t) >= 2 or '梦魇' in skills or (skills & {'杀手', '吸血鬼'} and role(s, t) == '关键人物' and (plot(t) >= 2))
+optional.ordinary/30	'魔笛手' in skills and available(a, '尸密')
+optional.ordinary/31	'时间旅者' in skills and p.day == s.c.pub['days'] and (f <= 2) and available(a, '失败')
+optional.ordinary/32	'祭品' in skills and d >= 2 and (u >= 2) and available(a, '全死')
+optional.ordinary/33	not available(a, '主死')
+optional.ordinary/34	'杀手' in skills and d >= 4 or ('求爱者' in skills and d >= 1 and (u >= 3)) or ('吸血鬼' in skills and len(corpses(s, b.origin[a])) >= 2) or ('梦魇' in skills and sum((plot(t) for t in b.dead)) >= 3) or ('狼人' in skills and any((r[0] == '发生' and r[1][2] == 'HSA.E7' for r in s.records('日')))) or ('次元旅者' in skills and p.day == s.c.pub['days'] and (sum((b.count(a, k) > 0 for k in KINDS)) <= 2)) or ('童谣' in skills and total(a) >= 4)
+optional.options/1	s.p.phase in (5, 6)
+optional.domain/1	s.p.phase == 6
+optional.step/1	isinstance(v, Use)
+optional.step/2	v == '结束'
+optional.step/3	s.p.phase == 5
+optional.step/4	s.p.phase == 6
+optional.step/5	k in ('友', '密', '不安', '偏执狂', '童谣', '尸密')
+optional.step/6	k == '尸密'
+optional.step/7	len(args) > 1
+optional.step/8	k == '尸移' and isinstance(args[0], tuple)
+optional.step/9	k in ('移动', '尸移')
+optional.step/10	args[0] == a
+optional.step/11	k == '移交'
+optional.step/12	len(args) == 3
+optional.step/13	k == '杀害'
+optional.step/14	k == '失败'
+optional.step/15	k in ('主死', '全死')
+optional.step/16	k == '全死'
+optional.step/17	k == '移动'
+optional.step/18	k == '尸密'
+phases.enter/1	v.q.lock
+phases.abilities/1	key and key not in PART
+phases.abilities/2	r == '不安定因子'
+phases.abilities/3	effective(s, '学校')[2] >= 2
+phases.abilities/4	effective(s, '都市')[2] >= 2
+phases.abilities/5	r == '怪杰' and s.p.day % 3 == 0
+phases.abilities/6	r == '无面者'
+phases.abilities/7	s.b.x <= 1
+phases.abilities/8	'深潜者' in result
+phases.abilities/9	'WM.R10' in s.c.rules and r == '偏执狂'
+phases.origins/1	a == '大人物'
+phases.origins/2	a == 'UP主'
+phases.origins/3	t in s.b.live
+phases.trigger/1	event[0] == '死亡'
+phases.trigger/2	'关键人物' in old
+phases.trigger/3	'深潜者' in old
+phases.trigger/4	'魔术师' in old
+phases.trigger/5	current == '求爱者' and '心上人' in old or (current == '心上人' and '求爱者' in old)
+phases.trigger/6	'网络名流' in old and b.origin[target] == b.origin[a]
+phases.trigger/7	'布道者' in old
+phases.trigger/8	'密钥' in old
+phases.trigger/9	event[0] == '事件完成'
+phases.trigger/10	a in b.loc and role(after, a) == '愚者'
+phases.trigger/11	event[0] == '友好完成'
+phases.trigger/12	preachers
+phases.trigger/13	req or msgs or rec
+phases.curse_choices/1	z in B
+phases.curse/1	a is None
+phases.curse/2	a in s.c.entities
+phases.curse/3	old
+phases.curse/4	value and selected
+phases.forced/1	sources is not None
+phases.forced/2	p == 9 and s.c.module == 'HSA'
+phases.forced/3	isinstance(t, tuple)
+phases.forced/4	2 * alive_z + dead_z > len(here)
+phases.forced/5	victims
+phases.forced/6	p == 9
+phases.forced/7	'杀人狂' in skills
+phases.forced/8	len(areas) > 1
+phases.forced/9	len(others) == 1
+phases.forced/10	a == '临时工' and sum((b.count(a, k) for k in KINDS)) >= 3
+phases.forced/11	'目击者' in skills and u >= 4
+phases.forced/12	skills & {'魔笛手', '投毒者'}
+phases.forced/13	b.x >= 2 and (not s.completions('轮', J, a, '强制死'))
+phases.forced/14	v != a or z == b.loc[a]
+phases.forced/15	'投毒者' in skills and b.x >= 4
+phases.forced/16	a == 'UP主'
+phases.forced/17	r[0] == '发生'
+phases.forced/18	occurred and occurred[0][1][1] == s.p.day
+phases.forced/19	{'少年', '少女'} & K[v].attributes
+phases.forced/20	p == 5
+phases.forced/21	'心理医生' in skills and b.x >= 1
+phases.forced/22	'胆小鬼' in skills and u >= 2
+phases.forced/23	a == '御神木' and features(s, a) & IGNORE
+phases.forced/24	b.count(a, k)
+phases.forced/25	p == 5
+phases.forced/26	role(s, a) == '鬼魂'
+phases.forced/27	b.loc[v] in {b.loc[a], b.origin[a]}
+phases.forced/28	p == 9 and s.c.module == 'WM' and (b.x >= 4)
+phases.forced/29	part
+phases.forced_step/1	kind in ('强制死', '丧尸击杀')
+phases.forced_step/2	kind == '独处'
+phases.forced_step/3	len(others) == 1
+phases.forced_step/4	kind == '移动'
+phases.forced_step/5	kind == '附着'
+phases.forced_step/6	kind == '移交'
+phases.forced_step/7	kind == '减不安'
+phases.forced_step/8	label.group
+phases.domain/1	pc == '可移动世界'
+phases.domain/2	pc == '布道者'
+phases.domain/3	any(groups)
+phases.domain/4	pc == '日末前置' and s.c.module == 'HSA'
+phases.domain/5	any((any((a for _, a in d)) for d in domains))
+phases.domain/6	pc == '阶段强制'
+phases.domain/7	parts
+phases.step/1	pc in ('密钥揭示', '密钥时限')
+phases.step/2	reveal
+phases.step/3	reveal
+phases.step/4	pc == '尸密判定'
+phases.step/5	sum((effective(s, a)[2] for a in s.b.dead)) >= 3
+phases.step/6	pc == '布道者'
+phases.step/7	v
+phases.step/8	label.group
+phases.step/9	pc == '可移动世界'
+phases.step/10	any(label.value)
+phases.step/11	pc == '阶段强制'
+phases.step/12	pc == '交替'
+phases.step/13	pc == '日末前置'
+phases.step/14	s.c.module == 'HSA'
+phases.step/15	s.c.module == 'AHR' and ('世界移动',) in s.records('日')
+phases.step/16	pc == '取下'
+phases.step/17	s.b.loc[a] in B
+phases.step/18	pc == '日末出口'
+phases.step/19	p.day == s.c.pub['days']
+phases.step/20	m[0] != '禁移' and (not (m[0] == '封锁' and m[-1] <= p.day))
+phases.step/21	m[0] == '次日禁移'
+state.Board.count/1	kind not in KINDS or (obj not in self.loc and obj not in B)
+state.Board.live/1	z in Z and k not in self.dead
+state.State.snapshot/1	e.timing.loop == self.p.loop
+state.State.snapshot/2	t.cross_loop
+state.State.records/1	scope not in ('局', '轮', '日', '阶段')
+state.State.records/2	included(e.timing)
+state.State.completions/1	r[0] == '完成' and (scope != '阶段' or r[1] == actor) and ((r[2], r[3]) == (subject, ability) if shared is None else r[4] == shared)
+state.State.completions/2	shared is None
+state.initial/1	'临时工' in role
+state.initial/2	action.availability not in {'基础', c.module}
+state.initial/3	side == 'H'
+state.initial/4	c.module in {'MC', 'WM', 'AHR'}
+state.initial/5	c.module == 'LL'
+state.invariant/1	not ok
+state.invariant/2	k == '密'
+state.invariant/3	c.module in ('MC', 'WM', 'AHR')
+state.invariant/4	card.owner == J
+state.invariant/5	isinstance(where, tuple)
+state.invariant/6	key in ('A', 'B', 'C')
+state.invariant/7	h.letters is None
+state.invariant/8	h.letters is not None
+state.record/1	v.c != s.c or v.log is not s.log
+state.record/2	getattr(s, name) != getattr(v, name)
+state.prefix/1	not natural(length) or length > len(s.log)
+tables.character/1	name != '手下'
+tables.character/2	limit == 'X'
+tables.character/3	v != '∅'
+tables.title/1	'.R' in code
+tables.candidates/1	code.startswith(f'{module}.{kind}')
+tables.traits/1	key
+tables.contributions/1	role not in ROLES[rule.split('.')[0]]
+tables.contributions/2	mark in '表里'
+tables.contributions/3	rule == 'FS.R5' and role == '暴徒'
+tables.contributions/4	n
+tables.contributions/5	pair
+tables.action/1	side == 'H'
+tables.action/2	name in ('希望+1', '绝望+1')
+tables.action/3	key in ('J.友好+1', 'H.不安+2')
+tables.action/4	key == 'J.不安+1'
+values.freeze/1	isinstance(value, Mapping)
+values.freeze/2	isinstance(value, (tuple, list))
+values.freeze/3	isinstance(value, (set, frozenset))
+values.freeze/4	type(value) in (str, int, bool, type(None))
+values.Card.__post_init__/1	type(self.owner) not in (str, int) or self.owner not in P or type(self.serial) is not int or (self.serial < 1) or (not self.kind)

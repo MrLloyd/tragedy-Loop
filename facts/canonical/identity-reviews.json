@@ -1,0 +1,29 @@
+[
+  {
+    "title": "暴徒",
+    "scope": "First Steps",
+    "reviewedAt": "2026-11-30",
+    "fields": {
+      "traits": "无视友好",
+      "abilities": []
+    },
+    "basis": [
+      "sources/wiki/pages/7bcd897f011ed91f.json",
+      "sources/lunhui/tragedy_loop_appendix(3)(1).md"
+    ],
+    "note": "能力栏明确为空。剧本制作时暴徒可配置0–2人的约束归属于First Steps副线「最黑暗的剧本」，不作为身份阶段能力；各来源保留独立出处。"
+  },
+  {
+    "title": "暴徒",
+    "scope": "Basic Tragedy",
+    "reviewedAt": "2026-11-30",
+    "fields": {
+      "traits": "无视友好",
+      "abilities": []
+    },
+    "basis": [
+      "sources/wiki/pages/c5967c2abd41a1b6.json"
+    ],
+    "note": "能力栏明确为空；保留旧模组独立条目，不将First Steps的剧本制作约束移植到旧模组。"
+  }
+]
