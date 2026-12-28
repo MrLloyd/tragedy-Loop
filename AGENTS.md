@@ -1,5 +1,7 @@
 # 项目协作
 
+求解器只维护 ADR-017 的主人公联合求解器。源码统一放在 lean/Protagonist，验收放在 lean/audit/joint，数学定义与证明放在 docs/inverse。禁止恢复或新增其他版本的求解器源码、文档、提案、构建产物和回退入口。交付前检查文件与链接。
+
 使用中文沟通。
 在 PowerShell 中以 .\openspec.cmd 调用本地 OpenSpec。功能变更按 openspec/config.yaml 管理，重要架构决定写入 docs/architecture/decisions/。
 facts/ 保持只读，查规则先读 facts/AGENTS.md。区分事实、产品需求和待验证假设。
@@ -8,6 +10,11 @@ facts/ 保持只读，查规则先读 facts/AGENTS.md。区分事实、产品需
 ## 每次任务必读与架构验收
 
 - 主 Agent 和每个子 Agent 每次开始工作前，必须实际打开并通读当前仓库的 [README](README.md) 和 [arc42 架构文件](docs/architecture/README.md)，不得以记忆、摘要或旧代码代替。按第 09 节查阅任务涉及的架构决策。 必须遵守第 02 节的[架构约束与验收](docs/architecture/README.md#架构约束与验收)。
+
+### 提案设计前的架构核对
+
+- 新建或修订提案时，在拟定范围、方案、规格或任务之前，先完成上述必读。依 arc42 第 02 节确认约束与验收，按第 05 节定位模块、数学层与实现层、输入输出及允许的依赖，再按第 09 节实际查阅相关 ADR。不得先定方案再补架构引用。
+- 提案中写明架构依据和影响范围，设计中说明数据来源、权限、依赖方向及现有能力与目标的差距，任务中安排对应的分层验收。发现冲突先说明并处理，重要架构决定按仓库约定写入 docs/architecture/decisions/。
 
 ## 多 Agent 协作
 

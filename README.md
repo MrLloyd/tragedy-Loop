@@ -18,7 +18,20 @@ python -B -X utf8 preview/build_status.py
 
 ## 解空间
 
-[主人公求解器](lean/Inverse/README.md)复用正式 Lean 正向模型。[首盘构造](docs/inverse/construction.md)仅凭授权历史生成候选，无须起始剧本。[共享核验](docs/inverse/shared-checks.md)保留有序副线和逐席观察。求解模板忽略剧本标题和事件秘密说明，仙人限度为自然数变量。[原始定义](docs/inverse/solution-space.md)及[增量续算](docs/inverse/incremental.md)保留用于全历史查询。单次只返回已核验片段。
+[主人公联合求解器](lean/Protagonist/README.md)使用正式 Lean 正向模型。首轮正常复原后到决战入口或直接终局，可在任意时点用单席或明示授权的三席完整观察打开查询。用 `append` 提交扩展后的完整历史，用 `more` 继续当前版本。每批返回已核实的游戏键和候选，空片段仍可继续。程序不会读取主持端剧本。
+
+在仓库根目录用 PowerShell 试运行[单席示例](lean/audit/joint/example.jsonl)。
+
+```powershell
+$env:Path = (Resolve-Path .tools/lean-4.19.0-windows/bin).Path + ";" + $env:Path
+$OutputEncoding = [Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
+Push-Location lean
+try { lake -f protagonist.toml build protagonist } finally { Pop-Location }
+if ($LASTEXITCODE -ne 0) { throw "联合求解构建失败" }
+Get-Content -Encoding utf8 lean/audit/joint/example.jsonl | python -B -X utf8 lean/run_protagonist.py
+```
+
+[原始定义](docs/inverse/solution-space.md) · [六阶段双向证明](docs/inverse/joint-proof.md) · [定理与实参核验](lean/audit/joint/verification.md) · [独立复算](lean/audit/joint/validation.md) · [发布清单](lean/audit/joint/release.json)。故障时停止求解。
 
 ## 本地复验
 

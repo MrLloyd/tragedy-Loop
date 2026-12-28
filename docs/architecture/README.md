@@ -29,7 +29,7 @@
 | 模块 | 职责与输出 | 当前状态 |
 |---|---|---|
 | 正向规则引擎 | 从完整配置和输入生成合法历史、逐席观察与结算结果 | [正式入口](../../lean/AlgebraMain.lean)已接入测试 UI |
-| 求解器 | 根据授权观察历史查询相容的联合解空间 | [首盘构造、独立查询与增量续算](../../lean/Inverse/README.md)已实现，单次返回已计算片段，未接入分席服务 |
+| 求解器 | 根据授权观察历史查询相容的联合解空间 | [六阶段联合查询与续算](../../lean/Protagonist/README.md)已实现。由正常首盘至决战入口或直接终局，单次返回已证实片段。未接入分席服务 |
 | 决策器 | 基于授权观察和求解结果评估行动，输出建议、理由和假设 | 目标职责，尚未发现独立实现 |
 
 ### 正向规则引擎与求解器的分层
@@ -37,7 +37,9 @@
 | 模块 | 数学层 | 代码实现层 |
 |---|---|---|
 | 正向规则引擎 | [定义合法行动、状态转移和结算结果](../math/README.md) | [按数学定义执行规则并推进对局](../../lean/Rules/Round.lean) |
-| 求解器 | [原始解空间](../inverse/solution-space.md)、[增量递归](../inverse/incremental.md)、[首盘构造与证明](../inverse/construction.md) | [基线](../../lean/Inverse/Solve.lean)、[增量内核](../../lean/Inverse/Incremental.lean)、[会话](../../lean/Inverse/Session.lean)、[首盘构造](../../lean/Inverse/Opening.lean)和[核验](../../lean/Inverse/OpeningQuery.lean) |
+| 求解器 | [原始解空间](../inverse/solution-space.md)、[授权与投影](../inverse/joint-proof.md)、[制作与容量](../inverse/joint-casting.md)、[阶段关系](../inverse/joint-stages.md) | [协议](../../lean/Protagonist/Protocol.lean)、[制作](../../lean/Protagonist/Casting.lean)、[传播](../../lean/Protagonist/Propagation.lean)、[逐边核验](../../lean/Protagonist/Search.lean)、[调度](../../lean/Protagonist/Schedule.lean)及[等价定理](../../lean/Protagonist/Equivalence.lean) |
+
+[联合入口](../../lean/ProtagonistMain.lean)仅收授权观察与查询控制。制作分支跨日、跨轮共享，时点按原始路径分别保存。求解侧将②③纳入④，⑧归正常出口，正向仍按原始九阶段发布。候选经同一制作及路径逐席核实。依赖限于新求解器和正式 Calculus、Space、Finite、Rules，测试、资料快照和 UI 不进入程序。见[调用前提、权限和构建验收](../../lean/audit/joint/verification.md)。
 
 [正向数学层](../math/README.md)沿用 ADR-002。正向关系从给定配置生成带标签的历史，求解器可用同一历史与逐席投影定义相容性。独立推演由 [Lean 入口](../../lean/README.md)装配封闭的带类型规则表达，求值与证明使用同一单步定义。见[实装验收](../../lean/audit/algebra/release.md)。旧 Python 规则仅用于隔离复验。参见[旧版边界](legacy.md)和[数学证明索引](../../lean/audit/algebra/proofs.md)。
 
@@ -55,12 +57,12 @@
 ## 06 运行过程
 
 测试页把选择作为 JSON 请求提交。单机页通过回环地址 /solo 调用适配层，分席页通过主持端 /seat 提交。适配层调用引擎后返回视图或错误。查看选项和编辑草稿不推进对局。
-示例流程为录入观察、检查一致性、更新候选局面、评估行动、展示依据。若候选为空，先提示冲突并允许更正记录。
+求解器独立接收授权记录并更新候选。空片段仍可继续，只有全域矛盾证据才提示无解。行动评估和建议属于后续决策器。
 
 正向数学推演从锁定完整配置开始，经[开局与九阶段](../math/forward/flow.md)、[同时结算](../math/forward/algebra.md)、轮末及终局。八种配置各用同一公开开关，LL 走专属流程。普通答题取制作名单，远方诅咒在取下段回库存，同批对同一角色的直接移位须指定同一目的地。
 
 ## 07 部署
-独立正向引擎使用 Windows x64 本地 Lean 4.19.0 构建的 forward.exe。单机与分席服务通过 Python 3.12 标准库启动独立的正式进程。按需生成后继，历史保存在内存。应用部署和持久化方案待定。
+独立正向引擎使用 Windows x64 本地 Lean 4.19.0 构建的 forward.exe。单机与分席服务通过 Python 3.12 标准库启动独立的正式进程。按需生成后继，历史保存在内存。联合求解单独构建 protagonist.exe，由[启动器](../../lean/run_protagonist.py)核对发布标记与摘要。重启后只用授权历史重开，故障停用。
 
 ## 08 跨模块约定
 同名身份和事件按模组区分。建议区分已确认事实、玩家假设和推断结果，并为规则保留出处。
@@ -80,12 +82,7 @@
 
 - 已实施 [ADR-008 测试 UI 统一使用正式数学模型](decisions/008-lean-test-ui.md)
 - 已实施 [ADR-009 分席观察与历史运行隔离](decisions/009-seat-status.md)
-- 已实施 [ADR-010 主人公全历史解空间](decisions/010-history-solutions.md)
-- 已实施 [ADR-011 按原始路径保存逆向求解进度](decisions/011-incremental-solutions.md)
-- 已实施 [ADR-012 从公开复原记录构造首盘剧本族](decisions/012-opening-space.md)
-- [ADR-013 逐项核对首盘共享计算](decisions/013-shared-opening-checks.md) 已接入共享核验，原始证人规范化仍有证明义务
-
-- 已实施 [ADR-014 后续历史按规则读集共享有界求解](decisions/014-history-rules.md)，使用[独立求解入口](../../lean/HistoryRules/README.md)
+- 已实施 [ADR-017 联合制作与各时点约束](decisions/017-joint-protagonist-solving.md)，见[发布清单](../../lean/audit/joint/release.json)。
 
 ## 10 质量场景
 建议检查信息隔离。若两份剧本仅隐藏信息不同，玩家可见输入与随机种子相同时，建议应一致。

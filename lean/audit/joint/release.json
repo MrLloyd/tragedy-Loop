@@ -1,0 +1,24 @@
+{
+  "启用": true,
+  "protagonist.exe": "5e996f17ba5f11fd4fd61239062e85db036cbd1316abb6483c70410cead30d02",
+  "正式正向": "002e9199d332ac867597a2b7f179421f6643e0550ddd21b930e6aa57ef9f3574",
+  "启动检查": "7640552c837b7ccae37319e4520474dc5416a4ce2444bb8bbb7b10b77e9a4c81",
+  "验收文件": {
+    "proofs.json": "b0001aaf2bbc14233b712bc091fdf68bb82aea1db38820a592f9514a5d9ee212",
+    "clean.json": "67294ebd5547cc5c468942ee0bfe74fa4f95972952b67e53faae52b345cf1721",
+    "bench.json": "5d450cede8d0d74c5183818dce86d7544604758d23358dc7a9a69ba67d36a7ca",
+    "stage-cases.txt": "6ecc63693e4966933a02a702d675b5d8de23b2bd5c3fbfb787aa3e0f04cc5fc4",
+    "example.jsonl": "d084be999e94f454c738c7bc28ee80ec54b1cbdae39419bba7bedaf39d62c881",
+    "stage-modules.tsv": "a79e4d93132d401d50d3b3900c1706f41fb903c21410c6ab0c9513ee918ec0e8",
+    "stage-nodes.tsv": "5b891676218d8c92362935a936f08f31527d563b7ed623414d426591eb90b25e",
+    "Continuation.lean": "ca607fb7a7415de3f1fc79c0694bed80db82f5803ed2e6a2854cb745ac2d3f4b",
+    "StageCases.lean": "d242cfd506a70094192aa7d7009823832fff860b00b35b195e0b10e72f6eecea",
+    "MatchingCheck.lean": "840a6616e58920f635c5a800ee89e2a985e939cc8de635a26500762f8a48347c",
+    "PropagationCheck.lean": "53416ae9af235d8c03166259abb6edb4abe4576a7155cc07b3eed70667894d0c",
+    "CastingCornerCheck.lean": "f19c0ea8a9c3dac57ba34b63e59cc8b8c4f48913f9887303522f58d8a7422a3e",
+    "StageIndex.lean": "9dadc96fa55c7f52653e08fb6fcc3ae8aaac38a5d76dd89de5fcebbe0664c124",
+    "stage_index.py": "9ebe82cea69d29167a56b0081bb2e8ebbeeab986d4a2834a7a82e0ad0724e849",
+    "CastingCheck.lean": "d3a38cb29a1b30956c86cf6c4e98844cbb4c02fd0a3b8d12cdff9ffdfe856a73",
+    "release.py": "6e2e557d4f2df4695c5df808205d33bfaf8f969627e2cb44e1542b224b3d8a6c"
+  }
+}

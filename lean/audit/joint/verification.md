@@ -1,0 +1,55 @@
+# 联合求解器发布验收
+
+适用 [ADR-017](../../../docs/architecture/decisions/017-joint-protagonist-solving.md) 与 [arc42 第 02、05、09 节](../../../docs/architecture/README.md)。2026-12-28 在 Windows x64 和 Lean 4.19.0 复核。运行方法见[本地协议](../../Protagonist/README.md)。
+
+## 核验对象
+
+原始解取[完整定义](../../../docs/inverse/solution-space.md)中同一条合法历史的逐席投影，限[本案范围](../../../docs/inverse/joint-scope.md)，按[游戏键](../../../docs/inverse/script-key.md)取像。正式制作、原始步、状态和消息规则保持原样。[实施前的双向证明](../../../docs/inverse/joint-proof.md)、[交叉审查](../../../docs/inverse/joint-review.md)及[独立反例审查](../../../docs/inverse/joint-review-traces.md)先于优化实现。制作、阶段两组审查者另按实际定义反查调用。以下核验与[独立正向样本](../../../docs/inverse/joint-fixtures.md)相互独立。
+
+[Original](../../Protagonist/Equivalence.lean) 量化一份有限输入、解析值、正式初态与原始可达末状态。同一末状态的记录含整个前缀。由 [visible_observe](../../Protagonist/Observation.lean) 得到每席全长投影。初见取根，由正式制作字段不变性与公开目录确定。规范化等号按逐条完整消息，手牌按实例对、盘面按行、标志按行内重数比较。检查 History、DeathScene 所有盘面行均有独立等号和分号令牌。事件自由标题在消息中不拆行。只检查种类判断范围。对受理的列，首个手牌只能来自点 6，90 或 93 执行后已发越界消息，故 Original 中恰与本案截点一致。原始字符串未用有限字典替代。
+
+## 调用前提
+
+[Theorems.lean](Theorems.lean) 固定 main、原始关系、搜索和两级并集命题的类型。[CastingProof.lean](CastingProof.lean) 接合槽分配、加载及具体编址。[Run.lean](Run.lean) 导入同一生产定义，把证明延伸到真实 Session.run 和版本已发键。共检查 44 个不同声明，逐项传递依赖见 [proofs.json](proofs.json)。只有 propext、Quot.sound、Classical.choice 的子集。无自设公理、占位证明、原生判等替代证明或其他入口。
+
+`Interpretation p` 是对当前正式规则与计划构造的四项**显式前提**。以下是数学推导及调用点审查，未把四项前提本身全部形式化成无条件 Lean 定理。仅对 intake 受理并经 makePlan 创建的 p 应用，不能任意构造空计划套用。
+
+|前提|实参和核对依据|
+|---|---|
+|encodable|Structural 的生产对象只来自 Make.branch。按各层对象原插入次序写唯一键、数组原序、Unicode 标量和自然数。[逐层编码证明](../../../docs/inverse/joint-casting-acceptance.md#encodable)同时覆盖未通过 F2 的候选。|
+|production|由正式首盘反推常驻、神灵、转校生和手下，保留日期、名单、副线及显写来源的原序。F2.槽 同一读集、满配和例外、FS 回传及固定限度的逐层覆盖见[制作调用核验](../../../docs/inverse/joint-casting-acceptance.md#production)。首盘排序及 FS 优先顺序均为互补分桶。|
+|privateText|用 [Canonical](../../Protagonist/Canonical.lean) 重建对象，消除异树形反例。依[读集与同标签归纳](../../../docs/inverse/joint-proof.md)及[独立复核](../../../docs/inverse/joint-casting-acceptance.md#privatetext)，只有标题及逐事件秘密说明归空，缺省可选附参与空值同读。逐席发布和游戏键均不变。|
+|placed|只对 Start 的实际可达匹配路径使用。四个 point 20 的落点背面、本人紧随的私信和存在时同批翻开分别核对。其余域不需要此证据。[逐项推导](../../../docs/inverse/joint-stage-acceptance.md#实际入口与放置前提)覆盖中途停止、追加和原始同序配对。|
+
+逐个检查[槽容量和回传](../../../docs/inverse/joint-casting-acceptance.md)。mask_iff 与 remaining_iff 保证任意宽度的副本位对应原边。容量为库存重数。没有经 strictCut 核实的失败不删边。propagate_iff 以各关系有证人为前提。FS 前移只在规则、人物白名单及无友好声明条件下进入，且删边仅用在 R3 配 R6 的主谋。此处⑤没有减版图密的来源，故数值变更行必为增长，轮重置不在⑤。其他来源或未决项仍保留。遇到新模组或规则改动应重新核前提。
+
+[阶段复核](../../../docs/inverse/joint-stage-acceptance.md)覆盖 306 项。索引反查和侦探位置下仙人正负区间只影响尝试顺序。核对 contains_iff、interval_support、choicesWith_exact，任意排序均保留两桶。正式 301 后逐席前缀才决定是否进入效果，真实名、未发生、实际通过者及当前限度不被提示替换。实际候选从有限层取具体 X，重复使用同一制作。共享只用整状态、同目标及余深相等或相同父问题下的重复标签。cachedPage_eq 对任意存在的缓存内容成立。作用范围是一项最近结果，未作跨状态近似合并。
+
+## 从执行结果反推与覆盖
+
+1. [main](../../ProtagonistMain.lean) 仅进入 [serve](../../Protagonist/Protocol.lean)。request 经 handle 及 [intake](../../Protagonist/Input.lean) 检查字段、席别和版本。初见不一致及 LL 字母矛盾走独立全域反证，见[范围证明](../../../docs/inverse/joint-proof.md)。不在普通调度上推断全域无解。三席初见逐份保存在 headers 中，禁止通过追加修改后两席初见。进程授权是调用方的责任。
+2. [Session.start、one、run](../../Protagonist/Schedule.lean) 的普通初态为初始层、turn=0、地址 (0,0)、无已发键。page_total 用正式 Installed.initial 及原始可达性保证逐页求值。search_sound 无放置前提即可从命中恢复原始标签列。every_page、visit 给出逐项可靠性，search_iff、page_complete、fair 和 union_iff 对任意目标、有限深度及游戏键构成反向覆盖。遍历不限层数，未限制静默长度。
+3. 追加合法性由 extendsOld 检查。上次已发键的状态由 page_anchored 或 extend_sound 给出锚点。transfer 只用席序及初见不变。resume 每次消耗一个旧锚点并返回可达新命中或空值，游标不前移。有限队列耗尽后即满足 Clocked p 0，旧队列产生的本版已发键也已可靠。旧失败不会传给新版本。
+4. run_one 展开真实的一次工作。advance 证明时钟、页号及已发键的变化。ticks_sound 逐步证明已发键均有原始解。ticks_exist 与 run_union_iff 证明从上述 Clocked 起点持续运行，其已发键集的并等于 Original。具体为每个地址由 fair 找到 i，奇数步 2i+1 检查该格，同键若已发仍在 keys。内核证明的是单位调用及累计键。任意正额度和 JSON 输出另由以下循环核对。每次循环只调用一次 one，并恰在 credit 新增键时把同一个候选与键压入 results。初始结果数组为空，按循环次数归纳，任意分批的状态就是同数单位调用的状态，结果为依次新增的键及候选。正额度连续调用的累计次数无上界。commit 只有整体成功才写回。未声称 Lean 已形式化操作系统、内存可用性或外层 I/O。
+
+[续算测试](Continuation.lean) 使用正式第二日第 90 与 92 边的两列目标。旧命中的后续无解，版本 2 第一次为空，再从根找到同制作的另一路径。另限定两个真实分配验证此前未扫描项，追加与从头均为两键。还检查连续静默段、短深度后重开、256 个地址及 100003 的限度层。大数项是地址测试，没有将未重放的值当成解。拒绝重试本身可能重复发布消息，未把它误作无消息边。
+
+## 复验与发布
+
+在仓库根目录执行。以下命令不更新封存。制作小图、正式阶段以及完整隔离环境的复算命令分别见[制作](../../../docs/inverse/joint-casting-acceptance.md)、[阶段](../../../docs/inverse/joint-stage-acceptance.md)、[隔离与四项对照](validation.md)。
+
+```powershell
+python -B -X utf8 lean/audit/joint/prove.py
+$env:Path = (Resolve-Path .tools/lean-4.19.0-windows/bin).Path + ";" + $env:Path
+Push-Location lean
+try {
+  lake -f protagonist.toml build continuationCases
+  .\.lake\build\bin\continuationCases.exe
+  python -B -X utf8 audit/algebra/verify.py --strict
+} finally { Pop-Location }
+python -B -X utf8 lean/audit/joint/release.py
+```
+
+[隔离记录](clean.json)只含新程序与正式基础库。实际构建 99 模块，工作区和空目录程序同摘要。核对正向封存 426 项。正式正向程序与[发布基线](../algebra/release.md)相符。运行依赖方向为协议、联合求解器、正式规则和通用求值器。求解数学层不改正向定义。权限来自输入列，程序不接触事实快照、测试预期、真实主持端记录、UI 或决策器。未接入分席服务。
+
+[清单核验](release.py)读取隔离、定理、对照及运行检查记录。临时目录仅放入启动器、清单和已核验程序，测试缺清单、缺程序、异版和停用标记均阻断。仅凭单席历史另起进程，版本重回 1，结果与追加一致。[发布清单](release.json)只指定 protagonist.exe。启动器检查启用标记及实际程序摘要，检查失败或进程异常即停止，不尝试历史实现。需停用时将清单的“启用”设为 false。正向规则、入口或前提有变化时先停用，定位首个变化文件，复核证明与回归后才可更新封存。

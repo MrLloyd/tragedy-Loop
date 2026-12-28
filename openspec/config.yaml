@@ -6,14 +6,18 @@ context: |
   Keep OpenSpec structural headings and SHALL/MUST keywords in English.
   项目为本地惨剧轮回辅助决策器。facts/ 只读，遵循 facts/canonical/source-policy.md。
   架构见 docs/architecture/README.md。开发流程无需 Git、分支或远程服务。
+  新建或修订提案前，先实际通读 README.md 和 docs/architecture/README.md，按架构第 02 节核对约束与验收、第 05 节明确职责分层和输入输出，按第 09 节查阅相关 ADR。完成核对后再拟定范围、设计、规格和任务。
   按架构第 02 节，每次优化代码前先对全部适用输入完成与原始数学定义的双向等价证明和独立审查，再开始优化实现。解空间以 docs/inverse/solution-space.md 为基准，保留原定义。样例一致不得替代证明。
 rules:
   proposal:
+    - 写明适用的架构章节、相关 ADR、所属模块、影响范围与不变边界。
     - 说明目标、范围外事项和涉及的规则出处。
   specs:
     - 用可验证的场景描述输入、可见信息和预期结果。
   design:
+    - 对照架构说明现状与目标、数据来源、权限、依赖方向和各层职责。与既有约束冲突时先说明并处理，重要架构决定写入 docs/architecture/decisions/。
     - 涉及跨模块决策时记录备选方案及取舍，并关联架构决策记录。
   tasks:
+    - 按架构第 02、05 节安排分层验收，核对实际职责、数据来源和依赖，区分数学层与实现层。
     - 包含验收场景的验证任务和受影响文档的更新。
     - 解空间优化须先核验 Lean 全称等价定理、假设适用性、执行入口对应和独立反例审查，再允许启用。缺任一项不得验收。

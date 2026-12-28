@@ -1,0 +1,237 @@
+{
+  "入口": "5e996f17ba5f11fd4fd61239062e85db036cbd1316abb6483c70410cead30d02",
+  "相关文件": {
+    "Protagonist/Canonical.lean": "6b698a1c285f741d169bb071a9ddae0d9b36fa51220d2f9d6a23bd45416f82a8",
+    "Protagonist/Cards.lean": "444c703c61412609a8ff4bb659ecc25bfbf0311fedb5870cbfe51604de1d587a",
+    "Protagonist/Casting.lean": "593482edf8988641764c2044cfd320acf57c9dafed60aea4761f423ae64e5e51",
+    "Protagonist/Equivalence.lean": "3d908c2afd27158a1b4345e496a1c29eb738d38f47abf4c57789a1f0470bfd7e",
+    "Protagonist/Family.lean": "5f2b0e6b1a7dfcaef0c62b9da026291feb5ffe20056c8b8e6df52331a4919f0f",
+    "Protagonist/GameKey.lean": "351da27ab7b980071a393f3b7876e7f200d7dd50d0fd9930b9748d0a6d9047ea",
+    "Protagonist/Input.lean": "a63437cff2ecc3380df2670f6718006f0274d224449eb3baf86f640efd9bb73b",
+    "Protagonist/Matching.lean": "3f0bec62050ad431fd9297c8f66ebf3b03cb5d71c32a580153fe99a30b81dacd",
+    "Protagonist/Observation.lean": "07fe7e7fd71acc022790e3101755b59eed375f17eda2faa75bbf3d3b1641aad8",
+    "Protagonist/Occurrence.lean": "124febff34e14b798eae51ca37e4beca4d9d9b7a1ce6e2f2aeebc03030d6ea73",
+    "Protagonist/Propagation.lean": "173300b9d545b02b74598e31bfebbcbf6c870fdea4ec310af642436dc828d00e",
+    "Protagonist/Protocol.lean": "6f02e38fc6541c100ff1930625dea98a1dcd03456999e74d49b877abc4d4d232",
+    "Protagonist/Schedule.lean": "aa7ffc6269d7ec631dee6f97831c78b4cc0c116ee00f522bab27d0956b7e3296",
+    "Protagonist/Search.lean": "fbc0d289e1691d70fe7d7d4ca27c30f718487a3fb7acdd625bf770563adbe3fd",
+    "Protagonist/Soundness.lean": "e54e3aa325d8dd308c7973503702dfcee576780bb4851b280fe756138dcbbcef",
+    "Protagonist/Sources.lean": "08c1d508f782b1ed2fbf62d96f19320582348120751c45bcc868a4396535b1c6",
+    "Protagonist/Stages.lean": "fde7b3e4bc46742e72e420f283275a8157b90e0c74fc7de9efc690223fc11637",
+    "ProtagonistMain.lean": "a524303f6781eb8922ece51d5adf2d721ba8862b0db6a292413b09f134c6393b",
+    "protagonist.toml": "052a944e02f9fb747627319c19b47984c7b7e30aca7c0715741008848771c2c8",
+    "audit/joint/Theorems.lean": "b8a7c15ed2177bee342a39ce5607cd398eed1417edcee4f8fe44a49a8522b8f3",
+    "audit/joint/CastingProof.lean": "642fad169dd8b4c445afe1b119d6c24e914814043c5b1f72ba74ad5d45f41c5d",
+    "audit/joint/Run.lean": "cb4011d710f2efd72e2632db39c729e1e535395253dcc28b578fb76682a210c0",
+    "audit/joint/prove.py": "f62842cafa2cc9d3787b75737cb4db615e4f2ab692a558e82a91e12be9d13ffa"
+  },
+  "传递公理": {
+    "Joint.visible_observe": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Joint.fits_of_replay": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Joint.Family.injections_perm": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Joint.Matching.mask_iff": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Joint.Matching.remaining_iff": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Joint.Matching.keeps": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Joint.Matching.head_support": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Joint.Matching.assignment_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Joint.Matching.enabled_iff_late_filter": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Joint.assemble_exact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Joint.Support.preserve": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Joint.Support.propagate_iff": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Joint.Cards.rows_exact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Joint.Cards.reduce_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Joint.choicesWith_exact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Joint.Occurrence.inter_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Joint.Occurrence.together_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Joint.Occurrence.alternatives_iff": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Joint.Occurrence.limit_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Joint.Occurrence.contains_iff": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Joint.Occurrence.interval_support": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Joint.search_sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Joint.search_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Joint.total": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Joint.fair": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Joint.cachedPage_eq": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Joint.start_iff": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Joint.page_total": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Joint.every_page": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Joint.transfer": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Joint.extend_sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Joint.longer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Joint.visit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Joint.resume": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Joint.union_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Joint.session_union_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Joint.failed_keeps": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Joint.Make.assigned_pages_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Joint.preparation_pages_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Joint.run_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Joint.advance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Joint.ticks_sound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Joint.ticks_exist": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Joint.run_union_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

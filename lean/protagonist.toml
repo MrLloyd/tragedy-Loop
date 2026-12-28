@@ -1,0 +1,38 @@
+name = "protagonist"
+version = "0.1.0"
+defaultTargets = ["protagonist"]
+
+[[lean_lib]]
+name = "Calculus"
+
+[[lean_lib]]
+name = "Space"
+
+[[lean_lib]]
+name = "Finite"
+
+[[lean_lib]]
+name = "Rules"
+
+[[lean_lib]]
+name = "Protagonist"
+
+[[lean_exe]]
+name = "protagonist"
+root = "ProtagonistMain"
+moreLinkArgs = ["-Wl,--no-insert-timestamp"]
+
+[[lean_exe]]
+name = "jointBench"
+root = "JointBench"
+moreLinkArgs = ["-Wl,--no-insert-timestamp"]
+
+[[lean_exe]]
+name = "stageCases"
+root = "audit.joint.StageCases"
+moreLinkArgs = ["-Wl,--no-insert-timestamp"]
+
+[[lean_exe]]
+name = "continuationCases"
+root = "audit.joint.Continuation"
+moreLinkArgs = ["-Wl,--no-insert-timestamp"]
