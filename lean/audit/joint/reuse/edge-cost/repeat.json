@@ -1,0 +1,74 @@
+{
+  "candidate": "6a6296567f5fdd842039e037eaf298e6f7131ec29afec6de1fffceee4aa169c3",
+  "instruments": {
+    "count.exe": "f1a3c5e9dc0e7d6fff259ffb0a97149f80654453ac199e273f4c0ffd79c235a1",
+    "tickets.exe": "ca57df942ab16fff6b5b1353992f6ffde51181a0493e9cb6d937e65f9d2faff3"
+  },
+  "plain": {
+    "cpuMs": 29406.25,
+    "wallMs": 29413.9427,
+    "peak": 99250176,
+    "request": "74958e5c77cd9923416ae22c03e0c75d77de6e249afeda619c8eb87a9bbf07fd",
+    "response": "2525fa7488477eaa606f94eaee1d3253cd6ff4a1def9879c2556c01bb917ef4f"
+  },
+  "meter": {
+    "cpuMs": 28125.0,
+    "wallMs": 28192.7415,
+    "peak": 98775040,
+    "request": "74958e5c77cd9923416ae22c03e0c75d77de6e249afeda619c8eb87a9bbf07fd",
+    "response": "2525fa7488477eaa606f94eaee1d3253cd6ff4a1def9879c2556c01bb917ef4f",
+    "norm": {
+      "requests": 729,
+      "calls": 729,
+      "getEq": 258973,
+      "putEq": 258973,
+      "getMs": 162.7726,
+      "originalMs": 1025.1351,
+      "putMs": 165.9362,
+      "getChainMs": 161.8908,
+      "putChainMs": 151.6738,
+      "resizeMs": 13.3147,
+      "prettyMs": 12.6937,
+      "pretty": 726,
+      "resize": 3,
+      "sharedWrites": 1,
+      "sharedSlots": 16
+    },
+    "exec": {
+      "requests": 6488,
+      "calls": 6488,
+      "getEq": 2071274,
+      "putEq": 2071274,
+      "getMs": 1388.8175,
+      "originalMs": 21954.8173,
+      "putMs": 1628.8918,
+      "getChainMs": 1073.6567,
+      "putChainMs": 1228.9201,
+      "resizeMs": 199.0263,
+      "prettyMs": 681.0471,
+      "pretty": 29721,
+      "resize": 7
+    },
+    "other": {
+      "slots": 20193,
+      "pathMs": 10.4132,
+      "rest": 279000,
+      "restMs": 4.7324
+    }
+  },
+  "heap": {
+    "bare": 26272,
+    "exec": 40670408,
+    "norm": 451493,
+    "keys": 277869,
+    "addresses": 4158440,
+    "rest": 882008
+  },
+  "forest": {
+    "budget": 56,
+    "steps": 6488,
+    "cuts": 5760,
+    "states": 0,
+    "ns": 23477475300
+  }
+}
