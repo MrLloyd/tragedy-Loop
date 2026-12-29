@@ -24,6 +24,23 @@ def versioned (old : Memory) (j : Json) : Except String Session := do
   unless v == s.version do throw "会话版本不匹配"
   return s
 
+/-- 只在新计划上安装本次请求的实参。缺字段取 intake 的 false。 -/
+def permission (j : Json) : Except String Bool :=
+  if (j.getObjVal? "authorized").isOk then j.getObjValAs? _ "authorized" else pure false
+
+def installGrant (j : Json) (s : Session) : Except String Session := do
+  let a ← j.getObjValAs? String "audience"
+  let allow ← permission j
+  if h : a = s.plan.q.audience ∧
+      (seatsFor a allow).toOption = some (s.plan.q.target.map View.seat) then
+    let g : s.plan.Grant := ⟨allow,by
+      rw [← h.1]
+      have e := h.2
+      cases he : seatsFor a allow <;> simp [he,Except.toOption] at e
+      exact congrArg Except.ok e⟩
+    return {s with table := {grant := some g}}
+  else throw "授权与计划不符"
+
 def handle (old : Memory) (j : Json) : Except String Reply := do
   let op ← j.getObjValAs? String "op"
   let work ← j.getObjValAs? Nat "work"
@@ -57,7 +74,8 @@ def handle (old : Memory) (j : Json) : Except String Reply := do
   let version := (old.map (·.version)).getD 0 + 1
   let run := match reason with
     | some why => (Session.blocked q version why).run work
-    | none => (Session.start q version ((base.map (·.saved)).getD [])).bind (·.run work)
+    | none => (Session.start q version ((base.map (·.saved)).getD [])).bind fun s =>
+      (installGrant j s).bind (·.run work)
   let (mem,reply) := commit old run
   if mode == "temporary" then
     return (old, ((reply.setObjVal! "version" .null).setObjVal! "temporary" (.bool true)).setObjVal!

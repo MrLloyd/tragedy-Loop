@@ -14,14 +14,17 @@ structure Owner where
   seats : List String
   deriving DecidableEq
 
-structure Plan (o : Owner) where
+-- 内部全称规格允许任意 Query，但不签发许可。真实受理只用 Plan。
+structure Scope (o : Owner) (verified : Bool) where
   instanceId : Nat
   version : Nat
   query : Query
   permission : Bool
-  authorized : seatsFor o.audience permission = .ok o.seats
+  authorized : if verified then seatsFor o.audience permission = .ok o.seats else permission = false
   audience : query.audience = o.audience
   seats : query.target.map View.seat = o.seats
+
+abbrev Plan (o : Owner) := Scope o true
 
 inductive Source where
   | hint | structured | raw | prior
@@ -65,14 +68,14 @@ structure Cell (o : Owner) (k : Key) where
 
 abbrev Table (o : Owner) := Std.DHashMap Key (Cell o)
 
-variable {o : Owner} {p : Plan o}
+variable {o : Owner} {b : Bool} {p : Scope o b}
 
-structure Ticket (p : Plan o) (k : Key) where
+structure Ticket {b : Bool} (p : Scope o b) (k : Key) where
   address : Address
   answer : Cell o k
   miss : Bool
 
-structure Trial (p : Plan o) where
+structure Trial {b : Bool} (p : Scope o b) where
   base : Table o
   delta : Table o := {}
   newest : List ((k : Key) × Ticket p k) := []
@@ -100,6 +103,8 @@ def discard (t : Trial p) := t.base
 
 variable (t : Trial p) (a : Address) (k j : Key)
 
+section
+variable {p : Plan o} (t : Trial p) (a : Address) (k j : Key)
 theorem exact_result : (request t a k).1.answer.value = original k :=
   (request t a k).1.answer.valid
 
@@ -119,7 +124,9 @@ theorem trace :
   unfold request
   split <;> exact ⟨rfl,rfl,rfl⟩
 
-theorem after :
+end
+
+theorem afterScope :
     lookup (request t a k).2 j =
       if h : k = j then some (h ▸ (request t a k).1.answer) else lookup t j := by
   by_cases e : k = j
@@ -159,7 +166,7 @@ private theorem merge_some (xs : List ((i : Key) × Cell o i)) (b : Table o) (v 
         fun h => eq (congrArg Sigma.fst h).symm
       simp [ne,Std.DHashMap.get?_insert,eq]
 
-theorem committed : (commit t).get? k = lookup t k := by
+theorem committedScope : (commit t).get? k = lookup t k := by
   have eq (v : Cell o k) : (commit t).get? k = some v ↔
       t.delta.get? k = some v ∨ t.base.get? k = some v := by
     rw [commit,merge_some,Std.DHashMap.mem_toList_iff_get?_eq_some]
@@ -174,28 +181,28 @@ theorem committed : (commit t).get? k = lookup t k := by
       | none => rfl
       | some v => simp [d,b] at eq; exact absurd c (eq v)
 
-def resume (q : Plan o) : Trial q := {base := commit t}
+def resume (q : Scope o b) : Trial q := {base := commit t}
 
-theorem resumed (q : Plan o) : lookup (resume t q) k = lookup t k := by
-  simp [lookup,resume,committed]
+theorem resumedScope (q : Scope o b) : lookup (resume t q) k = lookup t k := by
+  simp [lookup,resume,committedScope]
 
 /-- 一条成功链，跨请求只能同所有者提交。计数来自实际请求的未中标记。 -/
 inductive Chain {o : Owner} (key : Key) :
-    {p : Plan o} → Trial p → Nat → {q : Plan o} → Trial q → Prop where
-  | stop {p} (t : Trial p) : Chain key t 0 t
-  | call {p q} (t : Trial p) (a : Address) (j : Key) {n} {u : Trial q} :
+    {b : Bool} → {p : Scope o b} → Trial p → Nat → {q : Scope o b} → Trial q → Prop where
+  | stop {b} {p : Scope o b} (t : Trial p) : Chain key t 0 t
+  | call {b} {p q : Scope o b} (t : Trial p) (a : Address) (j : Key) {n} {u : Trial q} :
       Chain key (request t a j).2 n u →
       Chain key t ((if j = key ∧ (request t a j).1.miss then 1 else 0) + n) u
-  | next {p q r} (t : Trial p) {n} {u : Trial r} :
+  | next {b} {p q r : Scope o b} (t : Trial p) {n} {u : Trial r} :
       Chain key (resume t q) n u → Chain key t n u
 
-theorem once {q : Plan o} {u : Trial q} {n : Nat} (h : Chain k t n u) :
+theorem onceScope {q : Scope o b} {u : Trial q} {n : Nat} (h : Chain k t n u) :
     n ≤ (if (lookup t k).isSome then 0 else 1) := by
   induction h with
   | stop => exact Nat.zero_le _
-  | next t h ih => simpa [resumed] using ih
+  | next t h ih => simpa [resumedScope] using ih
   | call t a j h ih =>
-    rw [after] at ih
+    rw [afterScope] at ih
     by_cases e : j = k
     · subst j
       simp at ih
@@ -204,6 +211,20 @@ theorem once {q : Plan o} {u : Trial q} {n : Nat} (h : Chain k t n u) :
 
 
 
+
+variable {p : Plan o} (t : Trial p) (a : Address) (k j : Key)
+
+theorem committed : (commit t).get? k = lookup t k := committedScope t k
+
+theorem resumed (q : Plan o) : lookup (resume t q) k = lookup t k := resumedScope t k q
+
+theorem after :
+    lookup (request t a k).2 j =
+      if h : k = j then some (h ▸ (request t a k).1.answer) else lookup t j :=
+  afterScope t a k j
+
+theorem once {q : Plan o} {u : Trial q} {n : Nat} (h : Chain k t n u) :
+    n ≤ (if (lookup t k).isSome then 0 else 1) := onceScope t k h
 
 variable (w : String) (s : State) (n : Normal) (l : Label)
 

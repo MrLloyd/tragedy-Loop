@@ -2,7 +2,7 @@ import Protagonist.StepReuse
 
 namespace Joint.StepReuse.Traversal
 open Rule Machine
-variable {o : Owner} {p : Plan o} {α β : Type}
+variable {o : Owner} {b : Bool} {p : Scope o b} {α β : Type}
 
 /-- 只允许串接本计划的真实请求，不在页内提交。 -/
 inductive Calls : Trial p → Trial p → Prop where
@@ -10,8 +10,8 @@ inductive Calls : Trial p → Trial p → Prop where
   | one (t : Trial p) (a : Address) (k : Key) : Calls t (request t a k).2
   | seq {t u v : Trial p} : Calls t u → Calls u v → Calls t v
 
-theorem Calls.extend {t u : Trial p} (h : Calls t u) (k : Key)
-    {q : Plan o} {v : Trial q} {m} (tail : Chain k u m v) :
+theorem Calls.extendScope {t u : Trial p} (h : Calls t u) (k : Key)
+    {q : Scope o b} {v : Trial q} {m} (tail : Chain k u m v) :
     ∃ n, Chain k t n v := by
   induction h generalizing m with
   | nil => exact ⟨_,tail⟩
@@ -20,7 +20,7 @@ theorem Calls.extend {t u : Trial p} (h : Calls t u) (k : Key)
     obtain ⟨_,e⟩ := right tail
     exact left e
 
-structure OutputPair (p : Plan o) (α : Type) where
+structure OutputPair {b : Bool} (p : Scope o b) (α : Type) where
   value : α
   trial : Trial p
 
@@ -28,10 +28,10 @@ structure OutputPair (p : Plan o) (α : Type) where
 abbrev Run (t : Trial p) (spec : α) :=
   { r : OutputPair p α // r.value = spec ∧ Calls t r.trial }
 
-theorem bounded {t : Trial p} {x : α} (r : Run t x) (k : Key) :
+theorem boundedScope {t : Trial p} {x : α} (r : Run t x) (k : Key) :
     ∃ n, Chain k t n r.val.trial ∧ n ≤ (if (lookup t k).isSome then 0 else 1) := by
-  obtain ⟨n,h⟩ := r.property.2.extend k (.stop _)
-  exact ⟨n,h,once t k h⟩
+  obtain ⟨n,h⟩ := r.property.2.extendScope k (.stop _)
+  exact ⟨n,h,onceScope t k h⟩
 
 def done (t : Trial p) (x : α) : Run t x := ⟨⟨x,t⟩,rfl,.nil t⟩
 
@@ -171,6 +171,16 @@ variable (w : String) (s : State) (d : Nat) (t : Trial p)
 
 def hint (turn : Nat) := prompt {} w s d ⟨.hint,turn,[]⟩ t
 def full (page : Page) := trees page.fast w s d page.root t
+
+variable {p : Plan o} (t : Trial p)
+
+theorem Calls.extend {t u : Trial p} (h : Calls t u) (k : Key)
+    {q : Plan o} {v : Trial q} {m} (tail : Chain k u m v) :
+    ∃ n, Chain k t n v := h.extendScope k tail
+
+theorem bounded {t : Trial p} {x : α} (r : Run t x) (k : Key) :
+    ∃ n, Chain k t n r.val.trial ∧ n ≤ (if (lookup t k).isSome then 0 else 1) :=
+  boundedScope r k
 
 theorem hint_eq (turn : Nat) :
     (hint w s d t turn).val.value = search {} p.query.target s d :=

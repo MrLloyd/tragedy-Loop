@@ -1,3 +1,4 @@
+import Protagonist.StepTraversal
 import Protagonist.Initialization
 import Protagonist.Propagation
 import Protagonist.History
@@ -155,8 +156,25 @@ structure Plan.Shared (p : Plan) where
   val : Family Json
   property : ∀ c, val = p.family c
 
+def Plan.owner (p : Plan) (v : Nat) : StepReuse.Owner :=
+  ⟨v,1,1,1,p.q.audience,p.q.target.map View.seat⟩
+
+abbrev Plan.Grant (p : Plan) :=
+  {allow : Bool // seatsFor p.q.audience allow = .ok (p.q.target.map View.seat)}
+
+-- 版本只在本进程的独立计划表内编号。重开、追加和临查不查其他表。
+def Plan.scope (p : Plan) (v : Nat) (g : Option p.Grant) :
+    StepReuse.Scope (p.owner v) g.isSome :=
+  ⟨v,v,p.q,(g.map Subtype.val).getD false,by
+    cases g with
+    | none => rfl
+    | some a => exact a.property, rfl,rfl⟩
+
 structure Plan.Table (p : Plan) (version : Nat) where
   entries : List (Init.Entry p.q) := []
+  consumed : Nat := 0
+  grant : Option p.Grant := none
+  trial : StepReuse.Trial (p.scope version grant) := {base := {}}
 
 structure Session where
   version : Nat
@@ -253,26 +271,53 @@ structure Ticket where
 
 abbrev Work (s : Session) := Except String (List Hit) × s.plan.Table s.version
 
+open StepReuse.Traversal
+
+abbrev Answer := Except String (List Hit)
+
+def finishHint (w : String) (j : Json) (r : Report) : Answer :=
+  if r.failed then .error "提示页求值失败"
+  else .ok (r.hit.toList.map (Hit.mk w j))
+
+def rooted (s : Session) (k : Ticket) (j : Json) (root : State) :
+    Run s.table.trial (match k.source with
+      | .hint => finishHint k.w j (search {} s.plan.q.target root (s.plan.q.budget 0))
+      | .tree fast d => checked k.w j (forest fast s.plan.q.target root d)) := by
+  cases h : k.source with
+  | hint =>
+    exact StepReuse.Traversal.map (fun _ => search {} s.plan.q.target root (s.plan.q.budget 0))
+      (hint k.w root (s.plan.q.budget 0) s.table.trial k.turn) (finishHint k.w j)
+  | tree fast d =>
+    cases fast
+    · exact StepReuse.Traversal.map (fun _ => forest false s.plan.q.target root d)
+        (full k.w root d s.table.trial (.raw k.turn)) (checked k.w j)
+    · exact StepReuse.Traversal.map (fun _ => forest true s.plan.q.target root d)
+        (full k.w root d s.table.trial (.structured k.turn)) (checked k.w j)
+
+def dispatch (s : Session) (k : Ticket)
+    (r : Except String (Json × Except String (Option State))) :
+    Run s.table.trial (match r with
+      | .error _ | .ok (_, .ok none) => .ok []
+      | .ok (_, .error e) => .error e
+      | .ok (j, .ok (some root)) => match k.source with
+        | .hint => finishHint k.w j (search {} s.plan.q.target root (s.plan.q.budget 0))
+        | .tree fast d => checked k.w j (forest fast s.plan.q.target root d) : Answer) := by
+  split
+  · exact done s.table.trial (.ok [] : Answer)
+  · exact done s.table.trial (.ok [] : Answer)
+  · rename_i _ e; exact done s.table.trial (.error e : Answer)
+  · exact rooted s k _ _
+
 def visit (s : Session) (k : Ticket) : s.Work :=
   let (t,es) := Init.fetch k.w s.table.entries
-  let q := s.plan.q
-  let answer := match t.val.result with
-    | .error _ | .ok (_, .ok none) => .ok []
-    | .ok (_, .error e) => .error e
-    | .ok (j, .ok (some root)) =>
-      match k.source with
-      | .hint =>
-        let r := search {} q.target root (q.budget 0)
-        if r.failed then .error "提示页求值失败"
-        else .ok (r.hit.toList.map (Hit.mk k.w j))
-      | .tree fast d => checked k.w j (forest fast q.target root d)
-  (answer,⟨es⟩)
+  let r := (s.dispatch k t.val.result).val
+  (r.value,{s.table with entries := es, trial := r.trial})
 
 theorem visit_eq (s : Session) (k : Ticket) : (s.visit k).1 =
     match k.source with
     | .hint => suggest s.plan.q k.w
     | .tree fast d => examine fast s.plan.q k.w d := by
-  simp only [visit, Init.fetch_eq]
+  simp only [visit, (dispatch _ _ _).property.1, Init.fetch_eq]
   cases k.source <;> simp only [suggest,examine] <;> cases Json.parse k.w with
   | error => rfl
   | ok j =>
@@ -281,9 +326,20 @@ theorem visit_eq (s : Session) (k : Ticket) : (s.visit k).1 =
     | error => rfl
     | ok o => cases o <;> rfl
 
+def priorItem (s : Session) (x : Hit) : s.Work :=
+  let r := (full x.writing x.state (s.plan.q.budget 0) s.table.trial
+    (.prior s.table.consumed)).val
+  (checked x.writing x.candidate r.value,
+    {s.table with consumed := s.table.consumed + 1, trial := r.trial})
+
+theorem priorItem_eq (s : Session) (x : Hit) :
+    (s.priorItem x).1 = continueAt s.plan.q x :=
+  congrArg (checked x.writing x.candidate) (full x.writing x.state (s.plan.q.budget 0)
+    s.table.trial (.prior s.table.consumed)).property.1
+
 def workItem (s : Session) : s.Work :=
   match s.prior with
-  | x :: _ => (continueAt s.plan.q x,s.table)
+  | x :: _ => s.priorItem x
   | [] =>
     let a := s.address
     if s.turn % 3 == 2 then
@@ -301,7 +357,7 @@ def workItem (s : Session) : s.Work :=
 theorem workItem_eq (s : Session) : s.workItem.1 = s.batch := by
   simp only [workItem,batch,page,universal]
   cases s.prior with
-  | cons => rfl
+  | cons => exact priorItem_eq ..
   | nil =>
     simp only
     (repeat' split) <;> simp only [visit_eq]
