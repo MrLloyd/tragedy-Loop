@@ -104,7 +104,158 @@ def lookup (t : Trial p) (k : Key) : Option (Cell o k) :=
   | some v => some v
   | none => t.base.get? k
 
+namespace Suffix
+
+structure Choice where
+  whole : Bool
+  used : Bool
+  row : Row
+
+-- none 单独表示异长。保留两侧原节点，回升时只在右边全等时比较。
+def select : Row → Row → Option Choice
+  | [], [] => some ⟨true,false,[]⟩
+  | old@(a :: xs), fresh@(b :: ys) =>
+    match select xs ys with
+    | none => none
+    | some r =>
+      if r.whole && decide (a = b) then some ⟨true,true,old⟩
+      else some ⟨false,r.used,if r.used then b :: r.row else fresh⟩
+  | _, _ => none
+
+theorem mismatch (x y : Row) : select x y = none ↔ x.length ≠ y.length := by
+  induction x generalizing y with
+  | nil => cases y <;> simp [select]
+  | cons a xs ih =>
+    cases y with
+    | nil => simp [select]
+    | cons b ys =>
+      rw [select]
+      specialize ih ys
+      cases h : select xs ys <;> simp [h] at ih ⊢
+      · exact ih
+      · split <;> simp [ih]
+
+-- d 是最早可切位置，故旧尾长度为 N-d。该见证只在证明中出现。
+structure Cut (x y : Row) (r : Choice) (d : Nat) : Prop where
+  bound : d ≤ y.length
+  tail : x.drop d = y.drop d
+  least : ∀ i, x.drop i = y.drop i → d ≤ i
+  whole : r.whole = true ↔ x = y
+  used : r.used = true ↔ d < y.length
+  origin : r.row = if r.used then y.take d ++ x.drop d else y
+
+theorem longest (x y : Row) (r : Choice) (h : select x y = some r) :
+    ∃ d, Cut x y r d := by
+  induction x generalizing y r with
+  | nil =>
+    cases y <;> simp [select] at h
+    subst r
+    exact ⟨0, by constructor <;> simp⟩
+  | cons a xs ih =>
+    cases y with
+    | nil => simp [select] at h
+    | cons b ys =>
+      rw [select] at h
+      cases e : select xs ys with
+      | none => simp [e] at h
+      | some u =>
+        obtain ⟨d,c⟩ := ih ys u e
+        simp only [e, Bool.and_eq_true, decide_eq_true_eq, c.whole] at h
+        split at h
+        · next eq =>
+            obtain ⟨rfl,rfl⟩ := eq
+            cases h
+            exact ⟨0, by constructor <;> simp⟩
+        · next ne =>
+            cases h
+            have diff : a :: xs ≠ b :: ys := by
+              intro eq
+              exact ne ⟨(List.cons.inj eq).2,(List.cons.inj eq).1⟩
+            refine ⟨d+1, Nat.succ_le_succ c.bound, c.tail, ?_, ?_, ?_, ?_⟩
+            · intro i hi
+              cases i with
+              | zero => exact False.elim (diff hi)
+              | succ j => exact Nat.succ_le_succ (c.least j hi)
+            · simp [diff]
+            · simpa using c.used
+            · simp only [c.origin]
+              cases u.used <;> simp
+
+theorem value (x y : Row) (r : Choice) (h : select x y = some r) : r.row = y := by
+  obtain ⟨_,c⟩ := longest x y r h
+  rw [c.origin,c.tail]
+  simp
+
+private theorem fromBind {α β : Type} {v : Result α} {f : α → Result β} {b : β}
+    (h : (v >>= f) = .ok b) : ∃ a, f a = .ok b := by
+  cases v with
+  | error => cases h
+  | ok a => exact ⟨a,h⟩
+
+theorem shape (p : Program) (s : State) (n : Normal) (l : Label) (t : State)
+    (h : execute p s n l = .ok t) :
+    ∃ ms, t.log = s.log ++ [⟨l,ms,t.now,t.pc⟩] := by
+  unfold execute at h
+  repeat obtain ⟨_,h⟩ := fromBind h
+  cases h
+  exact ⟨_,rfl⟩
+
+def rebuild (s t : State) : State :=
+  match select s.now t.now with
+  | some ⟨_,true,row⟩ =>
+    match t.log.getLast? with
+    | some e => ⟨row,t.pc,s.log ++ [{e with after := row}]⟩
+    | none => t
+  | _ => t
+
+theorem rebuild_eq (p : Program) (s : State) (n : Normal) (l : Label) (t : State)
+    (h : execute p s n l = .ok t) : rebuild s t = t := by
+  obtain ⟨ms,log⟩ := shape p s n l t h
+  unfold rebuild
+  split
+  · next w row eq =>
+      have same : row = t.now := value _ _ _ eq
+      rw [same,log]
+      simp only [List.getLast?_concat]
+      rw [← log]
+  · rfl
+
+end Suffix
+
+def adapt : (k : Key) → Output k → Output k
+  | .norm .., v => v
+  | .exec _ s _ _, v =>
+    match v with
+    | .error _ => v
+    | .ok t => .ok (Suffix.rebuild s t)
+
+theorem adapt_eq (k : Key) : adapt k (original k) = original k := by
+  cases k with
+  | norm => rfl
+  | exec w s n l =>
+    simp only [original, adapt]
+    cases h : execute Round.program s n l with
+    | error => rfl
+    | ok t => simp [Suffix.rebuild_eq _ _ _ _ _ h]
+
+@[inline] def missCell (k : Key) : Cell o k :=
+  ⟨adapt k (original k),adapt_eq k⟩
+
+theorem missCell_eq (k : Key) : missCell (o := o) k = ⟨original k,rfl⟩ := by
+  simp [missCell,adapt_eq]
+
 def request (t : Trial p) (a : Address) (k : Key) : Ticket p k × Trial p :=
+  match lookup t k with
+  | some v =>
+    let r : Ticket p k := ⟨a,v,false⟩
+    (r, {t with newest := ⟨k,r⟩ :: t.newest})
+  | none =>
+    let v : Cell o k := missCell k
+    let r : Ticket p k := ⟨a,v,true⟩
+    (r, {t with delta := t.delta.insert k v, newest := ⟨k,r⟩ :: t.newest})
+
+theorem request_eq (t : Trial p) (a : Address) (k : Key) :
+    request t a k = (
   match lookup t k with
   | some v =>
     let r : Ticket p k := ⟨a,v,false⟩
@@ -112,7 +263,9 @@ def request (t : Trial p) (a : Address) (k : Key) : Ticket p k × Trial p :=
   | none =>
     let v : Cell o k := ⟨original k,rfl⟩
     let r : Ticket p k := ⟨a,v,true⟩
-    (r, {t with delta := t.delta.insert k v, newest := ⟨k,r⟩ :: t.newest})
+    (r, {t with delta := t.delta.insert k v, newest := ⟨k,r⟩ :: t.newest})) := by
+  unfold request
+  simp only [missCell_eq]
 
 def merge (b : Table o) (xs : List ((k : Key) × Cell o k)) : Table o :=
   xs.foldl (fun m e => m.insert e.1 e.2) b
