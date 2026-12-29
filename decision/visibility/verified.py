@@ -1,10 +1,13 @@
 """仅供串行、已认证的离线主持端。公开操作不接收句柄或快照。"""
 from dataclasses import dataclass
 from functools import wraps
+import hashlib
 import json
 
 from preview.native import Engine
-from . import _encode, SEATS
+from . import _Cache, _encode, SEATS
+from .later import _panel
+from .values import H, Input, Task
 from .planning import PlanningSession
 
 
@@ -60,10 +63,88 @@ class _Frame:
     menu: bytes
 
 
+_AREA = Task("手下初区", ("J",), "J")
+_ZONES = ("医院", "神社", "都市", "学校")
+# 固定版 F4 的三份公开目录只按模组取值。防止多次查询共同漏项。
+_CATALOGS = {
+    "FS": "f9caf94a040fa3aab5f5be46a47ad2e59650aa6896122eaf243c666d41a377b6",
+    "BTX": "008f6bacdd85862311ff3b5ccd9f7386c43d9423f3deb4ce6d3f919ea3b21221",
+    "BTX+": "7af961aeea489b28d53760033e8de4bbcb2ab0fbf41528816e21d494b324591d",
+    "MZ": "88a82295fda33944a03b0db6303bad59f6b415b7b53a924a6c9445cc4fe8f717",
+    "MC": "93627dcb2c78829f812dd91529549262e245eba14c2a40ce233b5a10d9005f49",
+    "HSA": "7a6f27ba48fa5c78050d93d70f4a8e3c6795019ce749b25e4e33d17dd6b33220",
+    "WM": "bb734d8b65ae5a0c033a1ad45a98f9e81abbe83614fdd72798d186a3585ceac5",
+    "AHR": "1a21c7bdfdda52c9992ff1e07401f9c4fe42a423d73eb973c38aaca255de1cb7",
+    "LL": "98955f307999dc23d193df51f4f9b45b9ccc49e03ed4192d3a995771185d2ca7",
+}
+
+
+def _area_window(view):
+    """只读已核 J 初见与交错实收。"""
+    config = json.loads(view.initial)["secret"]
+    cards = [card for card in config["roster"] if card["name"] == "手下"]
+    if not cards:
+        return None
+    _require(len(cards) == 1 and cards[0]["origin"] is None)
+    loop, phase, leader, reports = 1, "开局", None, 0
+    for kind, args in view.messages:
+        if kind == "初区":
+            _require(len(args) == 1 and args[0] in _ZONES)
+            reports += 1
+        elif kind == "盘面":
+            cells = _panel(args)
+            if ("队长",) in cells:
+                leader, = cells["队长",]
+                _require(leader in H)
+            if ("阶段",) in cells:
+                phase, = cells["阶段",]
+            if ("轮",) in cells:
+                loop += 1
+                _require(cells["轮",] == (str(loop),) and loop <= config["loops"])
+    if leader and reports == loop - 1 and phase == ("开局" if loop == 1 else "商议"):
+        return loop, phase, leader
+    return None
+
+
+def _verify_area(frame, window, initial):
+    """仅否决。对照整份域，禁止从真实控制生成任务。"""
+    now = json.loads(frame.entries[-1])["after"]
+    _require(now["pc"] == "手下初区" and
+             _encode((now["loop"], now["phase"], now["leader"])) == _encode(window))
+    catalogs = _encode([initial[k] for k in ("rules", "roles", "incidents")])
+    _require(hashlib.sha256(catalogs).hexdigest() == _CATALOGS[initial["m"]])
+    expected = dict(mode="选", group=["J"], discussion=H if initial["talk"] else [],
+                    labels=[{"pick": {"group": ["J"], "arg": {"area": {"z": z}}}}
+                            for z in _ZONES])
+    _require(frame.menu == _encode(expected))
+    # 逐边对照，连同源删报、重复、改区及冒充选择一起否决。
+    pc = "首队长"
+    for saved in frame.entries:
+        edge = json.loads(saved)
+        messages = edge["messages"]
+        if pc == "首队长":
+            first = edge["label"]["pick"]["arg"]["leader"]["i"]
+            _require(str(first) in H and messages == [
+                dict(kind="盘面", args=["队长", "=", str(first), ";"], audience=list(SEATS))])
+        reports = [m for m in messages if m["kind"] == "初区"]
+        if pc == "手下初区":
+            pick = edge["label"]["pick"]
+            z = pick["arg"]["area"]["z"]
+            _require(pick["group"] == ["J"] and z in _ZONES and
+                     reports == [dict(kind="初区", args=[z], audience=["J"])] and
+                     not any(m["kind"] == "选择" for m in messages))
+        else:
+            _require(not reports)
+        pc = edge["after"]["pc"]
+
+
 class VerifiedHost:
     """独占一局。用 contextlib.closing 管理生命周期。"""
 
-    def __init__(self, config):
+    def __init__(self, config, *, offline_j_private=False):
+        _require(type(offline_j_private) is bool)
+        self._private_cache = _Cache() if offline_j_private else None
+        self._grant = None
         self._frames = []
         self._engine = Engine()
         self._session = None
@@ -98,6 +179,7 @@ class VerifiedHost:
             raise
 
     def close(self):
+        self._grant = None
         if self._session is not None:
             self._session.close()
         self._frames.clear()
@@ -134,6 +216,7 @@ class VerifiedHost:
 
     @_guard
     def advance(self, label):
+        self._grant = None
         self._session.close()
         current = self._frames[-1]
         move = json.loads(_encode(label))
@@ -156,6 +239,7 @@ class VerifiedHost:
 
     @_guard
     def undo(self):
+        self._grant = None
         self._session.close()
         _require(len(self._frames) > 1)
         self._frames.pop()
@@ -169,8 +253,25 @@ class VerifiedHost:
 
     @_guard
     def select(self, seat):
+        self._grant = None
         snapshot = self._session.refresh(self._frames[-1].handle)
+        if self._private_cache is not None and type(seat) is str and seat == "J":
+            view = snapshot.record.author
+            window = _area_window(view)
+            if window:
+                _verify_area(self._frames[-1], window, json.loads(view.initial))
+                batch = self._private_cache.batch((Input("J", view, _AREA),))
+                ticket = object()
+                self._grant = (ticket, snapshot, batch)
+                return ticket
         return self._session.select(snapshot, seat)
+
+    def _private_inputs(self, ticket, seat):
+        if self._grant and type(seat) is str and seat == "J":
+            issued, snapshot, batch = self._grant
+            if ticket is issued and snapshot is self._session._current:
+                return batch
+        return None
 
     def _check_current(self):
         _require(self._session.review(self._frames[-1]) == self._session._current)
@@ -178,9 +279,13 @@ class VerifiedHost:
     @_guard
     def inputs(self, ticket, seat):
         self._check_current()
+        if batch := self._private_inputs(ticket, seat):
+            return batch
         return self._session.inputs(ticket, seat)
 
     @_guard
     def deliver(self, ticket, seat):
         self._check_current()
+        if self._private_inputs(ticket, seat):
+            return _AREA.kind, _AREA.slots
         return self._session.deliver(ticket, seat)
