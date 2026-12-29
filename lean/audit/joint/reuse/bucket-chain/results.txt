@@ -1,0 +1,663 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+源码及配置 447 2df20f2038e72148504395684fa05c5a36dad6228823050a81e0f2ab4064adf1
+候选 8edf66f5b7131a7595deb9fecb9d89b143eb376ecbfaf76179f8aafde56997f7
+生成 C 静态调用点、回调与直接绕行检查通过
+协议 19/8 行，单席各 3/2 行通过
+四路、跨批复用、版本、授权、临查与失败回滚通过
+正式首步、静默步、全部有序来源配对、异键、重复槽、错误、空值与撤销通过
+递归、票序、短路、空尾、静默和错误通过
+InitProtocol 完整通过 40293fad06fe9055ee6fb87ce4141fbc28f9e089bb036eb7c53d7dcbb676c06a
+GrantCheck 完整通过 857b41220b9972a9127b449c61d8f865fdf9e4fcd2a308d4bf9be0f99b6099df
+BucketCheck 完整通过 45f53cd607284a2699d691e544e1d42d33cd2fafa8d182e618fc743030c947e5 同桶异键、完整日志、位置、故障及嵌套值通过
+Reindex 完整通过 83e01e9104f68a1eab15bd92e7239e9900e8ce90e5cbd0311a0149a0b0a89358
+IntakeCheck 完整通过 5fcc149f75d450fc9fe2da499559bd66c756c616e84fde03d45e37e0441b9299
+SessionCheck 完整通过 e348b86190145e8d833469e9922391c7b005d13e52ef4d1a7b872b14342de3eb
+141 根，全称类型及传递公理
+Joint.fair (a : Joint.Address) : Joint.diagonal (Joint.tri (a.cap + a.page) + a.page) = a
+'Joint.fair' depends on axioms: [propext, Quot.sound]
+Joint.writing_surj (w : String) : ∃ len code, Joint.writing len code = w
+'Joint.writing_surj' depends on axioms: [propext, Quot.sound]
+Joint.start_iff {j : Lean.Json} {q : Joint.Query} {s : Rule.Machine.State} :
+  Joint.begin? q j = Except.ok (some s) ↔ Joint.Start q j s
+'Joint.start_iff' depends on axioms: [propext, Quot.sound]
+Joint.begin_total (q : Joint.Query) (c : Lean.Json) : ∃ o, Joint.begin? q c = Except.ok o
+'Joint.begin_total' depends on axioms: [propext, Quot.sound]
+Joint.transfer {q old : Joint.Query} {h : Joint.Hit} (ext : q.extendsOld old = true) (valid : Joint.Anchored old h) :
+  Joint.Anchored q h
+'Joint.transfer' depends on axioms: [propext, Quot.sound]
+Joint.forest_sound {fast : Bool} {h : Joint.Target} {s : Rule.Machine.State} {d : Nat} {t : Rule.Machine.State}
+  (hit : t ∈ (Joint.forest fast h s d).states) : Joint.Witness h s t d
+'Joint.forest_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.forest_complete {h : Joint.Target} {s : Rule.Machine.State} {d : Nat} {t : Rule.Machine.State}
+  (w : Joint.Witness h s t d) : t ∈ (Joint.forest false h s d).states
+'Joint.forest_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.forest_fast_complete {h : Joint.Target} {root s : Rule.Machine.State} {d : Nat} {t : Rule.Machine.State}
+  (law : Joint.PlacementLaw h root) (reach : Rule.Machine.Reach Rule.Round.program root s) (w : Joint.Witness h s t d) :
+  t ∈ (Joint.forest true h s d).states
+'Joint.forest_fast_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.forest_total {c : Lean.Json} {s : Rule.Machine.State} (reach : Rule.GameReach c s) (fast : Bool)
+  (h : Joint.Target) (d : Nat) : (Joint.forest fast h s d).failed = false
+'Joint.forest_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.forest_labels {s t : Rule.Machine.State} {ls : List Rule.Machine.Label}
+  (r : Rule.Machine.replay Rule.Round.program s ls = Except.ok t) :
+  List.map Rule.Machine.Event.label (List.drop s.log.length t.log) = ls
+'Joint.forest_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.batch_ok (s : Joint.Session) (old : ∀ (x : Joint.Hit), x ∈ s.prior → Joint.Anchored s.plan.q x) :
+  ∃ xs, s.batch = Except.ok xs ∧ ∀ (x : Joint.Hit), x ∈ xs → Joint.ValidHit s.plan.q x
+'Joint.batch_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.universal_iff (q : Joint.Query) (x : Joint.Hit) :
+  (∃ i xs, Joint.universal q (Joint.diagonal i) = Except.ok xs ∧ x ∈ xs) ↔ Joint.ValidHit q x
+'Joint.universal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.restore_path {q : Joint.Query} {j : Lean.Json} {s t : Rule.Machine.State} {ls : List Rule.Machine.Label}
+  (start : Joint.Start q j s) (run : Rule.Machine.replay Rule.Round.program s ls = Except.ok t) :
+  List.map Rule.Machine.Event.label t.log = ls
+'Joint.restore_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.per_history {s : Joint.Session} (base : s.Covered) (w : String) (r : List Rule.Machine.Label) :
+  (∃ n t reply, s.run n = Except.ok (t, reply) ∧ ∃ x, x ∈ t.saved ∧ x.writing = w ∧ x.path = r) ↔
+    Joint.OriginalHistory s.plan.q w r
+'Joint.per_history' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.additions_iff (seen : List String) (xs : List Joint.Hit) (k : String) :
+  k ∈ List.map Joint.Hit.key (Joint.additions seen xs) ↔ ¬k ∈ seen ∧ k ∈ List.map Joint.Hit.key xs
+'Joint.additions_iff' depends on axioms: [propext, Quot.sound]
+Joint.additions_unique (seen : List String) (xs : List Joint.Hit) :
+  (List.map Joint.Hit.key (Joint.additions seen xs)).Nodup
+'Joint.additions_unique' depends on axioms: [propext, Quot.sound]
+Joint.report_iff {s t : Joint.Session} {n : Nat} {reply : Lean.Json} (base : s.Covered)
+  (run : s.run n = Except.ok (t, reply)) :
+  ∃ batch,
+    reply =
+        Lean.Json.mkObj
+          [("version", Lean.toJson s.version), ("status", Lean.Json.str "partial"),
+            ("results", Lean.toJson (List.map Joint.Hit.wire batch)), ("complete", Lean.Json.bool false)] ∧
+      (List.map Joint.Hit.key batch).Nodup ∧
+        (∀ (k : String), k ∈ List.map Joint.Hit.key batch ↔ ¬k ∈ s.keys ∧ k ∈ t.keys) ∧
+          ∀ (x : Joint.Hit), x ∈ batch → Joint.ValidHit s.plan.q x
+'Joint.report_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.failed_keeps (old : Joint.Memory) (why : String) : (Joint.commit old (Except.error why)).fst = old
+'Joint.failed_keeps' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.Session.layer_eq (s : Joint.Session) (c : Nat) :
+  s.layer c = if (c == 0) = true then s.initial else s.plan.family c
+'Joint.Session.layer_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.Session.visit_eq (s : Joint.Session) (k : Joint.Session.Ticket) :
+  (s.visit k).fst =
+    match k.source with
+    | Joint.Session.Source.hint => Joint.suggest s.plan.q k.w
+    | Joint.Session.Source.tree fast d => Joint.examine fast s.plan.q k.w d
+'Joint.Session.visit_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.Session.priorItem_eq (s : Joint.Session) (x : Joint.Hit) : (s.priorItem x).fst = Joint.continueAt s.plan.q x
+'Joint.Session.priorItem_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.Session.workItem_eq (s : Joint.Session) : s.workItem.fst = s.batch
+'Joint.Session.workItem_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.Session.one_eq (s : Joint.Session) :
+  s.one =
+    Except.map
+      (fun xs =>
+        let __src := s.accept xs;
+        { version := __src.version, plan := __src.plan, initial := __src.initial, turn := __src.turn,
+          saved := __src.saved, prior := __src.prior, reason := __src.reason, recorded := __src.recorded,
+          shared := __src.shared, table := s.workItem.snd })
+      s.batch
+'Joint.Session.one_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.Session.one_strip (s : Joint.Session) :
+  Except.map Joint.Session.strip s.one = Except.map s.strip.accept s.strip.batch
+'Joint.Session.one_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.Session.advance_strip (s : Joint.Session) (n : Nat) :
+  Except.map Joint.Session.strip (s.advance n) = s.strip.originalSteps n
+'Joint.Session.advance_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.Session.run_strip (s : Joint.Session) (work : Nat) :
+  Except.map
+      (fun x =>
+        match x with
+        | (t, j) => (t.strip, j))
+      (s.run work) =
+    let __do_jp := fun y => do
+      let t ← s.strip.originalSteps work
+      let delta : List Joint.Hit := (List.take (t.saved.length - s.strip.saved.length) t.saved).reverse
+      let results : List Lean.Json := List.map Joint.Hit.wire (Joint.additions s.strip.keys delta)
+      pure
+          (t,
+            Lean.Json.mkObj
+              [("version", Lean.toJson s.strip.version), ("status", Lean.Json.str "partial"),
+                ("results", Lean.toJson results), ("complete", Lean.Json.bool false)]);
+    match s.strip.reason with
+    | some reason =>
+      pure
+        (s.strip,
+          Lean.Json.mkObj
+            [("status", Lean.Json.str "contradiction"), ("version", Lean.toJson s.strip.version),
+              ("reason", Lean.Json.str reason), ("results", Lean.Json.arr #[])])
+    | x => do
+      let y ← pure PUnit.unit
+      __do_jp y
+'Joint.Session.run_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.Session.run_forget (s : Joint.Session) (n : Nat) :
+  s.forget.run n =
+    Except.map
+      (fun x =>
+        match x with
+        | (t, j) => (t.forget, j))
+      (s.run n)
+'Joint.Session.run_forget' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.Session.start_covered {q : Joint.Query} {v : Nat} {prior : List Joint.Hit} {s : Joint.Session}
+  (old : ∀ (x : Joint.Hit), x ∈ prior → Joint.Anchored q x) (ok : Joint.Session.start q v prior = Except.ok s) :
+  s.Covered ∧ s.plan.q = q ∧ s.version = v ∧ s.saved = [] ∧ s.turn = 0 ∧ s.prior = prior
+'Joint.Session.start_covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.Session.append_covered {q : Joint.Query} {v : Nat} {prev s : Joint.Session} (before : prev.Covered)
+  (ext : q.extendsOld prev.plan.q = true) (ok : Joint.Session.start q v prev.saved = Except.ok s) :
+  s.Covered ∧ s.plan.q = q ∧ s.version = v ∧ s.saved = [] ∧ s.turn = 0 ∧ s.prior = prev.saved
+'Joint.Session.append_covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.Session.record_covered {s : Joint.Session} (base : s.Covered) (q : Joint.Query) :
+  { version := s.version, plan := s.plan, initial := s.initial, turn := s.turn, saved := s.saved, prior := s.prior,
+      reason := s.reason, recorded := some q, shared := s.shared, table := s.table }.Covered
+'Joint.Session.record_covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.Session.pending_iff {s : Joint.Session} (base : s.Covered) (x : Joint.Hit) :
+  (x ∈ s.saved ∨ ∃ i, i ≥ s.turn / 3 ∧ ∃ xs, Joint.universal s.plan.q (Joint.diagonal i) = Except.ok xs ∧ x ∈ xs) ↔
+    Joint.ValidHit s.plan.q x
+'Joint.Session.pending_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.Session.advance_ok {s : Joint.Session} (base : s.Covered) (n : Nat) :
+  ∃ t,
+    s.advance n = Except.ok t ∧
+      t.Covered ∧
+        t.plan = s.plan ∧
+          t.version = s.version ∧
+            s.turn + n + t.prior.length = t.turn + s.prior.length ∧ ∃ delta, t.saved = delta ++ s.saved
+'Joint.Session.advance_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.Session.advance_add (s : Joint.Session) (m n : Nat) : s.advance (m + n) = (s.advance m).bind fun t => t.advance n
+'Joint.Session.advance_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.Session.run_steps {s : Joint.Session} (ready : s.reason = none) (n : Nat) :
+  Except.map Prod.fst (s.run n) = s.advance n
+'Joint.Session.run_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.Session.run_covered {s t : Joint.Session} {n : Nat} {reply : Lean.Json} (base : s.Covered)
+  (res : s.run n = Except.ok (t, reply)) :
+  t.Covered ∧
+    t.plan = s.plan ∧
+      t.version = s.version ∧
+        s.turn + n + t.prior.length = t.turn + s.prior.length ∧ ∃ delta, t.saved = delta ++ s.saved
+'Joint.Session.run_covered' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.Session.page_eventually {s : Joint.Session} (base : s.Covered) (i n : Nat)
+  (enough : s.prior.length + 3 * (i + 1) ≤ n) :
+  ∃ t reply,
+    s.run n = Except.ok (t, reply) ∧
+      t.Covered ∧
+        t.plan = s.plan ∧
+          i < t.turn / 3 ∧
+            ∀ (xs : List Joint.Hit), Joint.universal s.plan.q (Joint.diagonal i) = Except.ok xs → xs ⊆ t.saved
+'Joint.Session.page_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.Session.eventual_hit {s : Joint.Session} (base : s.Covered) {x : Joint.Hit} (valid : Joint.ValidHit s.plan.q x) :
+  ∃ bound, 0 < bound ∧ ∀ (n : Nat), n ≥ bound → ∃ t reply, s.run n = Except.ok (t, reply) ∧ x ∈ t.saved
+'Joint.Session.eventual_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.Session.history_union_iff {s : Joint.Session} (base : s.Covered) (x : Joint.Hit) :
+  (∃ n t reply, s.run n = Except.ok (t, reply) ∧ x ∈ t.saved) ↔ Joint.ValidHit s.plan.q x
+'Joint.Session.history_union_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.Session.key_union_iff {s : Joint.Session} (base : s.Covered) (k : String) :
+  (∃ n t reply, s.run n = Except.ok (t, reply) ∧ k ∈ t.keys) ↔ Joint.Original s.plan.q k
+'Joint.Session.key_union_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.Init.compute_eq (q : Joint.Query) (w : String) :
+  (Joint.Init.compute q w).result = Except.map (fun j => (j, Joint.begin? q j)) (Lean.Json.parse w)
+'Joint.Init.compute_eq' depends on axioms: [propext, Quot.sound]
+Joint.Init.fetch_eq {q : Joint.Query} (w : String) (es : List (Joint.Init.Entry q)) :
+  (Joint.Init.fetch w es).fst.val.result = Except.map (fun j => (j, Joint.begin? q j)) (Lean.Json.parse w)
+'Joint.Init.fetch_eq' depends on axioms: [propext, Quot.sound]
+Joint.Init.retained {q : Joint.Query} (w v : String) (es : List (Joint.Init.Entry q)) :
+  v = w ∨ (Joint.Init.lookup v es).isSome = true → (Joint.Init.lookup v (Joint.Init.fetch w es).snd).isSome = true
+'Joint.Init.retained' depends on axioms: [propext, Quot.sound]
+Joint.StepReuse.instHashableKey : Hashable Joint.StepReuse.Key
+'Joint.StepReuse.instHashableKey' depends on axioms: [propext]
+Joint.StepReuse.trace {o : Joint.StepReuse.Owner} {p : Joint.StepReuse.Plan o} (t : Joint.StepReuse.Trial p)
+  (a : Joint.StepReuse.Address) (k : Joint.StepReuse.Key) :
+  (Joint.StepReuse.request t a k).fst.address = a ∧
+    (Joint.StepReuse.request t a k).snd.newest = ⟨k, (Joint.StepReuse.request t a k).fst⟩ :: t.newest ∧
+      Joint.StepReuse.discard (Joint.StepReuse.request t a k).snd = Joint.StepReuse.discard t
+'Joint.StepReuse.trace' depends on axioms: [propext, Quot.sound]
+Joint.StepReuse.afterScope {o : Joint.StepReuse.Owner} {b : Bool} {p : Joint.StepReuse.Scope o b}
+  (t : Joint.StepReuse.Trial p) (a : Joint.StepReuse.Address) (k j : Joint.StepReuse.Key) :
+  Joint.StepReuse.lookup (Joint.StepReuse.request t a k).snd j =
+    if h : k = j then some (h ▸ (Joint.StepReuse.request t a k).fst.answer) else Joint.StepReuse.lookup t j
+'Joint.StepReuse.afterScope' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.StepReuse.committedScope {o : Joint.StepReuse.Owner} {b : Bool} {p : Joint.StepReuse.Scope o b}
+  (t : Joint.StepReuse.Trial p) (k : Joint.StepReuse.Key) :
+  Std.DHashMap.get? (Joint.StepReuse.commit t) k = Joint.StepReuse.lookup t k
+'Joint.StepReuse.committedScope' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.StepReuse.resumedScope {o : Joint.StepReuse.Owner} {b : Bool} {p : Joint.StepReuse.Scope o b}
+  (t : Joint.StepReuse.Trial p) (k : Joint.StepReuse.Key) (q : Joint.StepReuse.Scope o b) :
+  Joint.StepReuse.lookup (Joint.StepReuse.resume t q) k = Joint.StepReuse.lookup t k
+'Joint.StepReuse.resumedScope' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.StepReuse.onceScope {o : Joint.StepReuse.Owner} {b : Bool} {p : Joint.StepReuse.Scope o b}
+  (t : Joint.StepReuse.Trial p) (k : Joint.StepReuse.Key) {q : Joint.StepReuse.Scope o b} {u : Joint.StepReuse.Trial q}
+  {n : Nat} (h : Joint.StepReuse.Chain k t n u) : n ≤ if (Joint.StepReuse.lookup t k).isSome = true then 0 else 1
+'Joint.StepReuse.onceScope' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.StepReuse.once {o : Joint.StepReuse.Owner} {p : Joint.StepReuse.Plan o} (t : Joint.StepReuse.Trial p)
+  (k : Joint.StepReuse.Key) {q : Joint.StepReuse.Plan o} {u : Joint.StepReuse.Trial q} {n : Nat}
+  (h : Joint.StepReuse.Chain k t n u) : n ≤ if (Joint.StepReuse.lookup t k).isSome = true then 0 else 1
+'Joint.StepReuse.once' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.StepReuse.Traversal.boundedScope {o : Joint.StepReuse.Owner} {b : Bool} {p : Joint.StepReuse.Scope o b} {α : Type}
+  {t : Joint.StepReuse.Trial p} {x : α} (r : Joint.StepReuse.Traversal.Run t x) (k : Joint.StepReuse.Key) :
+  ∃ n, Joint.StepReuse.Chain k t n r.val.trial ∧ n ≤ if (Joint.StepReuse.lookup t k).isSome = true then 0 else 1
+'Joint.StepReuse.Traversal.boundedScope' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.StepReuse.Traversal.hint_eq {o : Joint.StepReuse.Owner} (w : String) (s : Rule.Machine.State) (d : Nat)
+  {p : Joint.StepReuse.Plan o} (t : Joint.StepReuse.Trial p) (turn : Nat) :
+  (Joint.StepReuse.Traversal.hint w s d t turn).val.value = Joint.search { } p.query.target s d
+'Joint.StepReuse.Traversal.hint_eq' depends on axioms: [propext, Quot.sound]
+Joint.StepReuse.Traversal.full_eq {o : Joint.StepReuse.Owner} (w : String) (s : Rule.Machine.State) (d : Nat)
+  {p : Joint.StepReuse.Plan o} (t : Joint.StepReuse.Trial p) (page : Joint.StepReuse.Traversal.Page) :
+  (Joint.StepReuse.Traversal.full w s d t page).val.value = Joint.forest page.fast p.query.target s d
+'Joint.StepReuse.Traversal.full_eq' depends on axioms: [propext, Quot.sound]
+Joint.StepReuse.Traversal.Calls.extendScope {o : Joint.StepReuse.Owner} {b : Bool} {p : Joint.StepReuse.Scope o b}
+  {t u : Joint.StepReuse.Trial p} (h : Joint.StepReuse.Traversal.Calls t u) (k : Joint.StepReuse.Key)
+  {q : Joint.StepReuse.Scope o b} {v : Joint.StepReuse.Trial q} {m : Nat} (tail : Joint.StepReuse.Chain k u m v) :
+  ∃ n, Joint.StepReuse.Chain k t n v
+'Joint.StepReuse.Traversal.Calls.extendScope' depends on axioms: [propext, Quot.sound]
+Std.DHashMap.get?_empty.{u, v} {α : Type u} {β : α → Type v} {x✝ : BEq α} {x✝¹ : Hashable α} [LawfulBEq α] {a : α} :
+  ∅.get? a = none
+'Std.DHashMap.get?_empty' depends on axioms: [propext, Quot.sound]
+Std.DHashMap.get?_insert.{u, v} {α : Type u} {β : α → Type v} {x✝ : BEq α} {x✝¹ : Hashable α} {m : Std.DHashMap α β}
+  [LawfulBEq α] {a k : α} {v : β k} : (m.insert k v).get? a = if h : (k == a) = true then some (cast ⋯ v) else m.get? a
+'Std.DHashMap.get?_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+Std.DHashMap.mem_toList_iff_get?_eq_some.{u, v} {α : Type u} {β : α → Type v} {x✝ : BEq α} {x✝¹ : Hashable α}
+  {m : Std.DHashMap α β} [LawfulBEq α] {k : α} {v : β k} : ⟨k, v⟩ ∈ m.toList ↔ m.get? k = some v
+'Std.DHashMap.mem_toList_iff_get?_eq_some' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.InitProtocol.reject_eq (old : Joint.Memory) (status why : String) :
+  Audit.InitProtocol.project (Joint.reject (Audit.InitProtocol.erase old) status why) =
+    Audit.InitProtocol.project (Joint.reject old status why)
+'Audit.InitProtocol.reject_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.InitProtocol.versioned_eq (old : Joint.Memory) (j : Lean.Json) :
+  Joint.versioned (Audit.InitProtocol.erase old) j = Except.map Audit.InitProtocol.clear (Joint.versioned old j)
+'Audit.InitProtocol.versioned_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.InitProtocol.commit_eq (old : Joint.Memory) (res : Except String (Joint.Session × Lean.Json)) :
+  Audit.InitProtocol.project (Joint.commit (Audit.InitProtocol.erase old) res) =
+    Audit.InitProtocol.project (Joint.commit old res)
+'Audit.InitProtocol.commit_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.InitProtocol.strip_run_eq (s : Joint.Session) (n : Nat) :
+  Except.map
+      (fun x =>
+        match x with
+        | (t, j) => (t.strip, j))
+      (s.strip.run n) =
+    Except.map
+      (fun x =>
+        match x with
+        | (t, j) => (t.strip, j))
+      (s.run n)
+'Audit.InitProtocol.strip_run_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.InitProtocol.project_strip (old : Joint.Memory) (res : Except String (Joint.Session × Lean.Json)) :
+  Audit.InitProtocol.project
+      (Joint.commit old
+        (Except.map
+          (fun x =>
+            match x with
+            | (t, j) => (t.strip, j))
+          res)) =
+    Audit.InitProtocol.project (Joint.commit old res)
+'Audit.InitProtocol.project_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.InitProtocol.more_eq (old : Joint.Memory) (s : Joint.Session) (n : Nat) :
+  Audit.InitProtocol.project (Joint.commit (Audit.InitProtocol.erase old) ((Audit.InitProtocol.clear s).run n)) =
+    Audit.InitProtocol.project (Joint.commit old (s.run n))
+'Audit.InitProtocol.more_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.InitProtocol.finish_eq (old : Joint.Memory) (res : Except String (Joint.Session × Lean.Json)) :
+  Audit.InitProtocol.erase (Joint.commit (Audit.InitProtocol.erase old) res).fst =
+      Audit.InitProtocol.erase (Joint.commit old res).fst ∧
+    (Joint.commit (Audit.InitProtocol.erase old) res).snd = (Joint.commit old res).snd
+'Audit.InitProtocol.finish_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.InitProtocol.ver_eq (old : Joint.Memory) :
+  Option.map (fun x => x.version) (Audit.InitProtocol.erase old) = Option.map (fun x => x.version) old
+'Audit.InitProtocol.ver_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.InitProtocol.viaBind {α : Type} (x : Except String α) (f g : α → Except String Joint.Reply)
+  (h : ∀ (a : α), Except.map Audit.InitProtocol.project (f a) = Except.map Audit.InitProtocol.project (g a)) :
+  Except.map Audit.InitProtocol.project (x >>= f) = Except.map Audit.InitProtocol.project (x >>= g)
+'Audit.InitProtocol.viaBind' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.InitProtocol.viaVersion (x : Except String Joint.Session) (f g : Joint.Session → Except String Joint.Reply)
+  (h :
+    ∀ (a : Joint.Session),
+      Except.map Audit.InitProtocol.project (f (Audit.InitProtocol.clear a)) =
+        Except.map Audit.InitProtocol.project (g a)) :
+  Except.map Audit.InitProtocol.project (Except.map Audit.InitProtocol.clear x >>= f) =
+    Except.map Audit.InitProtocol.project (x >>= g)
+'Audit.InitProtocol.viaVersion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.InitProtocol.viaBase (x : Except String Joint.Session) (f g : Joint.Memory → Except String Joint.Reply)
+  (h :
+    ∀ (a : Joint.Session),
+      Except.map Audit.InitProtocol.project (f (some (Audit.InitProtocol.clear a))) =
+        Except.map Audit.InitProtocol.project (g (some a))) :
+  Except.map Audit.InitProtocol.project (some <$> Except.map Audit.InitProtocol.clear x >>= f) =
+    Except.map Audit.InitProtocol.project (some <$> x >>= g)
+'Audit.InitProtocol.viaBase' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.InitProtocol.viaIf (p : Prop) [Decidable p] (a b c d : Except String Joint.Reply)
+  (yes : Except.map Audit.InitProtocol.project a = Except.map Audit.InitProtocol.project c)
+  (no : Except.map Audit.InitProtocol.project b = Except.map Audit.InitProtocol.project d) :
+  Except.map Audit.InitProtocol.project (if p then a else b) =
+    Except.map Audit.InitProtocol.project (if p then c else d)
+'Audit.InitProtocol.viaIf' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.InitProtocol.idem (old : Joint.Memory) :
+  Audit.InitProtocol.erase (Audit.InitProtocol.erase old) = Audit.InitProtocol.erase old
+'Audit.InitProtocol.idem' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.InitProtocol.viaPure {α : Type} (x : α) (f g : α → Except String Joint.Reply)
+  (h : Except.map Audit.InitProtocol.project (f x) = Except.map Audit.InitProtocol.project (g x)) :
+  Except.map Audit.InitProtocol.project (pure x >>= f) = Except.map Audit.InitProtocol.project (pure x >>= g)
+'Audit.InitProtocol.viaPure' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.InitProtocol.viaIntake (j : Lean.Json) (f g : Joint.Intake → Except String Joint.Reply)
+  (h :
+    ∀ (a : Joint.Intake), Except.map Audit.InitProtocol.project (f a) = Except.map Audit.InitProtocol.project (g a)) :
+  Except.map Audit.InitProtocol.project (Joint.intake j >>= f) =
+    Except.map Audit.InitProtocol.project (Joint.intake j >>= g)
+'Audit.InitProtocol.viaIntake' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.InitProtocol.viaThrow {α : Type} (e : String) (f g : α → Except String Joint.Reply) :
+  Except.map Audit.InitProtocol.project (throw e >>= f) = Except.map Audit.InitProtocol.project (throw e >>= g)
+'Audit.InitProtocol.viaThrow' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.InitProtocol.handle_eq (old : Joint.Memory) (j : Lean.Json) :
+  Except.map Audit.InitProtocol.project (Joint.handle (Audit.InitProtocol.erase old) j) =
+    Except.map Audit.InitProtocol.project (Joint.handle old j)
+'Audit.InitProtocol.handle_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.InitProtocol.request_eq (old : Joint.Memory) (line : String) :
+  Audit.InitProtocol.project (Joint.request (Audit.InitProtocol.erase old) line) =
+    Audit.InitProtocol.project (Joint.request old line)
+'Audit.InitProtocol.request_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.InitProtocol.request_congr {m n : Joint.Memory} (h : Audit.InitProtocol.erase m = Audit.InitProtocol.erase n)
+  (line : String) :
+  Audit.InitProtocol.erase (Joint.request m line).fst = Audit.InitProtocol.erase (Joint.request n line).fst ∧
+    (Joint.request m line).snd.compress = (Joint.request n line).snd.compress
+'Audit.InitProtocol.request_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.InitProtocol.start_projection (q : Joint.Query) (v : Nat) (prior : List Joint.Hit) :
+  Except.map Audit.InitProtocol.clear (Joint.Session.start q v prior) =
+    Except.map (fun p => { version := v, plan := p, initial := p.family 0, prior := prior }) (Joint.makePlan q)
+'Audit.InitProtocol.start_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.InitProtocol.coverage (s : Joint.Session) : (Audit.InitProtocol.clear s).Covered ↔ s.Covered
+'Audit.InitProtocol.coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.Grant.extend {h : List String} {m : Joint.Memory} (old : Audit.Grant.Safe h m) (l : String) :
+  Audit.Grant.Safe (l :: h) m
+'Audit.Grant.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.Grant.kept {h : List String} {m : Joint.Memory} {j : Lean.Json} {s : Joint.Session} (old : Audit.Grant.Safe h m)
+  (ok : Joint.versioned m j = Except.ok s) : Audit.Grant.Provenance h s
+'Audit.Grant.kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.Grant.grant_kept (s : Joint.Session) : s.workItem.snd.grant = s.table.grant
+'Audit.Grant.grant_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.Grant.one {h : List String} {s : Joint.Session} (hs : Audit.Grant.Provenance h s) :
+  Audit.Grant.post s.one (Audit.Grant.Provenance h)
+'Audit.Grant.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.Grant.advance {h : List String} {s : Joint.Session} (hs : Audit.Grant.Provenance h s) (n : Nat) :
+  Audit.Grant.post (s.advance n) (Audit.Grant.Provenance h)
+'Audit.Grant.advance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.Grant.run {h : List String} {s : Joint.Session} (hs : Audit.Grant.Provenance h s) (n : Nat) :
+  Audit.Grant.post (s.run n) fun r => Audit.Grant.Provenance h r.fst
+'Audit.Grant.run' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.Grant.installed {h : List String} {j : Lean.Json} {s : Joint.Session} {l : String}
+  (hp : Lean.Json.parse l = Except.ok j) (hq : Joint.intake j = Except.ok (Joint.Intake.accepted s.plan.q)) :
+  Audit.Grant.post (Joint.installGrant j s) (Audit.Grant.Provenance (l :: h))
+'Audit.Grant.installed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.Grant.started {q : Joint.Query} {v : Nat} {xs : List Joint.Hit} {t : Joint.Session}
+  (ok : Joint.Session.start q v xs = Except.ok t) : t.plan.q = q
+'Audit.Grant.started' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.Grant.opened {h : List String} {j : Lean.Json} {l : String} {q : Joint.Query}
+  (hp : Lean.Json.parse l = Except.ok j) (hq : Joint.intake j = Except.ok (Joint.Intake.accepted q)) (v n : Nat)
+  (xs : List Joint.Hit) :
+  Audit.Grant.post ((Joint.Session.start q v xs).bind fun t => (Joint.installGrant j t).bind fun x => x.run n) fun r =>
+    Audit.Grant.Provenance (l :: h) r.fst
+'Audit.Grant.opened' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.Grant.committed {h : List String} {m : Joint.Memory} {res : Except String (Joint.Session × Lean.Json)}
+  (old : Audit.Grant.Safe h m) (hr : Audit.Grant.post res fun x => Audit.Grant.Provenance h x.fst) :
+  Audit.Grant.Safe h (Joint.commit m res).fst
+'Audit.Grant.committed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.Grant.fromVersion {h : List String} {m : Joint.Memory} {j : Lean.Json}
+  {f : Joint.Memory → Except String Joint.Reply} {p : Joint.Reply → Prop} (old : Audit.Grant.Safe h m)
+  (k : ∀ (t : Joint.Session), Audit.Grant.Provenance h t → Audit.Grant.post (f (some t)) p) :
+  Audit.Grant.post (some <$> Joint.versioned m j >>= f) p
+'Audit.Grant.fromVersion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.Grant.handle_safe {h : List String} {m : Joint.Memory} {j : Lean.Json} {l : String} (old : Audit.Grant.Safe h m)
+  (hp : Lean.Json.parse l = Except.ok j) : Audit.Grant.post (Joint.handle m j) fun r => Audit.Grant.Safe (l :: h) r.fst
+'Audit.Grant.handle_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.Grant.request_safe {h : List String} {m : Joint.Memory} (old : Audit.Grant.Safe h m) (l : String) :
+  Audit.Grant.Safe (l :: h) (Joint.request m l).fst
+'Audit.Grant.request_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.Grant.every_prefix {h : List String} {m : Joint.Memory} (p : Audit.Grant.Prefix h m) : Audit.Grant.Safe h m
+'Audit.Grant.every_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.Grant.runnable {h : List String} {s : Joint.Session} (p : Audit.Grant.Prefix h (some s))
+  (active : s.reason = none) :
+  ∃ line,
+    line ∈ h ∧
+      ∃ j g,
+        Lean.Json.parse line = Except.ok j ∧
+          Joint.intake j = Except.ok (Joint.Intake.accepted s.plan.q) ∧
+            s.table.grant = some g ∧ Joint.permission j = Except.ok g.val
+'Audit.Grant.runnable' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.Grant.joint {h : List String} {s : Joint.Session} (p : Audit.Grant.Prefix h (some s)) (active : s.reason = none)
+  (joint : s.plan.q.audience = "joint") :
+  ∃ line,
+    line ∈ h ∧
+      ∃ j,
+        Lean.Json.parse line = Except.ok j ∧
+          Joint.intake j = Except.ok (Joint.Intake.accepted s.plan.q) ∧
+            j.getObjValAs? Bool "authorized" = Except.ok true ∧
+              List.map Joint.View.seat s.plan.q.target = ["0", "1", "2"]
+'Audit.Grant.joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.Grant.goodSome {s : Joint.Session} (h : Audit.Grant.Good s) : Audit.Grant.GoodMemory (some s)
+'Audit.Grant.goodSome' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.Grant.goodVersion {m : Joint.Memory} {s : Joint.Session} {j : Lean.Json} (old : Audit.Grant.GoodMemory m)
+  (ok : Joint.versioned m j = Except.ok s) : Audit.Grant.Good s
+'Audit.Grant.goodVersion' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.Grant.goodRun {s : Joint.Session} (h : Audit.Grant.Good s) (n : Nat) :
+  Audit.Grant.post (s.run n) fun r => Audit.Grant.Good r.fst
+'Audit.Grant.goodRun' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.Grant.goodCommit {m : Joint.Memory} {res : Except String (Joint.Session × Lean.Json)}
+  (old : Audit.Grant.GoodMemory m) (hr : Audit.Grant.post res fun x => Audit.Grant.Good x.fst) :
+  Audit.Grant.GoodMemory (Joint.commit m res).fst
+'Audit.Grant.goodCommit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.Grant.goodOpen {j : Lean.Json} (q : Joint.Query) (v n : Nat) (xs : List Joint.Hit)
+  (anchors : ∀ (x : Joint.Hit), x ∈ xs → Joint.Anchored q x) :
+  Audit.Grant.post ((Joint.Session.start q v xs).bind fun t => (Joint.installGrant j t).bind fun x => x.run n) fun r =>
+    Audit.Grant.Good r.fst
+'Audit.Grant.goodOpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.Grant.anchorsOf (base : Joint.Session) (hb : Audit.Grant.Good base) (q : Joint.Query)
+  (ext : q.extendsOld base.plan.q = true) (x : Joint.Hit) : x ∈ base.saved → Joint.Anchored q x
+'Audit.Grant.anchorsOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.Grant.goodBase {m : Joint.Memory} {j : Lean.Json} {f : Joint.Memory → Except String Joint.Reply}
+  {p : Joint.Reply → Prop} (old : Audit.Grant.GoodMemory m)
+  (k : ∀ (t : Joint.Session), Audit.Grant.Good t → Audit.Grant.post (f (some t)) p) :
+  Audit.Grant.post (some <$> Joint.versioned m j >>= f) p
+'Audit.Grant.goodBase' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.Grant.goodHandle {m : Joint.Memory} (old : Audit.Grant.GoodMemory m) (j : Lean.Json) :
+  Audit.Grant.post (Joint.handle m j) fun r => Audit.Grant.GoodMemory r.fst
+'Audit.Grant.goodHandle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.Grant.goodPrefix {m : Joint.Memory} {h : List String} (p : Audit.Grant.Prefix h m) : Audit.Grant.GoodMemory m
+'Audit.Grant.goodPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.Grant.activeCovered {s : Joint.Session} {h : List String} (p : Audit.Grant.Prefix h (some s))
+  (active : s.reason = none) : s.Covered
+'Audit.Grant.activeCovered' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.Grant.actualHistory {s : Joint.Session} {h : List String} (p : Audit.Grant.Prefix h (some s))
+  (active : s.reason = none) (w : String) (r : List Rule.Machine.Label) :
+  (∃ n t reply, s.run n = Except.ok (t, reply) ∧ ∃ x, x ∈ t.saved ∧ x.writing = w ∧ x.path = r) ↔
+    Joint.OriginalHistory s.plan.q w r
+'Audit.Grant.actualHistory' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.Grant.actualEventual {h : List String} {s : Joint.Session} (p : Audit.Grant.Prefix h (some s))
+  (active : s.reason = none) {x : Joint.Hit} (valid : Joint.ValidHit s.plan.q x) :
+  ∃ bound, 0 < bound ∧ ∀ (n : Nat), n ≥ bound → ∃ t reply, s.run n = Except.ok (t, reply) ∧ x ∈ t.saved
+'Audit.Grant.actualEventual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.Grant.repeatAddress {o : Joint.StepReuse.Owner} {p : Joint.StepReuse.Plan o} (t : Joint.StepReuse.Trial p)
+  (a : Joint.StepReuse.Address) (k : Joint.StepReuse.Key) :
+  let u := (Joint.StepReuse.request t a k).snd;
+  let v := (Joint.StepReuse.request u a k).snd;
+  Joint.StepReuse.Traversal.Calls t v ∧
+    List.map (fun x => x.snd.address) v.newest = a :: a :: List.map (fun x => x.snd.address) t.newest
+'Audit.Grant.repeatAddress' depends on axioms: [propext, Quot.sound]
+Audit.Grant.ticketSuffix {o : Joint.StepReuse.Owner} {b : Bool} {p : Joint.StepReuse.Scope o b}
+  {t u : Joint.StepReuse.Trial p} (calls : Joint.StepReuse.Traversal.Calls t u) : ∃ added, u.newest = added ++ t.newest
+'Audit.Grant.ticketSuffix' depends on axioms: [propext, Quot.sound]
+Audit.Grant.batchTickets {s t : Joint.Session} (runs : Audit.SessionCheck.Batches s t) :
+  ∃ u,
+    Audit.SessionCheck.snap t = { plan := s.plan, version := s.version, grant := s.table.grant, trial := u } ∧
+      ∃ added, u.newest = added ++ s.table.trial.newest
+'Audit.Grant.batchTickets' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.Bucket.fullKey (x y : Joint.StepReuse.Key) : (x == y) = true ↔ x = y
+'Audit.Bucket.fullKey' depends on axioms: [propext]
+Audit.Bucket.read_eq {o : Joint.StepReuse.Owner} {b : Bool} {p : Joint.StepReuse.Scope o b}
+  {t u : Joint.StepReuse.Trial p} (h : Audit.Bucket.Related t u) (k : Joint.StepReuse.Key) :
+  Joint.StepReuse.lookup t k = Joint.StepReuse.lookup u k
+'Audit.Bucket.read_eq' depends on axioms: [propext, Quot.sound]
+Audit.Bucket.step {o : Joint.StepReuse.Owner} {b : Bool} {p : Joint.StepReuse.Scope o b} {t u : Joint.StepReuse.Trial p}
+  (h : Audit.Bucket.Related t u) (a : Joint.StepReuse.Address) (k : Joint.StepReuse.Key) :
+  (Joint.StepReuse.request t a k).fst = (Joint.StepReuse.request u a k).fst ∧
+    Audit.Bucket.Related (Joint.StepReuse.request t a k).snd (Joint.StepReuse.request u a k).snd
+'Audit.Bucket.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.Bucket.observation {o : Joint.StepReuse.Owner} {b : Bool} {p : Joint.StepReuse.Scope o b}
+  {t u : Joint.StepReuse.Trial p} (h : Audit.Bucket.Related t u) (a : Joint.StepReuse.Address)
+  (k j : Joint.StepReuse.Key) :
+  (Joint.StepReuse.request t a k).fst.answer.value = (Joint.StepReuse.request u a k).fst.answer.value ∧
+    (Joint.StepReuse.request t a k).fst.miss = (Joint.StepReuse.request u a k).fst.miss ∧
+      Joint.StepReuse.lookup (Joint.StepReuse.request t a k).snd j =
+        Joint.StepReuse.lookup (Joint.StepReuse.request u a k).snd j
+'Audit.Bucket.observation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.Bucket.sequence_eq {o : Joint.StepReuse.Owner} {b : Bool} {p : Joint.StepReuse.Scope o b}
+  {t u : Joint.StepReuse.Trial p} (h : Audit.Bucket.Related t u)
+  (xs : List (Joint.StepReuse.Address × Joint.StepReuse.Key)) :
+  Audit.Bucket.Related (Audit.Bucket.replay t xs) (Audit.Bucket.replay u xs)
+'Audit.Bucket.sequence_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.Bucket.restart {o : Joint.StepReuse.Owner} {b : Bool} {p : Joint.StepReuse.Scope o b}
+  {t u : Joint.StepReuse.Trial p} (h : Audit.Bucket.Related t u) (q : Joint.StepReuse.Scope o b) :
+  Audit.Bucket.Related (Joint.StepReuse.resume t q) (Joint.StepReuse.resume u q)
+'Audit.Bucket.restart' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.Reindex.cell {o : Joint.StepReuse.Owner} (k : Joint.StepReuse.Key) (x y : Joint.StepReuse.Cell o k) : x = y
+'Audit.Reindex.cell' depends on axioms: [propext, Quot.sound]
+Audit.Reindex.insert_iff {o : Joint.StepReuse.Owner} {h : Hashable Joint.StepReuse.Key} (m : Audit.Reindex.Index o h)
+  (k i : Joint.StepReuse.Key) (v : Joint.StepReuse.Cell o k) (u : Joint.StepReuse.Cell o i) :
+  (Std.DHashMap.insert m i u).get? k = some v ↔ ⟨k, v⟩ = ⟨i, u⟩ ∨ Std.DHashMap.get? m k = some v
+'Audit.Reindex.insert_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.Reindex.fold_iff {o : Joint.StepReuse.Owner} {h : Hashable Joint.StepReuse.Key} (m : Audit.Reindex.Index o h)
+  (xs : List ((i : Joint.StepReuse.Key) × Joint.StepReuse.Cell o i)) (k : Joint.StepReuse.Key)
+  (v : Joint.StepReuse.Cell o k) :
+  Std.DHashMap.get? (List.foldl (fun t x => Std.DHashMap.insert t x.fst x.snd) m xs) k = some v ↔
+    ⟨k, v⟩ ∈ xs ∨ Std.DHashMap.get? m k = some v
+'Audit.Reindex.fold_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.Reindex.get_move {o : Joint.StepReuse.Owner} {h : Hashable Joint.StepReuse.Key} (m : Audit.Reindex.Index o h)
+  (other : Hashable Joint.StepReuse.Key) (k : Joint.StepReuse.Key) :
+  Std.DHashMap.get? (Audit.Reindex.moveTo other m) k = Std.DHashMap.get? m k
+'Audit.Reindex.get_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.Reindex.round_trip {o : Joint.StepReuse.Owner} {h : Hashable Joint.StepReuse.Key} (m : Audit.Reindex.Index o h)
+  (other : Hashable Joint.StepReuse.Key) (k : Joint.StepReuse.Key) :
+  Std.DHashMap.get? (Audit.Reindex.moveTo h (Audit.Reindex.moveTo other m)) k = Std.DHashMap.get? m k
+'Audit.Reindex.round_trip' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.Reindex.writes {o : Joint.StepReuse.Owner} {h g : Hashable Joint.StepReuse.Key} (m : Audit.Reindex.Index o h)
+  (n : Audit.Reindex.Index o g) (same : ∀ (k : Joint.StepReuse.Key), Std.DHashMap.get? m k = Std.DHashMap.get? n k)
+  (xs : List ((i : Joint.StepReuse.Key) × Joint.StepReuse.Cell o i)) (k : Joint.StepReuse.Key) :
+  Std.DHashMap.get? (List.foldl (fun t x => Std.DHashMap.insert t x.fst x.snd) m xs) k =
+    Std.DHashMap.get? (List.foldl (fun t x => Std.DHashMap.insert t x.fst x.snd) n xs) k
+'Audit.Reindex.writes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.Reindex.request_projection {o : Joint.StepReuse.Owner} {b : Bool} {p : Joint.StepReuse.Scope o b}
+  (t : Joint.StepReuse.Trial p) (a : Joint.StepReuse.Address) (k j : Joint.StepReuse.Key)
+  (other : Hashable Joint.StepReuse.Key) :
+  Std.DHashMap.get? (Audit.Reindex.moveTo other (Joint.StepReuse.commit (Joint.StepReuse.request t a k).snd)) j =
+    if h : k = j then some (h ▸ (Joint.StepReuse.request t a k).fst.answer)
+    else Std.DHashMap.get? (Audit.Reindex.moveTo other (Joint.StepReuse.commit t)) j
+'Audit.Reindex.request_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.Reindex.hit_flag {o : Joint.StepReuse.Owner} {b : Bool} {p : Joint.StepReuse.Scope o b}
+  (t : Joint.StepReuse.Trial p) (a : Joint.StepReuse.Address) (k : Joint.StepReuse.Key)
+  (other : Hashable Joint.StepReuse.Key) :
+  (Joint.StepReuse.request t a k).fst.miss =
+    (Std.DHashMap.get? (Audit.Reindex.moveTo other (Joint.StepReuse.commit t)) k).isNone
+'Audit.Reindex.hit_flag' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.Reindex.stream {o : Joint.StepReuse.Owner} {h : Hashable Joint.StepReuse.Key} {b : Bool}
+  {p : Joint.StepReuse.Scope o b} (t : Joint.StepReuse.Trial p) (m : Audit.Reindex.Index o h)
+  (start : ∀ (k : Joint.StepReuse.Key), Std.DHashMap.get? m k = Joint.StepReuse.lookup t k)
+  (xs : List (Joint.StepReuse.Address × Joint.StepReuse.Key)) (j : Joint.StepReuse.Key) :
+  Std.DHashMap.get? (List.foldl (fun u x => Std.DHashMap.insert u x.fst x.snd) m (Audit.Reindex.posted t xs)) j =
+    Joint.StepReuse.lookup (Audit.Reindex.finish t xs) j
+'Audit.Reindex.stream' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.Reindex.replay_projection {o : Joint.StepReuse.Owner} {b : Bool} {p : Joint.StepReuse.Scope o b}
+  (t : Joint.StepReuse.Trial p) (other : Hashable Joint.StepReuse.Key)
+  (xs : List (Joint.StepReuse.Address × Joint.StepReuse.Key)) (j : Joint.StepReuse.Key) :
+  Std.DHashMap.get?
+      (List.foldl (fun u x => Std.DHashMap.insert u x.fst x.snd) (Audit.Reindex.moveTo other (Joint.StepReuse.commit t))
+        (Audit.Reindex.posted t xs))
+      j =
+    Std.DHashMap.get? (Audit.Reindex.moveTo other (Joint.StepReuse.commit (Audit.Reindex.finish t xs))) j
+'Audit.Reindex.replay_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.Intake.intake_ok (j : Lean.Json) : Audit.Intake.post (Joint.intake j) (Audit.Intake.safe j)
+'Audit.Intake.intake_ok' depends on axioms: [propext, Quot.sound]
+Audit.Intake.accepted {j : Lean.Json} {q : Joint.Query} (h : Joint.intake j = Except.ok (Joint.Intake.accepted q)) :
+  Audit.Intake.authorized j q
+'Audit.Intake.accepted' depends on axioms: [propext, Quot.sound]
+Audit.Intake.conflict {j : Lean.Json} {q : Joint.Query} {why : String}
+  (h : Joint.intake j = Except.ok (Joint.Intake.conflict q why)) : Audit.Intake.authorized j q
+'Audit.Intake.conflict' depends on axioms: [propext, Quot.sound]
+Audit.Intake.explicitJoint {j : Lean.Json} {q : Joint.Query} (h : Audit.Intake.authorized j q)
+  (joint : q.audience = "joint") :
+  j.getObjValAs? Bool "authorized" = Except.ok true ∧ List.map Joint.View.seat q.target = ["0", "1", "2"]
+'Audit.Intake.explicitJoint' does not depend on any axioms
+Audit.Intake.sameOwner {q old : Joint.Query} (h : q.extendsOld old = true) :
+  q.audience = old.audience ∧ List.map Joint.View.seat q.target = List.map Joint.View.seat old.target
+'Audit.Intake.sameOwner' depends on axioms: [propext, Quot.sound]
+Audit.SessionCheck.install_ok {s : Joint.Session} {j : Lean.Json} (h : Audit.SessionCheck.Authorized j s.plan.q) :
+  ∃ g,
+    Joint.installGrant j s =
+        Except.ok
+          { version := s.version, plan := s.plan, initial := s.initial, turn := s.turn, saved := s.saved,
+            prior := s.prior, reason := s.reason, recorded := s.recorded, shared := s.shared,
+            table := { grant := some g } } ∧
+      Joint.permission j = Except.ok g.val
+'Audit.SessionCheck.install_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.SessionCheck.start_query {q : Joint.Query} {v : Nat} {xs : List Joint.Hit} {s : Joint.Session}
+  (h : Joint.Session.start q v xs = Except.ok s) : s.plan.q = q ∧ s.version = v ∧ s.table.consumed = 0 ∧ s.prior = xs
+'Audit.SessionCheck.start_query' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.SessionCheck.Linked.trans {x y z : Audit.SessionCheck.Snapshot} (a : Audit.SessionCheck.Linked x y)
+  (b : Audit.SessionCheck.Linked y z) : Audit.SessionCheck.Linked x z
+'Audit.SessionCheck.Linked.trans' depends on axioms: [propext, Quot.sound]
+Audit.SessionCheck.work_link (s : Joint.Session) :
+  Audit.SessionCheck.Linked (Audit.SessionCheck.snap s) (Audit.SessionCheck.next s s.workItem)
+'Audit.SessionCheck.work_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.SessionCheck.one_link {s t : Joint.Session} (ok : s.one = Except.ok t) :
+  Audit.SessionCheck.Linked (Audit.SessionCheck.snap s) (Audit.SessionCheck.snap t) ∧
+    t.table.consumed + t.prior.length = s.table.consumed + s.prior.length
+'Audit.SessionCheck.one_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.SessionCheck.advance_link {s t : Joint.Session} {n : Nat} (ok : s.advance n = Except.ok t) :
+  Audit.SessionCheck.Linked (Audit.SessionCheck.snap s) (Audit.SessionCheck.snap t) ∧
+    t.table.consumed + t.prior.length = s.table.consumed + s.prior.length
+'Audit.SessionCheck.advance_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.SessionCheck.run_link {s t : Joint.Session} {n : Nat} {j : Lean.Json} (ok : s.run n = Except.ok (t, j)) :
+  Audit.SessionCheck.Linked (Audit.SessionCheck.snap s) (Audit.SessionCheck.snap t) ∧
+    t.table.consumed + t.prior.length = s.table.consumed + s.prior.length
+'Audit.SessionCheck.run_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.SessionCheck.real_chain {s t : Joint.Session}
+  (h : Audit.SessionCheck.Linked (Audit.SessionCheck.snap s) (Audit.SessionCheck.snap t)) (k : Joint.StepReuse.Key) :
+  ∃ u,
+    Audit.SessionCheck.snap t = { plan := s.plan, version := s.version, grant := s.table.grant, trial := u } ∧
+      ∃ n,
+        Joint.StepReuse.Chain k s.table.trial n u ∧
+          n ≤ if (Joint.StepReuse.lookup s.table.trial k).isSome = true then 0 else 1
+'Audit.SessionCheck.real_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.SessionCheck.batches_link {s t : Joint.Session} (h : Audit.SessionCheck.Batches s t) :
+  Audit.SessionCheck.Linked (Audit.SessionCheck.snap s) (Audit.SessionCheck.snap t) ∧
+    t.table.consumed + t.prior.length = s.table.consumed + s.prior.length
+'Audit.SessionCheck.batches_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.SessionCheck.verified_chain (s t : Joint.Session) (g : s.plan.Grant)
+  (h :
+    Audit.SessionCheck.Batches
+      { version := s.version, plan := s.plan, initial := s.initial, turn := s.turn, saved := s.saved, prior := s.prior,
+        reason := s.reason, recorded := s.recorded, shared := s.shared, table := { grant := some g } }
+      t)
+  (k : Joint.StepReuse.Key) :
+  let p := s.plan.scope s.version (some g);
+  let first := { base := ∅ };
+  ∃ u,
+    Audit.SessionCheck.snap t = { plan := s.plan, version := s.version, grant := some g, trial := u } ∧
+      ∃ n, Joint.StepReuse.Chain k first n u ∧ n ≤ 1
+'Audit.SessionCheck.verified_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.SessionCheck.absolute {q : Joint.Query} {v : Nat} {xs : List Joint.Hit} {s t : Joint.Session}
+  (start : Joint.Session.start q v xs = Except.ok s) (g : s.plan.Grant)
+  (h :
+    Audit.SessionCheck.Batches
+      { version := s.version, plan := s.plan, initial := s.initial, turn := s.turn, saved := s.saved, prior := s.prior,
+        reason := s.reason, recorded := s.recorded, shared := s.shared, table := { grant := some g } }
+      t) :
+  t.table.consumed + t.prior.length = xs.length
+'Audit.SessionCheck.absolute' depends on axioms: [propext, Classical.choice, Quot.sound]
+Audit.SessionCheck.projected {s : Joint.Session} (g : s.plan.Grant) (n : Nat) :
+  Except.map
+      (fun x =>
+        match x with
+        | (t, j) => (t.strip, j))
+      ({ version := s.version, plan := s.plan, initial := s.initial, turn := s.turn, saved := s.saved, prior := s.prior,
+            reason := s.reason, recorded := s.recorded, shared := s.shared, table := { grant := some g } }.run
+        n) =
+    Except.map
+      (fun x =>
+        match x with
+        | (t, j) => (t.strip, j))
+      (s.run n)
+'Audit.SessionCheck.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
