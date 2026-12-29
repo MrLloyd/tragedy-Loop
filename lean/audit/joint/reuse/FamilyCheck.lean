@@ -1,5 +1,4 @@
 import Protagonist.Protocol
-import Protagonist.Fairness
 
 open Joint Lean
 
@@ -20,8 +19,6 @@ open Joint Lean
 #print axioms Session.batch_forget
 #print axioms Session.advance_forget
 #print axioms Session.run_forget
-#print axioms Session.history_union_iff
-#print axioms Session.key_union_iff
 
 namespace Audit.FamilyCheck
 
