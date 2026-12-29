@@ -6,7 +6,7 @@
 
 依据[事实优先级](../../facts/canonical/source-policy.md)、[正文 B](../../facts/text/articles/156717aa7f6b1574.txt) 73–95、124–159、318–534、[F4](../math/foundation/state.md)、[G5–11](../math/forward/flow.md)、[角色式 K](../math/forward/cards.md)和[模组式](../math/forward/modules.md)。选择组与 AI 归属按[ADR-019](../architecture/decisions/019-choice-order.md)最终裁定。按[架构 02、05](../architecture/README.md)，以下仅在可信验收端调用正式正向入口。未改引擎、求解器、分席服务或策略。
 
-根目录运行 [index.py](../../decision/audit/coverage/index.py) 和 [check.py](../../decision/audit/coverage/check.py)，命令见[交接](../../DONE.md)。前者校验[发布清单](../../lean/audit/algebra/release.json)的 426 份源码，比较三张表。后者先核 forward.exe 的 SHA256 与清单和固定基线相同，再开独立进程。没有重新编译或证明 Lean。
+根目录运行 [index.py](../../decision/audit/coverage/index.py) 和 [check.py](../../decision/audit/coverage/check.py)，命令见[复跑清单](stage-review.md)。前者校验[发布清单](../../lean/audit/algebra/release.json)的 426 份源码，比较三张表。后者先核 forward.exe 的 SHA256 与清单和固定基线相同，再开独立进程。没有重新编译或证明 Lean。
 
 - [控制表](../../decision/audit/coverage/controls.tsv)用[程序](../../lean/Rules/Round.lean)的节点序号 i 区分同名同点守卫。start 和 duel 只在 6、90 改写效果，随后按 body 拼接。[表达图](../../lean/audit/algebra/expression-graph.json)序号为 0–256，59 个节点有 offer 调用或读取。另从构造器补 0、2、4、111、118、208 和十二个死时再。合计 76 个选择、一次抽取，其余 180 个自动。图是定位辅助，未由发布清单单独锁定。静态表与构造器的对应经人工核对，脚本并非 Lean 解析器。
 - [逐卡表](../../decision/audit/coverage/cards.tsv)按[常量](../../lean/Rules/Constants.lean)卡键和 1 起始能力号匹配事实 ID、门槛和[参数分组](../../lean/Rules/FriendlyDomain.lean)。四张无项、20 张单项、13 张双项。限次取正式常量。判定用当前身份，制作题目另算。
@@ -81,7 +81,7 @@ LL 字母不重抽，死亡与沟通按卡累计。按[最终计划原文](../..
 |死卡抑制|护士为关键人物，席 1 改投护士希望。41 提交医院事故，护士与主人公同死，公开同时组只有盘面和主死。42 提交后 J 收护士关键人物失败依据，全局无公开失败。53 起三席答题，67 步 H。与[资格快照](../../lean/Rules/Passage.lean)遍历实体而非仅活人的定义一致。|
 |代行1、代行2|希望保留，改用 LL.E2，40 由 J 分别指定 1 或 2，44 所指席都选医生，实收无现象，无失败且抑制，均 67 步 H。P 与 0 全程同，J 首差 41，1、2 首差 45。第 38 步 λ 结束也算一组，不能仅统计事件组|
 
-每条先 expand，再逐边 step。各非自动输入前及终点比四席实时 observe、终点按 n 截回和逐受众累计，另比明示 joint 的三列与选择重数。终局核实际胜者、公告及空 domain。成对首差在两条轨迹共同长度内逐步比累计消息，未比较隐藏全状态。首差修正见[记录](../../NOTES.md)。受众累计与引擎同源，只有另外指定的私报、声明和成对差异提供额外检查。
+每条先 expand，再逐边 step。各非自动输入前及终点比四席实时 observe、终点按 n 截回和逐受众累计，另比明示 joint 的三列与选择重数。终局核实际胜者、公告及空 domain。成对首差在两条轨迹共同长度内逐步比累计消息，未比较隐藏全状态。首差修正见[复核记录](stage-review.md)。受众累计与引擎同源，只有另外指定的私报、声明和成对差异提供额外检查。
 
 按[ADR-018](../architecture/decisions/018-seat-decision-visibility.md)，跨轮记忆限原时点已获授权内容。J 可保留制作、本人行动、私报和当时获准状态，不能读 prev 字段原件、字母或他席暗牌。主人公策略只取公开信息，H 专报和个人回执不能自动并入 P。授权选择组按整步非零向量保序，不等同公开结果分组。控制席、域宽、步号均为验收数据。尚未证明所有菜单在同观历史可共同提交，也未验证策略、缓存或界面隔离。第 1、2 组仅补证，不作全域签核。
 

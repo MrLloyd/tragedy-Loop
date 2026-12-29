@@ -6,7 +6,7 @@
 
 按[任务](../../openspec/changes/support-seat-decisions/tasks.md)和[规格](../../openspec/changes/support-seat-decisions/specs/seat-decisions/spec.md)，在[时点表](timing.md)、[边界手算](boundaries.md)、[普通重放](replay.md)、[特殊重放](special.md)、[策略稿](strategy.md)之间交叉核对。前稿中缺庚辛壬的说明已由特殊重放补齐。步号 n 指完成 n 条正式边，选前不含下一标签、回执或效果。H={0,1,2}，J 为剧作家。
 
-本树 [forward 发布清单](../../lean/audit/algebra/release.json)的程序.forward 与本机 SHA256 同为 `931c8fd1c8f11c7343ee024d41d5c6e35feb13c9b4d17411b91776fe335bf5fe`。特殊脚本另比[验收记录](../../lean/audit/algebra/official-931c8fd1c8.json)的程序及清单摘要。断言开启，未重建或重证 Lean。根目录运行方式见 [DONE](../../DONE.md)。
+本树 [forward 发布清单](../../lean/audit/algebra/release.json)的程序.forward 与本机 SHA256 同为 `931c8fd1c8f11c7343ee024d41d5c6e35feb13c9b4d17411b91776fe335bf5fe`。特殊脚本另比[验收记录](../../lean/audit/algebra/official-931c8fd1c8.json)的程序及清单摘要。断言开启，未重建或重证 Lean。根目录运行方式见 [复跑清单](stage-review.md)。
 
 ## 1.1 与 2.1　决策前授权表
 
