@@ -13,6 +13,34 @@ def _require(ok):
         raise ValueError("离线帧核对失败")
 
 
+def _opening(config, state, public):
+    """只核对 CastingWire、projectConfig 和 first 的线格式。"""
+    extra = {k: config["extra"].get(k) for k in
+             ("b", "t", "added", "copy", "territory", "limit", "loop", "day", "y2")}
+    projected = dict(config, extra=extra, d=config.get("d"))
+    _require(_encode(state["config"]) == _encode(projected))
+    now = state["now"]
+    fixed = {k: projected[k] for k in ("m", "talk", "loops", "days", "d")}
+    calendar = config["calendar"]
+    expected = dict(fixed, dProvided="d" in config, pc="首队长", phase="开局",
+                    calendar=[[r["day"], [r["title"], [r["note"], [r["event"],
+                               [r["actor"], r["secret"]]]]]] for r in calendar])
+    expected.update({k: config[k] for k in ("seats", "special", "title", "y", "x")})
+    expected.update({"extra." + k: v for k, v in extra.items()})
+    expected["roster"] = []
+    for card in config["roster"]:
+        role = card["role"]
+        face = None if role is None else [role["front"], role["back"]]
+        expected["roster"].append([card["name"], [face, [card["origin"], card["sources"]]]])
+    _require(_encode({k: now[k] for k in expected}) == _encode(expected))
+    fixed.update(secret=None, calendar=[[r["day"], [r["title"], r["note"]]] for r in calendar])
+    for k in ("rules", "roles", "incidents"):
+        _require(type(public[k]) is list and all(type(x) is str for x in public[k]))
+        fixed[k] = public[k]
+    _require(_encode(public) == _encode(fixed))
+    return projected
+
+
 def _guard(method):
     @wraps(method)
     def run(self, *args, **kwargs):
@@ -42,18 +70,27 @@ class VerifiedHost:
         try:
             self._process = self._engine.proc
             self._session = PlanningSession.offline(self._engine)
-            start = self._engine.call("initialize", config=config)
+            self._session._verified = True
+            config = json.loads(_encode(config))
+            start = self._engine.call("initialize", config=json.loads(_encode(config)))
             _require(start["entry"] is None)
             h = start["id"]
             state = self._engine.call("state", id=h)
             _require(state["log"] == [])
-            self._config = _encode(state["config"])
-            self._initial_now = _encode(state["now"])
-            self._initial = {}
+            grouped = self._engine.call("observeGrouped", id=h, audience="0")
+            public = grouped["views"][0]["initial"]
+            projected = _opening(config, state, public)
+            _require(_encode(grouped) == _encode(dict(
+                views=[dict(initial=public, messages=[])], choiceGroups=[])))
+            initial = {}
             for seat in SEATS:
                 view = self._engine.call("observe", id=h, seat=seat)
-                _require(view["messages"] == [])
-                self._initial[seat] = _encode(view["initial"])
+                expected = dict(public, secret=projected) if seat == "J" else public
+                _require(_encode(view) == _encode(dict(initial=expected, messages=[])))
+                initial[seat] = _encode(expected)
+            self._config = _encode(projected)
+            self._initial_now = _encode(state["now"])
+            self._initial = initial
             self._session._query = self._query
             self._install(h, ())
         except BaseException:

@@ -48,7 +48,7 @@ def _message(msg):
     return audience, (msg["kind"], tuple(msg["args"]))
 
 
-def _project(query, handle, *, verify=False):
+def _project(query, handle, *, verify=False, verified=False):
     # 只从同一正式句柄取值。丢掉状态、原步号、候选域及静默步。
     first = query("observe", handle, seat="0")
     initial = first["initial"]
@@ -69,6 +69,8 @@ def _project(query, handle, *, verify=False):
         count = 0
         for msg in _array(edge["messages"]):
             audience, item = _message(msg)
+            if verified and item[0] == "初区" and audience != ("J",):
+                raise ValueError("初区受众错误")
             if verify:
                 if item[0] == "盘面" and audience != SEATS:
                     raise ValueError("盘面受众不完整")
@@ -116,6 +118,18 @@ class _Cache:
         payload = value.encode()
         bucket.append((value, payload))
         return payload
+
+    def batch(self, inputs):
+        # 只复制本批可能改动的桶。整批成功后一次替换。
+        staged = _Cache()
+        staged.buckets = self.buckets.copy()
+        for value in inputs:
+            key = value.scope, hash(value)
+            if key in self.buckets:
+                staged.buckets[key] = self.buckets[key].copy()
+        payloads = tuple(staged.prepare(value) for value in inputs)
+        self.buckets = staged.buckets
+        return payloads
 
 
 def _notify(task, seat, letters):
@@ -165,13 +179,14 @@ class Session:
     """一局一个实例。仅可信端可指定当前句柄，回看用 review。"""
     def __init__(self, query):
         self._engine = None
+        self._verified = False
         self._query = query
         self._cache = _Cache()
         self._current = None
 
-    def _read(self, handle):
+    def _read(self, handle, *, review=False):
         strict = self._engine is not None
-        record = _project(self._query, handle, verify=strict)
+        record = _project(self._query, handle, verify=strict, verified=self._verified)
         task = public_task(record.public)
         if strict and guaranteed(record.public) and task and task.kind == "后轮待核":
             task = Task("轮初商议", H)
@@ -180,7 +195,8 @@ class Session:
             scopes = task.slots or ("匿名",)
             inputs = tuple(Input(scope, record.public if scope == "匿名" else record.view(scope), task)
                            for scope in scopes)
-        payloads = tuple(self._cache.prepare(x) for x in inputs)
+        if not self._verified:
+            payloads = tuple(self._cache.prepare(x) for x in inputs)
         menu = self._query("domain", handle)
         status, window = "等待", ()
         if menu["mode"] == "选":
@@ -196,6 +212,9 @@ class Session:
                      for x in (False, True)]
             if status != "已核窗口" or _encode(menu["labels"]) != _encode(votes):
                 raise ValueError("表决域不符")
+        if self._verified:
+            payloads = (self._cache.batch(inputs) if not review and status == "已核窗口"
+                        else tuple(x.encode() for x in inputs))
         return Audit(record, inputs, status, window, payloads)
 
     def refresh(self, handle):
@@ -204,7 +223,7 @@ class Session:
         return self._current
 
     def review(self, handle):
-        return self._read(handle)
+        return self._read(handle, review=True)
 
     def notice(self, snapshot, seat):
         """可信端按已认证席位取当前提示，快照本身不得转交。"""
