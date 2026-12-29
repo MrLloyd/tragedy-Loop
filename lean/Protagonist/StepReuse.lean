@@ -1,0 +1,256 @@
+import Protagonist.History
+import Std.Data.DHashMap
+
+namespace Joint.StepReuse
+open Rule Machine
+
+/-- 同一授权链的稳定部分。查询版本与计划实例另记在票上。 -/
+structure Owner where
+  session : Nat
+  rules : Nat
+  representation : Nat
+  evaluator : Nat
+  audience : String
+  seats : List String
+  deriving DecidableEq
+
+structure Plan (o : Owner) where
+  instanceId : Nat
+  version : Nat
+  query : Query
+  permission : Bool
+  authorized : seatsFor o.audience permission = .ok o.seats
+  audience : query.audience = o.audience
+  seats : query.target.map View.seat = o.seats
+
+inductive Source where
+  | hint | structured | raw | prior
+  deriving DecidableEq
+
+structure Frame where
+  site : String
+  index : Nat
+  occurrence : Nat
+  slot : Nat
+  deriving DecidableEq
+
+structure Address where
+  source : Source
+  position : Nat -- turn 或本计划 prior 绝对序号
+  path : List Frame
+  deriving DecidableEq
+
+inductive Key where
+  | norm (w : String) (s : State)
+  | exec (w : String) (s : State) (n : Normal) (l : Label)
+  deriving DecidableEq
+
+-- 只定位桶。即便同串同深同点且标签模式相同，仍须逐字段判等。
+instance : Hashable Key where
+  hash
+    | .norm w s => hash (w, s.log.length)
+    | .exec w s n l => hash (w, s.log.length, n.node.point, reprStr l)
+
+def Output : Key → Type
+  | .norm .. => Result (Option Normal)
+  | .exec .. => Result State
+
+def original : (k : Key) → Output k
+  | .norm _ s => normalize Round.program s
+  | .exec _ s n l => execute Round.program s n l
+
+structure Cell (o : Owner) (k : Key) where
+  value : Output k
+  valid : value = original k
+
+abbrev Table (o : Owner) := Std.DHashMap Key (Cell o)
+
+variable {o : Owner} {p : Plan o}
+
+structure Ticket (p : Plan o) (k : Key) where
+  address : Address
+  answer : Cell o k
+  miss : Bool
+
+structure Trial (p : Plan o) where
+  base : Table o
+  delta : Table o := {}
+  newest : List ((k : Key) × Ticket p k) := []
+
+def lookup (t : Trial p) (k : Key) : Option (Cell o k) :=
+  match t.delta.get? k with
+  | some v => some v
+  | none => t.base.get? k
+
+def request (t : Trial p) (a : Address) (k : Key) : Ticket p k × Trial p :=
+  match lookup t k with
+  | some v =>
+    let r : Ticket p k := ⟨a,v,false⟩
+    (r, {t with newest := ⟨k,r⟩ :: t.newest})
+  | none =>
+    let v : Cell o k := ⟨original k,rfl⟩
+    let r : Ticket p k := ⟨a,v,true⟩
+    (r, {t with delta := t.delta.insert k v, newest := ⟨k,r⟩ :: t.newest})
+
+def merge (b : Table o) (xs : List ((k : Key) × Cell o k)) : Table o :=
+  xs.foldl (fun m e => m.insert e.1 e.2) b
+
+def commit (t : Trial p) := merge t.base t.delta.toList
+def discard (t : Trial p) := t.base
+
+variable (t : Trial p) (a : Address) (k j : Key)
+
+theorem exact_result : (request t a k).1.answer.value = original k :=
+  (request t a k).1.answer.valid
+
+theorem hit (v : Cell o k) (h : lookup t k = some v) :
+    (request t a k).1 = ⟨a,v,false⟩ ∧ (request t a k).2.delta = t.delta := by
+  simp [request,h]
+
+theorem write (h : lookup t k = none) :
+    (request t a k).1.miss = true ∧
+    (request t a k).2.delta.get? k = some (request t a k).1.answer := by
+  simp [request,h]
+
+theorem trace :
+    (request t a k).1.address = a ∧
+    (request t a k).2.newest = ⟨k,(request t a k).1⟩ :: t.newest ∧
+    discard (request t a k).2 = discard t := by
+  unfold request
+  split <;> exact ⟨rfl,rfl,rfl⟩
+
+theorem after :
+    lookup (request t a k).2 j =
+      if h : k = j then some (h ▸ (request t a k).1.answer) else lookup t j := by
+  by_cases e : k = j
+  · subst j
+    cases h : lookup t k with
+    | none =>
+      simp only [request,h]
+      simp [lookup]
+    | some v =>
+      simp only [request,h]
+      simpa [lookup] using h
+  · simp only [dif_neg e]
+    unfold request
+    split
+    · rfl
+    · simp [lookup,Std.DHashMap.get?_insert,e]
+
+
+
+private theorem uniqueCell (x y : Cell o k) : x = y := by
+  cases x; cases y
+  simp_all
+
+private theorem merge_some (xs : List ((i : Key) × Cell o i)) (b : Table o) (v : Cell o k) :
+    (merge b xs).get? k = some v ↔ ⟨k,v⟩ ∈ xs ∨ b.get? k = some v := by
+  induction xs generalizing b with
+  | nil => simp [merge]
+  | cons e xs ih =>
+    obtain ⟨i,u⟩ := e
+    change (merge (b.insert i u) xs).get? k = some v ↔ _
+    rw [ih,List.mem_cons]
+    by_cases eq : i = k
+    · subst i
+      rw [uniqueCell k u v]
+      simp
+    · have ne : (⟨k,v⟩ : (i : Key) × Cell o i) ≠ ⟨i,u⟩ :=
+        fun h => eq (congrArg Sigma.fst h).symm
+      simp [ne,Std.DHashMap.get?_insert,eq]
+
+theorem committed : (commit t).get? k = lookup t k := by
+  have eq (v : Cell o k) : (commit t).get? k = some v ↔
+      t.delta.get? k = some v ∨ t.base.get? k = some v := by
+    rw [commit,merge_some,Std.DHashMap.mem_toList_iff_get?_eq_some]
+  unfold lookup
+  cases d : t.delta.get? k with
+  | some v => exact (eq v).mpr (.inl d)
+  | none =>
+    cases b : t.base.get? k with
+    | some v => exact (eq v).mpr (.inr b)
+    | none =>
+      cases c : (commit t).get? k with
+      | none => rfl
+      | some v => simp [d,b] at eq; exact absurd c (eq v)
+
+def resume (q : Plan o) : Trial q := {base := commit t}
+
+theorem resumed (q : Plan o) : lookup (resume t q) k = lookup t k := by
+  simp [lookup,resume,committed]
+
+/-- 一条成功链，跨请求只能同所有者提交。计数来自实际请求的未中标记。 -/
+inductive Chain {o : Owner} (key : Key) :
+    {p : Plan o} → Trial p → Nat → {q : Plan o} → Trial q → Prop where
+  | stop {p} (t : Trial p) : Chain key t 0 t
+  | call {p q} (t : Trial p) (a : Address) (j : Key) {n} {u : Trial q} :
+      Chain key (request t a j).2 n u →
+      Chain key t ((if j = key ∧ (request t a j).1.miss then 1 else 0) + n) u
+  | next {p q r} (t : Trial p) {n} {u : Trial r} :
+      Chain key (resume t q) n u → Chain key t n u
+
+theorem once {q : Plan o} {u : Trial q} {n : Nat} (h : Chain k t n u) :
+    n ≤ (if (lookup t k).isSome then 0 else 1) := by
+  induction h with
+  | stop => exact Nat.zero_le _
+  | next t h ih => simpa [resumed] using ih
+  | call t a j h ih =>
+    rw [after] at ih
+    by_cases e : j = k
+    · subst j
+      simp at ih
+      cases l : lookup t k <;> simp [request,l,ih]
+    · simpa [e] using ih
+
+
+
+
+variable (w : String) (s : State) (n : Normal) (l : Label)
+
+def normValue : Result (Option Normal) :=
+  (request t a (.norm w s)).1.answer.value
+
+def execValue : Result State :=
+  (request t a (.exec w s n l)).1.answer.value
+
+theorem norm_eq : normValue t a w s = normalize Round.program s :=
+  exact_result t a (.norm w s)
+
+theorem exec_eq : execValue t a w s n l = execute Round.program s n l :=
+  exact_result t a (.exec w s n l)
+
+theorem edge_eq (visit : State → Report) :
+    (match execValue t a w s n l with
+     | .error _ => ({failed := true} : Report)
+     | .ok u => explored n.node.point (visit u)) = edge s n visit l := by
+  rw [exec_eq]; rfl
+
+theorem follow_eq (visit : State → Forest) :
+    (match execValue t a w s n l with
+     | .error _ => ({failed := true} : Forest)
+     | .ok u => let r := visit u; {r with steps := r.steps + 1}) =
+      Forest.follow s n visit l := by
+  rw [exec_eq]; rfl
+
+theorem children_eq (fast : Bool) (h : Target) (visit : State → Forest) :
+    (match normValue t a w s with
+     | .error _ => ({failed := true} : Forest)
+     | .ok none => {}
+     | .ok (some m) => Forest.collect (Forest.follow s m visit) (Forest.labels fast h s m)) =
+      Forest.children fast h s visit := by
+  rw [norm_eq]; rfl
+
+theorem search_eq (opts : Switches) (h : Target) (d : Nat)
+    (notHit : exactView h s = false) (go : (checkNow opts s && !fits h s) = false) :
+    (match normValue t a w s with
+     | .error _ => ({failed := true} : Report)
+     | .ok none => {}
+     | .ok (some m) =>
+       firstHit (edge s m (fun u => search opts h u d)) (nextRows opts h s m)) =
+      search opts h s (d+1) := by
+  rw [norm_eq,search]
+  simp only [notHit,go,Bool.false_eq_true,if_false]
+  rfl
+
+end Joint.StepReuse
+
