@@ -1671,4 +1671,26 @@ Joint.SlotValues.values {r : Rule.Row} (h : Rule.Casting.Valid r) {ns : List Str
       Except.ok (Rule.V.many Rule.Kind.seq Rule.Casting.cardT (List.map (Rule.V.key "卡") ns))) :
   ∃ ps, Joint.SlotRelation.Formal.values r = Except.ok ps ∧ List.map Prod.fst ps = List.filter Joint.Make.ordinary ns
 'Joint.SlotValues.values' depends on axioms: [propext, Quot.sound]
-Joint.SlotValues.load {r : Rule.Row} (h : Rule.Casting.Valid r) (all
+Joint.SlotValues.load {r : Rule.Row} (h : Rule.Casting.Valid r) (allow : Joint.AllowSlot) :
+  ∃ g xs, Joint.SlotRelation.Formal.load r allow = Except.ok (g, xs)
+'Joint.SlotValues.load' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Review.lean
+'SlotReview.atom_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SlotReview.exact_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+same 92 [大小姐] [{"here": ["大小姐"], "cycle": "1", "area": "学校"},
+ {"here": [], "cycle": "1", "area": "学校"}]
+spent 90 [大小姐] [{"here": ["大小姐"], "cycle": "1", "area": "学校"}]
+cross 161 [职员] [{"here": ["大小姐"], "cycle": "1", "area": "学校"},
+ {"here": [], "cycle": "2", "area": "学校"}]
+miss 82 [大小姐] [{"here": ["大小姐"], "cycle": "1", "area": "学校"},
+ {"here": ["大小姐"], "cycle": "1", "area": "学校"}]
+alternate 92 [大人物] []
+神灵 37 [神灵] [{"here": ["大小姐"], "cycle": "1", "area": "学校"}]
+转校生 37 [转校生] [{"here": ["大小姐"], "cycle": "1", "area": "学校"}]
+
+Witness.lean（分开复跑）
+'SlotWitness.inferred' depends on axioms: [propext, Quot.sound]
+'SlotWitness.pairSupports' depends on axioms: [propext, Quot.sound]
+'SlotWitness.keeps' depends on axioms: [propext, Quot.sound]
+单边否决、未知、U、重名、衍生卡、背面通过

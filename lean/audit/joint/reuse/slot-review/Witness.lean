@@ -47,8 +47,7 @@ theorem keeps (people : List String) (gs : List Gain) (u : String → String)
       rcases locality p hp with e | ⟨e,here⟩
       · split <;> simp [e]
       · simp [here,e]
-    · dsimp only at h
-      split at h <;> simp at h
+    · split at h <;> simp at h
       rename_i cond
       subst r
       apply pairSupports (atIndex p hp) (atIndex q hq)
@@ -62,6 +61,49 @@ theorem keeps (people : List String) (gs : List Gain) (u : String → String)
   exact (propagate_iff ok (networkFormula people gs).1).mpr sub
     (show (master,u master) ∈ marked d u by simp [marked,hm])
 
+theorem inferred (q : Query) (u : String → String)
+    (member : u master ∈ ((q.seed.board.map Prod.fst) ++ ["神灵","转校生"]).eraseDups)
+    (locality : ∀ p ∈ (gainsOf q).zipIdx, u (originVar p.2) = "流言" ∨
+      (u (originVar p.2) = "同区" ∧ u master ∈ p.1.here))
+    (quota : ∀ p ∈ (gainsOf q).zipIdx, ∀ t ∈ (gainsOf q).zipIdx,
+      p.2 < t.2 → t.1.cycle = p.1.cycle →
+      u (originVar p.2) = "流言" → u (originVar t.2) ≠ "流言") :
+    (master,u master) ∈ (inference q).domain := by
+  rw [inference_eq]
+  exact keeps _ _ u member locality quota
+
+#print axioms inferred
 #print axioms pairSupports
 #print axioms keeps
+end SlotWitness
+
+
+
+namespace SlotWitness
+open Joint Joint.SlotRelation Joint.Support Lean Rule
+
+/-- 同一输入上的拒绝和旁路。故意不给查询，不作为真史。 -/
+def denial : IO Unit := do
+  let j ← IO.ofExcept (Json.parse (← IO.FS.readFile "audit/joint/fixtures/same.json"))
+  let c ← IO.ofExcept (j.getObjVal? "config")
+  let cards ← IO.ofExcept (c.getObjValAs? (Array Json) "roster")
+  let w := c.compress
+  let veto : AllowSlot := fun y x a f _ =>
+    !(y == "FS.R3" && x == ["FS.R6"] && a == "大小姐" && f == master)
+  let (g,xs) ← IO.ofExcept (fromRaw w veto)
+  let fixed := Choice.fixed g (some xs)
+  let p : Path := ⟨"F",[0],w,fixed⟩
+  let u := {p with source := "U"}
+  unless g.possible && !g.exactTest xs && !p.effective.test && u.effective.test do
+    throw (IO.userError "单边拒绝与全域旁路")
+  let .unknown := checked w veto | throw (IO.userError "拒绝应未知")
+  for name in ["医生","临时工？"] do
+    let bad := c.setObjVal! "roster" (.arr (cards.set! 0 (cards[0]!.setObjVal! "name" (.str name))))
+    let .error _ := fromRaw bad.compress allowAll | throw (IO.userError name)
+    let .unknown := checked bad.compress allowAll | throw (IO.userError name)
+  let blank := Slot.mk "平民" (some "主谋") []
+  unless filled [civilian,blank] == [blank] do throw (IO.userError "背面不能拆开")
+  IO.println "单边否决、未知、U、重名、衍生卡、背面通过"
+
+#eval denial
 end SlotWitness

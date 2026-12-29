@@ -43,6 +43,7 @@ print("显式声明", len(roots), flush=True)
 checks = sorted(here.parent.glob("Slot*Check.lean"))
 if len(checks) != 8:
     raise RuntimeError("检查数量有变")
-for path in checks + [here / "Review.lean"]:
+for path in checks + [here / "Witness.lean", here / "Review.lean"]:
     print(path.name, flush=True)
     run("env", "lean", str(path.relative_to(lean)))
+
