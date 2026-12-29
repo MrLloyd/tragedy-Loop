@@ -1,0 +1,51 @@
+卡	事实ID	号	门槛	限次	首参表达式	本批
+女学生	0498327fae0d3e3b	1	2	阶段	each (students others)	实声明
+教主	04ec0d810cd9675c	1	3	阶段	each (high exceptActor)	局
+教主	04ec0d810cd9675c	2	4	轮	each (high others)	局
+局外人	0edd1d147d165672	1	3	阶段	 opt (le (.n 2) (f "loop"))	局
+小女孩	0f855b184b6be0c8	1	1	阶段	singleRow	局
+小女孩	0f855b184b6be0c8	2	3	轮	each (neighborZones origin)	局
+大人物	1a4ec21b9d7bb05f	1	5	轮	each (allExcept territory holderKey.first)	局
+住院患者	2331171e392551ca	0	—	—	无友好	—
+转校生	29ba9a9c7f2a5de1	1	2	阶段	 each others	局
+妹妹	2ed9391cac88f2b8	1	5	阶段	otherAdults applicant others	局
+护士	3d351a51a30289ee	1	2	阶段	each (high others)	局
+御神木	3f42477befd228cc	0	—	—	无友好	—
+情报商	41c9f4988cb593f5	1	5	轮	each (collect "选X" xRules ruleT (ruleId (v "选X")))	局
+临时工？	65616fb9bc763887	1	3	轮	each neighbors	局
+AI	6bcb295b44e53184	1	3	轮	 each dates	局
+UP主	6ede728967268773	1	3	阶段	 each others	局
+偶像	6f0578791db17b8c	1	3	阶段	 each others	局
+偶像	6f0578791db17b8c	2	4	阶段	 each others	局
+鉴别员	77b779d8ce1c4d20	1	2	轮	appraisal others	局
+鉴别员	77b779d8ce1c4d20	2	5	轮	each allDead	局
+临时工	91ce8e3332c20b48	0	—	—	无友好	—
+媒体人	967cc8bdcbd3f0c9	1	2	阶段	each exceptActor	局
+媒体人	967cc8bdcbd3f0c9	2	2	阶段	 each far	局
+仙人	96847c4f07faea8f	1	5	轮	each areas	局
+军人	9a94e2aba290319f	1	2	轮	each neighbors	局
+军人	9a94e2aba290319f	2	5	轮	singleRow	局
+医生	a43b6f1d6f19cac0	1	2	阶段	pairedArgs others modes	局
+医生	a43b6f1d6f19cac0	2	3	阶段	singleRow	局
+刑警	a5fca13bda0eb9d9	1	4	轮	each (f "inLoop")	局
+刑警	a5fca13bda0eb9d9	2	5	轮	each neighbors	局
+巫女	a7d0d9f7d8223e20	1	3	阶段	opt (origin.eq (area "神社"))	局
+巫女	a7d0d9f7d8223e20	2	5	轮	each neighbors	局
+班长	aa683412aea33245	1	2	阶段	returnable applicant	局
+手下	b48749824ce70ed9	1	3	阶段	singleRow	局
+模仿犯	b824293e4a0ce969	1	3	阶段	 opt (le (.n 2) (f "loop"))	局
+神灵	b86d7b604593e663	1	3	轮	 each dates	局
+神灵	b86d7b604593e663	2	5	阶段	 each far	局
+幻想	bd9f5e4dd428366b	1	3	轮	pairedArgs neighbors boards	局
+幻想	bd9f5e4dd428366b	2	4	阶段	singleRow	局
+黑猫	beafedec55cfc735	0	—	—	无友好	—
+上位存在	c2f23a768f77fc42	1	3	轮	pairedArgs neighbors (klist "文本" ["希","绝"])	局
+大小姐	cc1ae91a23ef53af	1	3	阶段	.cond ((klist "区域" ["学校","都市"]).has origin) (each neighbors) noneRows	局
+异界人	cf69a54ae9e2cbde	1	4	轮	 each others	局
+异界人	cf69a54ae9e2cbde	2	5	轮	each (corpses origin)	局
+学者	e17686c361a8dc2b	1	3	阶段	singleRow	局
+男学生	e1e208328e55db62	1	2	阶段	each (students others)	局
+职员	e590494969ec7284	1	3	阶段	singleRow	局
+教师	f0a4a45e50cd59c2	1	3	阶段	pairedArgs (students neighbors) modes	局
+教师	f0a4a45e50cd59c2	2	4	轮	each (students neighbors)	局
+从者	ff7a5b572d8e564f	1	4	轮	each exceptActor	局
