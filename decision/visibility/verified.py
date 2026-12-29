@@ -262,14 +262,15 @@ class VerifiedHost:
                 _verify_area(self._frames[-1], window, json.loads(view.initial))
                 batch = self._private_cache.batch((Input("J", view, _AREA),))
                 ticket = object()
-                self._grant = (ticket, snapshot, batch)
+                self._grant = (ticket, snapshot, self._session._selection, batch)
                 return ticket
         return self._session.select(snapshot, seat)
 
     def _private_inputs(self, ticket, seat):
         if self._grant and type(seat) is str and seat == "J":
-            issued, snapshot, batch = self._grant
-            if ticket is issued and snapshot is self._session._current:
+            issued, snapshot, selection, batch = self._grant
+            if (ticket is issued and snapshot is self._session._current
+                    and selection is self._session._selection):
                 return batch
         return None
 

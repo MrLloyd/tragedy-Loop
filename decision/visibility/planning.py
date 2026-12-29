@@ -21,6 +21,7 @@ class PlanningSession(Session):
 
     def __init__(self, query):
         super().__init__(query)
+        self._selection = object()
         self._ticket = self._seat = None
 
     def close(self):
@@ -53,6 +54,7 @@ class PlanningSession(Session):
 
     def select(self, snapshot, seat):
         """绑定已认证席位。失败的切换也撤销前票。"""
+        self._selection = object()
         self._ticket = self._seat = None
         if self._eligible(snapshot, seat):
             self._seat = seat
