@@ -49,16 +49,223 @@ structure Branch where
   trail : List Change := []
   deriving Repr
 
-def revise (b : Branch) (r : Relation) : Branch :=
-  let d := r.revise b.domain
-  if d.length == b.domain.length then b else
-    ⟨d,⟨r.reason,b.domain.filter (fun x => !d.contains x)⟩ :: b.trail⟩
+/-- 冻结分支含原轨迹。todo 的首项是当前原子，rows 从下一未读行开始。
+    保留与待删均按出现位置逆序暂存。 -/
+structure RowScan where
+  old : Branch
+  table : Relation
+  tail : List Relation
+  todo : Domain
+  rows : List Domain
+  kept : Domain := []
+  dropped : Domain := []
+
+namespace RowScan
+
+def start (b : Branch) (r : Relation) (tail : List Relation) : RowScan :=
+  ⟨b,r,tail,b.domain,r.rows,[],[]⟩
+
+def accepts (d : Domain) (x : Atom) (row : Domain) :=
+  row.contains x && row.all d.contains
+
+def step (s : RowScan) : RowScan :=
+  match s.todo with
+  | [] => s
+  | x::xs =>
+    let keep := {s with todo := xs, rows := s.table.rows, kept := x::s.kept}
+    if !s.table.vars.contains x.1 then keep else
+    match s.rows with
+    | [] => {s with todo := xs, rows := s.table.rows, dropped := x::s.dropped}
+    | row::rest =>
+      if accepts s.old.domain x row then keep else {s with rows := rest}
+
+def advance (s : RowScan) : Nat → RowScan
+  | 0 => s
+  | n+1 => if s.todo.isEmpty then s else advance s.step n
+
+theorem advance_add (s : RowScan) (i j : Nat) :
+    (s.advance i).advance j = s.advance (i+j) := by
+  induction i generalizing s with
+  | zero => rw [Nat.zero_add]; rfl
+  | succ i ih =>
+    rw [Nat.succ_add, advance, advance]
+    split
+    · rename_i h
+      cases j <;> simp [advance,h]
+    · exact ih _
+
+theorem frozen (s : RowScan) (n : Nat) :
+    (s.advance n).old = s.old ∧ (s.advance n).table = s.table ∧
+    (s.advance n).tail = s.tail := by
+  induction n generalizing s with
+  | zero => exact ⟨rfl,rfl,rfl⟩
+  | succ n ih =>
+    rw [advance]
+    split
+    · exact ⟨rfl,rfl,rfl⟩
+    · rw [(ih s.step).1,(ih s.step).2.1,(ih s.step).2.2]
+      unfold step
+      split <;> repeat' first | exact ⟨rfl,rfl,rfl⟩ | split
+
+/-- 每个原子至多查遍全表，再用一步结清空后缀。 -/
+def left (s : RowScan) :=
+  match s.todo with
+  | [] => 0
+  | _::xs => xs.length * (s.table.rows.length + 1) + s.rows.length + 1
+
+theorem progress (s : RowScan) (h : s.todo.isEmpty = false) : s.step.left < s.left := by
+  cases s with
+  | mk b r q todo rows k d =>
+    cases todo with
+    | nil => contradiction
+    | cons x xs =>
+      cases xs <;> cases rows <;>
+        simp only [step] <;>
+        (repeat' split) <;> simp only [left,List.length_cons,List.length_nil,Nat.succ_mul,Nat.zero_mul] <;> omega
+
+theorem complete (s : RowScan) (n : Nat) (h : s.left ≤ n) :
+    (s.advance n).todo = [] := by
+  induction n generalizing s with
+  | zero =>
+    rw [advance]
+    unfold left at h
+    split at h
+    · assumption
+    · omega
+  | succ n ih =>
+    rw [advance]
+    split
+    · simpa using (show s.todo.isEmpty = true from by assumption)
+    · rename_i ne
+      have lt := s.progress (Bool.eq_false_iff.mpr ne)
+      exact ih _ (by omega)
+
+def has (b : Branch) (r : Relation) (rows : List Domain) (x : Atom) :=
+  !r.vars.contains x.1 || rows.any (accepts b.domain x)
+
+/-- 用未扫后缀解释断点。want 为真取保留列，为假取待删列。 -/
+def decode (s : RowScan) (want : Bool) : Domain :=
+  (if want then s.kept else s.dropped).reverse ++
+  match s.todo with
+  | [] => []
+  | x::xs =>
+    let rest := xs.filter fun y => has s.old s.table s.table.rows y == want
+    if has s.old s.table s.rows x == want then x::rest else rest
+
+theorem step_decode (s : RowScan) (want : Bool) : s.step.decode want = s.decode want := by
+  cases s with
+  | mk b r q todo rows k d =>
+    cases todo with
+    | nil => rfl
+    | cons x xs =>
+      cases rows <;> simp only [step] <;> (repeat' split) <;>
+        cases xs <;>
+        cases want <;> simp_all [decode,has,List.any_cons,List.append_assoc,List.filter_cons]
+
+theorem advance_decode (s : RowScan) (n : Nat) (want : Bool) :
+    (s.advance n).decode want = s.decode want := by
+  induction n generalizing s with
+  | zero => rfl
+  | succ n ih =>
+    rw [advance]
+    split
+    · rfl
+    · rw [ih,step_decode]
+
+theorem scan_eq (b : Branch) (r : Relation) (q : List Relation) (n : Nat)
+    (h : (start b r q).left ≤ n) :
+    let t := (start b r q).advance n
+    t.kept.reverse = r.revise b.domain ∧
+    t.dropped.reverse = b.domain.filter (fun x => !(has b r r.rows x)) := by
+  have eq (w : Bool) := advance_decode (start b r q) n w
+  have done := complete _ n h
+  have init (w : Bool) : (start b r q).decode w =
+      b.domain.filter (fun x => has b r r.rows x == w) := by
+    simp only [decode,start,List.reverse_nil,List.nil_append]
+    cases b.domain <;> simp [List.filter_cons]
+  constructor
+  · have e := eq true
+    rw [init,decode,done] at e
+    simp only [↓reduceIte,List.append_nil] at e
+    rw [e]
+    apply List.filter_congr
+    intro x _
+    apply Bool.eq_iff_iff.mpr
+    simp only [Relation.revise,Relation.support,has,Bool.or_eq_true,List.find?_isSome,List.any_eq_true,beq_iff_eq]
+    rfl
+  · have e := eq false
+    rw [init,decode,done] at e
+    simpa using e
+
+def commit (s : RowScan) : Branch :=
+  if s.todo.isEmpty then
+    let d := s.kept.reverse
+    if d.length == s.old.domain.length then s.old else
+      ⟨d,⟨s.table.reason,s.dropped.reverse⟩ :: s.old.trail⟩
+  else s.old
+
+theorem uncommitted (s : RowScan) (n : Nat) (h : (s.advance n).todo ≠ []) :
+    (s.advance n).commit = s.old := by
+  simp [commit,h,(frozen s n).1]
+
+def finish (s : RowScan) := (s.advance s.left).commit
+
+theorem start_limit (b : Branch) (r : Relation) (q : List Relation) :
+    (start b r q).left = b.domain.length * (r.rows.length + 1) := by
+  simp only [left,start]
+  cases b.domain <;> simp [Nat.succ_mul,Nat.add_assoc]
+
+theorem finish_resume (s : RowScan) (i : Nat) : (s.advance i).finish = s.finish := by
+  have stable (t : RowScan) (j : Nat) (h : t.todo = []) : t.advance j = t := by
+    cases j <;> simp [advance,h]
+  unfold finish
+  congr 1
+  let j := (s.advance i).left
+  calc
+    _ = ((s.advance i).advance j).advance s.left :=
+      (stable _ _ (complete _ j (Nat.le_refl _))).symm
+    _ = (s.advance s.left).advance (i+j) := by
+      rw [advance_add,advance_add,advance_add,← Nat.add_assoc,Nat.add_comm (i+j)]
+    _ = _ := stable _ _ (complete _ _ (Nat.le_refl _))
+
+end RowScan
+
+def revise (b : Branch) (r : Relation) (tail : List Relation := []) : Branch :=
+  (RowScan.start b r tail).finish
+
+theorem RowScan.finish_eq (b : Branch) (r : Relation) (q : List Relation) :
+    (start b r q).finish =
+    let d := r.revise b.domain
+    if d.length == b.domain.length then b else
+      ⟨d,⟨r.reason,b.domain.filter (fun x => !d.contains x)⟩ :: b.trail⟩ := by
+  let s := start b r q
+  have h := scan_eq b r q s.left (Nat.le_refl _)
+  have drop : b.domain.filter (fun x => !(has b r r.rows x)) =
+      b.domain.filter (fun x => !(r.revise b.domain).contains x) := by
+    apply List.filter_congr
+    intro x hx
+    have eq : (r.revise b.domain).contains x = has b r r.rows x := by
+      apply Bool.eq_iff_iff.mpr
+      simp only [List.contains_iff,List.mem_filter,hx,true_and,Relation.revise,
+        Relation.support,has,Bool.or_eq_true,List.find?_isSome,List.any_eq_true,beq_iff_eq]
+      rfl
+    rw [eq]
+  change (s.advance s.left).commit = _
+  have fr := frozen s s.left
+  simp only [commit,complete s s.left (Nat.le_refl _),List.isEmpty_nil,↓reduceIte,
+    fr.1,fr.2.1, show (s.advance s.left).kept.reverse = _ from h.1,
+    show (s.advance s.left).dropped.reverse = _ from h.2,drop]
+  rfl
+
+theorem RowScan.to_revise (b : Branch) (r : Relation) (q : List Relation) :
+    revise b r q = revise b r := by
+  simp only [revise,finish_eq]
 
 /-- 按变量建立倒排。失效后只把受影响的关系重新入队。 -/
 def dependents (rs : List Relation) (vars : List String) : List Relation :=
   rs.filter fun r => r.vars.any vars.contains
 
-/-- 仅在整表提交后暂停。队首即下一位置，恢复须沿用本轮固定表。 -/
+/-- 整表间断点。表内断点另由 RowScan 保存，恢复须沿用本轮固定表。 -/
 @[ext] structure Pending where
   branch : Branch
   queue : List Relation
@@ -68,9 +275,21 @@ def pump (rs : List Relation) (b : Branch) (queue : List Relation) : Nat → Pen
   | fuel+1 => match queue with
     | [] => ⟨b,[]⟩
     | r::tail =>
-      let c := revise b r
+      let c := revise b r tail
       if c.domain.length == b.domain.length then pump rs b tail fuel
       else pump rs c (tail ++ dependents rs (c.trail.head?.toList.flatMap fun e => e.removed.map Prod.fst)) fuel
+
+theorem pump_rows (rs : List Relation) (b : Branch) (r : Relation)
+    (tail : List Relation) (fuel i : Nat) :
+    pump rs b (r::tail) (fuel+1) =
+      let s := (RowScan.start b r tail).advance i
+      let c := s.finish
+      if c.domain.length == s.old.domain.length then pump rs s.old s.tail fuel
+      else pump rs c (s.tail ++ dependents rs
+        (c.trail.head?.toList.flatMap fun e => e.removed.map Prod.fst)) fuel := by
+  have h := RowScan.frozen (RowScan.start b r tail) i
+  simp only [pump,RowScan.finish_resume,h.1,h.2.2]
+  rfl
 
 /-- 以原分支递推方程刻画投影，无需保留第二个执行函数。 -/
 theorem pump_projection (rs : List Relation) (f : Branch → List Relation → Nat → Branch)
@@ -89,7 +308,7 @@ theorem pump_projection (rs : List Relation) (f : Branch → List Relation → N
     cases q with
     | nil => exact (empty b k).symm
     | cons r tail =>
-      simp only [pump, step]
+      simp only [pump, RowScan.to_revise, step]
       split <;> apply ih
 
 def resume (rs : List Relation) (p : Pending) (fuel : Nat) :=
@@ -104,7 +323,7 @@ theorem pump_add (rs : List Relation) (b : Branch) (q : List Relation) (i j : Na
     cases q with
     | nil => cases j <;> rfl
     | cons r tail =>
-      simp only [pump]
+      simp only [pump, RowScan.to_revise]
       split <;> apply ih
 
 /-- 每次出队支付一单位，严格收缩释放至多一整轮的额度。 -/
@@ -120,13 +339,13 @@ theorem pump_empty (rs : List Relation) (b : Branch) (q : List Relation) (fuel :
     | nil => rfl
     | cons r tail =>
       simp only [List.length_cons] at enough
-      rw [pump]
+      rw [pump, RowScan.to_revise]
       split
       · apply ih; omega
       · rename_i changed
         have lt : (revise b r).domain.length < b.domain.length := by
           have le : (revise b r).domain.length ≤ b.domain.length := by
-            simp only [revise]
+            simp only [revise, RowScan.finish_eq]
             split
             · exact Nat.le_refl _
             · exact List.length_filter_le _ _
@@ -166,11 +385,11 @@ theorem pump_safe {v : Domain} {rs : List Relation} (ok : ∀ r ∈ rs, Models v
     | nil => exact sub
     | cons r rest =>
       obtain ⟨hr,hs⟩ := List.cons_subset.mp within
-      rw [pump]
+      rw [pump, RowScan.to_revise]
       split
       · exact ih sub hs
       · apply ih
-        · simp only [revise]
+        · simp only [revise, RowScan.finish_eq]
           split
           · exact sub
           · exact preserve sub (ok r hr)
@@ -190,12 +409,12 @@ theorem propagate_iff {v : Domain} {rs : List Relation} (ok : ∀ r ∈ rs, Mode
     cases queue with
     | nil => exact id
     | cons r rest =>
-      rw [pump]
+      rw [pump, RowScan.to_revise]
       split
       · exact ih _ _
       · intro h
         apply List.Subset.trans (ih _ _ h)
-        simp only [revise]
+        simp only [revise, RowScan.finish_eq]
         split
         · exact List.Subset.refl _
         · exact List.filter_sublist.subset
@@ -224,7 +443,7 @@ theorem pending_models (rs : List Relation) (sc : ∀ r ∈ rs, Scoped r)
     cases q with
     | nil => exact inv
     | cons s tail =>
-      simp only [pump, revise]
+      simp only [pump, revise, RowScan.finish_eq]
       split
       · rename_i same
         simp only [beq_self_eq_true, ↓reduceIte]
