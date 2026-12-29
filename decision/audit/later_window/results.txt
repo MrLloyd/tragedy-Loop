@@ -1,0 +1,22 @@
+forward.exe 931c8fd1c8f11c7343ee024d41d5c6e35feb13c9b4d17411b91776fe335bf5fe
+status.exe cd1001dfcf822dfe876325c07f08fc269bc36200f7c28eea8c38a167313ad6c9
+通过。初见同值、手下 1/2、57/58、代行 40/44 和换派 44 均符合预期。
+路径 37 {'FS': 20, 'LL': 9, 'WM': 2, 'BTX': 1, 'BTX+': 1, 'MZ': 1, 'MC': 1, 'HSA': 1, 'AHR': 1}
+切点 {'选': 702, 'J初区': 14, '首轮表决': 22, '后轮可证': 13, '联合与回看': 748, '自动': 2906, '终局': 37, '后轮旧帧': 20, '抽': 9}
+后轮 d=1 公开类 12 其中控制分歧 3
+后轮商议  d talk 首轮手下行 模式 组 次数
+0 0 False 自动  3
+0 0 True 自动  1
+0 0 True 选 J 1
+0 1 False 自动  1
+0 1 True 自动  1
+0 1 True 选 J 1
+1 0 False 选 012 6
+1 0 True 选 012 3
+1 0 True 选 J 3
+1 1 False 选 012 7
+1 1 True 选 012 1
+1 1 True 选 J 1
+None 0 False 自动  3
+None 0 True 自动  1
+None 0 True 选 J 1
