@@ -117,25 +117,26 @@ def _verify_area(frame, window, initial):
                     labels=[{"pick": {"group": ["J"], "arg": {"area": {"z": z}}}}
                             for z in _ZONES])
     _require(frame.menu == _encode(expected))
-    # 逐边对照，连同源删报、重复、改区及冒充选择一起否决。
-    pc = "首队长"
-    for saved in frame.entries:
-        edge = json.loads(saved)
-        messages = edge["messages"]
-        if pc == "首队长":
-            first = edge["label"]["pick"]["arg"]["leader"]["i"]
-            _require(str(first) in H and messages == [
-                dict(kind="盘面", args=["队长", "=", str(first), ";"], audience=list(SEATS))])
-        reports = [m for m in messages if m["kind"] == "初区"]
-        if pc == "手下初区":
-            pick = edge["label"]["pick"]
-            z = pick["arg"]["area"]["z"]
-            _require(pick["group"] == ["J"] and z in _ZONES and
-                     reports == [dict(kind="初区", args=[z], audience=["J"])] and
-                     not any(m["kind"] == "选择" for m in messages))
-        else:
-            _require(not reports)
-        pc = edge["after"]["pc"]
+
+
+def _check_area_edge(pc, edge):
+    """只在显式私票实验中，接纳停点前核对回执。"""
+    messages = edge["messages"]
+    if pc == "首队长":
+        first = edge["label"]["pick"]["arg"]["leader"]["i"]
+        _require(str(first) in H and messages == [
+            dict(kind="盘面", args=["队长", "=", str(first), ";"], audience=list(SEATS))])
+    if pc == "轮前" and edge["after"]["pc"] == "手下初区":
+        _require(edge["label"] == "auto" and messages == [])
+    reports = [m for m in messages if m["kind"] == "初区"]
+    if pc == "手下初区":
+        pick = edge["label"]["pick"]
+        z = pick["arg"]["area"]["z"]
+        _require(pick["group"] == ["J"] and z in _ZONES and
+                 reports == [dict(kind="初区", args=[z], audience=["J"])] and
+                 not any(m["kind"] == "选择" for m in messages))
+    else:
+        _require(not reports)
 
 
 class VerifiedHost:
@@ -227,11 +228,16 @@ class VerifiedHost:
                  and all(x == "auto" for x in labels[1:]))
         h = current.handle
         added = []
+        if self._private_cache is not None:
+            pc = json.loads(current.entries[-1])["after"]["pc"] if current.entries else "首队长"
         for item in labels:
             step = self._engine.call("step", id=h, label=item)
             h = step["id"]
             entry = step["entry"]
             _require(_encode(entry["label"]) == _encode(item))
+            if self._private_cache is not None:
+                _check_area_edge(pc, entry)
+                pc = entry["after"]["pc"]
             added.append(_encode(entry))
         result = run["result"]
         _require(_encode(result["entry"]) == added[-1])
