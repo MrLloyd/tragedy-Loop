@@ -1,0 +1,36 @@
+2026-12-30 Windows，Python 3.12.10，断言开启，未重建程序。
+任务标识 1c2cfef，由任务提供。未访问树外 Git 元数据核对 HEAD。
+已核对正式验收记录、发布清单与程序，另锁定 status 及源码。
+forward.exe 931c8fd1c8f11c7343ee024d41d5c6e35feb13c9b4d17411b91776fe335bf5fe
+status.exe cd1001dfcf822dfe876325c07f08fc269bc36200f7c28eea8c38a167313ad6c9
+status.lean 5edd4abec171b53669dd212d56edddf3b60636a02ce8173593f114de0a42ef79
+
+从根目录执行，以下各项退出码均为 0。旧程序只核退出码，不保存其原始输出。
+python -B -X utf8 decision/audit/planning_review/check.py
+通过 {'内部自动': 9, '个人回执': 600, '首队长': 39, '轮初商议': 20, '关闭': 425, '剧作家放置': 68, '主人公放置': 204, '回看重刷': 112, '路径': 39, '首题商议': 16, '匿名独答': 10}
+同观类 {'公开': 504, '本人': 2178, '剧作家': 43}
+782 个返回停点，357 次开放，425 次关闭。另测 9 个内部自动点。
+每停点切四席。600 次为主循环获准席次，不含重刷与故障测试。
+主人公批次按 P 比较，个人按席和 P、本人记录比较，剧作家类仅计 J 放置。
+每种窗口首次命中做同值双实例和撤票故障序列。强制同槽散列碰撞。
+手下 57/58、代行 40/44 及两次指派 44 同观异控制，均拒绝。
+独答六种置换 97 同批次，每次一人。普通资格 99 两槽，98 无投递。
+乙暗置 16 同公开、17 异。换角揭示 58 同公开、59 异，73 输入异。
+可复现位置和关闭理由见 docs/decision/planning-review.md。
+
+python -B -X utf8 decision/audit/planning/check.py
+python -B -X utf8 decision/audit/visibility/check.py
+python -B -X utf8 decision/audit/visibility_guard/check.py
+python -B -X utf8 decision/audit/noninterference/check.py
+python -B -X utf8 decision/audit/replay.py
+python -B -X utf8 decision/audit/special/check.py
+python -B -X utf8 decision/audit/review/check.py
+python -B -X utf8 decision/audit/coverage/index.py
+python -B -X utf8 decision/audit/coverage/check.py
+python -B -X utf8 decision/audit/window/check.py
+python -B -X utf8 decision/audit/stopping/check.py
+python -B -X utf8 decision/audit/stopping/session.py
+.\openspec.cmd validate support-seat-decisions --strict
+.\openspec.cmd validate isolate-forward-seats --strict
+.\openspec.cmd validate --all --strict
+17 项通过，0 项失败。
