@@ -11,7 +11,7 @@
 
 ## 证明及实测
 
-[验收程序](StepCheck.lean)用 Lean 4.19.0 构建依赖并解释执行，命令见[交接](../../../../DONE.md)。14 项签名及传递公理通过。write、after、committed、resumed、once 使用 propext、Classical.choice、Quot.sound，其余仅 propext、Quot.sound。未新增公理。
+[验收程序](StepCheck.lean)用 Lean 4.19.0 构建依赖并解释执行，复算命令见下。14 项签名及传递公理通过。write、after、committed、resumed、once 使用 propext、Classical.choice、Quot.sound，其余仅 propext、Quot.sound。未新增公理。
 
 |定理|范围|
 |---|---|
@@ -25,3 +25,8 @@
 [FS 路径](../fixtures/same.json)重放前五步。首步与第 5 步（席 0 静默）对两操作各查四来源的 16 个有序配对，检查首次未中、再次命中和两张票。核对正式后继、快速与原域、同游戏键空格异串、同正规形异模式或值、讨论席差异、异史和追加后撤销。构造同桶同盘异日志、异控制、重复地址、终局空值、调用未返回、输入形状错误。构造数据仅测单步边界。未授权联合及所有者差异另作类型层检查。
 
 本项没有证明调用者正确赋址、身份来源、旧态可达、整请求原子提交、全搜索覆盖或实际入口已逐次经过表。未改发布物、未跑原 36 条或压力测试。待初始化接线、主调度合成、独立反例复核和等工作量测量后另验。
+
+在 lean 目录依次执行，任一命令失败即停止。
+
+    lake -f protagonist.toml build Protagonist.StepReuse Protagonist.GameKey
+    lake -f protagonist.toml env lean audit/joint/reuse/StepCheck.lean

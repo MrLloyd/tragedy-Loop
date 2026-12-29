@@ -16,6 +16,11 @@ Run 的子类型谓词同时约束完整结果等式和 Calls。done 不动表�
 
 检查 Lean 4.19.0 生成的 StepTraversal.c，ask 调用一次 request，无直接 original 调用。原 search 和 forest 出现在规格闭包中，first 和 allRows 的执行体仅对带票 visit 回调应用三个参数，不求规格闭包。规格值延迟传递，避免严格求值额外运行原搜索。此核对限当前构建。
 
-[TraversalCheck](TraversalCheck.lean) 以 [FS 样本](../fixtures/same.json) 正式初始化并走四步，按席 0 形成目标，逐字段比较深度 0、2、4 四路与原定义。检查跨来源复用、旧项位置、失配不请求、同制作前置空格分键、首中空尾及静默延伸。构造终局、错误控制栈、同标签两槽夹非法输入、先错后中和先中后错，另用不同状态检查拼接方向。构造例不主张正式可达。复现见[交接](../../../../DONE.md)。
+[TraversalCheck](TraversalCheck.lean) 以 [FS 样本](../fixtures/same.json) 正式初始化并走四步，按席 0 形成目标，逐字段比较深度 0、2、4 四路与原定义。检查跨来源复用、旧项位置、失配不请求、同制作前置空格分键、首中空尾及静默延伸。构造终局、错误控制栈、同标签两槽夹非法输入、先错后中和先中后错，另用不同状态检查拼接方向。构造例不主张正式可达。复算命令见下。
 
 该分项未接调度。整请求提交撤销、会话权限构造、旧态可达、正式枚举和投影忠实、全域公平性及独立入口复核仍依赖上层或既有前提。未测性能，未启用。
+
+在 lean 目录依次执行，任一命令失败即停止。
+
+    lake -f protagonist.toml build Protagonist.StepTraversal
+    lake -f protagonist.toml env lean audit/joint/reuse/TraversalCheck.lean
