@@ -3,6 +3,22 @@ from . import Session, SEATS
 
 
 class PlanningSession(Session):
+    @classmethod
+    def offline(cls, engine):
+        """仅由可信离线主持端绑定本局正式进程，调用方负责串行和当前性。"""
+        import hashlib
+        from preview.native import Engine, EXE
+        from .values import VERSION
+
+        if type(engine) is not Engine:
+            raise TypeError("需要正式引擎")
+        with EXE.open("rb") as stream:
+            if hashlib.file_digest(stream, "sha256").hexdigest() != VERSION:
+                raise ValueError("未经核对的正向版本")
+        session = cls(lambda op, handle, **kw: engine.call(op, id=handle, **kw))
+        session._engine = engine
+        return session
+
     def __init__(self, query):
         super().__init__(query)
         self._ticket = self._seat = None
@@ -14,6 +30,14 @@ class PlanningSession(Session):
     def refresh(self, handle):
         self.close()
         return super().refresh(handle)
+
+    def review(self, handle):
+        try:
+            return super().review(handle)
+        except Exception:
+            if self._engine is not None:
+                self.close()
+            raise
 
     def _eligible(self, snapshot, seat):
         if type(seat) is not str or seat not in SEATS:

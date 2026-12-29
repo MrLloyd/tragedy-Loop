@@ -2,7 +2,8 @@
 from dataclasses import dataclass
 import json
 
-from .values import H, SEATS, Input, View, public_task
+from .later import guaranteed
+from .values import H, SEATS, Input, Task, View, public_task
 
 
 def _encode(value):
@@ -47,9 +48,10 @@ def _message(msg):
     return audience, (msg["kind"], tuple(msg["args"]))
 
 
-def _project(query, handle):
+def _project(query, handle, *, verify=False):
     # 只从同一正式句柄取值。丢掉状态、原步号、候选域及静默步。
-    initial = query("observe", handle, seat="0")["initial"]
+    first = query("observe", handle, seat="0")
+    initial = first["initial"]
     author = query("observe", handle, seat="J")
     if (set(initial) != {"m", "talk", "secret", "rules", "roles", "incidents",
                          "loops", "days", "d", "calendar"} or initial["secret"] is not None
@@ -57,6 +59,7 @@ def _project(query, handle):
         raise ValueError("初见格式不符")
     public, own, groups, actions = [], [], [], []
     letters = {s: [] for s in H}
+    received = {s: [] for s in SEATS}
     for edge in _array(query("state", handle)["log"]):
         label = edge["label"]
         pick = label.get("pick") if isinstance(label, dict) else None
@@ -66,6 +69,11 @@ def _project(query, handle):
         count = 0
         for msg in _array(edge["messages"]):
             audience, item = _message(msg)
+            if verify:
+                if item[0] == "盘面" and audience != SEATS:
+                    raise ValueError("盘面受众不完整")
+                for seat in audience:
+                    received[seat].append(item)
             if item[0] == "字母":
                 if (len(audience) != 1 or audience[0] not in H
                         or item[1] not in (("A",), ("B",), ("C",))):
@@ -80,6 +88,16 @@ def _project(query, handle):
             groups.append((count,))
     if [[k, list(a)] for k, a in own] != author["messages"]:
         raise ValueError("本人回查不符")
+    if verify:
+        if type(author["initial"].get("secret")) is not dict:
+            raise ValueError("缺少本人初见")
+        views = {"J": author, "0": first}
+        for seat in SEATS:
+            view = views[seat] if seat in views else query("observe", handle, seat=seat)
+            expected = author["initial"] if seat == "J" else initial
+            if (_encode(dict(expected, secret=None)) != _encode(initial)
+                    or _encode(view) != _encode(dict(initial=expected, messages=received[seat]))):
+                raise ValueError("同句柄受众列不符")
     return _Record(View(_encode(initial), tuple(public)),
                    View(_encode(author["initial"]), tuple(own), tuple(groups), tuple(actions)),
                    tuple(tuple(letters[s]) for s in H))
@@ -146,13 +164,17 @@ class Audit:
 class Session:
     """一局一个实例。仅可信端可指定当前句柄，回看用 review。"""
     def __init__(self, query):
+        self._engine = None
         self._query = query
         self._cache = _Cache()
         self._current = None
 
     def _read(self, handle):
-        record = _project(self._query, handle)
+        strict = self._engine is not None
+        record = _project(self._query, handle, verify=strict)
         task = public_task(record.public)
+        if strict and guaranteed(record.public) and task and task.kind == "后轮待核":
+            task = Task("轮初商议", H)
         inputs = ()
         if task and task.kind != "后轮待核":
             scopes = task.slots or ("匿名",)
@@ -163,12 +185,17 @@ class Session:
         status, window = "等待", ()
         if menu["mode"] == "选":
             status = "未证"
-            if task and _check(task, record, menu):
+            if task and (inputs or not strict) and _check(task, record, menu):
                 window = tuple(menu["discussion"])
                 status = "已核窗口"
         # 后轮同一公开阶段可夹有 J 私选初区。只供内部核对，不凭真组发通知。
         if task and task.kind == "后轮待核":
             status = "未证"
+        if strict and task and task.kind == "轮初商议":
+            votes = [{"pick": {"group": H, "arg": {"vote": {"giveUp": x}}}}
+                     for x in (False, True)]
+            if status != "已核窗口" or _encode(menu["labels"]) != _encode(votes):
+                raise ValueError("表决域不符")
         return Audit(record, inputs, status, window, payloads)
 
     def refresh(self, handle):

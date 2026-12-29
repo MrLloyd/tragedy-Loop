@@ -4,6 +4,7 @@ import json
 
 H = ("0", "1", "2")
 SEATS = ("J", *H)
+VERSION = "931c8fd1c8f11c7343ee024d41d5c6e35feb13c9b4d17411b91776fe335bf5fe"
 
 
 @dataclass(frozen=True, slots=True)
@@ -27,7 +28,7 @@ class Input:
     view: View
     task: Task
     # 固定规则、投影、策略版本、预算和种子。此阶段无随机消耗。
-    settings: tuple = ("931c8fd1c8f11c7343ee024d41d5c6e35feb13c9b4d17411b91776fe335bf5fe",
+    settings: tuple = (VERSION,
                        "投影1", "输入1", "无分布", 0, 0)
 
     def encode(self):
