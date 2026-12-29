@@ -58,21 +58,107 @@ def revise (b : Branch) (r : Relation) : Branch :=
 def dependents (rs : List Relation) (vars : List String) : List Relation :=
   rs.filter fun r => r.vars.any vars.contains
 
-def pump (rs : List Relation) (b : Branch) (queue : List Relation) : Nat → Branch
-  | 0 => b
+/-- 仅在整表提交后暂停。队首即下一位置，恢复须沿用本轮固定表。 -/
+@[ext] structure Pending where
+  branch : Branch
+  queue : List Relation
+
+def pump (rs : List Relation) (b : Branch) (queue : List Relation) : Nat → Pending
+  | 0 => ⟨b,queue⟩
   | fuel+1 => match queue with
-    | [] => b
+    | [] => ⟨b,[]⟩
     | r::tail =>
       let c := revise b r
       if c.domain.length == b.domain.length then pump rs b tail fuel
       else pump rs c (tail ++ dependents rs (c.trail.head?.toList.flatMap fun e => e.removed.map Prod.fst)) fuel
 
+/-- 以原分支递推方程刻画投影，无需保留第二个执行函数。 -/
+theorem pump_projection (rs : List Relation) (f : Branch → List Relation → Nat → Branch)
+    (zero : ∀ b q, f b q 0 = b)
+    (empty : ∀ b k, f b [] (k+1) = b)
+    (step : ∀ b r tail k, f b (r::tail) (k+1) =
+      let c := revise b r
+      if c.domain.length == b.domain.length then f b tail k
+      else f c (tail ++ dependents rs
+        (c.trail.head?.toList.flatMap fun e => e.removed.map Prod.fst)) k)
+    (b : Branch) (q : List Relation) (fuel : Nat) :
+    (pump rs b q fuel).branch = f b q fuel := by
+  induction fuel generalizing b q with
+  | zero => exact (zero b q).symm
+  | succ k ih =>
+    cases q with
+    | nil => exact (empty b k).symm
+    | cons r tail =>
+      simp only [pump, step]
+      split <;> apply ih
+
+def resume (rs : List Relation) (p : Pending) (fuel : Nat) :=
+  pump rs p.branch p.queue fuel
+
+theorem pump_add (rs : List Relation) (b : Branch) (q : List Relation) (i j : Nat) :
+    resume rs (pump rs b q i) j = pump rs b q (i + j) := by
+  induction i generalizing b q with
+  | zero => rw [Nat.zero_add]; rfl
+  | succ i ih =>
+    rw [Nat.succ_add]
+    cases q with
+    | nil => cases j <;> rfl
+    | cons r tail =>
+      simp only [pump]
+      split <;> apply ih
+
+/-- 每次出队支付一单位，严格收缩释放至多一整轮的额度。 -/
+theorem pump_empty (rs : List Relation) (b : Branch) (q : List Relation) (fuel : Nat)
+    (enough : q.length + b.domain.length * rs.length ≤ fuel) :
+    (pump rs b q fuel).queue = [] := by
+  induction fuel generalizing b q with
+  | zero =>
+    have h : q.length = 0 := by omega
+    exact List.length_eq_zero_iff.mp h
+  | succ k ih =>
+    cases q with
+    | nil => rfl
+    | cons r tail =>
+      simp only [List.length_cons] at enough
+      rw [pump]
+      split
+      · apply ih; omega
+      · rename_i changed
+        have lt : (revise b r).domain.length < b.domain.length := by
+          have le : (revise b r).domain.length ≤ b.domain.length := by
+            simp only [revise]
+            split
+            · exact Nat.le_refl _
+            · exact List.length_filter_le _ _
+          simp only [beq_iff_eq] at changed
+          omega
+        have bound := Nat.mul_le_mul_right rs.length lt
+        rw [Nat.succ_mul] at bound
+        apply ih
+        rw [List.length_append]
+        have wake (vs : List String) : (dependents rs vs).length ≤ rs.length :=
+          List.length_filter_le _ _
+        apply Nat.le_trans (Nat.add_le_add_right (Nat.add_le_add_left (wake _) _) _)
+        omega
+
+def budget (rs : List Relation) (b : Branch) := (b.domain.length + 1) * rs.length
+
 def propagate (rs : List Relation) (b : Branch) :=
-  pump rs b rs ((b.domain.length + 1) * rs.length)
+  (pump rs b rs (budget rs b)).branch
+
+theorem propagate_complete (rs : List Relation) (b : Branch) (i j : Nat)
+    (h : i + j = budget rs b) :
+    resume rs (pump rs b rs i) j = ⟨propagate rs b, []⟩ := by
+  rw [pump_add, h]
+  have drained := pump_empty rs b rs (budget rs b) (by
+    unfold budget
+    simp [Nat.succ_mul, Nat.add_comm])
+  unfold propagate
+  exact Pending.ext_iff.mpr ⟨rfl, drained⟩
 
 theorem pump_safe {v : Domain} {rs : List Relation} (ok : ∀ r ∈ rs, Models v r)
     {b : Branch} (sub : v ⊆ b.domain) {queue : List Relation} (within : queue ⊆ rs)
-    (fuel : Nat) : v ⊆ (pump rs b queue fuel).domain := by
+    (fuel : Nat) : v ⊆ (pump rs b queue fuel).branch.domain := by
   induction fuel generalizing b queue with
   | zero => exact sub
   | succ k ih =>
@@ -95,7 +181,7 @@ theorem propagate_iff {v : Domain} {rs : List Relation} (ok : ∀ r ∈ rs, Mode
     (b : Branch) : v ⊆ (propagate rs b).domain ↔ v ⊆ b.domain := by
   refine ⟨?_, fun sub => pump_safe ok sub (List.Subset.refl _) _⟩
   suffices ∀ (k : Nat) (t : Branch) (queue : List Relation),
-      v ⊆ (pump rs t queue k).domain → v ⊆ t.domain from this _ b rs
+      v ⊆ (pump rs t queue k).branch.domain → v ⊆ t.domain from this _ b rs
   clear ok b
   intro k b queue
   induction k generalizing b queue with
@@ -113,6 +199,74 @@ theorem propagate_iff {v : Domain} {rs : List Relation} (ok : ∀ r ∈ rs, Mode
         split
         · exact List.Subset.refl _
         · exact List.filter_sublist.subset
+
+/-- 所有行读取的坐标都登记在本表。 -/
+def Scoped (r : Relation) : Prop :=
+  ∀ row ∈ r.rows, ∀ x ∈ row, x.1 ∈ r.vars
+
+private theorem supported {r : Relation} {d : Domain} (h : r.revise d = d) :
+    Models d r := by
+  intro x hx hv
+  have mem : x ∈ r.revise d := h.symm ▸ hx
+  have test := (List.mem_filter.mp mem).2
+  simp [hv, Relation.support, List.find?_isSome, List.any_eq_true, List.all_eq_true] at test
+  obtain ⟨row,hm,hi,sub⟩ := test
+  exact ⟨row,hm,hi,fun {_} h => sub _ _ h⟩
+
+/-- 只有队内表可能暂失支持。 -/
+theorem pending_models (rs : List Relation) (sc : ∀ r ∈ rs, Scoped r)
+    (b : Branch) (q : List Relation) (fuel : Nat)
+    (inv : ∀ r ∈ rs, r ∉ q → Models b.domain r) :
+    ∀ r ∈ rs, r ∉ (pump rs b q fuel).queue → Models (pump rs b q fuel).branch.domain r := by
+  induction fuel generalizing b q with
+  | zero => exact inv
+  | succ k ih =>
+    cases q with
+    | nil => exact inv
+    | cons s tail =>
+      simp only [pump, revise]
+      split
+      · rename_i same
+        simp only [beq_self_eq_true, ↓reduceIte]
+        apply ih
+        intro r hr absent
+        by_cases eq : r = s
+        · subst r
+          apply supported
+          exact List.Sublist.eq_of_length (List.filter_sublist) (beq_iff_eq.mp same)
+        · exact inv r hr (by simp [eq, absent])
+      · rename_i diff
+        simp only [diff, ↓reduceIte]
+        apply ih
+        intro r hr absent
+        simp [dependents, hr, List.any_eq_true] at absent
+        have old : Models b.domain r := by
+          apply inv r hr
+          simp only [List.mem_cons, not_or]
+          refine ⟨?_, absent.1⟩
+          intro eq
+          subst r
+          apply diff
+          have same : s.revise b.domain = b.domain := by
+            unfold Relation.revise
+            apply List.filter_eq_self.mpr
+            intro x hx
+            by_cases hv : x.1 ∈ s.vars
+            · exact (List.mem_filter.mp (absent.2 x.1 hv x.2 hx)).2
+            · simp [hv]
+          simp [same]
+        intro x hx hv
+        obtain ⟨row, hm, incl, sub⟩ := old x (List.mem_filter.mp hx).1 hv
+        refine ⟨row, hm, incl, ?_⟩
+        intro y hy
+        exact absent.2 y.1 (sc r hr row hm y hy) y.2 (sub hy)
+
+theorem propagate_stable (rs : List Relation) (sc : ∀ r ∈ rs, Scoped r) (b : Branch) :
+    ∀ r ∈ rs, Models (propagate rs b).domain r := by
+  intro r hr
+  apply pending_models rs sc b rs (budget rs b) (fun _ h n => (n h).elim) r hr
+  rw [pump_empty rs b rs _ (by unfold budget; simp [Nat.succ_mul, Nat.add_comm])]
+  simp
 
 structure Gain where
   cycle : String
@@ -177,9 +331,33 @@ def network (people : List String) (gs : List Gain) : Branch × List Relation :=
     else none
   (⟨d,[]⟩,source ++ quota)
 
+theorem network_scoped (people : List String) (gs : List Gain) :
+    ∀ r ∈ (network people gs).2, Scoped r := by
+  intro r hr
+  simp only [network, List.mem_append, List.mem_map, List.mem_flatMap,
+    List.mem_filterMap] at hr
+  rcases hr with ⟨⟨g,i⟩, _, rfl⟩ | ⟨⟨g,i⟩, _, ⟨h,j⟩, _, eq⟩
+  · intro row hm x hx
+    simp only [List.mem_flatMap, List.mem_map] at hm
+    obtain ⟨a, _, u, _, rfl⟩ := hm
+    simp at hx
+    rcases hx with rfl | rfl <;> simp
+  · dsimp only at eq
+    split at eq <;> simp at eq
+    subst r
+    intro row hm x hx
+    simp at hm
+    rcases hm with rfl | rfl | rfl <;> simp at hx <;> rcases hx with rfl | rfl <;> simp
+
 def inference (q : Query) : Branch :=
   let (b,rs) := network (((q.seed.board.map Prod.fst) ++ ["神灵","转校生"]).eraseDups) (gainsOf q)
   propagate rs b
+
+theorem inference_stable (q : Query) :
+    let rs := (network (((q.seed.board.map Prod.fst) ++ ["神灵","转校生"]).eraseDups)
+      (gainsOf q)).2
+    ∀ r ∈ rs, Models (inference q).domain r :=
+  propagate_stable _ (network_scoped _ _) _
 
 def restrictSlots (q : Query) : AllowSlot :=
   if (gainsOf q).isEmpty then allowAll else
