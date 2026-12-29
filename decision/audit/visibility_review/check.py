@@ -160,7 +160,7 @@ def faults(q,h,actor):
     # 改写协议响应只测防御边界，不计入可达路径。
     def changed(op,handle,**kw):
         value = q(op,handle,**kw)
-        if op == "state":
+        if fail and op == "state":
             first = next(m for e in value["log"] for m in e["messages"]
                          if set(m["audience"]) == set(S))
             first["audience"].reverse()
@@ -168,7 +168,16 @@ def faults(q,h,actor):
 
     fail = False
     test = Session(changed)
-    assert test.review(h).record.public != Session(q).review(h).record.public
+    prior = test.refresh(h)
+    assert test.permits(prior,actor)
+    fail = True
+    try:
+        test.refresh(h)
+    except ValueError:
+        assert test.notice(prior,actor) is None and not test.permits(prior,actor)
+    else:
+        raise AssertionError("全席逆序未拒绝")
+    fail = False
     def interrupted(op,handle,**kw):
         if fail and op == "domain":
             raise TimeoutError

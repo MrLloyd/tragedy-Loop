@@ -21,6 +21,32 @@ class _Record:
         return self.author if seat == "J" else self.public
 
 
+def _array(value):
+    if type(value) is not list:
+        raise ValueError("应为数组")
+    return value
+
+
+def _seats(value):
+    seats = _array(value)
+    if (any(type(s) is not str or s not in SEATS for s in seats)
+            or len(set(seats)) != len(seats)):
+        raise ValueError("席位无效或重复")
+    return tuple(seats)
+
+
+def _message(msg):
+    if (type(msg) is not dict or msg.keys() != {"kind", "args", "audience"}
+            or type(msg["kind"]) is not str or not msg["kind"]
+            or any(type(a) is not str for a in _array(msg["args"]))):
+        raise ValueError("发布格式错误")
+    audience = _seats(msg["audience"])
+    # 分量回执保留自己的受众序。只有全席发布有固定线序。
+    if not audience or (len(audience) == len(SEATS) and audience != SEATS):
+        raise ValueError("发布受众错误")
+    return audience, (msg["kind"], tuple(msg["args"]))
+
+
 def _project(query, handle):
     # 只从同一正式句柄取值。丢掉状态、原步号、候选域及静默步。
     initial = query("observe", handle, seat="0")["initial"]
@@ -31,22 +57,18 @@ def _project(query, handle):
         raise ValueError("初见格式不符")
     public, own, groups, actions = [], [], [], []
     letters = {s: [] for s in H}
-    for edge in query("state", handle)["log"]:
+    for edge in _array(query("state", handle)["log"]):
         label = edge["label"]
         pick = label.get("pick") if isinstance(label, dict) else None
         if pick and pick["group"] == ["J"]:
             # 本人已提交参数，以此前可见消息数定位，删除路由封套。
             actions.append((len(own), _encode(pick["arg"])))
         count = 0
-        for msg in edge["messages"]:
-            audience = tuple(msg["audience"])
-            if (set(msg) != {"kind", "args", "audience"} or not isinstance(msg["kind"], str)
-                    or not all(isinstance(a, str) for a in msg["args"])
-                    or not audience or not set(audience) <= set(SEATS)):
-                raise ValueError("发布格式错误")
-            item = msg["kind"], tuple(msg["args"])
+        for msg in _array(edge["messages"]):
+            audience, item = _message(msg)
             if item[0] == "字母":
-                if len(audience) != 1 or audience[0] not in H:
+                if (len(audience) != 1 or audience[0] not in H
+                        or item[1] not in (("A",), ("B",), ("C",))):
                     raise ValueError("字母受众错误")
                 letters[audience[0]].append(item[1])
             if audience == SEATS:
@@ -56,7 +78,7 @@ def _project(query, handle):
                 count += item[0] == "选择"
         if count:
             groups.append((count,))
-    if own != [(k, tuple(a)) for k, a in author["messages"]]:
+    if [[k, list(a)] for k, a in own] != author["messages"]:
         raise ValueError("本人回查不符")
     return _Record(View(_encode(initial), tuple(public)),
                    View(_encode(author["initial"]), tuple(own), tuple(groups), tuple(actions)),
@@ -100,7 +122,7 @@ def _check(task, record, menu):
             discussion = H if json.loads(record.public.initial)["talk"] else ()
         else:
             discussion = task.slots
-    return tuple(menu["group"]) == expected and tuple(menu["discussion"]) == discussion
+    return _seats(menu["group"]) == expected and _seats(menu["discussion"]) == discussion
 
 
 @dataclass(frozen=True, slots=True)
@@ -113,8 +135,8 @@ class Audit:
     payloads: tuple
 
     def notice(self, seat):
-        """可见内容限于本席窗口类型或统一空，绝无可执行动作。"""
-        if seat not in SEATS or not self.inputs or self.status != "已核窗口":
+        """仅供内部复算原时点。投递必须走 Session.notice。"""
+        if type(seat) is not str or seat not in SEATS or not self.inputs or self.status != "已核窗口":
             return None
         task = self.inputs[0].task
         own = self.record.letters[H.index(seat)] if seat in H else ()
@@ -157,9 +179,15 @@ class Session:
     def review(self, handle):
         return self._read(handle)
 
+    def notice(self, snapshot, seat):
+        """可信端按已认证席位取当前提示，快照本身不得转交。"""
+        if snapshot is None or snapshot is not self._current:
+            return None
+        return snapshot.notice(seat)
+
     def permits(self, snapshot, seat):
         """复核当前个人操作位，不接受共同代表，不提交任何标签。"""
-        if snapshot is not self._current or snapshot is None or not snapshot.notice(seat):
+        if not self.notice(snapshot, seat):
             return False
         task = snapshot.inputs[0].task
         return task.actor == seat or task.kind == "匿名独答"
