@@ -19,7 +19,7 @@ python -B -X utf8 lean/audit/joint/reuse/suffix-chain/check.py
 |StepReuse.lean|7755cbed831d9ca60fa23eff61f379bec306e56b3c2d4fee325396c9d9b430b1|20528eb481449981d671651847f0881271998fd89b30712e39028536c2d899d4|
 |protagonist.exe|8edf66f5b7131a7595deb9fecb9d89b143eb376ecbfaf76179f8aafde56997f7|c8def8d5b8defac6180a5eefdc5bb33ca1629d263e091f6724bf5586f7720f23|
 
-[正式清单](../../release.json)仍为 7c9b2169…。[后缀核签](../../../../../docs/inverse/joint-reuse-row-suffix-signoff.md)本树文件摘要 9fd44a97cd6797029232b92263c09b71f4ebb9f3af60408c8967febd5e49161a。Git 元数据指向树外，未独立验证提交 e532eba 的对象身份。另核[原核签](../../../../../docs/inverse/joint-reuse-signoff.md)、[分桶核签](../../../../../docs/inverse/joint-reuse-buckets-signoff.md)、[推导](../../../../../docs/inverse/joint-reuse-row-suffix.md)与[复审](../../../../../docs/inverse/joint-reuse-row-suffix-review.md)。
+[正式清单](../../release.json)仍为 7c9b2169…。[后缀核签](../../../../../docs/inverse/joint-reuse-row-suffix-signoff.md)本树文件摘要 9fd44a97cd6797029232b92263c09b71f4ebb9f3af60408c8967febd5e49161a。独立验收未访问树外 Git 元数据。主调度另行核对 e532eba 是 0947f82 的祖先，该核签文件两提交间没有差异，上述摘要与两者相符。另核[原核签](../../../../../docs/inverse/joint-reuse-signoff.md)、[分桶核签](../../../../../docs/inverse/joint-reuse-buckets-signoff.md)、[推导](../../../../../docs/inverse/joint-reuse-row-suffix.md)与[复审](../../../../../docs/inverse/joint-reuse-row-suffix-review.md)。
 
 ## 首差搜索与补证
 
@@ -60,4 +60,3 @@ python -B -X utf8 lean/audit/joint/reuse/suffix-chain/check.py
 - 逐文件复跑 InitProtocol、GrantCheck、BucketCheck、Reindex、IntakeCheck、SessionCheck，再合入 Bridge。StepCheck、TraversalCheck、SuffixCheck 通过。原生 SessionCheck 用本次链接响应文件去 Main 重链，验证 P/F 分批合批、A 编号、U 空串及手送 visit、临查与第二项失败回滚。合成错误不保证自然可达。
 - 协议联合 19 行对 8 行，三个单席各 3 行对 2 行，核录制、临查同号、组序、冲突、空批和版本。另以 9 行对 3 行检查缺许可、缺席号、错宽、错列和、more 夹带字段和域外后连续续算，按换行规范化后的答复字符串比对。
 - **仍缺**九配置全关系和读者队列接线、所有嵌套请求与真实调度地址双射的统一证明、跨定位自适应全链证明、九配置四授权全部历史和续行的独立差集。固定流的 Reindex 不能替代后两项。中文规则、LL 冲突及剧本判同到投影的忠实性未重证。内核、编译器、运行库与 I/O 仍属信任边界。按分工未跑基准、动态次数或堆探针。不得据此签结整项或启用。
-
