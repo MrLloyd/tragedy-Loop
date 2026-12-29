@@ -46,6 +46,12 @@ def cases():
         for a in c['roster']:
             m.append(dict(pick=dict(group=team,arg=dict(answer=dict(key=[a['name'],'单'],role=a['role']['front'])))))
         yield '抑制' if hope else '未抑制',c,m,team
+        if hope:
+            dead,turns=deepcopy((c,m))
+            dead['roster'][1].update(name='护士',origin='医院')
+            turns[5]['pick']['arg']['play']['targets']=['护士']
+            turns[10]['pick']['arg']['answer']['key'][0]='护士'
+            yield '死卡抑制',dead,turns,team
     for seat in ('1','2'):
         c,m=ll(True)
         c['calendar'][0].update(event='LL.E2',title='代行者')
@@ -109,6 +115,11 @@ def audit(name,c,m,win):
                 assert menu['mode']=='抽' and menu['discussion']==r.H
         step=q('step',now,label=label)
         now=step['id']
+        if name=='学者' and cut in (37,44,51):
+            assert step['entry']['messages'][0]==dict(kind='友好声明',audience=r.seats,args=arg['choice']['args'][:2]+arg['choice']['args'][4:5])
+            assert step['entry']['messages'][1]==dict(kind='参数',audience=['0'],args=arg['choice']['args'][4:])
+        if name=='手下' and cut in (2,57):
+            assert step['entry']['messages'][-1]==dict(kind='初区',audience=['J'],args=[arg['area']['z']])
         count=[0]*3
         if name.startswith('代行') and cut in (40,44):
             assert step['entry']['messages']==[dict(kind='选择',audience=who,args=[name[-1] if cut==40 else '医生'])]
@@ -137,13 +148,19 @@ def audit(name,c,m,win):
         assert groups==[[1,0,0],[int(s==name[-1]) for s in r.H]]
     elif c['m']=='LL':
         assert [v for k,v in public if k=='资格']==[win]
-        assert [v for k,v in public if k=='C推理']==([] if name=='抑制' else [['2','男学生']])
+        assert [v for k,v in public if k=='C推理']==([] if name!='未抑制' else [['2','男学生']])
+        if name=='死卡抑制':
+            assert ['同时',['盘面','主人公死亡']] in public
+            assert ['幕后效果',['护士/关键人物/失败']] in views['J']
+            assert all(k!='失败' for k,_ in public)
+            assert any(k=='盘面' and '护士' in v and '死' in v for k,v in public)
         assert ['主人公死亡',[]] in public
         assert all([v for k,v in views[s] if k=='字母']==([] if s=='J' else [['ABC'[int(s)]]]) for s in r.seats)
     print(name,cut,''.join(win),' '.join(trace),flush=True)
     return history
 
 def first(a,b):
+    assert a and b
     return [next((i for i,(u,v) in enumerate(zip(a,b),1) if u[j]!=v[j]),None) for j in range(5)]
 
 if __name__=='__main__':
@@ -162,4 +179,6 @@ if __name__=='__main__':
         diff=first(results[a],results[b])
         print(a,b,'首差 公共 J 0 1 2',diff)
         assert diff==expected
+
+
 

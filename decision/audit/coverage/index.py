@@ -1,6 +1,5 @@
 """离线结构核对。表内的分派和见证由审阅者标注，不执行游戏规则。"""
 from pathlib import Path
-from collections import Counter
 import hashlib
 import json
 import re
@@ -41,7 +40,7 @@ def nodes():
     for i in range(120,192,12):
         offers.update([i+1,i+2,i+4])
     assert found == offers-literal, (found ^ (offers-literal))
-    reached = {0,2,3,4,8,10,16,22,26,27,28,29,36,59,60,89,121,133,196}
+    reached = {0,2,3,4,8,10,12,16,22,26,27,28,29,36,59,60,89,121,133,196}
     rows = []
     for i in sorted(offers):
         who = "J"
@@ -70,7 +69,7 @@ def cards():
             continue
         for name,num in re.findall(r'\("([^"]+)",(\d+)\)',line):
             assert (name,int(num)) not in args
-            args[name,int(num)] = line.split("],",1)[1].rstrip(",]").removesuffix(")")
+            args[name,int(num)] = line.split("],",1)[1].strip().rstrip(",]").removesuffix(")")
     rows = []
     for line in rules("Constants").splitlines():
         if "-- K." not in line:
@@ -85,14 +84,13 @@ def cards():
             rows.append([name,ids[name],0,"—","—","无友好","—"])
         for i,(t,once) in enumerate(vals,1):
             rows.append([name,ids[name],i,t,"轮" if once=="true" else "阶段",
-                         args.pop((name,i)),"实声明" if name=="女学生" else "局"])
+                         args.pop((name,i)),"实声明" if name in {"女学生","男学生","学者","医生"} and i==1 else "局"])
     assert not args and len(rows)==50 and len(set(x[0] for x in rows))==37
     table("cards",["卡","事实ID","号","门槛","限次","首参表达式","本批"],rows)
 
 
 def modules():
     constants = rules("Constants")
-    catalog = dict(re.findall(r'\.key "(?:规则|身份号|事件)" ([^ ]+?)\) .*?-- (.+)',""))
     keys = set(re.findall(r'-- ([A-Z+]+\.[RIE]\d+)$',constants,re.M))
     event = rules("EventEffects")
     recipes = event.split("def recipes :")[1].split("def Recipe.steps")[0]
