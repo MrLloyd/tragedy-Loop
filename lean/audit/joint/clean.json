@@ -1,28 +1,34 @@
 {
   "编译器": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
-  "正向发布清单": "901310ce589cf10ab773dc471eb41003b30798b3eb4d6be8a49732e107b58075",
+  "正向发布清单": "1796547071e7607f9e202521c3912960ffa2a9ba179a3296a2f7310dbb1efb73",
   "正向核对文件数": 426,
-  "联合入口": "5e996f17ba5f11fd4fd61239062e85db036cbd1316abb6483c70410cead30d02",
+  "联合入口": "7c9b21691b716a263c303edc2a385ec54d1342b4703bc2440444b448fc95be28",
   "联合源码": {
-    "protagonist.toml": "052a944e02f9fb747627319c19b47984c7b7e30aca7c0715741008848771c2c8",
+    "protagonist.toml": "9b96670424ccea91cebb2351b508059a29fbe4addc46c81f425a8c9cb5f59193",
+    "Protagonist/Boundary.lean": "860502279dc72f71db4a535707d708fd65391c16861898880fb8f19e59a6a146",
     "Protagonist/Canonical.lean": "6b698a1c285f741d169bb071a9ddae0d9b36fa51220d2f9d6a23bd45416f82a8",
     "Protagonist/Cards.lean": "444c703c61412609a8ff4bb659ecc25bfbf0311fedb5870cbfe51604de1d587a",
     "Protagonist/Casting.lean": "593482edf8988641764c2044cfd320acf57c9dafed60aea4761f423ae64e5e51",
-    "Protagonist/Equivalence.lean": "3d908c2afd27158a1b4345e496a1c29eb738d38f47abf4c57789a1f0470bfd7e",
+    "Protagonist/Equivalence.lean": "5c09a1fbf3cb04f9ce2f4daa22ffb87fcd11b6198fb8bc6d0a994821e4ab8b4b",
+    "Protagonist/Fairness.lean": "b73964d9f1b59907891c8774d76a14377d25852fad7071dff42f7a248138d825",
     "Protagonist/Family.lean": "5f2b0e6b1a7dfcaef0c62b9da026291feb5ffe20056c8b8e6df52331a4919f0f",
     "Protagonist/GameKey.lean": "351da27ab7b980071a393f3b7876e7f200d7dd50d0fd9930b9748d0a6d9047ea",
-    "Protagonist/Input.lean": "a63437cff2ecc3380df2670f6718006f0274d224449eb3baf86f640efd9bb73b",
+    "Protagonist/History.lean": "b9dab1d4416378d5687171d39e7ffca15171819a206e1ecb9cb408d29d534dd1",
+    "Protagonist/HistoryProof.lean": "c6ec1a5e714f8052b49dc00f0794cb881379185d047e00fbcecac540e4085c3d",
+    "Protagonist/Input.lean": "c0e5acbfd82473839d50f36b901da0e7dc72ec45ef65c0cfff8afaba55f14348",
+    "Protagonist/Main.lean": "a524303f6781eb8922ece51d5adf2d721ba8862b0db6a292413b09f134c6393b",
     "Protagonist/Matching.lean": "3f0bec62050ad431fd9297c8f66ebf3b03cb5d71c32a580153fe99a30b81dacd",
-    "Protagonist/Observation.lean": "07fe7e7fd71acc022790e3101755b59eed375f17eda2faa75bbf3d3b1641aad8",
+    "Protagonist/Observation.lean": "262188078fc0fc95af6d8e9d466329861b22f7e01d28b80cd6a9f7ea75df4f01",
     "Protagonist/Occurrence.lean": "124febff34e14b798eae51ca37e4beca4d9d9b7a1ce6e2f2aeebc03030d6ea73",
+    "Protagonist/Projection.lean": "3470ed4da723d1d87b7edd78b2e483cfb42459ab9b7b357afb18335cad56eb27",
     "Protagonist/Propagation.lean": "173300b9d545b02b74598e31bfebbcbf6c870fdea4ec310af642436dc828d00e",
-    "Protagonist/Protocol.lean": "6f02e38fc6541c100ff1930625dea98a1dcd03456999e74d49b877abc4d4d232",
-    "Protagonist/Schedule.lean": "aa7ffc6269d7ec631dee6f97831c78b4cc0c116ee00f522bab27d0956b7e3296",
+    "Protagonist/Protocol.lean": "ab0a6156d85e322a422e400178722f95f500b82b16e18eeff8a0a578630ff3f5",
+    "Protagonist/Schedule.lean": "22ad968f278a3c2a6c6ad2bdf660b29f408d6218e616ab6da61d86c000ee2e43",
     "Protagonist/Search.lean": "fbc0d289e1691d70fe7d7d4ca27c30f718487a3fb7acdd625bf770563adbe3fd",
     "Protagonist/Soundness.lean": "e54e3aa325d8dd308c7973503702dfcee576780bb4851b280fe756138dcbbcef",
     "Protagonist/Sources.lean": "08c1d508f782b1ed2fbf62d96f19320582348120751c45bcc868a4396535b1c6",
     "Protagonist/Stages.lean": "fde7b3e4bc46742e72e420f283275a8157b90e0c74fc7de9efc690223fc11637",
-    "ProtagonistMain.lean": "a524303f6781eb8922ece51d5adf2d721ba8862b0db6a292413b09f134c6393b"
+    "Protagonist/Writing.lean": "8b0a5110d3d5fe87229d706f968a6bf354718f317b8323e1b84eb115aa18863d"
   },
   "实际构建模块": [
     "Calculus/Access.lean",
@@ -39,11 +45,15 @@
     "Calculus/Syntax.lean",
     "Calculus/Value.lean",
     "Calculus/Verify.lean",
+    "Protagonist/Boundary.lean",
+    "Protagonist/Canonical.lean",
     "Protagonist/Cards.lean",
     "Protagonist/Casting.lean",
     "Protagonist/Family.lean",
     "Protagonist/GameKey.lean",
+    "Protagonist/History.lean",
     "Protagonist/Input.lean",
+    "Protagonist/Main.lean",
     "Protagonist/Matching.lean",
     "Protagonist/Observation.lean",
     "Protagonist/Occurrence.lean",
@@ -53,7 +63,7 @@
     "Protagonist/Search.lean",
     "Protagonist/Sources.lean",
     "Protagonist/Stages.lean",
-    "ProtagonistMain.lean",
+    "Protagonist/Writing.lean",
     "Rules/Acts.lean",
     "Rules/Casting.lean",
     "Rules/CastingConditions.lean",
@@ -125,10 +135,10 @@
     "Space/SafetyValue.lean",
     "Space/SafetyVerify.lean"
   ],
-  "正向程序": "002e9199d332ac867597a2b7f179421f6643e0550ddd21b930e6aa57ef9f3574",
+  "正向程序": "931c8fd1c8f11c7343ee024d41d5c6e35feb13c9b4d17411b91776fe335bf5fe",
   "协议": {
     "拒绝与恢复": {
-      "拒绝格式与越权": 19,
+      "拒绝格式与越权": 22,
       "拒绝版本与篡改": 6,
       "越界": 3,
       "拒绝后原版本继续": true,
@@ -157,7 +167,7 @@
       "键集": "aecb557ce1e9c72c8e8083745e368991f73d34215b073530d89d118aaf9ff9c3"
     },
     "FS/joint": {
-      "输入": "154f2eebf3098a7200f6ef14045ee31e9b88505cb090db3742b831a8af32d02c",
+      "输入": "848d375c7de68b0151db87e9b2066a1b9d5955197297933e30397907129765e7",
       "工作额度": 1,
       "重放候选数": 1,
       "键集": "aecb557ce1e9c72c8e8083745e368991f73d34215b073530d89d118aaf9ff9c3"
@@ -181,7 +191,7 @@
       "键集": "052d0fb815734e457de5a24a7735d69b74dc93cb6daceec3086dc8f25b7a31ff"
     },
     "BTX/joint": {
-      "输入": "2d3cf142c90110ce1ade8a7faaeffae0f26ecc2453e4252b13dc3979324e0202",
+      "输入": "e978e27e0d9c5e1c200c45f9639dd9f9a4e0707c5d5f2336a4b96890fdd8c2a1",
       "工作额度": 1,
       "重放候选数": 1,
       "键集": "052d0fb815734e457de5a24a7735d69b74dc93cb6daceec3086dc8f25b7a31ff"
@@ -189,74 +199,74 @@
     "BTX+/0": {
       "输入": "70bede1a6cc7e46b48ae9baff6c7806e8ee0abc3e5e54564013dac2ed14d8a6d",
       "工作额度": 8,
-      "重放候选数": 2,
-      "键集": "6416942c3a519b296ecb7493153467d7602a283b0c6c3cea4b77e601a394cbc3"
+      "重放候选数": 1,
+      "键集": "522c44d0d409fdfe3b14ebf78267435d0cb56e430e2c8fbef535a2dc84ed6381"
     },
     "BTX+/1": {
       "输入": "064d437b93872022b26a93175755905d4d837ba827de42de772cf2a08fee46cf",
       "工作额度": 8,
-      "重放候选数": 2,
-      "键集": "6416942c3a519b296ecb7493153467d7602a283b0c6c3cea4b77e601a394cbc3"
+      "重放候选数": 1,
+      "键集": "522c44d0d409fdfe3b14ebf78267435d0cb56e430e2c8fbef535a2dc84ed6381"
     },
     "BTX+/2": {
       "输入": "28a92857db5c2aee897b2992278627734525b7e16f0dad82e97e30914e0008ba",
       "工作额度": 8,
-      "重放候选数": 2,
-      "键集": "6416942c3a519b296ecb7493153467d7602a283b0c6c3cea4b77e601a394cbc3"
+      "重放候选数": 1,
+      "键集": "522c44d0d409fdfe3b14ebf78267435d0cb56e430e2c8fbef535a2dc84ed6381"
     },
     "BTX+/joint": {
-      "输入": "373c02beb4fb62547f63c29f258c952ee8d68c274d7e33fd08bec6388d78612e",
+      "输入": "11d1060737d16141ad2db63b83bd00f0bfcf4075a31de5a225b67a96fd779748",
       "工作额度": 8,
-      "重放候选数": 2,
-      "键集": "6416942c3a519b296ecb7493153467d7602a283b0c6c3cea4b77e601a394cbc3"
+      "重放候选数": 1,
+      "键集": "522c44d0d409fdfe3b14ebf78267435d0cb56e430e2c8fbef535a2dc84ed6381"
     },
     "MZ/0": {
       "输入": "e65c7a7feac8e4f61f57ae563046116010740b00ba2877dbd91c9b523ab8f2db",
       "工作额度": 64,
-      "重放候选数": 4,
-      "键集": "b90445bb699aa0e2f92fb06b0e93359d71d2244467c813f0a6ea908076868e28"
+      "重放候选数": 1,
+      "键集": "a13370b0b7844f8d94cf240b080f930a91d92ac77da5ef7bea67a56603f63ec1"
     },
     "MZ/1": {
       "输入": "bdba66c2851ccfc2b95b1ad831fc5ce04abbd3d365740142b6f23d9de3b450f2",
       "工作额度": 64,
-      "重放候选数": 4,
-      "键集": "b90445bb699aa0e2f92fb06b0e93359d71d2244467c813f0a6ea908076868e28"
+      "重放候选数": 1,
+      "键集": "a13370b0b7844f8d94cf240b080f930a91d92ac77da5ef7bea67a56603f63ec1"
     },
     "MZ/2": {
       "输入": "fb4ff987866b3e000f6c0d7701666524fc1c91198b8908e41c348f15bc0346b1",
       "工作额度": 64,
-      "重放候选数": 4,
-      "键集": "b90445bb699aa0e2f92fb06b0e93359d71d2244467c813f0a6ea908076868e28"
+      "重放候选数": 1,
+      "键集": "a13370b0b7844f8d94cf240b080f930a91d92ac77da5ef7bea67a56603f63ec1"
     },
     "MZ/joint": {
-      "输入": "1d0351b54090a3a1afddbb9e821b58a18551412a0757d550c321fb698b461800",
+      "输入": "e6a36631b0b62698c4e336848408bb3598a7e9fe2a1e15b80ae390d28a61542e",
       "工作额度": 64,
-      "重放候选数": 4,
-      "键集": "b90445bb699aa0e2f92fb06b0e93359d71d2244467c813f0a6ea908076868e28"
+      "重放候选数": 1,
+      "键集": "a13370b0b7844f8d94cf240b080f930a91d92ac77da5ef7bea67a56603f63ec1"
     },
     "MC/0": {
       "输入": "4592e05d8a13e4972254c028d0f0f5dd4292b6e877677798b48c16de1d66f2ba",
-      "工作额度": 64,
-      "重放候选数": 1,
-      "键集": "146cf7333691351fe7147cc4a06188dfa95cb4db0f8e5dbf5d14d798953ce841"
+      "工作额度": 128,
+      "重放候选数": 3,
+      "键集": "919b680cacf73fe6b659c098a6e661de9d1f65af104729da6b187f42ca021450"
     },
     "MC/1": {
       "输入": "263fc99057780b65dec688765844f4ef18c78b0a36ba276c6e0ceb856ea84df2",
-      "工作额度": 64,
-      "重放候选数": 1,
-      "键集": "146cf7333691351fe7147cc4a06188dfa95cb4db0f8e5dbf5d14d798953ce841"
+      "工作额度": 128,
+      "重放候选数": 3,
+      "键集": "919b680cacf73fe6b659c098a6e661de9d1f65af104729da6b187f42ca021450"
     },
     "MC/2": {
       "输入": "7c9e1922157ccc693c734d951fbc8a1d4b32fd1472e98cc4a9265b38175759ec",
-      "工作额度": 64,
-      "重放候选数": 1,
-      "键集": "146cf7333691351fe7147cc4a06188dfa95cb4db0f8e5dbf5d14d798953ce841"
+      "工作额度": 128,
+      "重放候选数": 3,
+      "键集": "919b680cacf73fe6b659c098a6e661de9d1f65af104729da6b187f42ca021450"
     },
     "MC/joint": {
-      "输入": "b3e72b0afd54628b40dac1668a5d2404bde5e010d733ad8d80bb9b45a5836652",
-      "工作额度": 64,
-      "重放候选数": 1,
-      "键集": "146cf7333691351fe7147cc4a06188dfa95cb4db0f8e5dbf5d14d798953ce841"
+      "输入": "328083a0d7e582ec09625385404db366ae0162bf5c48e0c3d7ad3bc4ad3e2fd1",
+      "工作额度": 128,
+      "重放候选数": 3,
+      "键集": "919b680cacf73fe6b659c098a6e661de9d1f65af104729da6b187f42ca021450"
     },
     "HSA/0": {
       "输入": "d95be37c792406475303402b2d46fb3df7872d25679dec11dd43cb9092b69e43",
@@ -277,7 +287,7 @@
       "键集": "4a399e4828ee5e582182086f100e505b7ecff87ece42fc27c84a0750c3b12b0c"
     },
     "HSA/joint": {
-      "输入": "9535244e4ff6ed404ad51f8624b40feeef2a46a45e1f8dee0458adb9d150df2b",
+      "输入": "f35e40d4a36bbe6a1ac30c763056b1c9a782622214b2da31b0acefda777bfbe8",
       "工作额度": 1,
       "重放候选数": 1,
       "键集": "4a399e4828ee5e582182086f100e505b7ecff87ece42fc27c84a0750c3b12b0c"
@@ -301,7 +311,7 @@
       "键集": "516113329b8051aea513f166cc06c3023b41ce0eda1ebdc4fe92b5ade2d0b3fe"
     },
     "WM/joint": {
-      "输入": "b83cb70f020ba87fca2c00bd8a42467a4efdf5cc2e856e08007088c63a45bfc2",
+      "输入": "877c1a73a3050af6776601fc63828bc4ed730fcc602ba2ceca3a4a74a11fe0a9",
       "工作额度": 1,
       "重放候选数": 1,
       "键集": "516113329b8051aea513f166cc06c3023b41ce0eda1ebdc4fe92b5ade2d0b3fe"
@@ -325,14 +335,14 @@
       "键集": "c759bfe4f8419dd53152953d3d0a1c3c62ad66c654d845f8711e74e5acf419a3"
     },
     "AHR/joint": {
-      "输入": "263429ce15a406ecb7423d17db55f51f27e446e6daa5d9ea6a6c6d5b7d7dd89b",
+      "输入": "6e768e46464067b3b2b3c77e8df9bff4407aec9f00e69ccaaba2dc0d0cbd4ad9",
       "工作额度": 1,
       "重放候选数": 1,
       "键集": "c759bfe4f8419dd53152953d3d0a1c3c62ad66c654d845f8711e74e5acf419a3"
     },
     "LL/0": {
       "输入": "6de40dd79786d9923b2dd8008c7d67e08be3e58d75d843d3032c11a4acea388a",
-      "工作额度": 64,
+      "工作额度": 128,
       "重放候选数": 4,
       "键集": "52e90a3180c52683476d9f2708b4f4d4e1ec99d2322e7e5e33fb5615ba452ce9",
       "双射重放": [
@@ -342,7 +352,7 @@
     },
     "LL/1": {
       "输入": "67793c5069194e3f8a61b9c8ee2174cf769da431deb23549bf5df693d28f0e2a",
-      "工作额度": 64,
+      "工作额度": 128,
       "重放候选数": 4,
       "键集": "52e90a3180c52683476d9f2708b4f4d4e1ec99d2322e7e5e33fb5615ba452ce9",
       "双射重放": [
@@ -352,7 +362,7 @@
     },
     "LL/2": {
       "输入": "b5e626e6dbd5d7d38805671f0c18642f9820ca31c11d7b038f2685bd94c1bda5",
-      "工作额度": 64,
+      "工作额度": 128,
       "重放候选数": 4,
       "键集": "52e90a3180c52683476d9f2708b4f4d4e1ec99d2322e7e5e33fb5615ba452ce9",
       "双射重放": [
@@ -361,13 +371,13 @@
       ]
     },
     "LL/joint": {
-      "输入": "97eedef1c2ae348c45b25b7e44333364baa1576a65b29cee526e611d50c0ed31",
-      "工作额度": 64,
+      "输入": "502ba88def8647672b407c66d5c5dc20aa24bce28d5e5de1b3350e1b8ce7ce3a",
+      "工作额度": 128,
       "重放候选数": 4,
       "键集": "52e90a3180c52683476d9f2708b4f4d4e1ec99d2322e7e5e33fb5615ba452ce9"
     },
     "第二天首次提交": {
-      "输入": "548f217f6e5b0d10c15570609e6eed74ef95e20e335b992a773d882f97141fc4",
+      "输入": "6c87b239d12f2d6d19ffd33ef6fcdef58042e10e4a6e58bcaf4078ec50a998a2",
       "工作额度": 1,
       "重放候选数": 1,
       "键集": "c46d4f434d9669e428b500fce8a9026d72f521834ab4ba8b1095267ac94eec60"
@@ -380,25 +390,25 @@
       "键集": "511a72aeec6fce6810aeb61697c464e8b2b5e7d3d34c0fda4909632e54fcf786"
     },
     "追加前": {
-      "输入": "81d3b26a74689e7889513b951480612d2bae383a7e105ff49349f5c7b0e1602e",
+      "输入": "f1f08df0b9df2102aadfc38111b404a553933762bc3c3770b1f99432bf52ab43",
       "工作额度": 1,
       "重放候选数": 1,
       "键集": "511a72aeec6fce6810aeb61697c464e8b2b5e7d3d34c0fda4909632e54fcf786"
     },
     "追加至第二天": {
-      "输入": "662079db82b825dcf9c6542ac0d33393ee5b17378840450758b42291a24156d2",
+      "输入": "1dbd56cfecd6db0c847e40057db4402a376304e6e44a8a363ea819b8b8f539f8",
       "工作额度": 2,
       "重放候选数": 1,
       "键集": "c46d4f434d9669e428b500fce8a9026d72f521834ab4ba8b1095267ac94eec60"
     }
   },
   "故障测试输入": {
-    "audit/joint/FailureCheck.lean": "186b035aa268a4f28a8debdd81f0d3319dfb82138ecbba432e9f7c114d037f45",
+    "audit/joint/FailureCheck.lean": "b39c4ef9ab54a1548caf07f0f80b60b9ae4eb3f7cab4753c91994ba2598427fd",
     "audit/joint/fixtures/same.json": "ea85b4dcecd12d3945a6552482e90fd88ca79c92610064d0e8e2913d8d12f514"
   },
   "故障测试": "故障前后会话、游标及后续输出一致",
   "检查脚本": {
-    "clean.py": "d9385d5164634b11a7e2cedc581ee50663e516cbb7cafa3465622e68243edd26",
-    "protocol.py": "8acb0a7a07ad07c38151ee5fdf345ed53927cac70b1a1c55d392608da15cf535"
+    "clean.py": "6b6348a91c2eefad8161f78634c328fa65344f03e786dc6329fd807704a2d92e",
+    "protocol.py": "4474c64bb962e5a5c1b14153c479c24baa0f7553cbbff4621f2c77b737a0fede"
   }
 }

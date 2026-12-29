@@ -117,4 +117,54 @@ theorem same_trace {c s t} (left : GameReach c s) (right : GameReach c t)
 #print axioms silent
 #print axioms exact_cut
 #print axioms same_trace
+
+/-- F4 组串按整步拼接。即使两边相邻回执属于同一席，也不跨边重分组。 -/
+theorem groups_append (ids : Seats) (xs ys : List Machine.Event) :
+    Protocol.choiceGroups ids (xs ++ ys) =
+      Protocol.choiceGroups ids xs ++ Protocol.choiceGroups ids ys := by
+  simp only [Protocol.choiceGroups, List.filterMap_append]
+
+/-- 从联合组串投影某一列时再删零，等于直接询问该席。 -/
+theorem groups_narrow (pre post : Seats) (i : String) (xs : List Machine.Event) :
+    (Protocol.choiceGroups (pre ++ i :: post) xs).filterMap
+      (fun row => let n := row[pre.length]?.getD 0
+                  if n != 0 then some [n] else none) =
+    Protocol.choiceGroups [i] xs := by
+  induction xs with
+  | nil => rfl
+  | cons e xs ih =>
+    rw [show e :: xs = [e] ++ xs from rfl, groups_append, groups_append, List.filterMap_append, ih]
+    let count := fun j => (project j e.messages).countP (fun m => m.1 == "选择")
+    have col : ((pre ++ i :: post).map count)[pre.length]? = some (count i) := by
+      simp
+    by_cases h : count i = 0
+    · unfold count at h
+      cases pos : ((pre ++ i :: post).map count).any (· != 0) <;>
+        unfold count at pos col <;>
+        simp only [Protocol.choiceGroups, List.filterMap_cons, List.filterMap_nil, pos, col,
+          Bool.false_eq_true, if_true, if_false] <;>
+        simp [count, h]
+    · have pos : ((pre ++ i :: post).map count).any (· != 0) = true := by
+        apply List.any_eq_true.mpr
+        exact ⟨count i, List.mem_map.mpr ⟨i, by simp, rfl⟩, by simpa using h⟩
+      simp only [Protocol.choiceGroups, List.filterMap_cons, List.filterMap_nil, pos, col]
+      simp [count] at h ⊢
+      simp [h]
+
+/-- 同一截回点既保持授权消息，也保持跨席选择组和拒绝未授权请求的行为。 -/
+theorem grouped_cut {c start s} (init : Flow.beginGame program extra c = .ok start)
+    (path : Reach program start s) (i : Nat) (hi : i ≤ s.log.length) :
+    ∃ t, replay program start ((s.log.take i).map Machine.Event.label) = .ok t ∧
+      ∀ a allowed j, j ≤ i →
+        Protocol.groupedView program t c a allowed j =
+          Protocol.groupedView program s c a allowed j := by
+  obtain ⟨t, replayed, eq, kept, _⟩ := exact_cut init path i hi
+  refine ⟨t, replayed, ?_⟩
+  intro a allowed j hj
+  have same := fun who => kept who j hj
+  simp only [Protocol.groupedView, same, eq, List.take_take, Nat.min_eq_left hj]
+
+#print axioms groups_append
+#print axioms groups_narrow
+#print axioms grouped_cut
 end Rule.PrefixReview

@@ -1,4 +1,5 @@
 import Protagonist.Schedule
+import Protagonist.Boundary
 
 namespace Joint
 open Lean
@@ -33,21 +34,35 @@ def handle (old : Memory) (j : Json) : Except String Reply := do
     return commit old (s.run work)
   unless op == "open" || op == "append" do throw "未知请求"
   let appending := op == "append"
-  objFields j (["op","work","audience","views"] ++ if appending then ["version"] else []) ["authorized","choiceGroups"]
+  objFields j (["op","work","audience","views"] ++ if appending then ["version"] else [])
+    ["authorized","choiceGroups","mode"]
+  let mode ← if (j.getObjVal? "mode").isOk then j.getObjValAs? String "mode" else pure "normal"
+  unless ["normal","auto","temporary"].contains mode do throw "未知查询方式"
   let base ← if appending then some <$> versioned old j else pure none
+  if (← j.getObjValAs? String "audience") == "joint" then
+    let vs ← j.getObjValAs? (List Json) "views"
+    unless vs.all (fun v => (v.getObjVal? "seat").isOk) do throw "联合列需要显式席号"
   let parsed ← intake j
   let some (q,reason) := (match parsed with
     | .outside => none
     | .conflict q r => some (q,some r)
-    | .accepted q => some (q,none)) | return reject old "outOfScope" "范围为首轮正常复原至决战入口或直接终局"
+    | .accepted q => some (q,none)) | return reject old "outOfScope" "限初见或首轮正常复原至决战入口或直接终局"
+  let marker := q.delivery
   if let some s := base then
-    unless q.extendsOld s.plan.q do throw "不可改写受众、初见或过去消息"
+    unless q.extendsOld s.plan.q && s.recorded.all (q.extendsOld ·) do
+      throw "不可改写受众、初见、组或过去消息"
+    if mode == "auto" && marker.logOnly && reason.isNone && s.reason.isNone then
+      return (some {s with recorded := some q},Json.mkObj [("status",.str "recorded"),
+        ("version",toJson s.version),("boundary",.str marker.tag),("results",.arr #[])])
   let version := (old.map (·.version)).getD 0 + 1
-  let problem := reason.or (base.bind (·.reason))
-  if let some why := problem then
-    return commit old ((Session.blocked q version why).run work)
-  let start := Session.start q version ((base.map (·.saved)).getD [])
-  return commit old (start.bind (·.run work))
+  let run := match reason with
+    | some why => (Session.blocked q version why).run work
+    | none => (Session.start q version ((base.map (·.saved)).getD [])).bind (·.run work)
+  let (mem,reply) := commit old run
+  if mode == "temporary" then
+    return (old, ((reply.setObjVal! "version" .null).setObjVal! "temporary" (.bool true)).setObjVal!
+      "boundary" (.str marker.tag))
+  return (mem,reply.setObjVal! "boundary" (.str marker.tag))
 
 def request (old : Memory) (line : String) : Reply :=
   match Json.parse line >>= handle old with

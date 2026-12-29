@@ -9,7 +9,8 @@ def extras : Row := Round.initial ++ Event.initial ++ Dusk.initial ++
   [("revealed",.many .seq (.pair cardT roleT) []),("followTargets",.many .seq cardT [])]
 def endAt (k : String) : Machine.Node :=
   std k 399 [] silent [(.b true,.endGame History.author)]
-def path := Event.nodes ++ [endAt "友好续成",endAt "事件尾",endAt "七步尾"]
+-- 被调用事件正常结束交给友好续成，中断时直接交给友好返回。
+def path := Event.nodes ++ [endAt "友好续成",endAt "友好返回",endAt "事件尾",endAt "七步尾"]
 def program : Machine.Program :=
   {assemble path (Event.library ++ Dusk.roots ++ Dusk.library ++ Death.flowLibrary ++ Stock.roots)
     extras (Event.access ++ [(399,[])]) with nodes := path}

@@ -17,3 +17,5 @@ Sₐ(H) = { c | ∃ w ∈ W, D(w) 合法且类为 c，∃ g ∈ G(w), Oₐ(w,g) 
 [制作族](joint-casting.md)按有限层编址，层内原始深度有限，层间按限度与页号公平调度。每个有限证人都在某一层得到覆盖。按[双向证明](joint-proof.md)，各次已发布片段的并集等于 Qₐ(H)。只有全域反证才报告矛盾。修订前的执行基线见[执行定理与实参核验](../../lean/audit/joint/verification.md)。
 
 [第四层通用剪枝证明](joint-pruning.md) · [独立审查与十六个场景](joint-pruning-review.md) · [第五层引用清单](joint-pruning-checklist.md)
+
+[第五层逐条规则证明](joint-rule-pruning.md) · [九配置覆盖](rule-coverage.md) · [逐卡](rule-cards.md) · [逐题](rule-faq.md) · [独立复核与十七个场景](joint-rule-review.md)

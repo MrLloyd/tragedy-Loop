@@ -2,6 +2,8 @@
 
 独立正向推演的正式入口为 [Lean 正向数学模型](lean/README.md)。[数学层](docs/math/README.md)表达四席九配置的规则，[实装](lean/Rules/Round.lean)将同一份封闭表达交给通用求值器。支持制作校验、合法域、单步、分页、重放、四席观察和有效域查询。见[验收总表](lean/audit/algebra/release.md)、[全称证明与实测边界](lean/audit/algebra/acceptance-reach.md)和[实施记录](lean/audit/algebra/work.md)。
 
+2026-12-29 正向新版已完成[隔离与正式验收](lean/audit/algebra/official-931c8fd1c8.json)。[本次复算](lean/audit/algebra/recalc.md)涵盖选择分组、移动公示、友好与调用时序。联合求解器已按同一正向基准单独复验。
+
 从项目根目录在 PowerShell 启动独立程序。
 
 ```powershell
@@ -18,9 +20,9 @@ python -B -X utf8 preview/build_status.py
 
 ## 解空间
 
-[主人公联合求解器](lean/Protagonist/README.md)使用正式 Lean 正向模型。首轮正常复原后到决战入口或直接终局，可在任意时点用单席或明示授权的三席完整观察打开查询。用 `append` 提交扩展后的完整历史，用 `more` 继续当前版本。每批返回已核实的游戏键和候选，空片段仍可继续。程序不会读取主持端剧本。
+[主人公联合求解器](lean/Protagonist/README.md)使用正式 Lean 正向模型。可以仅凭初见查询，也可以在首轮正常复原后到决战入口或直接终局之间，用单席或明示授权的三席完整观察打开查询。用 `append` 提交扩展后的完整历史，用 `more` 继续当前版本。每批返回已核实的游戏键和候选，空片段仍可继续。程序不会读取主持端剧本。
 
-构建产物与清单摘要不符时，启动器会拒绝运行。[入口验收](lean/audit/joint/verification.md)通过后，在仓库根目录用 PowerShell 试运行[单席示例](lean/audit/joint/example.jsonl)。
+**联合入口已启用。** 见[第六步验收](lean/audit/joint/history-verification.md)及[启动复验](lean/audit/joint/verification.md)。启动器会拒绝运行与发布清单摘要不符的程序。在仓库根目录用 PowerShell 试运行[单席示例](lean/audit/joint/example.jsonl)。
 
 ```powershell
 $env:Path = (Resolve-Path .tools/lean-4.19.0-windows/bin).Path + ";" + $env:Path
@@ -31,7 +33,7 @@ if ($LASTEXITCODE -ne 0) { throw "联合求解构建失败" }
 Get-Content -Encoding utf8 lean/audit/joint/example.jsonl | python -B -X utf8 lean/Protagonist/run_protagonist.py
 ```
 
-[原始定义](docs/inverse/solution-space.md) · [六阶段双向证明](docs/inverse/joint-proof.md) · [定理与实参核验](lean/audit/joint/verification.md) · [独立复算](lean/audit/joint/validation.md) · [发布清单](lean/audit/joint/release.json)。故障时停止求解。
+[原始定义](docs/inverse/solution-space.md) · [逐历史等价](docs/inverse/joint-history-search.md) · [逐规则复验](lean/audit/joint/rule-verification.md) · [六阶段双向证明](docs/inverse/joint-proof.md) · [定理与实参核验](lean/audit/joint/verification.md) · [独立复算](lean/audit/joint/validation.md) · [发布清单](lean/audit/joint/release.json)。故障时停止求解。
 
 ## 本地复验
 

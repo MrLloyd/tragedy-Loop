@@ -1,0 +1,67 @@
+{
+  "主机": "Intel64 Family 6 Model 165 Stepping 5, GenuineIntel",
+  "系统": "Windows-10-10.0.19045-SP0",
+  "程序": "1d44241b6f1500d68fc9a7d7d3fc81e1d3e25efe83b5af7b2903c28bf9bdd45c",
+  "请求": "d084be999e94f454c738c7bc28ee80ec54b1cbdae39419bba7bedaf39d62c881",
+  "峰值字节": 39530496,
+  "逐次": [
+    {
+      "op": "open",
+      "ns": 6106617900,
+      "keys": [
+        "36:3:sFS2:n42:n01:s2:n22:n22:n16:sFS.R38:6:sFS.R627:1:_1:_1:_1:_1:_1:_1:_1:_1:_29:26:2:n13:s失踪1:s6:sFS.E34:s大小姐117:26:10:3:s医生3:s医院9:4:s传谣人1:_0:28:10:3:s护士3:s医院10:5:s关键人物1:_0:25:10:3:s职员3:s都市8:3:s杀手1:_0:26:11:4:s大小姐3:s学校8:3:s主谋1:_0:"
+      ]
+    },
+    {
+      "op": "append",
+      "ns": 896785000,
+      "keys": []
+    },
+    {
+      "op": "more",
+      "ns": 5388851300,
+      "keys": [
+        "36:3:sFS2:n42:n01:s2:n22:n22:n16:sFS.R38:6:sFS.R627:1:_1:_1:_1:_1:_1:_1:_1:_1:_29:26:2:n13:s失踪1:s6:sFS.E34:s大小姐117:26:10:3:s医生3:s医院9:4:s传谣人1:_0:28:10:3:s护士3:s医院10:5:s关键人物1:_0:25:10:3:s职员3:s都市8:3:s杀手1:_0:26:11:4:s大小姐3:s学校8:3:s主谋1:_0:"
+      ]
+    }
+  ],
+  "90至92": {
+    "输入": "e0554d6743d73fd801cb61a028fa2ba8fabf1f5d14b5e212a4a9453223699349",
+    "入口": "ca5ef4f1bf37c248098284882346d12444377c20711e5a057be36497b32c8a1b",
+    "计数": {
+      "repeated": 0,
+      "nanos": 2600874500,
+      "effectActors": 0,
+      "edges": {
+        "steps": 13,
+        "sequences": 7,
+        "pairs": 0,
+        "effects": 0
+      },
+      "checks": 2,
+      "assignments": 0,
+      "peakWorkingSetBytes": 38801408,
+      "wallNanos": 4815414900
+    }
+  },
+  "源码": {
+    "Canonical.lean": "6b698a1c285f741d169bb071a9ddae0d9b36fa51220d2f9d6a23bd45416f82a8",
+    "Cards.lean": "444c703c61412609a8ff4bb659ecc25bfbf0311fedb5870cbfe51604de1d587a",
+    "Casting.lean": "593482edf8988641764c2044cfd320acf57c9dafed60aea4761f423ae64e5e51",
+    "Equivalence.lean": "3d908c2afd27158a1b4345e496a1c29eb738d38f47abf4c57789a1f0470bfd7e",
+    "Family.lean": "5f2b0e6b1a7dfcaef0c62b9da026291feb5ffe20056c8b8e6df52331a4919f0f",
+    "GameKey.lean": "351da27ab7b980071a393f3b7876e7f200d7dd50d0fd9930b9748d0a6d9047ea",
+    "Input.lean": "8721f0915e9421bc30abd669bb10e0d2297075cfe16fb3e3fd6a6f5ff7991afb",
+    "Main.lean": "a524303f6781eb8922ece51d5adf2d721ba8862b0db6a292413b09f134c6393b",
+    "Matching.lean": "3f0bec62050ad431fd9297c8f66ebf3b03cb5d71c32a580153fe99a30b81dacd",
+    "Observation.lean": "262188078fc0fc95af6d8e9d466329861b22f7e01d28b80cd6a9f7ea75df4f01",
+    "Occurrence.lean": "124febff34e14b798eae51ca37e4beca4d9d9b7a1ce6e2f2aeebc03030d6ea73",
+    "Propagation.lean": "173300b9d545b02b74598e31bfebbcbf6c870fdea4ec310af642436dc828d00e",
+    "Protocol.lean": "15853ff4bd68a36886f21994bbec8f15905926375c2b24a128455a97fad8b58c",
+    "Schedule.lean": "aa7ffc6269d7ec631dee6f97831c78b4cc0c116ee00f522bab27d0956b7e3296",
+    "Search.lean": "fbc0d289e1691d70fe7d7d4ca27c30f718487a3fb7acdd625bf770563adbe3fd",
+    "Soundness.lean": "e54e3aa325d8dd308c7973503702dfcee576780bb4851b280fe756138dcbbcef",
+    "Sources.lean": "08c1d508f782b1ed2fbf62d96f19320582348120751c45bcc868a4396535b1c6",
+    "Stages.lean": "fde7b3e4bc46742e72e420f283275a8157b90e0c74fc7de9efc690223fc11637"
+  }
+}

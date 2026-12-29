@@ -40,6 +40,8 @@ def source(folder):
 def inputs():
     files=[ROOT.parent/"facts/canonical/source-policy.md",ROOT.parent/"facts/text/articles/156717aa7f6b1574.txt",
            ROOT/"audit/isolated.json",ROOT.parent/"verification/math-lock.json"]
+    files.extend(ROOT/"audit/joint"/("choice-"+name+".jsonl")
+                 for name in ("events","visibility","outside-observations","outside-five"))
     for f,pattern in [("facts/data","*.json"),("docs/math","*.md"),("verification","*.py"),
                       ("lean/tests","*.lean"),("lean/tests","*.py"),("lean/tests","*.json*")]:
         files.extend((ROOT.parent/f).rglob(pattern))
@@ -101,13 +103,25 @@ def observations(bins):
             p["inputSHA"]==b["input"]==sha(ROOT/"audit/isolated.json"),"输入或改选检查版本")
     require(len(p["cases"])==21 and all(x["issue"] is None and x["views"]==[True]*4 for x in p["cases"])
             and sum(x["steps"] for x in p["cases"])==2065,"路径")
-    require(len(i["cases"])==19 and sum(x["steps"] for x in i["cases"])==1824,"复算")
+    require(sum(len(x["batches"]) for x in p["cases"])==22 and
+            [(j,x["suppressed"]) for j,x in enumerate(p["cases"]) if x["suppressed"]]
+            ==[(12,[44,93]),(13,[44,93])],"同批公示差异")
+    require(len(i["cases"])==19 and sum(x["steps"] for x in i["cases"])==1824 and
+            all("error" not in x and all(0<=x[k]<x["steps"] for k in ("盘面","事件"))
+                for x in i["cases"]),"复算或篡改首差")
+    paths.append("recalc-"+a+".json")
+    extra=data(paths[-1])
+    require(extra["sha256"]==bins["algebra"] and len(extra["cases"])==12 and
+            len({x["name"] for x in extra["cases"]})==12,"选择及发布时序")
     require(len(b["cases"])==21 and [sum(x[k] for x in b["cases"]) for k in ("branches","extra")]==[2842,7584],"改选")
     require(t["algebra"]["FS"]["count"]==40320 and t["algebra"]["LL"]["cardinality"]==827240261886336764177,"分页")
-    require(len(r["runs"])>=16 and all(x["exit"]==0 for x in r["runs"]),"场景复跑")
+    require(len({x["cmd"] for x in r["runs"]})>=25 and
+            all(x["exit"]==0 and x["source"]==sha(ROOT/x["cmd"].split()[-1])
+                for x in r["runs"]),"场景复跑")
     require(g["原键"]==w["原键"]==2477 and not g["未绑定入口"] and r["export"]==w["导出"]==g["导出"],"绑定")
     require(r["witness"]==w["证据摘要"]==sha(HOME/"witness-index.tsv"),"见证表")
-    return {f:sha(HOME/f) for f in paths+["negative-legacy.txt","baseline/version.json","baseline/locked.zip"]}
+    return {f:sha(HOME/f) for f in paths+["negative-legacy.txt","baseline/version.json","baseline/locked.zip",
+        "math-review-current.md","binding-review-current.md","proof-adr019.md","recalc.md"]}
 
 
 def snapshot(folder,logs=None):
@@ -167,6 +181,11 @@ def reject_lean_copies(folder):
 def strict(folder):
     want=data("release.json")
     command(folder,"lake","build")
+    # Boundary 的审阅依赖还包括正式运行入口不需要的模块，干净构建须显式生成。
+    imports=re.findall(r"^import ((?:Calculus|Space)\.\w+)$",
+                       (HOME/"Boundary.lean").read_text("utf-8-sig"),re.M)
+    require(len(imports)==10,"内核审阅入口缺失")
+    command(ROOT,"lake","build",*imports)
     reject_lean_copies(folder)
     for tool in ("baseline_check","boundary","sources","bindings","witnesses"):
         print(command(ROOT,sys.executable,"-B","-X","utf8",str(HOME/(tool+".py"))).strip().splitlines()[-1],flush=True)

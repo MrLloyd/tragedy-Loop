@@ -29,13 +29,42 @@ def detect(one,two):
     for k in ("views","outcome"):
         if one[k]!=two[k]:return k
     if len(one["state"]["log"])!=len(two["state"]["log"]):return "length"
+def public_batches(old):
+    """仅对封存的 21 条路径按 F4 同批公示推导新增标记，保持原消息及其受众。"""
+    seats=["J","0","1","2"]
+    batches=[]
+    hidden=[]
+    original={s:[[m["kind"],m["args"]] for e in old["state"]["log"]
+                 for m in e["messages"] if s in m["audience"]] for s in seats}
+    for index,edge in enumerate(old["state"]["log"]):
+        msgs=edge["messages"]
+        # WM 医院事故的同批死亡触发关键人物失败。只取消紧随其后的公开重报。
+        if (index and any(m["kind"]=="主人公死亡" for m in old["state"]["log"][index-1]["messages"])
+                and msgs==[dict(kind="幕后效果",audience=["J"],args=["医生/关键人物/失败"]),
+                           dict(kind="失败",audience=seats,args=[])]):
+            hidden.append(index)
+            msgs.pop()
+        kinds=[m["kind"] for m in msgs if m["audience"]==seats and
+               m["kind"] in {"盘面","揭示","主人公死亡","失败"}]
+        if len(kinds)>1:
+            batches.append([index,kinds])
+            msgs.insert(0,dict(kind="同时",args=kinds,audience=seats))
+    for seat,view in zip(seats,old["views"],strict=True):
+        expected=[[m["kind"],m["args"]] for edge in old["state"]["log"]
+                  for m in edge["messages"] if seat in m["audience"]]
+        assert original[seat]==view["messages"]
+        view["messages"]=expected
+    return batches,hidden
+
 def compare(i,exe):
     start=time.monotonic()
     case=cases[i]
     old=run(control,case)
     assert digest(old["state"]["log"])==case["logSHA256"],i
+    batches,hidden=public_batches(old)
     new=run(exe,case)
-    result={"case":case["case"],"baselineSteps":case["steps"],"issue":detect(old,new)}
+    result={"case":case["case"],"baselineSteps":case["steps"],"batches":batches,
+            "suppressed":hidden,"issue":detect(old,new)}
     if "error" not in new:
         log=new["state"]["log"]
         result.update(steps=len(log),history=digest(log),views=[a==b for a,b in zip(old["views"],new["views"])],outcome=new["outcome"])

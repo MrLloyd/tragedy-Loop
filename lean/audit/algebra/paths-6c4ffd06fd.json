@@ -1,0 +1,657 @@
+{
+ "sha256": "6c4ffd06fde81e00f935188dfee3b14657de4b0b7fc01ad2f434cde0d60f7f6a",
+ "inputSHA": "92db43da9a95765991859f20715df5c18c55e6ae5768c72b08907c869a8a8e20",
+ "cases": [
+  {
+   "case": [
+    "FS",
+    0,
+    false
+   ],
+   "baselineSteps": 122,
+   "batches": [
+    [
+     58,
+     [
+      "揭示",
+      "失败"
+     ]
+    ],
+    [
+     118,
+     [
+      "揭示",
+      "失败"
+     ]
+    ]
+   ],
+   "suppressed": [],
+   "issue": null,
+   "steps": 122,
+   "history": "cb31176e546641dde8a3c122e9500f81ea02620d0396475bd3d1733c9cc2736f",
+   "views": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "outcome": [
+    "J"
+   ]
+  },
+  {
+   "case": [
+    "FS",
+    1,
+    false
+   ],
+   "baselineSteps": 131,
+   "batches": [
+    [
+     58,
+     [
+      "揭示",
+      "失败"
+     ]
+    ],
+    [
+     118,
+     [
+      "揭示",
+      "失败"
+     ]
+    ]
+   ],
+   "suppressed": [],
+   "issue": null,
+   "steps": 131,
+   "history": "8e6c2d2bf3f9fb4dce0c641964aa3e71d7f1ca626063905d156b9f617e4f76a9",
+   "views": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "outcome": [
+    "0",
+    "1",
+    "2"
+   ]
+  },
+  {
+   "case": [
+    "BTX",
+    0,
+    false
+   ],
+   "baselineSteps": 96,
+   "batches": [
+    [
+     40,
+     [
+      "盘面",
+      "主人公死亡"
+     ]
+    ],
+    [
+     87,
+     [
+      "盘面",
+      "主人公死亡"
+     ]
+    ]
+   ],
+   "suppressed": [],
+   "issue": null,
+   "steps": 96,
+   "history": "ebb4d7d0302f2bd9d1f42a4f0591b293ca49f0a7320a5b4fc5aef9ce2090832d",
+   "views": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "outcome": [
+    "J"
+   ]
+  },
+  {
+   "case": [
+    "BTX",
+    1,
+    false
+   ],
+   "baselineSteps": 103,
+   "batches": [
+    [
+     40,
+     [
+      "盘面",
+      "主人公死亡"
+     ]
+    ],
+    [
+     87,
+     [
+      "盘面",
+      "主人公死亡"
+     ]
+    ]
+   ],
+   "suppressed": [],
+   "issue": null,
+   "steps": 103,
+   "history": "24ce62dad08b9371a5280941176eebb5927a59b1e462e65236f7a3d3dc1ed70a",
+   "views": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "outcome": [
+    "0",
+    "1",
+    "2"
+   ]
+  },
+  {
+   "case": [
+    "BTX+",
+    0,
+    false
+   ],
+   "baselineSteps": 96,
+   "batches": [
+    [
+     40,
+     [
+      "盘面",
+      "主人公死亡"
+     ]
+    ],
+    [
+     87,
+     [
+      "盘面",
+      "主人公死亡"
+     ]
+    ]
+   ],
+   "suppressed": [],
+   "issue": null,
+   "steps": 96,
+   "history": "6455d16d164a28afea0829ee98024d7a7a651e2efb489b5010c1cb78a4681d75",
+   "views": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "outcome": [
+    "J"
+   ]
+  },
+  {
+   "case": [
+    "BTX+",
+    1,
+    false
+   ],
+   "baselineSteps": 103,
+   "batches": [
+    [
+     40,
+     [
+      "盘面",
+      "主人公死亡"
+     ]
+    ],
+    [
+     87,
+     [
+      "盘面",
+      "主人公死亡"
+     ]
+    ]
+   ],
+   "suppressed": [],
+   "issue": null,
+   "steps": 103,
+   "history": "9f3efe3860484fdc88eede0f1af05de0feed92911935a6c0f277cb69b2c6db00",
+   "views": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "outcome": [
+    "0",
+    "1",
+    "2"
+   ]
+  },
+  {
+   "case": [
+    "MZ",
+    0,
+    false
+   ],
+   "baselineSteps": 49,
+   "batches": [],
+   "suppressed": [],
+   "issue": null,
+   "steps": 49,
+   "history": "6c20da7043262f68108e404884778421403518e33d7a1fdd38a11431d4902838",
+   "views": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "outcome": [
+    "J"
+   ]
+  },
+  {
+   "case": [
+    "MZ",
+    1,
+    false
+   ],
+   "baselineSteps": 58,
+   "batches": [],
+   "suppressed": [],
+   "issue": null,
+   "steps": 58,
+   "history": "5f03a3d9c4468a36da31b26fb09cb8f5e475f4c4ac081ce677b5f620de25771c",
+   "views": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "outcome": [
+    "0",
+    "1",
+    "2"
+   ]
+  },
+  {
+   "case": [
+    "MC",
+    0,
+    false
+   ],
+   "baselineSteps": 100,
+   "batches": [
+    [
+     40,
+     [
+      "盘面",
+      "主人公死亡"
+     ]
+    ],
+    [
+     89,
+     [
+      "盘面",
+      "主人公死亡"
+     ]
+    ]
+   ],
+   "suppressed": [],
+   "issue": null,
+   "steps": 100,
+   "history": "e27e9eb675381929a206274b682c8a882cc48aff5328615fac7179c5e387d072",
+   "views": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "outcome": [
+    "J"
+   ]
+  },
+  {
+   "case": [
+    "MC",
+    1,
+    false
+   ],
+   "baselineSteps": 111,
+   "batches": [
+    [
+     40,
+     [
+      "盘面",
+      "主人公死亡"
+     ]
+    ],
+    [
+     89,
+     [
+      "盘面",
+      "主人公死亡"
+     ]
+    ]
+   ],
+   "suppressed": [],
+   "issue": null,
+   "steps": 111,
+   "history": "a05bf0a3cf55627f82821caae43d314a692cb2a03b524f98f9e040762941475d",
+   "views": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "outcome": [
+    "0",
+    "1",
+    "2"
+   ]
+  },
+  {
+   "case": [
+    "HSA",
+    0,
+    false
+   ],
+   "baselineSteps": 67,
+   "batches": [],
+   "suppressed": [],
+   "issue": null,
+   "steps": 67,
+   "history": "ffdd76113bd65c2d2c65cd48b9d17ea107205c28aeecffbe672ec6fcfc3491ed",
+   "views": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "outcome": [
+    "J"
+   ]
+  },
+  {
+   "case": [
+    "HSA",
+    1,
+    false
+   ],
+   "baselineSteps": 78,
+   "batches": [],
+   "suppressed": [],
+   "issue": null,
+   "steps": 78,
+   "history": "f3f94bd93d50768e32afdd4590afdf50b6c7a0829f5a90c9238ecc276233a912",
+   "views": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "outcome": [
+    "0",
+    "1",
+    "2"
+   ]
+  },
+  {
+   "case": [
+    "WM",
+    0,
+    false
+   ],
+   "baselineSteps": 103,
+   "batches": [
+    [
+     43,
+     [
+      "盘面",
+      "主人公死亡"
+     ]
+    ],
+    [
+     92,
+     [
+      "盘面",
+      "主人公死亡"
+     ]
+    ]
+   ],
+   "suppressed": [
+    44,
+    93
+   ],
+   "issue": null,
+   "steps": 103,
+   "history": "b990b8f8c5aeffdd6cb05aa4b31142281f3ce5430534f7c199934eaac6728d9b",
+   "views": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "outcome": [
+    "J"
+   ]
+  },
+  {
+   "case": [
+    "WM",
+    1,
+    false
+   ],
+   "baselineSteps": 116,
+   "batches": [
+    [
+     43,
+     [
+      "盘面",
+      "主人公死亡"
+     ]
+    ],
+    [
+     92,
+     [
+      "盘面",
+      "主人公死亡"
+     ]
+    ]
+   ],
+   "suppressed": [
+    44,
+    93
+   ],
+   "issue": null,
+   "steps": 116,
+   "history": "58c194be00d10a37183be3e036e0b930215e7a138f92f2251ee18d166c66cb3a",
+   "views": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "outcome": [
+    "0",
+    "1",
+    "2"
+   ]
+  },
+  {
+   "case": [
+    "AHR",
+    0,
+    false
+   ],
+   "baselineSteps": 128,
+   "batches": [],
+   "suppressed": [],
+   "issue": null,
+   "steps": 128,
+   "history": "cf98e7709fd6648fd26202874fbc77bec958823e941b5c6138b3fd4cc4fdfcb9",
+   "views": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "outcome": [
+    "J"
+   ]
+  },
+  {
+   "case": [
+    "AHR",
+    1,
+    false
+   ],
+   "baselineSteps": 149,
+   "batches": [],
+   "suppressed": [],
+   "issue": null,
+   "steps": 149,
+   "history": "99f2ded8114ea7dec1dc2e0e639b5c156c26db4546e80a2efce637a8a2f6e703",
+   "views": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "outcome": [
+    "0",
+    "1",
+    "2"
+   ]
+  },
+  {
+   "case": [
+    "LL",
+    null,
+    false
+   ],
+   "baselineSteps": 64,
+   "batches": [],
+   "suppressed": [],
+   "issue": null,
+   "steps": 64,
+   "history": "e7744fcd035ee39ed3311d69dc555d01f15420c0b9a6199679b7d70294493dbf",
+   "views": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "outcome": [
+    "0",
+    "1"
+   ]
+  },
+  {
+   "case": [
+    "BTX",
+    1,
+    true
+   ],
+   "baselineSteps": 99,
+   "batches": [
+    [
+     40,
+     [
+      "盘面",
+      "主人公死亡"
+     ]
+    ],
+    [
+     87,
+     [
+      "盘面",
+      "主人公死亡"
+     ]
+    ]
+   ],
+   "suppressed": [],
+   "issue": null,
+   "steps": 99,
+   "history": "88325a7d75e17c8f6731739e14d6e782a338400877b834e21cb0ac3ad26be96a",
+   "views": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "outcome": [
+    "J"
+   ]
+  },
+  {
+   "case": [
+    "LL",
+    null,
+    true
+   ],
+   "baselineSteps": 51,
+   "batches": [],
+   "suppressed": [],
+   "issue": null,
+   "steps": 51,
+   "history": "00523f5c1889f6c4c7ee71f1f3c59eca30112a2575fb5abd1a2e7b3a8a06819a",
+   "views": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "outcome": [
+    "2"
+   ]
+  },
+  {
+   "case": [
+    "FS",
+    0,
+    false,
+    true
+   ],
+   "baselineSteps": 99,
+   "batches": [],
+   "suppressed": [],
+   "issue": null,
+   "steps": 99,
+   "history": "dffda2e440d7ce7e6f023f8337b39688fe9fd4441c63f4c92e60b29c3f8ceb86",
+   "views": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "outcome": [
+    "0",
+    "1",
+    "2"
+   ]
+  },
+  {
+   "case": "新增转校生",
+   "baselineSteps": 142,
+   "batches": [],
+   "suppressed": [],
+   "issue": null,
+   "steps": 142,
+   "history": "01feb4d050646544305cb964a74b043ad2ff0225a8253f4fa38cd076dcb56455",
+   "views": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "outcome": [
+    "0",
+    "1",
+    "2"
+   ]
+  }
+ ]
+}

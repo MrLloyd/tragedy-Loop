@@ -172,6 +172,74 @@ def converted_sites(graph, links, data):
     return [k for k,ok in views.items() if not ok]
 
 
+def revised_bindings(data):
+    """按 F4、G3、G7 和 AHR 核对实际装配的子式，不以整图一致替代实参核验。"""
+    def field(name):
+        return {"field":{"view":"now","name":name}}
+    def key(kind,name):
+        return {"lit":{"v":{"key":{"sort":kind,"value":name}}}}
+    def equal(name,kind,val):
+        return {"bin":{"op":"eq","x":field(name),"y":key(kind,val)}}
+    def bit(b):
+        return {"lit":{"v":{"b":{"v":b}}}}
+    permission = bit(True)
+    for test in [equal("phase","文本","5"),equal("m","模组","AHR"),field("called")]:
+        permission = {"cond":{"test":test,"yes":permission,"no":bit(False)}}
+    forms = {f["key"]:f["body"] for f in data["formula"]}
+    controls = []
+    for name,body in forms.items():
+        if not name.startswith("G8.") or "/" not in name:
+            continue
+        for path,tag,v in walk(body):
+            if tag == "field" and v["name"] == "phase":
+                tail = "/test/cond/yes/cond/yes/cond/test/bin/x"
+                require(path.endswith(tail),"事件权限位置 "+name)
+                owner = resolve(body,path[:-len(tail)])
+                require(owner["test"] == permission and owner["yes"] == key("席","J"),
+                        "⑤傀儡 AI 权限 "+name)
+                controls.append((name,owner))
+    require(len({name for name,_ in controls}) == 33,"事件权限覆盖")
+    for title,view in [("F4.冻结","frozen"),("F4.当前","now")]:
+        require({v["view"] for _,tag,v in walk(forms[title]) if tag=="field"
+                 and v["name"]=="settledLoc"} == {view},"公开实移差分 "+title)
+    group = resolve(data["publish"][0],"/bind/body/bind/body/bin/x/bin/x/bind")
+    test = resolve(group,"/x/fold/body/bin/y/cond/test/cond")
+    require(atom(resolve(test,"/yes/bin/x/lit/v")) == ["盘面","揭示","主人公死亡","失败"]
+            and resolve(group,"/body/cond/yes/un/x/bin/y/bin/x") == key("文本","同时"),
+            "同批结果种类")
+    writes = Counter()
+    records = []
+    for row in data["node"]:
+        patch = dict(row["effect"]["patch"])
+        name = row["key"].split("/")[0]
+        if "settledLoc" in patch:
+            writes[name] += 1
+            loc = patch["settledLoc"]
+            if name.endswith("提交"):
+                require(resolve(loc,"/lit/v/many/xs")==[] and "loc" in patch,"实移收束 "+name)
+            else:
+                split = resolve(loc,"/bind/body/cond/no/cond")
+                require(split["yes"]["call"]["key"]=="G2.直接" and "loc" not in patch,
+                        "提前改动冻结位置 "+name)
+                if name=="方向":
+                    require(split["test"]==bit(True),"④实移必须先结清")
+                else:
+                    require(split["test"]["bin"]["op"]=="lt"
+                            and resolve(split,"/test/bin/x/lit/v/n/v")==1,"多选跟随条件 "+name)
+        if name in {"友好后段","友好续尾","妹妹外层续尾","友好完成","妹妹外层完成"}:
+            require(not {"completed","friendUses"} & patch.keys(),"友好重复登记 "+name)
+        if name=="拒绝判定":
+            records.append(patch)
+            for k in ["friendUses","completed"]:
+                reg = patch[k]["cond"]
+                require(reg["test"]==patch["沟通"]["cond"]["test"] and reg["yes"]==field(k)
+                        and reg["no"]["bin"]["op"]=="append" and reg["no"]["bin"]["x"]==field(k),
+                        "友好接受登记 "+k)
+    require(writes=={"方向":1,"方向提交":2,"五强制":2,"五提交":2,"七段":18,"七提交":12}
+            and len(records)==2,"实移或友好分支覆盖")
+    return controls,records
+
+
 def modules_negative(req, data, names, static, links, roots, graph):
     def must_fail(title, action):
         try:
@@ -180,6 +248,23 @@ def modules_negative(req, data, names, static, links, roots, graph):
             print("拒绝",title,str(e)[:120])
         else:
             raise AssertionError(title)
+    controls,records = revised_bindings(data)
+    # 深复制被替换的根，保留原始导出。
+    def changed(tag,i,path,value):
+        items = list(data[tag])
+        items[i] = deepcopy(items[i])
+        parent,key = path.rsplit("/",1)
+        resolve(items[i],parent)[key] = value
+        return {**data,tag:items}
+    title,owner = controls[0]
+    idx = next(i for i,form in enumerate(data["formula"]) if form["key"]==title)
+    path = next(p for p,t,v in walk(data["formula"][idx]) if t=="cond" and v is owner)
+    must_fail("⑤傀儡 AI 改席",lambda: revised_bindings(changed("formula",idx,
+        path+"/cond/yes/lit/v/key/value","0")))
+    idx = next(i for i,n in enumerate(data["node"]) if n["key"]=="拒绝判定")
+    col = next(i for i,pair in enumerate(data["node"][idx]["effect"]["patch"]) if pair[0]=="friendUses")
+    must_fail("拒绝误耗次",lambda: revised_bindings(changed("node",idx,
+        f"/effect/patch/{col}/1/cond/yes",records[0]["friendUses"]["cond"]["no"])))
     f = {d["key"]:d for d in data["formula"]}
     def exchange():
         changed = {**data, "formula":list(data["formula"])}

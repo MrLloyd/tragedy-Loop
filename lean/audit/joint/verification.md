@@ -1,5 +1,21 @@
 # 联合求解器发布验收
 
+## 第六步现状
+
+2026-12-29 已启用 [ADR-017 唯一联合入口](../../Protagonist/README.md)。[发布清单](release.json)由 [release.py](release.py) 校验后生成，指定 protagonist.exe。正向版本与[正式复核](../algebra/official-931c8fd1c8.json)一致。前次源码差异和解除过程见[第六步签核](history-verification.md)。
+
+|实查项目|本次结果|
+|---|---|
+|源码和隔离复建|426 项正向文件一致。工作区、空目录和证明用的联合程序 SHA-256 均为 `7c9b21691b716a263c303edc2a385ec54d1342b4703bc2440444b448fc95be28`。程序、启动器与 39 份验收文件逐项重算相符|
+|证明和调用|正向严格验收通过 43 个声明根、50 项公理核验。求解器复编 [66 个声明](proofs.json)，与独立审查版本一致。详见[逐历史证明](../../../docs/inverse/joint-history-search.md)和[前提复核](history-review.md)|
+|回归|复验[19 个场景](history-verification.md)、[第五层 17 个场景及第二轮 11 组](rule-verification.md)。[独立差分](history-cases.md)的历史和键均无漏项、多项。九配置 36 种首盘查询重放 56 份候选，八组[开关对照](validation.md)通过。测试台 25 项通过|
+|拒绝启动及重开|缺清单、缺程序、程序摘要不符、显式停用均以 1 退出且无标准输出。用第二次请求的完整记录重开，版本回到 1，恢复同一候选和键|
+|正式启动器实测|[单席](example.jsonl)三批返回 1、0、1 个键，版本为 1、2、2。第一次和第三次候选相同。[三席](history-example.jsonl)依次打开、临查、自动查询、只记录和续算，版本为 1、null、2、2、2。随后过期与未授权请求均被拒绝，正确版本仍能继续|
+
+本地重验运行 `python -B -X utf8 lean/audit/joint/release.py`。完整命令见[本地复验](history-verification.md#本地复验)。以下保留原验收记录及当时的结论，历史数据不用于本次签发。
+
+## 历次验收
+
 适用 [ADR-017](../../../docs/architecture/decisions/017-joint-protagonist-solving.md) 与 [arc42 第 02、05、09 节](../../../docs/architecture/README.md)。2026-12-28 在 Windows x64 和 Lean 4.19.0 复核。运行方法见[本地协议](../../Protagonist/README.md)。
 
 ## 选择分组与结算修订的源码复核
@@ -13,9 +29,9 @@
 - 本轮按依赖次序将变更源和依赖于变更的源送入仓库 Lean 的标准输入，在内存中检查并直接求值，用已有库读取未变依赖。四条 MZ、LL 路径的组界与命中检查通过。另一次合并当前 45 个源码模块的检查覆盖联合协议、前缀定理、正向驱动、StageCases 中的友好与权限检查，Machine.verify Round.program 返回成功。该方式不产出模块文件或可执行文件，不作为隔离构建、全库定理或正式发布的验收。
 - [友好回应](../../Rules/FriendlyDeclaration.lean) 改变限次的写入点，相应更新拒绝时保持次数、接受时登记和返回时下降的证明。到 FriendlyProgressTail 的 52 个模块通过。到 ProgressRevisitReturn 的 216 个模块合并检查在 [ProgressRevisitRecord](../../Rules/ProgressRevisitRecord.lean) 发现两处字符串不等的消去失败，已改为显式不等证明并分别检查两个证明项。修正后未再整链核验。
 
-## 入口迁移后的状态
+## 入口迁移时的状态（历史）
 
-主模块已迁至 [Protagonist.Main](../../Protagonist/Main.lean)，[启动器](../../Protagonist/run_protagonist.py)随源码放置，[对照入口](JointBench.lean)归入验收目录。下述封存数据对应迁移前的构建。当前正向源码与[正向发布清单](../algebra/release.json)不符，新入口尚未通过正式发布验收。正向基准通过复验后，依次重新执行[隔离构建和独立对照](validation.md)、[定理检查](prove.py)和[发布检查](release.py)，不得手改摘要放行。
+主模块已迁至 [Protagonist.Main](../../Protagonist/Main.lean)，[启动器](../../Protagonist/run_protagonist.py)随源码放置，[对照入口](JointBench.lean)归入验收目录。下述封存数据对应迁移前的构建。迁移时正向源码与当时的[发布清单](../algebra/release.json)不符。正向新版通过验收后已重新执行[隔离构建和独立对照](validation.md)、[定理检查](prove.py)和[发布检查](release.py)。
 
 ## 核验对象
 

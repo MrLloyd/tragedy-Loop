@@ -1,5 +1,6 @@
 """旧固定合法输入，从制作走到双临时工孤守。对照 81 条参数、提交、私信和四席投影。"""
 from pathlib import Path
+from control_binary import legacy
 from tempfile import TemporaryDirectory
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
@@ -83,7 +84,7 @@ def main():
         binary = (Path(root) / "algebra.exe").resolve()
         shutil.copyfile(".lake/build/bin/algebra.exe", binary)
         print("SHA256", hashlib.sha256(binary.read_bytes()).hexdigest())
-        old = Path(".lake/build/bin/forward.exe").resolve()
+        old = legacy()
         with ThreadPoolExecutor(max_workers=2) as pool:
             (x, baseline), (y, actual) = pool.map(play, [(old, False), (binary, True)])
         issue = False

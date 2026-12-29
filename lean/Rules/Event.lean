@@ -1,4 +1,5 @@
 import Rules.EventChoice
+import Rules.Placement
 
 namespace Rule.Event
 open Casting Deal

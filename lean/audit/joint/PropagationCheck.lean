@@ -14,7 +14,14 @@ def request (j : Json) (seat : String) : Except String Json := do
   let visible ← if seat == "joint" then pure views else do
     let some v := views[seat.toNat!]? | throw "缺席"
     pure [v]
-  return Json.mkObj [("audience",toJson seat),("authorized",toJson (seat == "joint")),("views",toJson visible)]
+  -- 仅 cross 的真实 161 步样本含两个分组，由正式重放取得，不从回执总数猜测。
+  let labels ← j.getObjValAs? (List Json) "labels"
+  let extra ← if labels.length == 161 && seat == "joint" then do
+    let s ← Rule.Flow.beginGame Rule.Round.program Rule.Round.extra (← j.getObjVal? "config")
+    let t ← labels.foldlM (Rule.Protocol.takeStep Rule.Round.program) s
+    pure [("choiceGroups",toJson (Rule.Protocol.choiceGroups ["0","1","2"] t.log))]
+  else pure []
+  return Json.mkObj <| extra ++ [("audience",toJson seat),("authorized",toJson (seat == "joint")),("views",toJson visible)]
 
 def readView (j : Json) (seat : String) : IO Query := do
   let .accepted q ← IO.ofExcept ((request j seat).bind intake) | throw <| IO.userError "未受理"
@@ -92,7 +99,7 @@ def atomic (j : Json) : IO Unit := do
   let config ← IO.ofExcept (j.getObjVal? "config")
   let labels ← IO.ofExcept (j.getObjValAs? (List Json) "labels")
   let mut s ← IO.ofExcept (Rule.Flow.beginGame Rule.Round.program Rule.Round.extra config)
-  let atCount := fun (n : Nat) => q.target.map fun v => {v with msgs := v.msgs.take n}
+  let atCount := fun (n : Nat) => q.target.map fun v => {v with msgs := v.msgs.take n,counts := []}
   for (l,i) in (labels.take 14).zipIdx do
     let t ← IO.ofExcept (Rule.Protocol.takeStep Rule.Round.program s l)
     if i == 3 || i == 13 then
@@ -105,7 +112,31 @@ def atomic (j : Json) : IO Unit := do
     s := t
   IO.println "正式原始边 4、14，席 0 消息数 4→6、9→11，半条边均未命中"
 
+/-- 限定反向尾点使支持逐个失效。循环没有外因时不能自行删值。 -/
+def chains : IO Unit := do
+  let vars := (List.range 37).map toString
+  let b : Branch := ⟨vars.flatMap (fun i => [(i,"开"),(i,"关")]),[]⟩
+  let equal := fun (i j : String) =>
+    Relation.mk "相邻相等" [i,j] [[(i,"开"),(j,"开")],[(i,"关"),(j,"关")]]
+  let links := (vars.zip vars.tail).map fun (i,j) => equal i j
+  let ring := links ++ [equal "36" "0"]
+  let lock := Relation.mk "尾点已知" ["36"] [[("36","开")]]
+  let goal := vars.map (·,"开")
+  for rs in [links,ring] do
+    let idle := propagate rs b
+    let changed := propagate (rs ++ [lock]) b
+    check (idle.trail.isEmpty && idle.domain == b.domain && changed.domain == goal &&
+      changed.trail.length == 37 && (propagate rs ⟨goal,[]⟩).trail.isEmpty) "传播深度、环或稳定性"
+  let edge := fun (i j : String) =>
+    Relation.mk "互斥" [i,j] [[(i,"开"),(j,"关")],[(i,"关"),(j,"开")]]
+  let triangle := [edge "0" "1",edge "1" "2",edge "2" "0"]
+  let partialDomain : Domain := b.domain.take 6
+  check ((propagate triangle ⟨partialDomain,[]⟩).domain == partialDomain &&
+    !((allRows partialDomain).any (rowSat triangle))) "局部支持不可替代共同见证"
+  IO.println "37 个变量逆传、闭环有因与无因、零变化和三角互斥通过"
+
 def exercise : IO Unit := do
+  chains
   let p ← IO.ofExcept (Make.loadSlots "FS" {y := "FS.R3", x := ["FS.R6"]})
   let short ← fixture "spent"
   let parent ← readView short "joint"

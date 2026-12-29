@@ -1,0 +1,157 @@
+{
+  "sha256": "6c4ffd06fde81e00f935188dfee3b14657de4b0b7fc01ad2f434cde0d60f7f6a",
+  "export": "6c70fdb7bc5daa16782b75bc03ad169b3e6d6fd63c4e6ce007d5c9f31b18824f",
+  "witness": "f92aeb930946e68065e15deb739392e97cee12d824fdeeea92bc508587d6b9cc",
+  "runs": [
+    {
+      "cmd": "python -B -X utf8 audit/algebra/review_event_rows.py",
+      "source": "547f859d930b16c110afad66c3cda478cbf3416f79dbb8ade27c374c41688d60",
+      "exit": 0,
+      "out": "93 条目、48 名，实际发生与调用的逐段局部代入 242 组， 582 个完整分量\r\n"
+    },
+    {
+      "cmd": "python -B -X utf8 audit/algebra/review_modules.py",
+      "source": "d684531697fedccee36af373545aecbe4b5ddb2033e95a35b508a5fadd71ce22",
+      "exit": 0,
+      "out": "MC.E11 六段调用再用医生 108 [] {'ok': ['0', '1', '2']}\r\nMC.E11 七段实际发生 97 [2] {'ok': ['0', '1', '2']}\r\n"
+    },
+    {
+      "cmd": "python -B -X utf8 audit/algebra/review_scenarios.py",
+      "source": "a6e069f3696c3f381c12a6c1610d00209b6281ace8af47ca86f4853f620920ed",
+      "exit": 0,
+      "out": "九配置开局和逐席首次观察、三条队长边、14 种制作拒绝\r\n三种作用域独处 1、2、3 人代入\r\n开放时未一致和一致分流，关闭时不接受投票\r\n同地换两张暗面，翻开前仅 J 区分，翻开后四席区分，截回重放一致\r\n"
+    },
+    {
+      "cmd": "python -B -X utf8 audit/algebra/events_q3.py",
+      "source": "279d5f28b8ecd4b4b9cae362f044aed5e7817e938733d280c0548ba3862235b4",
+      "exit": 0,
+      "out": "SHA256 6c4ffd06fde81e00f935188dfee3b14657de4b0b7fc01ad2f434cde0d60f7f6a\r\n三日 Q3 前缀及四席暗置与翻开通过，81 个后继\r\n三日 Q3 前缀及四席暗置与翻开通过，81 个后继\r\nQ3 保留 81/729 项。每项的两份三人选择、实际提交、四席投影一致。\r\n"
+    },
+    {
+      "cmd": "python -B -X utf8 audit/algebra/events_prefix.py",
+      "source": "21cb4039c097c3f62db1aee2747ee82085c8965ee1bb9c7fc514b49cb3dcd031",
+      "exit": 0,
+      "out": "SHA256 6c4ffd06fde81e00f935188dfee3b14657de4b0b7fc01ad2f434cde0d60f7f6a\r\nMZ.E11 合法前缀 39 步\r\nAHR.E7 合法前缀 39 步\r\nMC.E6 合法前缀 109 步\r\nMZ.E11 合法前缀 39 步\r\nMZ 既定合法前缀的逐边标签、消息、事件域和四席历史一致\r\nAHR.E7 合法前缀 39 步\r\nAHR 既定合法前缀的逐边标签、消息、事件域和四席历史一致\r\nMC.E6 合法前缀 109 步\r\nMC 既定合法前缀的逐边标签、消息、事件域和四席历史一致\r\n"
+    },
+    {
+      "cmd": "lake env lean --run audit/algebra/ReviewModules.lean",
+      "source": "582ead62552932efcb636c7a23263ab1aabfafa816f32c3afb8f9398299432a1",
+      "exit": 0,
+      "out": "FS.I2 轮末、复原、轮初通过\nMZ.I7、E9 制作、当前身份、调用者通过\nHSA.R3、R12 只按初区选择版图通过\nLL.R2、I1、E3 同盘修正与阈值通过\nHSA.E7 真实发生与调用、E9 都市群众调用通过\nAHR.I13 同区有尸、同区无尸与随后段通过\n"
+    },
+    {
+      "cmd": "lake env lean --run tests/Finale.lean",
+      "source": "ec2f00f888065d57349a72b0ba83d1c4d423c33915dca7d98fdbff4ba43468cc",
+      "exit": 0,
+      "out": "FS 首答 36 项及 36→27→18→9→0、正确与错误结尾通过\nFS 4 × 9 = 36\nBTX 3 × 13 = 39\nBTX+ 3 × 14 = 42\nMZ 4 × 14 = 56\nMC 5 × 14 = 70\nHSA 5 × 14 = 70\nWM 6 × 14 = 84\nAHR 十个题面、正解与表里混淆负测通过\nAHR 10 × 14 = 140\nLL 六抽取、逐席观察、历史截回、重复字母拒绝通过\nLL 资格、全组六个选择、两结尾、无逐项反馈与资格压制通过\nLL 逆序双日制作全部 36 项、四席整组反馈与终局通过\nLL 6 × 13 = 78\n"
+    },
+    {
+      "cmd": "lake env lean --run tests/FinaleRound.lean",
+      "source": "d59a4f01758bf31fb2417d59657d80e9b9d787d833c71f78112a0b2d3bd53411",
+      "exit": 0,
+      "out": "'Rule.Finale.round_previous' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule.Finale.all_destinations' does not depend on any axioms\n'Rule.Finale.round_descent' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule.Finale.reachable_descent' depends on axioms: [propext, Classical.choice, Quot.sound]\n程序节点 257，地址 203，最大自动段代价 (some 80)。\n完整装配 FS 商议放弃、36 首答的全部后继及四席判定、逐步答完和补步通过。\n完整装配 LL 六抽取、四席消息、截回、补步和重复字母拒绝通过。\n"
+    },
+    {
+      "cmd": "lake env lean --run tests/DeathArea.lean",
+      "source": "2f3bf8a13e940652fccf307bb670c37a42d42f3122d0683962a81f2db6fc55d8",
+      "exit": 0,
+      "out": "G10 九条事件绑定，阈值、虚位、LL 修正、AI 调用、实验包、联合死亡、替死、护卫及四席公告通过。\n"
+    },
+    {
+      "cmd": "lake env lean --run tests/DeathFlow.lean",
+      "source": "00be1bd33a760a8260daaf5a0554a15d17097cf495492577d2d263550c82ceaf",
+      "exit": 0,
+      "out": "'Rule.Death.instance_exact' depends on axioms: [propext, Quot.sound]\n'Rule.Death.tally_perm' depends on axioms: [propext, Quot.sound]\n'Rule.Death.reduce_damage' depends on axioms: [propext, Quot.sound]\n'Rule.Dusk.close_exact' depends on axioms: [propext, Quot.sound]\n'Rule.Dusk.route_exact' depends on axioms: [propext, Quot.sound]\n'Rule.Dusk.completion_exact' depends on axioms: [propext, Quot.sound]\nG10 实位医院与猎奇余段、愚者完成、WM 死时揭示、真实升槽、日末判定及分流通过。\n"
+    },
+    {
+      "cmd": "lake env lean --run tests/Events.lean",
+      "source": "3249bdd37cda1b57d8e3beac4aef9f1e2ce8d3ebfa3508385c352fee31284455",
+      "exit": 0,
+      "out": "'Rule.Event.catalogue_checked' does not depend on any axioms\n'Rule.Event.address_valid' depends on axioms: [propext, Quot.sound]\n'Rule.Event.evaluated_tracks' depends on axioms: [propext, Quot.sound]\n'Rule.SameBatch.through_observation' depends on axioms: [propext, Quot.sound]\n'Rule.SameBatch.event_unchanged' depends on axioms: [propext, Quot.sound]\nG8 静态检查及全部 93 键、48 名绑定通过。\nMC 医院事故 由实际日历到动作步尾通过。\nMC 猎奇杀人 由实际日历到动作步尾通过。\nMC.E8  教主六段验证通过。\nAHR.E7 次元歪曲 教主六段验证通过。\nAHR.E7 遗失物 教主六段验证通过。\n逆序生成、提交、死时、双来源私信与逐席任意截回一致。\n"
+    },
+    {
+      "cmd": "lake env lean --run tests/Priority.lean",
+      "source": "cfcdb9b6cd5b9f20302e16dd174a9ac9410adf45d851c1f281eba1f1f92a7fdb",
+      "exit": 0,
+      "out": "G1 三组、多键、同层例外与置换通过，G7 八个许可组合通过。\n"
+    },
+    {
+      "cmd": "lake env lean --run tests/SpaceCost.lean",
+      "source": "a59b9dbf21e58d3e5880f45c07b95ce8aeafe05de54a66959e0d9276ad2a14e8",
+      "exit": 0,
+      "out": "'Rule.Space.Cost.block_push' depends on axioms: [propext]\n'Rule.Space.Cost.leave_decreases' depends on axioms: [propext, Quot.sound]\n'Rule.Space.Cost.checked' depends on axioms: [propext, Quot.sound]\n'Rule.Space.Cost.triggers' depends on axioms: [propext, Quot.sound]\n'Rule.Space.Cost.due_cost' depends on axioms: [propext, Quot.sound]\n'Rule.Space.Cost.decreases' depends on axioms: [propext, Quot.sound]\n'Rule.Space.Cost.no_infinite_auto' depends on axioms: [propext, Quot.sound]\n通过结构预算 1/1/6/20、阶段切换、自动环、依赖及同刻自排负测。\n"
+    },
+    {
+      "cmd": "lake env lean --run audit/algebra/ReviewScenarios.lean",
+      "source": "3b4a992625fba62906234727902c15a8c0f8827320356f8bcdd11ef88f09bb5b",
+      "exit": 0,
+      "out": "F4 三席零、单、多现象，关键人物隐私，军人保护和独立轮末通过\n数学 6、29 与附加代入通过\n数学 20–22、25、27 与引擎 8、17 通过\n数学 24、26 与引擎 10 通过\n引擎 14 和 Q2 通过\n数学 28、36 和附加身份通过\n数学 31 与引擎 16 通过\n引擎 6 通过\n数学 3、4 及引擎 22 的空域和两类歧义均拒绝\n数学 14、15、16 与引擎 18 的 32 组分流通过\n轮末各条件的正反代入通过，AHR.R3 另取制作来源历史\n第五阶段身份与规则，标签、限次键及完整请求通过\n第九阶段任意项的杀害、主死、失败、全死及两种尸体位移通过\n开轮因果线、MC 升槽、MZ 附身共享项、超越世界线及因果残片通过\n临时身份、无视、不死、落点与禁止优先通过\n禁止先于强制、判密、里世界、侦探、双胞胎、监视及预言家门槛通过\n死时身份与揭示、轮限、世界移动、密钥时限通过\n五、九阶段强制处理通过\nLL.A 锁胜与尸体压制、网络名流轮限、疯狂的真相通过\n教主、仙人、黑猫、手下、大人物、AI 及专用判定量通过\nHSA 冻结宿主与多人地缚、MZ 亲友同批、爱丽丝零槽及两张网络名流通过\nWM 0、1、2 槽日初及轮末，选择和逐席投影通过\n日末新移动不结转，双面轮换通过\nLL.A 同点优先，复死不重计通过\n空日历、真实封锁的起止、调用无效及无现象通过\n奇点表与里，首发、跨轮同日与 AI 调用通过\nBTX、BTX+ 蝴蝶目标与三种筹码、黑猫与 AI 记录差异、时间旅者无现象通过\n"
+    },
+    {
+      "cmd": "lake env lean --run audit/algebra/ReviewConversion.lean",
+      "source": "3704e305adfe50eafcc3eba30b25e6857edac5e7ffeac230653a08eee61099b4",
+      "exit": 0,
+      "out": "删除实装转换而保留其余 296 式，初态、复原、上轮死者授牌和因果残片答题全部辨出首差\n"
+    },
+    {
+      "cmd": "python -B -X utf8 audit/algebra/review_flow.py",
+      "source": "974e18aae57bae27c4768e4930d71c85b7101d4f17fcf1f3e7beb7f31bf3ced6",
+      "exit": 0,
+      "out": "LL.R9+妹妹 {'error': '冲突 角色约束'}\r\nLL.无R9+妹妹 {'ok': True}\r\nHSA.R5+R7+AI {'error': '冲突 角色约束'}\r\nHSA.R5+R7+男学生 {'error': '冲突 角色约束'}\r\nHSA.R5+R7+护士 {'ok': True}\r\nHSA.R5+R7+神灵 {'ok': True}\r\nHSA.R7独立 {'ok': True}\r\nHSA.模仿女学生 {'error': '冲突 角色约束'}\r\nHSA.模仿医生 {'ok': True}\r\nHSA.模仿护士 {'ok': True}\r\nAHR.R3 医生 True 64 1 [[['医生', '密'], 2]] {'ok': ['J']} {'winner': ['J']}\r\nAHR.R3 医生 False 64 1 [[['医生', '密'], 2]] {'ok': ['J']} {'winner': ['J']}\r\nAHR.R3 护士 True 64 1 [[['护士', '密'], 2]] {'ok': ['0', '1', '2']} {'winner': ['0', '1', '2']}\r\nAHR.R3 护士 False 64 1 [[['护士', '密'], 2]] {'ok': ['0', '1', '2']} {'winner': ['0', '1', '2']}\r\nAHR.R3 模仿犯 True 113 1 [[['学校', '密'], 1], [['模仿犯', '密'], 2]] {'ok': ['0', '1', '2']} {'winner': ['0', '1', '2']}\r\nAHR.R3 模仿犯 False 113 1 [[['学校', '密'], 1], [['模仿犯', '密'], 2]] {'ok': ['0', '1', '2']} {'winner': ['0', '1', '2']}\r\nF2 23 组固定、成对、复制、当事人与额外槽交叉\r\nG5/G9 104 步学者、黑猫、神灵、转校生、临时工与手下跨轮\r\nF4/G6 12 种暗置的各主人公观察相同，剧作家获各自配对\r\nF4/K2 93 步转附不选序号， 99 步仅转一张，放弃无变，原两条带序号标签均拒绝\r\nG5/G9 65 步，清轮内修正，保留手下、资格、快照和已用记录 {'ok': ['0', '1', '2']} {'ok': ['J']}\r\nG9/G11 62 步末日密钥，C 正确独胜、错误后锁定两席，次日限一张、次轮三张\r\nG9/G11 53 步银色子弹立即结束，队长不换，轮末未失败，三席胜\r\n"
+    },
+    {
+      "cmd": "python -B -X utf8 audit/algebra/review_abilities.py",
+      "source": "24cc94ba46a667de4261247d2d30ae22690fcb98bd73e15eefe80eda64f8ac68",
+      "exit": 0,
+      "out": "FS 御神木 41 [] []\r\nAHR 御神木 41 [] []\r\nAHR.I12 转附 True 101 ['女学生', '护士', '男学生'] [[[1, [2, '6']], ['1', ['UP主', 1]]]]\r\nAHR.I12 转附 False 101 ['护士', '男学生'] [[[1, [2, '6']], ['1', ['UP主', 1]]]]\r\nAHR.I12 复活补选 145 ['护士'] [[[1, [3, '6']], ['2', ['仙人', 1]]]]\r\nAHR.I12 AI E7→E5 105 ['刑警', '职员'] [[[1, [2, '6']], ['1', ['AI', 1]]]]\r\nK1、K5 113 步，黑猫、转校生、神灵、临时工、模仿犯、局外人，八题正确\r\nexe 6c4ffd06fde81e00f935188dfee3b14657de4b0b7fc01ad2f434cde0d60f7f6a\r\nWM 12 人，普通与必定拒绝，两个分支各重放 31 次，四席投影与有效集合通过\r\n"
+    },
+    {
+      "cmd": "python -B -X utf8 audit/algebra/friendly_policy.py",
+      "source": "c2e1c276b07af5ac4d3206334ddaaf4bd47ef760f01949ca863a56523a8cef1f",
+      "exit": 0,
+      "out": "exe 6c4ffd06fde81e00f935188dfee3b14657de4b0b7fc01ad2f434cde0d60f7f6a\r\nFS 刑警保护甲乙甲、改选乙后恢复甲，普通 True\r\nFS 刑警保护甲乙甲、改选乙后恢复甲，普通 False\r\nWM 6 人 普通=False 初段 37\r\n原始重放、响应、投影、分页、截回通过 133\r\nWM 6 人 普通=True 初段 37\r\n原始重放、响应、投影、分页、截回通过 133\r\nWM 7 人 普通=False 初段 37\r\n学者分支 29→30、30→29、31→30 重放与四席投影通过\r\n原始重放、响应、投影、分页、截回通过 133\r\nWM 12 人 普通=False 初段 37\r\n学者分支 29→30、30→29、31→30 重放与四席投影通过\r\n原始重放、响应、投影、分页、截回通过 133\r\nWM 12 人 普通=True 初段 37\r\n学者分支 29→30、30→29、31→30 重放与四席投影通过\r\n原始重放、响应、投影、分页、截回通过 133\r\n首轮神社实密 2 触发失败，第二轮复原前后保留真实 EX=1\r\n改走 EX=31 发狂失败跳过余轮，决战保留快照 31\r\n7 人巫师在 29 可主动升槽，30 仅保留放弃，原始标签仍可到 31\r\n7 人第二日 4 不安，发现强制 30→31，目击者死 31→32，四席全见两次实际增量\r\n12 人巫师在 29 可主动升槽，30 仅保留放弃，原始标签仍可到 31\r\n12 人第二日 4 不安，发现强制 30→31，目击者死 31→32，四席全见两次实际增量\r\n"
+    },
+    {
+      "cmd": "python -B -X utf8 audit/algebra/death_wm.py",
+      "source": "5ec0405e0a09c5bd049c24c04ed57ffa143fdae8234c0e835545da29e73449a7",
+      "exit": 0,
+      "out": "SHA256 002e9199d332ac867597a2b7f179421f6643e0550ddd21b930e6aa57ef9f3574\r\nWM d=0 共 71 步，日末入口 53，刑警死 56，EX 3→4 及揭示 57，J 结束 62，发狂 63，轮末 66，J 胜\r\nWM d=1 共 74 步，日末入口 53，刑警死 56，EX 3→4 及揭示 57，J 结束 62，发狂 63，轮末 66，J 胜\r\n"
+    },
+    {
+      "cmd": "python -B -X utf8 audit/algebra/wm_review.py",
+      "source": "3fcfff324359684980538f530746bba9162c23213983f02eae4cfff6af85593d",
+      "exit": 0,
+      "out": "exe 6c4ffd06fde81e00f935188dfee3b14657de4b0b7fc01ad2f434cde0d60f7f6a\r\nWM d=0 共 71 步，日末入口 53，刑警死 56，EX 3→4 及揭示 57，J 结束 62，发狂 63，轮末 66，J 胜\r\n时间旅者中断，无日末补死，跳过余轮 d=0，71 步\r\nWM d=1 共 74 步，日末入口 53，刑警死 56，EX 3→4 及揭示 57，J 结束 62，发狂 63，轮末 66，J 胜\r\n时间旅者中断，无日末补死，跳过余轮 d=1，72 步\r\n灭绝之火 首轮发生=True 另日同名=False，109 步\r\n灭绝之火 首轮发生=False 另日同名=False，103 步\r\n灭绝之火 首轮发生=True 另日同名=True，145 步\r\nAI 已完成但未占首发，同日真实事件三死及主死，107 步\r\n"
+    },
+    {
+      "cmd": "python -B -X utf8 audit/algebra/queries.py",
+      "source": "cc44005bc8b409dc978c6b34276eca1ce603a1bed6a230b4673260a3f9d4c58d",
+      "exit": 0,
+      "out": "原 FS、LL JSON 行和同目标相容查询通过\r\n21 条完整路径 2065 步，F3 盘面、限制、历史、快照与逐席消息通过\r\n"
+    },
+    {
+      "cmd": "lake env lean --run audit/algebra/ReviewCards.lean",
+      "source": "f7464fefd3e1f207563a11b611203fc863e60057a252e0d36c46d4ecea3b44f2",
+      "exit": 0,
+      "out": "两方合计 21 类牌的暗、明、移动、增加、减少、回收逐一通过\n十组禁止、四组方向、版图单希全除外、禁密不抵消绝望通过\n授牌三规则四轮、前轮/候场/阈值、同时多来源与 42 个具体实例通过\n四种复槽、WM 首日槽零/一/四、次日、队长权限及取舍通过\nJ 对狼人与预言家、全席幻想、三主角禁置读取当前附着通过\n两位旅者与普通人对两地禁友、两邪教徒实位及领地 3×2 积通过\n临时工两轨伪装自杀，逆转所在表仍保留库存序号，依次附原体与衍生卡通过\nLL 死亡并集与 A 的四/五界、主死后死时失败只登记且轮末不补报通过\n"
+    },
+    {
+      "cmd": "lake env lean audit/algebra/ReviewFlow.lean",
+      "source": "fb2afde25cbd116331081b82915b8956f2b406b1a754d87642191a144dbb25c5",
+      "exit": 0,
+      "out": "'Rule.FlowReview.place' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule.reachable_modes' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule.FlowReview.entrances' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule.FlowReview.qualifications' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule.FlowReview.stable' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule.FlowReview.remaining_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule.Finale.Answers.selected' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule.shrinking_questions' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule.FlowReview.question_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule.FlowReview.totals' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule.FlowReview.skip_exact' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule.Ledger.flow_issued' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule.Ledger.power_ready' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule.Ledger.reachable_roles' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule.Position.reset_position' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Rule.Position.duel_position' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "cmd": "lake env lean --run audit/algebra/ReviewWM.lean",
+      "source": "b0bb7da5eab28cc5194b51ddbef4a2d01d9d6bcc16dafeb9d2cbd33cd5fd29dd",
+      "exit": 0,
+      "out": "WM d=0 深潜者 3→4、任意后单次、回落、军人保护、独立失败、阶段 7 已死通过\nWM d=1 深潜者 3→4、任意后单次、回落、军人保护、独立失败、阶段 7 已死通过\n检出入口值副本，3→4 后日末提交变为换日\n检出轮末漏检副本，第一轮决战变为第二轮商议\n检出截断副本，30→31 变为 30→30\n"
+    },
+    {
+      "cmd": "python -B -X utf8 audit/algebra/witnesses.py",
+      "source": "eef4b449a02e9775bea3efd8c59a302b58d06910c2e001eb63d714a622e031ec",
+      "exit": 0,
+      "out": "覆盖 2477 条， 54 个证据文件， 185 个入口\r\n全体 {'静态核验': 869, '局部代入': 1367, '合法历史': 135, '构造': 29, '定理': 77} 旧待核 {'局部代入': 572, '定理': 61, '合法历史': 88, '构造': 20} 旧分支 {'局部代入': 530, '定理': 35, '合法历史': 84, '构造': 17}\r\n"
+    }
+  ]
+}

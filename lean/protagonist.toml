@@ -36,3 +36,28 @@ moreLinkArgs = ["-Wl,--no-insert-timestamp"]
 name = "continuationCases"
 root = "audit.joint.Continuation"
 moreLinkArgs = ["-Wl,--no-insert-timestamp"]
+
+[[lean_exe]]
+name = "historyCases"
+root = "audit.joint.HistoryCases"
+moreLinkArgs = ["-Wl,--no-insert-timestamp"]
+
+[[lean_exe]]
+name = "ruleCases"
+root = "audit.joint.rule_cases"
+moreLinkArgs = ["-Wl,--no-insert-timestamp"]
+
+[[lean_exe]]
+name = "choiceGroups"
+root = "audit.joint.ChoiceGroups"
+moreLinkArgs = ["-Wl,--no-insert-timestamp"]
+
+[[lean_exe]]
+name = "moveOrder"
+root = "audit.joint.MoveOrder"
+moreLinkArgs = ["-Wl,--no-insert-timestamp"]
+
+[[lean_exe]]
+name = "historyMeter"
+root = "audit.joint.HistoryMeter"
+moreLinkArgs = ["-Wl,--no-insert-timestamp"]

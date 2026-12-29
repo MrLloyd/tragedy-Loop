@@ -41,7 +41,7 @@ def client(exe, cwd, env, *, oracle=False):
             if oracle:
                 assert set(reply) == {"ok"}, (req.get("op"), reply)
                 return reply["ok"]
-            assert reply["status"] in ("partial", "contradiction", "invalid", "outOfScope", "failed")
+            assert reply["status"] in ("partial", "contradiction", "invalid", "outOfScope", "failed", "recorded")
             assert not set(reply).intersection(("state", "log", "labels", "replay", "config", "views"))
             if reply["status"] != "partial":
                 assert not reply.get("results"), reply
@@ -100,6 +100,7 @@ def request(views, audience, work=1, version=None):
     req = dict(op="open", audience=audience, views=select(views, audience), work=work)
     if audience == "joint":
         req["authorized"] = True
+        req["views"] = [dict(v, seat=i) for i, v in zip(SEATS, views, strict=True)]
     if version is not None:
         req.update(op="append", version=version)
     return req
@@ -216,6 +217,8 @@ def exercise_errors(new, oracle, fs, ll, cross):
            dict(req, audience="J"), dict(req, audience="joint", authorized=True),
            dict(req, views=opening), dict(req, config=fs), dict(req, labels=[]), dict(req, steps=4),
            dict(h, authorized=False), {k: v for k, v in h.items() if k != "authorized"}]
+    bad.extend([dict(h, views=list(reversed(h["views"]))),dict(h, views=opening),
+                dict(h, views=[dict(v,seat="1") for v in h["views"]])])
     for field in ("secret", "unknown", "kind", "panel", "hand"):
         t = deepcopy(req)
         v = t["views"][0]

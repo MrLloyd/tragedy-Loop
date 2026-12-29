@@ -1,5 +1,6 @@
 """按既有独立前缀比较两进程的事件轨迹、参数域和逐席观察。"""
 from pathlib import Path
+from control_binary import legacy
 from concurrent.futures import ThreadPoolExecutor
 from tempfile import TemporaryDirectory
 import hashlib
@@ -47,11 +48,18 @@ def play(binary, module):
 
 
 def compare(binary, module):
-    expected = play(Path(".lake/build/bin/forward.exe").resolve(), module)
+    expected = play(legacy(), module)
     actual = play(binary, module)
     for index, ((key, first), (key2, second)) in enumerate(zip(expected, actual, strict=True)):
         assert key == key2
         if key == "state":
+            # ADR-019 第④阶段先公示非从者实移，下一步不重报。
+            if module=="AHR":
+                still=("auto", [], "4", 1)
+                moved=("auto", [dict(kind="盘面",audience=["J","0","1","2"],
+                                      args=["角色","护士","=","神社","活",";"])], "4", 1)
+                assert first[17:19]==[still,moved]
+                first[17:19]=[moved,still]
             for i, (x,y) in enumerate(zip(first, second, strict=True)):
                 assert x == y, (module, i, x, y)
         else:

@@ -1,0 +1,30 @@
+{
+  "基准": "901310ce589cf10ab773dc471eb41003b30798b3eb4d6be8a49732e107b58075",
+  "源码差异": {
+    "Rules/Cycle.lean": "9ce88deac21c267fa5c75bd069aada0f172af7cf22e1179861bf297b0cf7ab45",
+    "Rules/DealMove.lean": "ba6f8df964c3f1ff813d36b514552c1a398611438f1d3190d387b9efc5b99021",
+    "Rules/Driver.lean": "bcd460f7c57da7f42458f38326aab0109124f6a735d07444018736ab40bc2c0a",
+    "Rules/Dusk.lean": "55072a432609a326e6340108060950dda341d0126dd07a3192aae500902cfeb6",
+    "Rules/Event.lean": "4ccc80741bd1825e829a7c2bf80ac8758bd007ce9e3daeb1ff4095391f9270ef",
+    "Rules/EventChoice.lean": "7381ae48f19661b3eee8328f11c443a00d7930d51d3a9a3d8211fd0435b793ef",
+    "Rules/EventLayout.lean": "7d7a4922bdbb336a682e2c4de2517a1016a2abec4584bc4fa64cd6d5e5182b31",
+    "Rules/Flow.lean": "f5f9548bbf46f09f3db26e8bdcb790d40a90d908de3fbcf6975bc8d83c364fd2",
+    "Rules/Forced.lean": "69119c240a8dfd8742e8e3a870faee54003ccd2e62f15a22c340087a01df25b5",
+    "Rules/Friendly.lean": "b1c82db861726c4b22f1a3f70c0f1f94a08a70cb4eb7802def3874128c8627b7",
+    "Rules/FriendlyDeclaration.lean": "f0e8d59c29d0ceaffc799b54699234002d26a851238aa1ceefd94d901999662c",
+    "Rules/FriendlyProgressTail.lean": "17b1e2f03c44c2f6e8d95c7e4354a9da13b0ede59b8615ddf532822c5c332897",
+    "Rules/FriendlyReviewRefusal.lean": "f50a043cecb86aa6ae658e0bfac05bffa0745de727c6c22996ec02b34ee21cd5",
+    "Rules/FriendlyTail.lean": "ba91bcbc7eff0df4f3f917b19f6f416a7c25294c73f7028508a14d095c97b7b8",
+    "Rules/History.lean": "13f29588d0588881a89846ce87874262551ee12df83d842c806535be66007665",
+    "Rules/Placement.lean": "6b2bba0bb78d6c10d0764cd94dce968b90b9fc6cca1879bd5cf4648a3184d481",
+    "Rules/ProgressAddress.lean": "4c744fe5540508e4c54b636ae4f1dff0e9cbf22a88da8b5228f1b64709d61471",
+    "Rules/ProgressRevisitDebit.lean": "e3f7102d83906a60dfc7a99f9e4adfede781efa061e9cfb1278a0c82357bd8d6",
+    "Rules/ProgressRevisitGraph.lean": "b8f0b1d2144f4627a46b5231e32d73496f7914ed22ff44a5202c5a965f408974",
+    "Rules/ProgressRevisitLeg.lean": "5379d06dbb6634b8448aa9d5951aa99c47da276a73c888670816ed5bca06300f",
+    "Rules/ProgressRevisitRecord.lean": "8a01498d51277b19c8f129b1ea3e1b7ae30c3426f88991a9b44d7818a211f0eb",
+    "Rules/ProgressRevisitReturn.lean": "f1bfa43c1975b492db9ec2c23158a9c0505e2394eaa4e6a330cd3093a8b5ccf5",
+    "Rules/Protocol.lean": "9fb1ae88cdccc994f38af8df10eaa6f51a4a7b4626d72ec1d5906a1e8215c63b",
+    "Rules/StateView.lean": "53b4a68d7a8073b63365222585c92cbb7e61958df6a1991c022e8d864a1aa87c"
+  },
+  "正向": "931c8fd1c8f11c7343ee024d41d5c6e35feb13c9b4d17411b91776fe335bf5fe"
+}

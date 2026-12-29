@@ -10,7 +10,7 @@ from pathlib import Path
 from subprocess import PIPE, Popen
 from time import perf_counter_ns
 
-from clean import sha
+from clean import check_source, sha
 from fixtures.forward_fixtures import (config, forward, observe, opening, slice_views, two_days)
 from protocol import FIXTURES, HERE, LEAN, canonical, check_key, digest, request
 
@@ -166,10 +166,10 @@ def measure(native, name, task, expected, evidence):
     return result
 
 
-def run(native, oracle):
+def run(native, oracle, candidate=False):
     names = ("same", "spent", "cross", "alternate")
     traces = {name: json.loads((FIXTURES / (name + ".json")).read_bytes()) for name in names}
-    release = json.loads((LEAN / "audit/algebra/release.json").read_bytes())
+    release = check_source(candidate)
     assert sha(oracle) == release["程序"]["forward"]
     files = [Path(__file__), HERE / "protocol.py", HERE / "clean.py",
              FIXTURES / "forward_fixtures.py", HERE / "JointBench.lean"]
@@ -178,7 +178,15 @@ def run(native, oracle):
               "检查脚本": {p.relative_to(LEAN).as_posix(): sha(p) for p in files}}
     reasons = {}
     for name, t in traces.items():
-        report = timed(native, "reasons", request(t["views"], "joint"))
+        req = request(t["views"], "joint")
+        if name == "cross":
+            with forward(oracle) as send:
+                h = send("initialize", config=t["config"])["id"]
+                end = send("replay", id=h, labels=t["labels"])["id"]
+                grouped = send("observeGrouped", id=end, audience="joint", authorized=True)
+                assert grouped["views"] == t["views"]
+                req["choiceGroups"] = grouped["choiceGroups"]
+        report = timed(native, "reasons", req)
         people = {p["name"] for p in t["config"]["roster"]}
         assert set(report["supported"]) == ({"大小姐"} if name == "same" else people)
         reasons[name] = {k: report[k] for k in ("gains", "domain", "trail", "supported")}
@@ -199,9 +207,10 @@ if __name__ == "__main__":
     parser.add_argument("--native", type=Path, default=LEAN / ".lake/build/bin/jointBench.exe")
     parser.add_argument("--forward", type=Path, default=LEAN / ".lake/build/bin/forward.exe")
     parser.add_argument("--record", action="store_true", help="保存全部通过的测量")
+    parser.add_argument("--candidate", action="store_true", help="仅对照本轮源码，另存记录")
     opt = parser.parse_args()
-    record = run(opt.native.resolve(), opt.forward.resolve())
+    record = run(opt.native.resolve(), opt.forward.resolve(), opt.candidate)
     if opt.record:
-        (HERE / "bench.json").write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n",
+        (HERE / ("history-bench.json" if opt.candidate else "bench.json")).write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n",
                                          encoding="utf8", newline="\n")
     print("四项单开关与退化样本全部通过")

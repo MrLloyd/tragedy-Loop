@@ -104,7 +104,9 @@ def intake (j : Json) : Except String Intake := do
   let vs : List Json ← j.getObjValAs? _ "views"
   unless vs.length == ids.length do throw "观察列数量错误"
   let cols : List (Header × View) ← (ids.zip vs).mapM fun (seat,v) => do
-    objFields v ["initial","messages"]
+    objFields v ["initial","messages"] ["seat"]
+    if let .ok id := v.getObjVal? "seat" then
+      unless id == .str seat do throw "观察列席序错误"
     let hd ← readHeader (← v.getObjVal? "initial")
     let msgs : List Msg ← v.getObjValAs? _ "messages"
     unless msgs.all readable do throw "消息越权或格式无效"
@@ -113,12 +115,13 @@ def intake (j : Json) : Except String Intake := do
   let cols := cols.zipIdx.map fun ((hdr,v),k) => (hdr,{v with counts := groupColumn groups k})
   let (hd,_)::_ := cols | throw "缺少初见"
   let q : Query := ⟨a,hd,cols.map Prod.snd,cols.map Prod.fst⟩
+  let empty := q.target.all (·.msgs.isEmpty)
   if !["FS","BTX","BTX+","MZ","MC","HSA","WM","AHR","LL"].contains hd.m ||
-      q.target.any (fun v => !(v.msgs.any (·.1 == "手牌")) || v.msgs.any (pastBoundary ·.1)) then
+      q.target.any (fun v => (!empty && !(v.msgs.any (·.1 == "手牌"))) || v.msgs.any (pastBoundary ·.1)) then
     return .outside
   if cols.any (fun p => decide (p.1 ≠ hd)) then
     return .conflict q "F4 初见的公开字段在三席必须一致"
-  if hd.m == "LL" then
+  if hd.m == "LL" && !empty then
     let letters := q.target.map (fun v => (v.msgs.filter (·.1 == "字母")).map Prod.snd)
     if letters.any (·.length != 1) || letters.eraseDups.length != letters.length then
       return .conflict q "LL 首轮仅一次双射，每席恰得一个字母且各席互异"

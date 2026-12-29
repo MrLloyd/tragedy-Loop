@@ -8,9 +8,9 @@ private def check (ok : Bool) (why : String) : Except String Unit := do
 
 private def verify (j : Json) : Except String Unit := do
   let views ← j.getObjValAs? (List Json) "views"
-  let columns ← views.mapM fun v => do
+  let columns ← views.zipIdx.mapM fun (v,i) => do
     let msgs ← v.getObjValAs? (List Json) "messages"
-    return v.setObjVal! "messages" (toJson (msgs.take 6))
+    return (v.setObjVal! "messages" (toJson (msgs.take 6))).setObjVal! "seat" (.str (toString i))
   let init := Json.mkObj [("op",.str "open"),("work",toJson 1),("audience",.str "joint"),
                            ("authorized",.bool true),("views",toJson columns)]
   let (some old,reply) ← handle none init | throw "缺初始会话"

@@ -33,8 +33,15 @@ def run(dir_, env, *args):
     return proc.stdout.strip()
 
 
-def check_source():
+def check_source(candidate=False):
     release = json.loads(RELEASE.read_bytes())
+    if candidate:
+        # 仅用于未发布源码的独立对照。不能给 release.py 提供启用依据。
+        locked = json.loads((HERE / "history-dependency.json").read_bytes())
+        assert locked["基准"] == sha(RELEASE)
+        assert set(locked["源码差异"]) <= release["源码"].keys()
+        release["源码"].update(locked["源码差异"])
+        release["程序"]["forward"] = locked["正向"]
     baseline = {p: sha(LEAN / p) for p in release["源码"]}
     for name, digest in baseline.items():
         assert digest == release["源码"][name], f"正向文件异版 {name}"
@@ -132,10 +139,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--oracle-only", action="store_true", help="只检查隔离正向复建，不计联合验收")
     parser.add_argument("--record", action="store_true", help="全部通过后保存本次记录")
+    parser.add_argument("--candidate", action="store_true", help="仅核对本轮源码，结果不进入发布清单")
     args = parser.parse_args()
     if args.record and args.oracle_only:
         parser.error("部分检查不得写入联合验收记录")
-    release = check_source()
+    release = check_source(args.candidate)
     temp_root = Path(tempfile.gettempdir()).resolve()
     with tempfile.TemporaryDirectory(prefix="joint-check-", dir=temp_root) as tmp:
         work = Path(tmp).resolve()
@@ -144,7 +152,9 @@ def main():
     assert not work.exists()
     if args.record:
         record["检查脚本"] = {n: sha(HERE / n) for n in ("clean.py", "protocol.py")}
-        (HERE / "clean.json").write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n",
+        if args.candidate:
+            record["仅候选验收"] = sha(HERE / "history-dependency.json")
+        (HERE / ("history-clean.json" if args.candidate else "clean.json")).write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n",
                                          encoding="utf8", newline="\n")
     print("隔离检查通过，临时目录已清理", flush=True)
 

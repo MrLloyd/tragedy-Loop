@@ -1,5 +1,5 @@
 import Protagonist.Main
-import Protagonist.Equivalence
+import Protagonist.Projection
 import Protagonist.Occurrence
 open Joint Lean Rule Rule.Machine
 
@@ -10,13 +10,17 @@ example (q : Query) (k : String) : Original q k ↔
       (Flow.beginGame Round.program Round.extra c = .ok s ∧ q.agrees c s = true) ∧
       Reach Round.program s t ∧ exactView q.target t = true ∧ gameKey c = k := Iff.rfl
 
-example (p : Plan) (r : Interpretation p) (k : String) :
-    (∃ i hit, checkPage p.q (p.family (diagonal i).cap) (diagonal i) = .ok (some hit) ∧
-      gameKey hit.candidate = k) ↔ Original p.q k := union_iff p r k
+example (s : Session) (ok : s.Covered) (w : String) (ls : List Label) :
+    (∃ n t reply, s.run n = .ok (t,reply) ∧
+      ∃ x ∈ t.saved, x.writing = w ∧ x.state.log.map Event.label = ls) ↔
+    ∃ j start last, Json.parse w = .ok j ∧
+      (Flow.beginGame Round.program Round.extra j = .ok start ∧ s.plan.q.agrees j start = true) ∧
+      replay Round.program start ls = .ok last ∧ exactView s.plan.q.target last = true :=
+  per_history ok w ls
 
-example (s : Session) (r : Interpretation s.plan) (k : String) :
-    (∃ i hit, (Session.one (scan s i)).map Prod.snd = .ok (some hit) ∧
-      gameKey hit.candidate = k) ↔ Original s.plan.q k := session_union_iff s r k
+example (s : Session) (ok : s.Covered) (k : String) :
+    (∃ n t reply, s.run n = .ok (t,reply) ∧ k ∈ t.keys) ↔ Original s.plan.q k :=
+  Session.key_union_iff ok k
 
 example (o : Switches) (h : Target) (s : State) (d : Nat) (law : PlacementLaw h s) :
     (search o h s d).hit.isSome = true ↔ ∃ ls t, List.length ls ≤ d ∧
@@ -49,15 +53,27 @@ example (o : Switches) (h : Target) (s : State) (d : Nat) (law : PlacementLaw h 
 #print axioms Joint.search_iff
 #print axioms Joint.total
 #print axioms Joint.fair
-#print axioms Joint.cachedPage_eq
+#print axioms Joint.writing_surj
 #print axioms Joint.start_iff
-#print axioms Joint.page_total
-#print axioms Joint.every_page
+#print axioms Joint.begin_total
 #print axioms Joint.transfer
-#print axioms Joint.extend_sound
-#print axioms Joint.longer
-#print axioms Joint.visit
-#print axioms Joint.resume
-#print axioms Joint.union_iff
-#print axioms Joint.session_union_iff
+#print axioms Joint.forest_sound
+#print axioms Joint.forest_complete
+#print axioms Joint.forest_fast_complete
+#print axioms Joint.forest_total
+#print axioms Joint.forest_labels
+#print axioms Joint.checked_ok
+#print axioms Joint.examine_ok
+#print axioms Joint.suggest_ok
+#print axioms Joint.batch_ok
+#print axioms Joint.universal_iff
+#print axioms Joint.restore_path
+#print axioms Joint.per_history
+#print axioms Joint.additions_iff
+#print axioms Joint.additions_unique
+#print axioms Joint.report_iff
 #print axioms Joint.failed_keeps
+#print axioms Rule.Installed.starts
+#print axioms Rule.Installed.initial
+#print axioms Rule.reachable_modes
+#print axioms Rule.reachable_progress

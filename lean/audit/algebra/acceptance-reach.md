@@ -27,9 +27,9 @@
 
 |实测|结果及边界|
 |---|---|
-|[隔离运行](paths-9186e1269e.json) `python -B audit/algebra/paths.py --record`|九配置 21 局含新增转校生，2065 步。对照标签、轮日阶段、逐步消息、四席和胜负。旧程序只供对照|
-|[独立复算](independent-9186e1269e.json) `python -B audit/algebra/independent.py --record`|17 条路径与两条对照结局。隔离进程退出后复算控制、商议、域、F3 盘面、消息、观察和胜者。盘面与事件消息分别篡改并检查首差。未覆盖的内部列不能据此认定相同|
-|[改选](branches-ad24c9679c.json) `python -B audit/algebra/branches.py --record`|2842 次改选，7584 个追加步骤，数量差均为 0。它们是抽查，不作穷举结论|
-|[同机分页与回放](timing-9186e1269e.json) `python -B audit/algebra/performance.py --record`|FS 域 40320，首项中位 7.545 ms、首项进程峰值工作集 35504128 字节。全量与分页并集一致。LL 整组域 827240261886336764177，首、末、越界、中间及大于 64 位的偏移均核对，峰值工作集 42156032 字节。机器同时在做构建，时间供复验参考|
+|[隔离运行](paths-6c4ffd06fd.json) `python -B audit/algebra/paths.py --record`|九配置 21 局含新增转校生，2065 步。对照标签、轮日阶段、逐步消息、四席和胜负。旧程序只供对照。按 F4 独立加入 22 条同时标记，撤下 WM 同因重复失败 4 条|
+|[独立复算](independent-6c4ffd06fd.json) `python -B -X utf8 legacy/verify.py independent`（仓库根目录）|17 条路径与两条对照结局。隔离进程退出后复算控制、商议、域、F3 盘面、消息、观察和胜者。盘面与事件消息分别篡改并检查首差。未覆盖的内部列不能据此认定相同|
+|[改选](branches-5964de9965.json) `python -B audit/algebra/branches.py --record`|2842 次改选，7584 个追加步骤，数量差均为 0。它们是抽查，不作穷举结论|
+|[同机分页与回放](timing-6c4ffd06fd.json) `python -B audit/algebra/performance.py --record`|FS 域 40320，首项中位 7.473 ms、首项进程峰值工作集 35033088 字节。全量与分页并集一致。LL 整组域 827240261886336764177，首、末、越界、中间及大于 64 位的偏移均核对，峰值工作集 41979904 字节。机器同时在做构建，时间供复验参考|
 
-首项相较旧候选同机测得的 0.644 ms 较慢。全量 602.602 ms，分页遍历 1213.449 ms。数据只代表本机当次运行。以上核验与[来源、发布和回退](release.md)合读。
+首项相较旧候选同机测得的 0.633 ms 较慢。全量 760.781 ms，分页遍历 1218.117 ms。数据只代表本机当次运行。以上核验与[来源、发布和回退](release.md)合读。

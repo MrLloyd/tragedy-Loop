@@ -35,9 +35,9 @@ def roots(name):
     return out
 
 
-def audit():
-    check_source()
-    lake("build", "protagonist", "Protagonist.Equivalence", "Protagonist.Occurrence")
+def audit(candidate=False):
+    check_source(candidate)
+    lake("build", "protagonist", "Protagonist.Projection", "Protagonist.Occurrence")
     files = sorted((LEAN / "Protagonist").glob("*.lean"))
     for path in files:
         code = path.read_text("utf8")
@@ -47,8 +47,9 @@ def audit():
               HERE / "Run.lean", Path(__file__).resolve()]
     declarations = {**roots("Theorems"), **roots("CastingProof"), **roots("Run")}
     required = {"Joint." + k for k in (
-        "run_union_iff", "session_union_iff", "union_iff", "search_iff", "page_total", "visit", "resume",
-        "every_page", "cachedPage_eq", "Support.propagate_iff", "Make.assigned_pages_iff",
+        "Session.key_union_iff", "Session.history_union_iff", "Session.pending_iff", "Session.eventual_hit",
+        "Session.append_covered", "per_history", "report_iff", "batch_ok", "universal_iff", "forest_total",
+        "forest_complete", "forest_fast_complete", "forest_sound", "writing_surj", "search_iff", "Support.propagate_iff", "Make.assigned_pages_iff",
         "preparation_pages_iff", "choicesWith_exact", "Matching.mask_iff", "Occurrence.limit_iff", "Occurrence.interval_support")}
     if not required <= declarations.keys():
         raise ValueError(required - declarations.keys())
@@ -62,9 +63,11 @@ if __name__ == "__main__":
         raise RuntimeError("需开启断言")
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--record", action="store_true")
-    rec = p.parse_args().record
-    result = audit()
-    path = HERE / "proofs.json"
+    p.add_argument("--candidate", action="store_true", help="核对当前未发布源码，另存验收结果")
+    args = p.parse_args()
+    rec = args.record
+    result = audit(args.candidate)
+    path = HERE / ("history-proofs.json" if args.candidate else "proofs.json")
     if rec:
         path.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", "utf8", newline="\n")
     elif json.loads(path.read_bytes()) != result:

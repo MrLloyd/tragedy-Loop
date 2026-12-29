@@ -1,29 +1,35 @@
 {
-  "入口": "5e996f17ba5f11fd4fd61239062e85db036cbd1316abb6483c70410cead30d02",
+  "入口": "7c9b21691b716a263c303edc2a385ec54d1342b4703bc2440444b448fc95be28",
   "相关文件": {
+    "Protagonist/Boundary.lean": "860502279dc72f71db4a535707d708fd65391c16861898880fb8f19e59a6a146",
     "Protagonist/Canonical.lean": "6b698a1c285f741d169bb071a9ddae0d9b36fa51220d2f9d6a23bd45416f82a8",
     "Protagonist/Cards.lean": "444c703c61412609a8ff4bb659ecc25bfbf0311fedb5870cbfe51604de1d587a",
     "Protagonist/Casting.lean": "593482edf8988641764c2044cfd320acf57c9dafed60aea4761f423ae64e5e51",
-    "Protagonist/Equivalence.lean": "3d908c2afd27158a1b4345e496a1c29eb738d38f47abf4c57789a1f0470bfd7e",
+    "Protagonist/Equivalence.lean": "5c09a1fbf3cb04f9ce2f4daa22ffb87fcd11b6198fb8bc6d0a994821e4ab8b4b",
+    "Protagonist/Fairness.lean": "b73964d9f1b59907891c8774d76a14377d25852fad7071dff42f7a248138d825",
     "Protagonist/Family.lean": "5f2b0e6b1a7dfcaef0c62b9da026291feb5ffe20056c8b8e6df52331a4919f0f",
     "Protagonist/GameKey.lean": "351da27ab7b980071a393f3b7876e7f200d7dd50d0fd9930b9748d0a6d9047ea",
-    "Protagonist/Input.lean": "a63437cff2ecc3380df2670f6718006f0274d224449eb3baf86f640efd9bb73b",
+    "Protagonist/History.lean": "b9dab1d4416378d5687171d39e7ffca15171819a206e1ecb9cb408d29d534dd1",
+    "Protagonist/HistoryProof.lean": "c6ec1a5e714f8052b49dc00f0794cb881379185d047e00fbcecac540e4085c3d",
+    "Protagonist/Input.lean": "c0e5acbfd82473839d50f36b901da0e7dc72ec45ef65c0cfff8afaba55f14348",
+    "Protagonist/Main.lean": "a524303f6781eb8922ece51d5adf2d721ba8862b0db6a292413b09f134c6393b",
     "Protagonist/Matching.lean": "3f0bec62050ad431fd9297c8f66ebf3b03cb5d71c32a580153fe99a30b81dacd",
-    "Protagonist/Observation.lean": "07fe7e7fd71acc022790e3101755b59eed375f17eda2faa75bbf3d3b1641aad8",
+    "Protagonist/Observation.lean": "262188078fc0fc95af6d8e9d466329861b22f7e01d28b80cd6a9f7ea75df4f01",
     "Protagonist/Occurrence.lean": "124febff34e14b798eae51ca37e4beca4d9d9b7a1ce6e2f2aeebc03030d6ea73",
+    "Protagonist/Projection.lean": "3470ed4da723d1d87b7edd78b2e483cfb42459ab9b7b357afb18335cad56eb27",
     "Protagonist/Propagation.lean": "173300b9d545b02b74598e31bfebbcbf6c870fdea4ec310af642436dc828d00e",
-    "Protagonist/Protocol.lean": "6f02e38fc6541c100ff1930625dea98a1dcd03456999e74d49b877abc4d4d232",
-    "Protagonist/Schedule.lean": "aa7ffc6269d7ec631dee6f97831c78b4cc0c116ee00f522bab27d0956b7e3296",
+    "Protagonist/Protocol.lean": "ab0a6156d85e322a422e400178722f95f500b82b16e18eeff8a0a578630ff3f5",
+    "Protagonist/Schedule.lean": "22ad968f278a3c2a6c6ad2bdf660b29f408d6218e616ab6da61d86c000ee2e43",
     "Protagonist/Search.lean": "fbc0d289e1691d70fe7d7d4ca27c30f718487a3fb7acdd625bf770563adbe3fd",
     "Protagonist/Soundness.lean": "e54e3aa325d8dd308c7973503702dfcee576780bb4851b280fe756138dcbbcef",
     "Protagonist/Sources.lean": "08c1d508f782b1ed2fbf62d96f19320582348120751c45bcc868a4396535b1c6",
     "Protagonist/Stages.lean": "fde7b3e4bc46742e72e420f283275a8157b90e0c74fc7de9efc690223fc11637",
-    "ProtagonistMain.lean": "a524303f6781eb8922ece51d5adf2d721ba8862b0db6a292413b09f134c6393b",
-    "protagonist.toml": "052a944e02f9fb747627319c19b47984c7b7e30aca7c0715741008848771c2c8",
-    "audit/joint/Theorems.lean": "b8a7c15ed2177bee342a39ce5607cd398eed1417edcee4f8fe44a49a8522b8f3",
+    "Protagonist/Writing.lean": "8b0a5110d3d5fe87229d706f968a6bf354718f317b8323e1b84eb115aa18863d",
+    "protagonist.toml": "9b96670424ccea91cebb2351b508059a29fbe4addc46c81f425a8c9cb5f59193",
+    "audit/joint/Theorems.lean": "133e6522f0c7b389280bd44543fbf3a560fe9226467a1fcc33f36e7b37f61048",
     "audit/joint/CastingProof.lean": "642fad169dd8b4c445afe1b119d6c24e914814043c5b1f72ba74ad5d45f41c5d",
-    "audit/joint/Run.lean": "cb4011d710f2efd72e2632db39c729e1e535395253dcc28b578fb76682a210c0",
-    "audit/joint/prove.py": "f62842cafa2cc9d3787b75737cb4db615e4f2ab692a558e82a91e12be9d13ffa"
+    "audit/joint/Run.lean": "325a33640f1ccd0809e06c36e9147bdaad3672ba6c63df40e03df0aa7447e50b",
+    "audit/joint/prove.py": "3a0b5813f089d9efe7a75e06cac98d73c3659feabe6c7f36b10c2e7d6e21a3eb"
   },
   "传递公理": {
     "Joint.visible_observe": [
@@ -142,7 +148,7 @@
       "Quot.sound",
       "propext"
     ],
-    "Joint.cachedPage_eq": [
+    "Joint.writing_surj": [
       "Quot.sound",
       "propext"
     ],
@@ -150,13 +156,7 @@
       "Quot.sound",
       "propext"
     ],
-    "Joint.page_total": [
-      "Classical.choice",
-      "Quot.sound",
-      "propext"
-    ],
-    "Joint.every_page": [
-      "Classical.choice",
+    "Joint.begin_total": [
       "Quot.sound",
       "propext"
     ],
@@ -164,37 +164,97 @@
       "Quot.sound",
       "propext"
     ],
-    "Joint.extend_sound": [
+    "Joint.forest_sound": [
       "Classical.choice",
       "Quot.sound",
       "propext"
     ],
-    "Joint.longer": [
+    "Joint.forest_complete": [
       "Classical.choice",
       "Quot.sound",
       "propext"
     ],
-    "Joint.visit": [
+    "Joint.forest_fast_complete": [
       "Classical.choice",
       "Quot.sound",
       "propext"
     ],
-    "Joint.resume": [
+    "Joint.forest_total": [
       "Classical.choice",
       "Quot.sound",
       "propext"
     ],
-    "Joint.union_iff": [
+    "Joint.forest_labels": [
       "Classical.choice",
       "Quot.sound",
       "propext"
     ],
-    "Joint.session_union_iff": [
+    "Joint.checked_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Joint.examine_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Joint.suggest_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Joint.batch_ok": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Joint.universal_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Joint.restore_path": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Joint.per_history": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Joint.additions_iff": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Joint.additions_unique": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Joint.report_iff": [
       "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "Joint.failed_keeps": [
+      "propext"
+    ],
+    "Rule.Installed.starts": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Rule.Installed.initial": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Rule.reachable_modes": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Rule.reachable_progress": [
+      "Classical.choice",
       "Quot.sound",
       "propext"
     ],
@@ -208,28 +268,75 @@
       "Quot.sound",
       "propext"
     ],
-    "Joint.run_one": [
+    "Joint.Session.start_covered": [
       "Classical.choice",
       "Quot.sound",
       "propext"
     ],
-    "Joint.advance": [
+    "Joint.Session.append_covered": [
       "Classical.choice",
       "Quot.sound",
       "propext"
     ],
-    "Joint.ticks_sound": [
+    "Joint.Session.record_covered": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Joint.Session.pending_iff": [
       "Classical.choice",
       "Quot.sound",
       "propext"
     ],
-    "Joint.ticks_exist": [
+    "Joint.Session.advance_ok": [
       "Classical.choice",
       "Quot.sound",
       "propext"
     ],
-    "Joint.run_union_iff": [
+    "Joint.Session.advance_add": [
       "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Joint.Session.run_steps": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Joint.Session.run_covered": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Joint.Session.page_eventually": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Joint.Session.eventual_hit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Joint.Session.history_union_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Joint.Session.mem_keys": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Joint.Session.key_union_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "whole_history_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "different_headers": [
       "Quot.sound",
       "propext"
     ]

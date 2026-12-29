@@ -37,8 +37,8 @@ def verify (before after : Json) : Except String Unit := do
   -- 此处单独取两个真实分配作封闭域，其他调度、逐页核验和去重使用生产函数。
   let next ← permute h.candidate
   let limited := Family.ofList [hit.candidate,next]
-  let (got,_) ← ({b with initial := limited}).run 4
-  let (reference,_) ← ({b with initial := limited, prior := []}).run 3
+  let (got,_) ← ({b with initial := limited}).run 5
+  let (reference,_) ← ({b with initial := limited, prior := []}).run 4
   check (got.keys == reference.keys && got.keys.length == 2 &&
     got.keys.contains (gameKey next) && !(a.keys.contains (gameKey next))) "漏掉未扫描项"
   -- 正式路径上的一段连续无公告边，余深逐次增加，不能在首个不够长的深度停掉全部页。
