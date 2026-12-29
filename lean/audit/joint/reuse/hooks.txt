@@ -1,0 +1,39 @@
+-- 仅审计构建使用。全值比较，日志只写本进程内编号。
+open Machine
+abbrev Buckets (α : Type) := Std.HashMap UInt64 (List α)
+initialize wordsSeen : IO.Ref (Buckets String) ← IO.mkRef {}
+initialize statesSeen : IO.Ref (Buckets State) ← IO.mkRef {}
+initialize edgesSeen : IO.Ref (Buckets (Normal × Label)) ← IO.mkRef {}
+
+def identify [DecidableEq α] (ref : IO.Ref (Buckets α)) (bucket : UInt64) (v : α) : IO String := do
+  let xs := (← ref.get).getD bucket []
+  let i := xs.findIdx fun x => decide (x = v)
+  let size := xs.length
+  if i == size then ref.modify fun m => m.insert bucket (v :: xs)
+  return toString bucket ++ "_" ++ toString (if i == size then size+1 else size-i)
+
+def positionKey (s : State) : IO String :=
+  identify statesSeen (hash (reprStr (s.log.map Event.label))) s
+
+def edgeKey (s : State) (n : Normal) (l : Label) : IO String := do
+  let k ← positionKey s
+  return k ++ "." ++ (← identify edgesSeen (hash (k,reprStr l)) (n,l))
+
+def wordKey (w : String) : IO String := identify wordsSeen (hash w) w
+
+@[noinline] unsafe def timedImpl {α : Type} (name : String) (key : IO String) (f : Unit → α) : α :=
+  match unsafeIO (do
+    let k ← key
+    IO.eprintln s!"+ {name} {k}"
+    let b ← IO.monoNanosNow
+    let x := f ()
+    let c ← IO.monoNanosNow
+    IO.eprintln s!"- {name} {b} {c}"
+    return x) with
+  | .ok x => x
+  | .error _ => f ()
+
+@[implemented_by timedImpl] def timed {α : Type} (name : String) (key : IO String) (f : Unit → α) : α :=
+  f ()
+
+
