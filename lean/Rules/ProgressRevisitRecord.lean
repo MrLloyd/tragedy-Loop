@@ -13,14 +13,15 @@ def Keep (s t : State) := ∀ k ∈ sameColumns, s.now.lookup k = t.now.lookup k
 def denialKeys := ["六友好","拒绝判定","任意步尾"]
 def checkDenial (n : Node) :=
   !denialKeys.contains n.key ||
-    (sameColumns.all (fun k => k == "phase" || stableField n k) &&
+    (sameColumns.all (fun k => k == "phase" || (n.key == "拒绝判定" && k == "friendUses") || stableField n k) &&
       (n.key == "拒绝判定" || (stableField n "meter" && stableField n "friendRejected")) &&
       (n.key == "六友好" || stableField n "friendTree"))
 theorem denial_graph : program.nodes.all checkDenial := by decide +kernel
 
 theorem stable_denial {s t l n env g out k} (e : Transit s t l n env g out)
     (pc : s.pc = pcAt k) (atKey : k ∈ denialKeys)
-    (phase : s.now.lookup "phase" = t.now.lookup "phase") :
+    (phase : s.now.lookup "phase" = t.now.lookup "phase")
+    (kept : k = "拒绝判定" → s.now.lookup "friendUses" = t.now.lookup "friendUses") :
     Keep s t ∧ (k ≠ "拒绝判定" →
       s.now.lookup "meter" = t.now.lookup "meter" ∧
       s.now.lookup "friendRejected" = t.now.lookup "friendRejected") ∧
@@ -30,8 +31,11 @@ theorem stable_denial {s t l n env g out k} (e : Transit s t l n env g out)
     Bool.not_true,Bool.false_or,Bool.and_eq_true,Bool.or_eq_true,beq_iff_eq] at known
   refine ⟨?_,fun ne => ?_,fun ne => (e.unchanged (known.2.resolve_left ne)).symm⟩
   · intro j hit
-    rcases Bool.or_eq_true_iff.mp (List.all_eq_true.mp known.1.1 _ hit) with eq|held
-    · rwa [beq_iff_eq.mp eq]
+    have read := List.all_eq_true.mp known.1.1 _ hit
+    simp only [Bool.or_eq_true,Bool.and_eq_true,beq_iff_eq,same_pc (e.pc.symm.trans pc)] at read
+    rcases read with (rfl|⟨eq,rfl⟩)|held
+    · exact phase
+    · exact kept eq
     · exact (e.unchanged held).symm
   · obtain ⟨a,b⟩ := known.1.2.resolve_left ne
     exact ⟨(e.unchanged a).symm,(e.unchanged b).symm⟩
@@ -102,8 +106,10 @@ theorem refusal_drop {c first s m d t l r z}
     obtain ⟨r,_,pre,patch,_,_⟩ := reply_node e2.mem (same_pc (e2.pc.symm.trans mid))
     rw [stableField,pre,patch]; rfl)).trans m6
   obtain ⟨one,first,_⟩ := stable_denial e1 src (by decide) (a.trans m6.symm)
-  obtain ⟨two,_,tree2⟩ := stable_denial e2 mid (by decide) (m6.trans d6.symm)
+    (fun h => False.elim ((by decide : "六友好" ≠ "拒绝判定") h))
+  obtain ⟨two,_,tree2⟩ := stable_denial e2 mid (by decide) (m6.trans d6.symm) (fun _ => refused.uses.symm)
   obtain ⟨three,last,tree3⟩ := stable_denial e3 tail (by decide) (d6.trans b.symm)
+    (fun h => False.elim ((by decide : "任意步尾" ≠ "拒绝判定") h))
   have all : Keep s t := fun k h => (one _ h).trans ((two _ h).trans (three _ h))
   have slots := same_rank_head all ((not_tree e1 src mid).symm.trans ((tree2 (by decide)).trans (tree3 (by decide))))
   obtain ⟨u,v⟩ := first (by decide)

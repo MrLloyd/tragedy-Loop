@@ -38,7 +38,7 @@ def roots(name):
 def audit():
     check_source()
     lake("build", "protagonist", "Protagonist.Equivalence", "Protagonist.Occurrence")
-    files = sorted((LEAN / "Protagonist").glob("*.lean")) + [LEAN / "ProtagonistMain.lean"]
+    files = sorted((LEAN / "Protagonist").glob("*.lean"))
     for path in files:
         code = path.read_text("utf8")
         if re.search(r"\b(axiom|sorry|admit|native_decide|unsafe|partial\s+def)\b", code):

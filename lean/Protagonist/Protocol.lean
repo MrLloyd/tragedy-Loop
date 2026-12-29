@@ -33,7 +33,7 @@ def handle (old : Memory) (j : Json) : Except String Reply := do
     return commit old (s.run work)
   unless op == "open" || op == "append" do throw "未知请求"
   let appending := op == "append"
-  objFields j (["op","work","audience","views"] ++ if appending then ["version"] else []) ["authorized"]
+  objFields j (["op","work","audience","views"] ++ if appending then ["version"] else []) ["authorized","choiceGroups"]
   let base ← if appending then some <$> versioned old j else pure none
   let parsed ← intake j
   let some (q,reason) := (match parsed with

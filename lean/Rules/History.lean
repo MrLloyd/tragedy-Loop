@@ -37,6 +37,9 @@ def panel : View → E :=
     let hidden := zoneK.eq (zone "暗置")
     let used := zoneK.eq (zone "已用")
     let x := atV "meter"
+    -- 两侧各读自己的公示位置。收束时冻结侧仍含先前已报的实移。
+    let settled := atV "settledLoc"
+    let locations := E.cond (empty settled) (atV "loc") settled
     let rows :=
       [cell [txt "轮"] [text (atV "loop")], cell [txt "日"] [text (atV "day")],
         cell [txt "阶段"] [atV "phase"], whenSome "队长" (atV "leader") (seat "0"),
@@ -44,7 +47,7 @@ def panel : View → E :=
         (moduleIs "AHR").cond
           (cell [txt "世界"] [text (get (E.bin .mod (get x (E.n 0)) (E.n 2)) (E.n 0))])
           (E.empty .seq rowT),
-        flat "实体" (atV "loc") rowT
+        flat "实体" locations rowT
           (cell [txt "角色", text t.first]
             [text t.second, ((atV "dead").has t.first).cond (txt "死") (txt "活")]),
         flat "实物" (atV "tokens") rowT
@@ -110,11 +113,25 @@ def secret : E :=
     ((empty (v "私报")).cond (E.empty .seq msgT)
       (E.one .seq (msg author "身份变化" (v "私报"))))
 
+/-- F4 只连接跨消息的公开结果。盘面内部已有组界，封锁说明与盘格是同一事实。
+    发生公告、参数回执和私报不参与分组，标记不携带步号或来源。 -/
+def resultKinds := ["盘面", "揭示", "主人公死亡", "失败"]
+
+def simultaneous (ms : E) : E :=
+  let m := v "公开结果"
+  let results := keep "公开结果" ms msgT
+    (both (m.first.eq seats) ((klist "文本" resultKinds).has m.second.first))
+  let kinds := collect "组员" (v "本批结果") textT (v "组员").second.first
+  E.bind "本批结果" results
+    ((lt (.n 1) (unique (v "本批结果")).size).cond
+      (.one .seq (msg seats "同时" kinds)) (.empty .seq msgT))
+
 def publish : E :=
   let ms := v "原消息"
   let last := anyOf "消息" ms ((klist "文本" ["C推理", "事件", "终局"]).has (v "消息").second.first)
   E.bind "差分" (expr "F4.差分")
-    ((last.cond (ms.cat (v "差分")) ((v "差分").cat ms)).cat (expr "F4.身份变化"))
+    (E.bind "发布列" (last.cond (ms.cat (v "差分")) ((v "差分").cat ms))
+      (((simultaneous (v "发布列")).cat (v "发布列")).cat (expr "F4.身份变化")))
 
 def firstView : Library :=
   [pureDef "F4.公开规则" (seqT textT)

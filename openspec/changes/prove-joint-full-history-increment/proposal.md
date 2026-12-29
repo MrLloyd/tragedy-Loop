@@ -22,7 +22,7 @@
 
 ### New Capabilities
 
-- `joint-incremental-inference` 规定方案 B 的完整历史、递推条件与逐路径等价验收。沿用[前稿](../refactor-joint-incremental-proof/proposal.md)的能力名，仅本变更交付本轮证明，两稿不重复实施或同步。
+- `joint-incremental-inference` 规定方案 B 的完整历史、递推条件与逐路径等价验收。④实移发布后的正常查询条件见[阶段边界设计](../prove-joint-stage-boundaries/design.md)。
 
 ### Modified Capabilities
 

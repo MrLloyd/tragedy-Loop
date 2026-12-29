@@ -188,6 +188,7 @@ structure Rejected (m d : State) : Prop where
     d.now.lookup "friendRejected" = some val
   paid : ∃ env val, eval program.library (atPoint m 201) env refusalMeter = .ok val ∧
     d.now.lookup "meter" = some val
+  uses : d.now.lookup "friendUses" = m.now.lookup "friendUses"
 
 theorem refused_record {s t l n env g out r}
     (e : Transit s t l n env g out)
@@ -203,8 +204,12 @@ theorem refused_record {s t l n env g out r}
     change eval program.library (atPoint s n.node.point) (env ++ n.env) (.cond r term old) = _ at ev
     rw [Death.eval_cond denied,if_pos rfl,pt] at ev
     exact ⟨_,_,ev,look⟩
+  obtain ⟨_,_,ev,look⟩ := write "friendUses" (f "friendUses") nextUses (List.mem_iff_getElem?.mpr ⟨7,rfl⟩)
+  have vis : grant program.schema 201 .now "friendUses" = some (seqT recordT) := by decide +kernel
+  rw [f,eval.eq_3,readAt] at ev
   refine ⟨?_,write _ _ (f "friendRejected") (List.mem_iff_getElem?.mpr ⟨1,rfl⟩),
-    write _ _ (f "meter") (List.mem_iff_getElem?.mpr ⟨0,rfl⟩)⟩
+    write _ _ (f "meter") (List.mem_iff_getElem?.mpr ⟨0,rfl⟩),
+    look.trans ((need_hit ev).symm.trans (visible_lookup vis _))⟩
   intro eq
   have viewed := (Rule.Progress.phase_at e.mem).trans eq
   rcases decideAt with rfl|manual

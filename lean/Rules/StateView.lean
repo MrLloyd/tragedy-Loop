@@ -32,8 +32,9 @@ def atZone : V → Option Json
     some (toJson (cardId id,tag))
   | v => some (render v)
 
+/-- 跟随选择前读取已公示的实移。原始行的 loc 仍保存资格判定起点。 -/
 def board (r : Row) := Json.mkObj
-  ([("loc",field r "loc"),("dead",field r "dead"),("tokens",field r "tokens"),
+  ([("loc",field r (if (items r "settledLoc").isEmpty then "loc" else "settledLoc")),("dead",field r "dead"),("tokens",field r "tokens"),
     ("meter",field r "meter"),("territory",field r "territory"),
     ("roles",toJson ((items r "roleMap").map fun
       | .pair a (.pair x y) => toJson (render a,Json.mkObj [("front",render x),("back",render y)])

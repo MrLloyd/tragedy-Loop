@@ -123,6 +123,11 @@ def handle (p : Program) (extra : Row) (policy : Policy) (ss : Sessions) (j : Js
       children := children.push data
     return (states,.arr children)
   | "step" => return save ss (← pushWire p s (← j.getObjVal? "label"))
+  | "observeGrouped" =>
+    let a ← j.getObjValAs? String "audience"
+    let allowed := (j.getObjValAs? Bool "authorized").toOption.getD false
+    let len ← if (j.getObjVal? "length").isOk then j.getObjValAs? Nat "length" else pure t.log.length
+    return (ss,← groupedView p t s.config a allowed len)
   | "observe" =>
     let i ← j.getObjValAs? String "seat"
     let len ← if (j.getObjVal? "length").toOption.isSome then j.getObjValAs? Nat "length" else pure t.log.length

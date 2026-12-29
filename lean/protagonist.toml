@@ -19,12 +19,12 @@ name = "Protagonist"
 
 [[lean_exe]]
 name = "protagonist"
-root = "ProtagonistMain"
+root = "Protagonist.Main"
 moreLinkArgs = ["-Wl,--no-insert-timestamp"]
 
 [[lean_exe]]
 name = "jointBench"
-root = "JointBench"
+root = "audit.joint.JointBench"
 moreLinkArgs = ["-Wl,--no-insert-timestamp"]
 
 [[lean_exe]]

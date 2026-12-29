@@ -66,7 +66,7 @@ F4
 30.1 34.11|合法历史|s#setup s#hidden F#appearance audit/algebra/ReviewPrefix.lean#first audit/algebra/ReviewPrefix.lean#private_config|逐席初见秘密仅 J 可取，商议权和 talk 零、一分支
 34.6-9|合法历史|F#check F#hidden FinaleRound#draw FinaleRound#ordinary|J 幕后、私有暗面、字母分配、共同作答与公开判定按席核对
 36.1-2|局部代入|Deal#matrix C#gifts|九配置手牌与授予消息数，多来源只发一次
-36.3-5|局部代入|C#marks W#check F#last_day audit/algebra/ReviewFailure.lean#reachable|医院事故主死亡一次，关键人物死时另次提交失败，轮末未重复公告。任意提交的失败与死亡请求不可同发
+36.3-5|局部代入|C#marks S#publicDeaths W#check F#last_day audit/algebra/ReviewFailure.lean#reachable|医院事故主死与角色死亡同批公示，关键人物死时另步登记失败，轮末未补报。任意提交的失败与死亡请求不可同发
 36.6|合法历史|F#last_day F#immediate|末日任务和无失败立即结束的分流
 38.1 38.4-5|局部代入|F#ex_relay Friendly#exZones DeathFlow#possession FinaleRound#draw|新增两张同位、选人转一张、保留库存下标、旧位解绑及字母隔离
 38.2-3|局部代入|C#twins Events#permuteSources Events#maxStages F#ex_relay|两轨伪装自杀交换所在表仍原卡先于衍生卡，教主各段分别处理，附着次序不构成选择

@@ -45,7 +45,7 @@ def check_source():
     assert {lib["name"] for lib in package["lean_lib"]} == set(LIBS)
     assert package["defaultTargets"] == ["protagonist"]
     assert [(exe["name"], exe["root"]) for exe in package["lean_exe"]
-            if exe["name"] == "protagonist"] == [("protagonist", "ProtagonistMain")]
+            if exe["name"] == "protagonist"] == [("protagonist", "Protagonist.Main")]
     return release
 
 
@@ -76,8 +76,6 @@ def isolation(work, env, release, oracle_only):
     inputs = [LEAN / "lean-toolchain", LEAN / "protagonist.toml"]
     for lib in (BASE if oracle_only else LIBS):
         inputs.extend(sorted((LEAN / lib).rglob("*.lean")))
-    if not oracle_only:
-        inputs.append(LEAN / "ProtagonistMain.lean")
     copied = dict(stage(src, work) for src in inputs)
     assert not (work / ".lake").exists()
     assert set(p.relative_to(work).as_posix() for p in work.rglob("*") if p.is_file()) == set(copied)
@@ -95,7 +93,7 @@ def isolation(work, env, release, oracle_only):
         objects = work / ".lake/build/lib/lean"
         deps = sorted(p.relative_to(objects).with_suffix(".lean").as_posix()
                       for p in objects.rglob("*.olean"))
-        assert "ProtagonistMain.lean" in deps and "Rules/Round.lean" in deps
+        assert "Protagonist/Main.lean" in deps and "Rules/Round.lean" in deps
         assert all(name in copied for name in deps)
         record["联合入口"] = sha(native)
         record["联合源码"] = {k: v for k, v in copied.items() if k not in release["源码"]}

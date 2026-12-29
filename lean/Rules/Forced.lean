@@ -61,9 +61,11 @@ def forcedAssembly : Patch :=
   let size := E.cond (empty xs) (.n 1) xs.size
   let ids := collect "五号" (.un .range size) .nat (.bin .add nowId (v "五号"))
   let debits := collectAll countT data.second.first
+  let origins := collectAll locT data.second.second.second.first
   [("serial",nowId),("sources",ids),("behind",collectAll textT (v "五项").second.first),
    ("adds",forcedCredits xs debits),("removes",debits),
-   ("moves",jointMoves xs),("origins",collectAll locT data.second.second.second.first)]
+   ("moves",jointMoves xs),("origins",origins),
+   ("settledLoc",settledPositions (jointMoves xs) false origins)]
 def force (asking : Bool) : Node :=
   let who := Joint.audience jointT forcedTable
   let chosen := if asking then Joint.selected jointT "强制" forcedTable x else Joint.first jointT forcedTable
@@ -73,7 +75,7 @@ def force (asking : Bool) : Node :=
    wire := if asking then "choice" else "",
    effect := ⟨forcedAssembly,Joint.receipts (f "jointChoice"),next "五提交",[("jointChoice",chosen)]⟩}
 def fifthWrite (target : E) : Patch :=
-  [("used",(f "sources").cat (f "used")),("tokens",expr "G3.收支")] ++ (relocated target).drop 1
+  [closeMovement,("used",(f "sources").cat (f "used")),("tokens",expr "G3.收支")] ++ (relocated target).drop 1
 def forceSubmit (asking : Bool) : Node :=
   let sel := if asking then followChosen else get (nth following) (.lit (.null cardT))
   let extra := if asking then grantOne (msg people "跟随" x.second) else silent

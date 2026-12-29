@@ -59,12 +59,12 @@ theorem proceed {s u} (entry : Entered s u "友好续行" (slot 8)) :
     eval program.library (atPoint s 204) [] otherwiseDone = .ok (.b false) :=
   unnot (guarded entry (g := no otherwiseDone) rfl)
 
-theorem changed8 (field : String) (read : field ∈ inspected) (diff : field ≠ "friendUses") :
+theorem changed8 (field : String) (read : field ∈ inspected) :
     field ∉ ((slot 8).effect.pre ++ (slot 8).effect.patch).map Prod.fst := by
   let keys := ((slot 8).effect.pre ++ (slot 8).effect.patch).map Prod.fst
-  have check : inspected.all (fun k => k == "friendUses" || !keys.contains k) := by decide +kernel
+  have check : inspected.all (fun k => !keys.contains k) := by decide +kernel
   have h := List.all_eq_true.mp check field read
-  simpa [diff,keys] using h
+  simpa [keys] using h
 
 theorem frame8 {s u} (entry : Entered s u "友好续行" (slot 8)) :
     agree (atPoint s 204) (atPoint u 227) := by
@@ -72,19 +72,7 @@ theorem frame8 {s u} (entry : Entered s u "友好续行" (slot 8)) :
   obtain ⟨n,l,hit,run,env,bound⟩ := entry.wrote
   rw [exposes_at (by decide) read,exposes_at (by decide) read]
   symm
-  by_cases fkey : field = "friendUses"
-  · subst field
-    have written : ("friendUses",E.cond otherwiseDone nextUses (f "friendUses")) ∈ n.node.effect.patch :=
-      by rw [hit]; exact List.mem_iff_getElem?.mpr ⟨6,rfl⟩
-    obtain ⟨v,e,m⟩ := simple_lookup run bound (by rw [hit]; rfl) written
-    rw [hit,env] at e
-    change eval program.library (atPoint s 204) []
-      (.cond otherwiseDone nextUses (f "friendUses")) = .ok v at e
-    rw [eval.eq_6,proceed entry] at e
-    change eval program.library (atPoint s 204) [] (f "friendUses") = .ok v at e
-    rw [f,eval.eq_3,readAt,exposes_at (by decide) read] at e
-    exact m.trans (need_hit e).symm
-  · exact untouched run (by rw [hit]; exact changed8 _ read fkey)
+  exact untouched run (by rw [hit]; exact changed8 _ read)
 
 def earlierFalse (xs : List E) := xs.foldr (fun g e => both (no g) e) (.b true)
 theorem last_if {lib s env last} (xs : List E)

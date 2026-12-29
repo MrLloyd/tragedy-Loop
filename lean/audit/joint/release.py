@@ -38,7 +38,7 @@ def verify():
         require(json_digest(read(f"fixtures/{name}.json")) == digest, name)
     allowed = set(clean["联合源码"]) | set(baseline["源码"])
     deps = clean["实际构建模块"]
-    require("ProtagonistMain.lean" in deps and "Protagonist/Protocol.lean" in deps
+    require("Protagonist/Main.lean" in deps and "Protagonist/Protocol.lean" in deps
             and set(deps) <= allowed, "独立性检查失败")
     for m in ("FS", "BTX", "BTX+", "HSA", "MZ", "AHR", "WM", "MC", "LL"):
         for seat in ("0", "1", "2", "joint"):
@@ -51,7 +51,7 @@ def verify():
                 "MatchingCheck.lean", "PropagationCheck.lean", "CastingCornerCheck.lean",
                 "StageIndex.lean", "stage_index.py", "CastingCheck.lean", "release.py"]
     return {"启用": True, "protagonist.exe": actual, "正式正向": clean["正向程序"],
-            "启动检查": sha(LEAN / "run_protagonist.py"),
+            "启动检查": sha(LEAN / "Protagonist/run_protagonist.py"),
             "验收文件": {name: sha(HERE / name) for name in evidence}}
 
 
@@ -63,8 +63,9 @@ def exercise(record):
         require(work.parent == root and work.name.startswith("joint-release-"), "临时目录错误")
         exe = work / ".lake/build/bin/protagonist.exe"
         manifest = work / "audit/joint/release.json"
-        runner = work / "run_protagonist.py"
-        shutil.copyfile(LEAN / runner.name, runner)
+        runner = work / "Protagonist/run_protagonist.py"
+        runner.parent.mkdir(parents=True)
+        shutil.copyfile(LEAN / "Protagonist" / runner.name, runner)
         exe.parent.mkdir(parents=True)
         manifest.parent.mkdir(parents=True)
 

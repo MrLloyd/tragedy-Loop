@@ -66,6 +66,41 @@ def opening (seed : Machine.State) : IO Unit := do
     expect "不增补十周年" (← val q (Casting.expr "G6.授予")) (.pair (.b false) (.b initial))
   IO.println "数学 6、29 与附加代入通过"
 
+/-- 局部冻结入口。只切换死者身份、军人保护和独立轮末条件。 -/
+def publicDeaths (seed : Machine.State) : IO Unit := do
+  let hospital := fun (role : String) (plot : Nat) (alone protectedHero school : Bool) =>
+    let zone := if alone then "都市" else "医院"
+    let s := board seed "七事件" "FS" "FS.R2" [("医生",role,"医院"),("护士","平民",zone)]
+    let tokens := [("医生","不安",5)] ++ (if plot == 0 then [] else [("医院","密",plot)]) ++
+      (if school then [("学校","密",2)] else [])
+    scheduled (put s [("tokens",marked tokens),("soldier",.b protectedHero)]) "FS.E2" "医院事故" "医生"
+  let view := fun (s : Machine.State) i => s.log.flatMap fun e => Machine.project i e.messages
+  let seats := ["0","1","2"]
+  for (plot,alone,expected) in [(0,false,["事件","无现象"]),(1,true,["事件","盘面"]),
+      (1,false,["事件","盘面"])] do
+    let s ← advance (hospital "平民" plot alone false false) "七步尾"
+    ok (seats.all fun i => (view s i).map Prod.fst == expected) "零或单条盘面不另发同时消息"
+    check s "dead" (cards (if plot == 0 then [] else if alone then ["医生"] else ["医生","护士"]))
+  for school in [false,true] do
+    let key ← advance (hospital "关键人物" 2 false false school) "轮末"
+    let plain ← advance (hospital "平民" 2 false false school) "轮末"
+    check key "demands" (texts ["主人公死亡","失败"])
+    check plain "demands" (texts ["主人公死亡"])
+    ok ((view key "J").contains ("幕后效果",["医生/关键人物/失败"])) "J 私报丢失"
+    let keyEnd ← step key
+    let plainEnd ← step plain
+    for i in seats do
+      ok (view key i == view plain i && view keyEnd i == view plainEnd i) "公示泄露关键人物"
+      let results := view key i
+      ok (results.map Prod.fst == ["事件","同时","盘面","主人公死亡","盘面"] &&
+          results[1]? == some ("同时",["盘面","主人公死亡"])) "主死公告和盘面未同组"
+      ok ((view keyEnd i).drop results.length == if school then [("失败",[])] else []) "独立轮末失败"
+    let protectedEnd ← advance (hospital "关键人物" 2 false true school) "奖励"
+    check protectedEnd "demands" (texts ["失败"])
+    ok (seats.all fun i => (view protectedEnd i).map Prod.fst == ["事件","盘面","失败","盘面"])
+      "军人防止主死时仍报死时失败，独立轮末不重复"
+  IO.println "F4 三席零、单、多现象，关键人物隐私，军人保护和独立轮末通过"
+
 def events (seed : Machine.State) : IO Unit := do
   let e := board seed "七事件" "FS" "FS.R2"
     [("医生","平民","医院"),("护士","平民","医院"),("AI","平民","都市")]
@@ -775,6 +810,7 @@ def test (args : List String) : IO Unit := do
   let .ok (.arr rows) := Lean.Json.parse (← IO.FS.readFile "tests/configs.json")
     | throw (IO.userError "制作样例")
   let seed ← IO.ofExcept (Flow.beginGame Round.program Round.extra rows[0]!)
+  if args.isEmpty || args.contains "公示" then publicDeaths seed
   if args.isEmpty || args.contains "场景" then
     opening seed
     events seed

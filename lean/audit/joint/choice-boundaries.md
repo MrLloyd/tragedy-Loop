@@ -1,5 +1,7 @@
 # 主人公选择前查询会不会漏解
 
+> 以下为分组修订前的核查记录。[ADR-019](../../../docs/architecture/decisions/019-choice-order.md) 生效后，原文的同观结论只适用于丢弃选择关系的投影。见[独立复核](../../../docs/inverse/joint-increment-review.md)、[选择组验收](ChoiceGroups.lean)和[实移时序验收](MoveOrder.lean)。旧版巫师升槽、AI 权限、合并移动仅用于前后对照。
+
 2026-12-28 核查记录。沿用 [ADR-017](../../../docs/architecture/decisions/017-joint-protagonist-solving.md) 和[完整观察定义](../../../docs/inverse/observation-solver.md)，按[交接稿](../../../openspec/changes/prove-joint-full-history-increment/discussion-2026-12-28.md)的更新时点讨论。适用域从首轮正常复原整批发布后到首次决战入口或直接终局。本文记录实测与待核问题，不变更规则或发布入口。
 
 **最重要的结果是，即使实际对局确实停在两次选择之间，另一份剧本也可能一次发布两项选择。** 两者的最终观察可以完全相同。中途按当时的完整观察排除后者是正确的，把这次排除一直保留到事件结束会漏解。

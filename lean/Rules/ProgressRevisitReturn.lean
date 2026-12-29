@@ -58,25 +58,36 @@ theorem launch_drop {c first s m d t l k}
     (tree : m.now.lookup "friendTree" = s.now.lookup "friendTree")
     (mid : m.pc = pcAt "拒绝判定") (edge : step program m l = .ok d)
     (started : d.pc = pcAt "友好发动") (path : Leg d t)
-    (held : d.now.lookup "activeUse" = m.now.lookup "activeUse")
     (dest : t.pc = pcAt k) (keys : k ∈ returnsTo) :
     Lifetime.Earlier (giftRank t) (giftRank s) := by
   have rd := Reach.extend rm edge
   have ready := continued verified (Invariant.reachable_layout init reach).1
     (Invariant.reachable_layout init rm).1 same uses given
-  obtain ⟨_,_,_,_,e⟩ := transit verified init rm edge
+  obtain ⟨n,env,_,_,e⟩ := transit verified init rm edge
   have valid : openRoom _ := (same_pc (e.pc.symm.trans mid)).symm ▸
     (by decide : openRoom "拒绝判定")
   have near : nearby "友好发动" := by decide
   have fixed := (Rule.Progress.still_step e valid started near).1
-  obtain ⟨keep,_,tree'⟩ := stable_denial e mid (by decide) (fixed "phase" (by decide)).symm
-  have given' := continued verified (Invariant.reachable_layout init rm).1
-    (Invariant.reachable_layout init rd).1 fixed (keep.menu _ (by decide : "friendUses" ∈ menuFields)).symm
-    (step_pending ready held)
-  have strict := (leg_debit verified init rd path dest keys started (by decide)).2
-    ⟨given',.inl (by decide)⟩
+  obtain ⟨tree',_⟩ := charged_only e valid started near
+  obtain ⟨r,shape⟩ := reply_node e.mem (same_pc (e.pc.symm.trans mid))
+  have choice := e.entry
+  rw [shape.2.2.2.1,Flow.fork] at choice
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at choice
+  have add : Added m d (env ++ n.env) := by
+    rcases choice with a|b
+    · cases a
+      have no : eval program.library (atPoint m n.node.point) (env ++ n.env) r = .ok (.b false) :=
+        unnot (and_yes e.guard).1
+      rcases response_uses e shape with ⟨yes,_⟩|⟨_,added⟩
+      · rw [no] at yes; cases yes
+      · exact added
+    · cases b
+      have wrong := same_pc ((e.link (k := "任意步尾") rfl).symm.trans started)
+      exact False.elim ((by decide : "任意步尾" ≠ "友好发动") wrong)
+  have strict := (reduced verified (Invariant.reachable_layout init rm).1 fixed add tree').2 ready
   apply starts_lower
-  rwa [same_rank_head keep (tree' (by decide)) |>.symm, count_stable same uses tree] at strict
+  rw [← count_stable same uses tree]
+  exact Nat.lt_of_le_of_lt (leg_debit verified init rd path dest keys started (by decide)) strict
 
 theorem gift_drop {c first s m t l k j}
     (verified : verify program = .ok ())
@@ -101,8 +112,8 @@ theorem gift_drop {c first s m t l k j}
   obtain ⟨fixed,uses,onlySix,sameTree⟩ := stable_start e src keys (phase.trans same)
   rcases ways with rfl|rfl
   · rcases reply_branches verified init rm mid path dest keys with
-      ⟨_,_,accept,start,rest,held⟩|⟨_,_,denied,tail,rejected,_,last⟩
-    · refine launch_drop verified init reach rm ?_ fixed uses (sameTree mid) mid accept start rest held dest keys
+      ⟨_,_,accept,start,rest,_⟩|⟨_,_,denied,tail,rejected,_,last⟩
+    · refine launch_drop verified init reach rm ?_ fixed uses (sameTree mid) mid accept start rest dest keys
       rcases List.mem_cons.mp keys with rfl|last
       · exact five_granted verified full (at_five verified init reach src) src raw mid
       · cases List.mem_singleton.mp last
@@ -117,7 +128,7 @@ theorem gift_drop {c first s m t l k j}
       funext x
       simp only [available,(stage_same fixed).1,Invariant.items,uses]
     apply starts_lower
-    apply Nat.lt_of_le_of_lt (leg_debit verified init rm path dest keys mid room).1
+    apply Nat.lt_of_le_of_lt (leg_debit verified init rm path dest keys mid room)
     rw [giftSlots,giftSlots,openSlots,openSlots,avail]
     exact Nat.add_lt_add_right strict _
 

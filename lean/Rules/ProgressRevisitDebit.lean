@@ -137,13 +137,12 @@ theorem drop_one {s t : State} {p key} (fixed : SameReading s t)
   refine ⟨_,List.mem_filter.mpr fresh,?_⟩
   simp [available,append,(stage_same fixed).1]
 
-theorem reduced {s t l n env g out} (verified : verify program = .ok ())
+theorem reduced {s t env} (verified : verify program = .ok ())
     (full : Complete program.schema (snapshot s))
-    (fixed : SameReading s t) (e : Transit s t l n env g out)
-    (added : addUses n.node g)
+    (fixed : SameReading s t) (added : Added s t env)
     (tree : t.now.lookup "friendTree" = s.now.lookup "friendTree") :
     giftSlots t ≤ giftSlots s ∧ (Granted s s → giftSlots t < giftSlots s) := by
-  obtain ⟨_,ev,actual⟩ := added_uses e added
+  obtain ⟨_,ev,actual⟩ := added
   obtain ⟨row,rfl,used⟩ := charge_row full ev
   have append : Entries s t row := by rw [Entries,Invariant.items,actual]
   have same : treeSlots t.now = treeSlots s.now := by

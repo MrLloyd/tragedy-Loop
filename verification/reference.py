@@ -192,10 +192,14 @@ class Transcript:
         diff.update(dict.fromkeys(before.keys() - after.keys(), "撤下"))
         for a, t, n in grants:
             diff["授予", a, t] = n
-        for key in ("主人公死亡", "失败"):
-            if key in q.demands - s.q.demands:
-                diff[key] = True
-                break
+        new = q.demands - s.q.demands
+        if "主人公死亡" in new:
+            diff["主人公死亡"] = True
+        elif "失败" in new and "主人公死亡" not in q.demands:
+            diff["失败"] = True
+        elif pc == "轮末" and "主人公死亡" in s.q.demands and any(k == "轮末失败" for k, *_ in rec):
+            # 此前的死时失败未公开，不能挡住独立轮末原因。
+            diff["失败"] = True
         if winner:
             diff["胜者"] = q.winner
         if self.m == "AHR" and v.b.x != s.b.x:
@@ -208,6 +212,13 @@ class Transcript:
             )
         public = (Message(P, "盘面", Frozen(diff)),) if diff else ()
         messages = msg + public if winner or pc == "事件" else public + msg
+        # 按本组复算路径的结果推导协议分组。死亡或失败在盘面差分中占独立公告。
+        if pc in ("提交", "轮末"):
+            group = ["盘面"] if diff.keys() - {"主人公死亡", "失败"} else []
+            group.extend(k for audience, k, _ in msg if audience == P and k == "揭示")
+            group.extend(k for k in ("主人公死亡", "失败") if k in diff)
+            if len(group) >= 2:
+                messages = (Message(P, "同时", tuple(group)),) + messages
         changed = Frozen(
             (k, getattr(v, k)) for k in ("p", "b", "h", "q") if getattr(v, k) != getattr(s, k)
         )

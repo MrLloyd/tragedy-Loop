@@ -1,4 +1,4 @@
-import ProtagonistMain
+import Protagonist.Main
 import Protagonist.Equivalence
 import Protagonist.Occurrence
 open Joint Lean Rule Rule.Machine

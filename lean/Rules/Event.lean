@@ -31,7 +31,7 @@ def changed (followed : E) :=
 def freshExposure (due : E) := collect "揭钥" keys .nat due
 def commitPatch (followed : E) : Flow.Patch :=
   Flow.patch (Death.commitWrites.filter (·.field != "tokens")) ++
-  [("tokens",expr "G3.收支"),("loc",newLoc followed),("eventMoved",changed followed),
+  [Round.closeMovement,("tokens",expr "G3.收支"),("loc",newLoc followed),("eventMoved",changed followed),
    ("used",(f "sources").cat (f "used")),("revealed",(f "revealed").cat revealList),
    ("keyDays",.cond (lt (f "day") (f "days")) ((f "keyDays").cat (freshExposure Dusk.tomorrow))
      (f "keyDays")),("keyDusk",(f "keyDusk").cat (freshExposure Dusk.nextDusk)),
@@ -103,7 +103,7 @@ def returning (i : Nat) : Machine.Node :=
 def continuing (i : Nat) : Machine.Node :=
   let proceed := if i+1 < stageCount then [(no stop,Flow.jump (address "七段" (i+1)))] else []
   Flow.std (address "七续" i) 314 [] Flow.silent
-    (proceed ++ [(both stop called,Flow.jump "友好续成"),(both stop (no called),Flow.jump "七现象")])
+    (proceed ++ [(both stop called,Flow.jump "友好返回"),(both stop (no called),Flow.jump "七现象")])
 def closing : List Machine.Node :=
   [Flow.std "七完成后" 316 [("removes",foolRemove)] Flow.silent
      (Flow.fork fool "七愚者" "七现象"),

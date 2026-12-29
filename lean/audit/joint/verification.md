@@ -2,6 +2,21 @@
 
 适用 [ADR-017](../../../docs/architecture/decisions/017-joint-protagonist-solving.md) 与 [arc42 第 02、05、09 节](../../../docs/architecture/README.md)。2026-12-28 在 Windows x64 和 Lean 4.19.0 复核。运行方法见[本地协议](../../Protagonist/README.md)。
 
+## 选择分组与结算修订的源码复核
+
+本节按 [ADR-019](../../../docs/architecture/decisions/019-choice-order.md) 单列。下文原验收数字及发布摘要只对应先前版本。本轮没有构建、替换发布程序或启用新的递推优化。
+
+- [正向授权导出](../../Rules/Protocol.lean) 从同一日志前缀生成选择向量。经 [Driver](../../Rules/Driver.lean) 的 observeGrouped 读取。原 observe 仍提供单列。多条回执不得从展平记录猜分组。
+- [输入](../../Protagonist/Input.lean) 校验组宽、逐列总和、非零及授权。矩阵按列保存在目标中，零分量保留。追加检查各列，命中与前缀核对均经 [Observation](../../Protagonist/Observation.lean)。group_step 与 fits_of_replay 同时约束消息和分组。见[矩阵双向审查](../../../docs/inverse/joint-review.md)。
+- [ChoiceGroups](ChoiceGroups.lean) 取原始制作和标签重放 MZ 破局与 LL 代行者共四条路径。核对逐席消息同观、联合组不同、追加不能重写、MZ 队长单席可辨、LL 单席不可辨，以及拒收缺组、维度或重数错误的输入。[独立协议脚本](choice_order.py) 另含逆序和分段断言，需对应版本的程序才可做进程级核对。
+- [StageCases](StageCases.lean) 中 friendly 和 resolutionOrder 验证拒绝重试、未拒即登记、后处理不重复、LL 锁胜、中断、WM 强制揭示与可选升槽分流，以及 AHR 七种选参和子段、⑥⑦权限对照。[MoveOrder](MoveOrder.lean) 用原始标签逐席核对实移与跟随，分两次通过 10 条共 1192 步。MZ 自动与多选各 62 步，HSA 胆小鬼两条各 77 步，MC 双工信件两条各 192 步，次日禁移对照两条各 224 步。检查冻结盘、公示盘、临时位置清空、消息先后与权限。另取孤守两种当事人各走 41 步，确认跟随前只见其他人的落点，随后才见从者结果与回执。未单独重放 AI 内调孤守的多选跟随。
+- 本轮按依赖次序将变更源和依赖于变更的源送入仓库 Lean 的标准输入，在内存中检查并直接求值，用已有库读取未变依赖。四条 MZ、LL 路径的组界与命中检查通过。另一次合并当前 45 个源码模块的检查覆盖联合协议、前缀定理、正向驱动、StageCases 中的友好与权限检查，Machine.verify Round.program 返回成功。该方式不产出模块文件或可执行文件，不作为隔离构建、全库定理或正式发布的验收。
+- [友好回应](../../Rules/FriendlyDeclaration.lean) 改变限次的写入点，相应更新拒绝时保持次数、接受时登记和返回时下降的证明。到 FriendlyProgressTail 的 52 个模块通过。到 ProgressRevisitReturn 的 216 个模块合并检查在 [ProgressRevisitRecord](../../Rules/ProgressRevisitRecord.lean) 发现两处字符串不等的消去失败，已改为显式不等证明并分别检查两个证明项。修正后未再整链核验。
+
+## 入口迁移后的状态
+
+主模块已迁至 [Protagonist.Main](../../Protagonist/Main.lean)，[启动器](../../Protagonist/run_protagonist.py)随源码放置，[对照入口](JointBench.lean)归入验收目录。下述封存数据对应迁移前的构建。当前正向源码与[正向发布清单](../algebra/release.json)不符，新入口尚未通过正式发布验收。正向基准通过复验后，依次重新执行[隔离构建和独立对照](validation.md)、[定理检查](prove.py)和[发布检查](release.py)，不得手改摘要放行。
+
 ## 核验对象
 
 原始解取[完整定义](../../../docs/inverse/solution-space.md)中同一条合法历史的逐席投影，限[本案范围](../../../docs/inverse/joint-scope.md)，按[游戏键](../../../docs/inverse/script-key.md)取像。正式制作、原始步、状态和消息规则保持原样。[实施前的双向证明](../../../docs/inverse/joint-proof.md)、[交叉审查](../../../docs/inverse/joint-review.md)及[独立反例审查](../../../docs/inverse/joint-review-traces.md)先于优化实现。制作、阶段两组审查者另按实际定义反查调用。以下核验与[独立正向样本](../../../docs/inverse/joint-fixtures.md)相互独立。
@@ -27,7 +42,7 @@
 
 ## 从执行结果反推与覆盖
 
-1. [main](../../ProtagonistMain.lean) 仅进入 [serve](../../Protagonist/Protocol.lean)。request 经 handle 及 [intake](../../Protagonist/Input.lean) 检查字段、席别和版本。初见不一致及 LL 字母矛盾走独立全域反证，见[范围证明](../../../docs/inverse/joint-proof.md)。不在普通调度上推断全域无解。三席初见逐份保存在 headers 中，禁止通过追加修改后两席初见。进程授权是调用方的责任。
+1. [main](../../Protagonist/Main.lean) 仅进入 [serve](../../Protagonist/Protocol.lean)。request 经 handle 及 [intake](../../Protagonist/Input.lean) 检查字段、席别和版本。初见不一致及 LL 字母矛盾走独立全域反证，见[范围证明](../../../docs/inverse/joint-proof.md)。不在普通调度上推断全域无解。三席初见逐份保存在 headers 中，禁止通过追加修改后两席初见。进程授权是调用方的责任。
 2. [Session.start、one、run](../../Protagonist/Schedule.lean) 的普通初态为初始层、turn=0、地址 (0,0)、无已发键。page_total 用正式 Installed.initial 及原始可达性保证逐页求值。search_sound 无放置前提即可从命中恢复原始标签列。every_page、visit 给出逐项可靠性，search_iff、page_complete、fair 和 union_iff 对任意目标、有限深度及游戏键构成反向覆盖。遍历不限层数，未限制静默长度。
 3. 追加合法性由 extendsOld 检查。上次已发键的状态由 page_anchored 或 extend_sound 给出锚点。transfer 只用席序及初见不变。resume 每次消耗一个旧锚点并返回可达新命中或空值，游标不前移。有限队列耗尽后即满足 Clocked p 0，旧队列产生的本版已发键也已可靠。旧失败不会传给新版本。
 4. run_one 展开真实的一次工作。advance 证明时钟、页号及已发键的变化。ticks_sound 逐步证明已发键均有原始解。ticks_exist 与 run_union_iff 证明从上述 Clocked 起点持续运行，其已发键集的并等于 Original。具体为每个地址由 fair 找到 i，奇数步 2i+1 检查该格，同键若已发仍在 keys。内核证明的是单位调用及累计键。任意正额度和 JSON 输出另由以下循环核对。每次循环只调用一次 one，并恰在 credit 新增键时把同一个候选与键压入 results。初始结果数组为空，按循环次数归纳，任意分批的状态就是同数单位调用的状态，结果为依次新增的键及候选。正额度连续调用的累计次数无上界。commit 只有整体成功才写回。未声称 Lean 已形式化操作系统、内存可用性或外层 I/O。

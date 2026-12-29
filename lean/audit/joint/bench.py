@@ -132,8 +132,12 @@ def cases(exe, traces):
     with forward(exe) as send:
         h = send("initialize", config=c)["id"]
         for n in (76, len(path)):
-            assert observe(send, send("replay", id=h, labels=path[:n])["id"]) == views(cross, n)
-    task = dict(test="backflow", request=request(cross["views"], "joint"), config=c,
+            end = send("replay", id=h, labels=path[:n])["id"]
+            grouped = send("observeGrouped", id=end, audience="joint", authorized=True)
+            assert grouped["views"] == views(cross, n)
+            assert grouped["choiceGroups"] == [[1, 0, 0], [0, 1, 0]][:1 if n == 76 else 2]
+    current = dict(request(cross["views"], "joint"), choiceGroups=grouped["choiceGroups"])
+    task = dict(test="backflow", request=current, config=c,
                 old=request(views(cross, 76), "joint"), paths=[path], cut=76, fixed=True)
     yield "跨轮追加", task, {key(c)}, {"旧键数": 1, "指定路径数": 1}
 
@@ -168,7 +172,7 @@ def run(native, oracle):
     release = json.loads((LEAN / "audit/algebra/release.json").read_bytes())
     assert sha(oracle) == release["程序"]["forward"]
     files = [Path(__file__), HERE / "protocol.py", HERE / "clean.py",
-             FIXTURES / "forward_fixtures.py", LEAN / "JointBench.lean"]
+             FIXTURES / "forward_fixtures.py", HERE / "JointBench.lean"]
     record = {"正向": sha(oracle), "对照入口": sha(native),
               "样本": {n: digest(t) for n, t in traces.items()},
               "检查脚本": {p.relative_to(LEAN).as_posix(): sha(p) for p in files}}

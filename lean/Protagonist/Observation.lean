@@ -11,6 +11,8 @@ abbrev Msg := String × List String
 structure View where
   seat : String
   msgs : List Msg
+  /-- 同一授权矩阵的一列，保留同组其他授权席有回执时的零。 -/
+  counts : List Nat
   deriving DecidableEq, Repr, Inhabited
 
 abbrev Target := List View
@@ -41,11 +43,21 @@ def canon (m : Msg) : Msg := (m.1, match m.1 with
 def visible (s : State) (i : String) : List Msg :=
   s.log.flatMap fun e => (project i e.messages).map canon
 
+def groupColumn (groups : List (List Nat)) (index : Nat) :=
+  groups.map fun g => g[index]?.getD 0
+
+def groupsOf (h : Target) (s : State) :=
+  Rule.Protocol.choiceGroups (h.map View.seat) s.log
+
 def fits (h : Target) (s : State) : Bool :=
-  h.all fun v => decide (visible s v.seat <+: v.msgs)
+  let groups := groupsOf h s
+  h.zipIdx.all fun (v,k) =>
+    decide (visible s v.seat <+: v.msgs ∧ groupColumn groups k <+: v.counts)
 
 def exactView (h : Target) (s : State) : Bool :=
-  h.all fun v => decide (visible s v.seat = v.msgs)
+  let groups := groupsOf h s
+  h.zipIdx.all fun (v,k) =>
+    decide (visible s v.seat = v.msgs ∧ groupColumn groups k = v.counts)
 
 theorem visible_observe (s : State) (i : String) :
     (observe s i s.log.length).map (List.map canon) = some (visible s i) := by
@@ -60,18 +72,28 @@ theorem visible_step {s t : State} {l : Label} (i : String)
   obtain ⟨ms,log,_⟩ := Space.Safety.exact_event e
   simp [visible, log]
 
+theorem group_step {s t : State} {l : Label} (h : Target) (k : Nat)
+    (e : step Round.program s l = .ok t) :
+    groupColumn (groupsOf h s) k <+: groupColumn (groupsOf h t) k := by
+  obtain ⟨ms,log,_⟩ := Space.Safety.exact_event e
+  simp only [groupsOf, groupColumn, Rule.Protocol.choiceGroups, log, List.filterMap_append,
+    List.map_append]
+  exact List.prefix_append ..
+
 theorem fits_of_replay {s t : State} {ls : List Label} {h : Target}
     (r : replay Round.program s ls = .ok t) (hit : exactView h t = true) :
     fits h s = true := by
+  unfold fits
+  unfold exactView at hit
   apply List.all_eq_true.mpr
-  intro v hv
+  rintro ⟨v,k⟩ hv
   apply decide_eq_true
-  have last := of_decide_eq_true (List.all_eq_true.mp hit v hv)
-  rw [← last]
+  have last := of_decide_eq_true (List.all_eq_true.mp hit (v,k) hv)
+  rw [← last.1, ← last.2]
   have path := replay_reach r
   clear r hit last
   induction path with
-  | initial => exact List.prefix_rfl
-  | extend _ e ih => exact ih.trans (visible_step _ e)
+  | initial => exact ⟨List.prefix_rfl,List.prefix_rfl⟩
+  | extend _ e ih => exact ⟨ih.1.trans (visible_step _ e), ih.2.trans (group_step _ _ e)⟩
 
 end Joint

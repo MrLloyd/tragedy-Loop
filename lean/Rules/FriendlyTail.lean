@@ -58,16 +58,10 @@ def tailRules : List (E × String) :=
    (explicit "仙人","友好复活"),(explicit "UP主","转附"),
    (both (explicit "情报商") (no (empty othersX)),"公开异规")]
 def otherwiseDone := no (someOf (tailRules.map Prod.fst))
-def useRecord := stamp.pair (actorSeat.pair active.first)
-def nextUses := (f "friendUses").cat (grantOne useRecord)
-def coded := fields [text actorSeat,text actor,text index]
-def consume : Patch := [("friendUses",nextUses),("completed",(f "completed").cat (grantOne coded))]
-def untilTail : Patch :=
-  consume.map fun (k,e) => (k,E.cond otherwiseDone e (f k))
 def finalBatch (name : String) (after : String) : List Node :=
   [std (name ++ "续成") 228 stashed silent (next (name ++ "续提交")),
    std (name ++ "续提交") 229 register silent (next (name ++ "续尾")),
-   std (name ++ "续尾") 230 (stockClear ++ consume) silent (next after)]
+   std (name ++ "续尾") 230 stockClear silent (next after)]
 
 def postNodes : List Node :=
   -- 「友好后段」已经通过 someOf 判定。末项即情报商，仍须有其它 X 才能进入续行。
@@ -76,7 +70,7 @@ def postNodes : List Node :=
   let killed := Death.death nowId victim
   let stored := stashed ++ [("deathRequests",killed)] ++ Death.prepare killed
   -- 异界人死亡及其死时都已提交，续行取新来源前撤掉上批请求。
-  [std "友好后段" 204 (stockClear ++ keyPatch revealedKey ++ untilTail ++ [("deathRequests",Death.empty)]) silent
+  [std "友好后段" 204 (stockClear ++ keyPatch revealedKey ++ [("deathRequests",Death.empty)]) silent
      (fork otherwiseDone "友好完成" "友好续行"),
    std "友好续行" 227 [("callTitle",.cond (explicit "AI") (dayTitle chosenDay) (f "callTitle"))]
      silent branches,

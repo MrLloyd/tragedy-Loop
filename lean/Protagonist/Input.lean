@@ -44,7 +44,7 @@ def Query.extendsOld (q old : Query) :=
   q.audience == old.audience && decide (q.header = old.header) &&
     decide (q.headers = old.headers) && decide (q.target.map View.seat = old.target.map View.seat) &&
     (old.target.zip q.target).all fun (a,b) =>
-      a.seat == b.seat && decide (a.msgs <+: b.msgs)
+      a.seat == b.seat && decide (a.msgs <+: b.msgs) && decide (a.counts <+: b.counts)
 
 def Query.rows (q : Query) : List (List String) :=
   let before := q.target.head!.msgs.takeWhile (·.1 != "手牌")
@@ -66,6 +66,7 @@ def readable (m : Msg) : Bool :=
   | "盘面" => !m.2.isEmpty && m.2.getLast? == some ";" &&
       (panelRows m.2).all fun row => row.contains "="
   | "手牌" | "复原" => m.2.length % 2 == 0
+  | "同时" => m.2.length ≥ 2 && m.2.all History.resultKinds.contains
   | "暗置" => m.2.length == 3
   | "字母" => m.2.length == 1 && ["A","B","C"].contains m.2.head!
   | k => pastBoundary k || ["商议","选择","跟随","授予","封锁","揭示","失败","事件","无现象",
@@ -82,18 +83,34 @@ def seatsFor (a : String) (permission : Bool) : Except String (List String) := d
   if ids.contains a then return [a]
   throw "需指定主人公单席或明示联合授权"
 
+/-- 多条回执必须显式提供组界，单条或空列时分组唯一。 -/
+def readGroups (j : Json) (totals : List Nat) : Except String (List (List Nat)) := do
+  let groups ← match j.getObjVal? "choiceGroups" with
+    | .ok value => fromJson? (α := List (List Nat)) value
+    | .error _ => match totals.sum with
+      | 0 => pure []
+      | 1 => pure [totals]
+      | _ => throw "多条选择回执需要授权选择组"
+  unless groups.all (fun row => row.length == totals.length && row.any (· != 0)) do
+    throw "选择组维数错误或为空"
+  unless totals.zipIdx.all (fun (n,k) => (groupColumn groups k).sum == n) do
+    throw "选择组与回执重数不符"
+  return groups
+
 def intake (j : Json) : Except String Intake := do
   let a ← j.getObjValAs? _ "audience"
   let allow ← if (j.getObjVal? "authorized").isOk then j.getObjValAs? _ "authorized" else pure false
   let ids ← seatsFor a allow
   let vs : List Json ← j.getObjValAs? _ "views"
   unless vs.length == ids.length do throw "观察列数量错误"
-  let cols ← (ids.zip vs).mapM fun (seat,v) => do
+  let cols : List (Header × View) ← (ids.zip vs).mapM fun (seat,v) => do
     objFields v ["initial","messages"]
     let hd ← readHeader (← v.getObjVal? "initial")
     let msgs : List Msg ← v.getObjValAs? _ "messages"
     unless msgs.all readable do throw "消息越权或格式无效"
-    return (hd, View.mk seat (msgs.map canon))
+    return (hd, View.mk seat (msgs.map canon) [])
+  let groups ← readGroups j (cols.map fun (_,v) => v.msgs.countP (fun m => m.1 == "选择"))
+  let cols := cols.zipIdx.map fun ((hdr,v),k) => (hdr,{v with counts := groupColumn groups k})
   let (hd,_)::_ := cols | throw "缺少初见"
   let q : Query := ⟨a,hd,cols.map Prod.snd,cols.map Prod.fst⟩
   if !["FS","BTX","BTX+","MZ","MC","HSA","WM","AHR","LL"].contains hd.m ||

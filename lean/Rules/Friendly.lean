@@ -68,7 +68,8 @@ def finishAt (contextName : String) : List Node :=
   let wizardBatch := contextName ++ "巫师提交"
   let react := contextName ++ "死时"
   let dying := either puppet chorus
-  let extra := someOf [dying,triggers,sorcerer]
+  -- 末段结束仍揭示巫师，只在轮回可继续时开放可选升槽。
+  let extra := someOf [dying,triggers,every [sorcerer,no Stock.anyDemand,empty (f "winners")]]
   let after := finishReturn contextName
   [std (contextName ++ "完成") 218 completePatch completionMessage
      (firstRoute [(dying,die),(triggers,gain)] wizard) (guard := extra),
@@ -144,7 +145,7 @@ def access : List (Nat × List String) :=
   let killFields := "used" :: Death.commitWrites.map Write.field
   [(200,fields sixPatch),(201,fields (acceptPatch declined)),
    (202,fields (requests ++ revivePre returnName) ++ ["deathRequests","frozenDeath"]),
-   (203,fields (writes (.lit (.null cardT)))),(204,fields (stockClear ++ consume) ++ ["keyDays","keyDusk","deathRequests"]),
+   (203,fields (writes (.lit (.null cardT)))),(204,fields stockClear ++ ["keyDays","keyDusk","deathRequests"]),
    (205,fields delegatePatch),(207,["revealed","keyDays","keyDusk"]),
    (208,[]),(209,["attached","followTargets"]),(210,fields stashed),(211,fields (revivePre later)),
    (212,fields revivePatch),(213,"followTargets" :: "revived" :: fields stockClear),
@@ -152,7 +153,7 @@ def access : List (Nat × List String) :=
   Dusk.triggerAccess 216 ++
   [(218,fields (completePatch ++ endPatch)),(219,fields riseOrReturn),(220,fields submitted),(221,killFields)] ++
   Dusk.triggerAccess 222 ++ [(224,fields endPatch),(225,fields submitted),(226,fields stockClear),
-    (227,["callTitle"]),(228,fields stashed),(229,fields register),(230,fields (stockClear ++ consume)),
+    (227,["callTitle"]),(228,fields stashed),(229,fields register),(230,fields stockClear),
     (231,["used","meter","raises"]),(232,fields stockClear),(233,fields risePatch)]
 
 end Rule.Friendly

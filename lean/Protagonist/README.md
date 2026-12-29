@@ -4,6 +4,8 @@
 
 ## 运行
 
+构建不会更新发布清单。入口迁移后须重新通过[发布验收](../audit/joint/verification.md)，摘要不符时启动器会停用求解。
+
 Windows x64，仓库本地 Lean 4.19.0，Python 3.11 以上。根目录执行以下 PowerShell。首次构建只需前五行。最后一行将示例的三个请求按顺序交给同一进程。
 
 ```powershell
@@ -12,10 +14,10 @@ $OutputEncoding = [Console]::OutputEncoding = [Text.UTF8Encoding]::new($false)
 Push-Location lean
 try { lake -f protagonist.toml build protagonist } finally { Pop-Location }
 if ($LASTEXITCODE -ne 0) { throw "联合求解构建失败" }
-Get-Content -Encoding utf8 lean/audit/joint/example.jsonl | python -B -X utf8 lean/run_protagonist.py
+Get-Content -Encoding utf8 lean/audit/joint/example.jsonl | python -B -X utf8 lean/Protagonist/run_protagonist.py
 ```
 
-持续交互用 `python -B -X utf8 lean/run_protagonist.py`。启动器仅核对[启用标记和摘要](../audit/joint/release.json)，随后启动本地 `protagonist.exe`。标准输入、输出为 UTF-8，每行一个 JSON 对象。启动失败在标准错误给出原因并非零退出。停用时只报告故障。退出后游标、缓存、已发键和版本均丢弃，重开只需再次提交授权历史。
+持续交互用 `python -B -X utf8 lean/Protagonist/run_protagonist.py`。启动器仅核对[启用标记和摘要](../audit/joint/release.json)，随后启动本地 `protagonist.exe`。标准输入、输出为 UTF-8，每行一个 JSON 对象。启动失败在标准错误给出原因并非零退出。停用时只报告故障。退出后游标、缓存、已发键和版本均丢弃，重开只需再次提交授权历史。
 
 ## 请求
 
@@ -29,8 +31,10 @@ Get-Content -Encoding utf8 lean/audit/joint/example.jsonl | python -B -X utf8 le
 
 - 单席用字符串 `"0"`、`"1"` 或 `"2"`，只交该席一列。三席联合需确实取得三席完整记录的使用许可，每次 open 或 append 均指定 `"audience":"joint","authorized":true`，views 按 0、1、2 排列。进程持有者负责权限与结果隔离。
 - 每列仅有 initial 和 messages，取[正式观察](../../docs/inverse/observation-solver.md)的对应字段。initial 必含 m、loops、days、talk、d、calendar、rules、roles、incidents、secret，其中 secret 为 null。messages 为按原顺序排列的 `[种类,参数数组]`。不用交主持端制作、标签、候选、实际原始步数或其他席的私信。
+- choiceGroups 放在请求顶层，与 views 一起取自正向 observeGrouped 的同一前缀。每一行表示同一步各授权席收到的“选择”回执条数。非负整数，列序与 views 相同，整行不能全零，各列总数须与对应回执数相等。总共零条或一条时可省略。单席删掉无本人回执的行。多条回执的老记录要从原对局重取，不能直接合并三份单席列。
+- 例中若 0 席先选、1 席后选，联合输入为 `"choiceGroups":[[1,0,0],[0,1,0]]`。若二人同时选则为 `"choiceGroups":[[1,1,0]]`。两案的 0 席单独输入均为 `[[1]]`。同席连续选两次为 `[[1],[1]]`，同时选两次为 `[[2]]`。这里仅列举本段，open 与 append 都要交完整记录。
 - work 是正整数。一次工作延伸一个旧命中或核验一个有限地址。地址可能为空，也可能需要展开很多合法路径。额度不表示毫秒、解数或原始边数。
-- open 建立新版本。append 需要当前版本、同受众和逐席完整扩展，禁止改动先前的初见或消息。成功后清空旧版结果，优先续走旧证人，同时从根重新覆盖其他可能。more 只传当前版本和额度。每个进程一个会话，首个受理版本为 1。
+- open 建立新版本。append 需要当前版本、同受众和逐席完整扩展，禁止改动先前的初见、消息或选择组，不能向已提交组中补入另一席。成功后清空旧版结果，优先续走旧证人，同时从根重新覆盖其他可能。more 只传当前版本和额度。每个进程一个会话，首个受理版本为 1。
 
 ## 读取答复
 

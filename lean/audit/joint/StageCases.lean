@@ -33,16 +33,21 @@ def seats := ["0","1","2"]
 
 def target (j : Lean.Json) : IO Target := do
   let vs : List Lean.Json ← IO.ofExcept (j.getObjValAs? _ "views")
-  (seats.zip vs).mapM fun (p,v) => do
+  -- 两个 FS 固定样本中，只有第 43、112 步的队长结束产生主人公选择回执。
+  let labels : List Lean.Json ← IO.ofExcept (j.getObjValAs? _ "labels")
+  let groups := if labels.length == 161 then [[1,0,0],[0,1,0]] else [[1,0,0]]
+  (seats.zip vs).zipIdx.mapM fun ((p,v),k) => do
     let ms : List Msg ← IO.ofExcept (v.getObjValAs? _ "messages")
-    return ⟨p,ms.map canon⟩
+    return ⟨p,ms.map canon,groupColumn groups k⟩
 
-def atCut (s : State) : Target := seats.map fun p => ⟨p,visible s p⟩
+def atCut (s : State) : Target :=
+  let groups := Rule.Protocol.choiceGroups seats s.log
+  seats.zipIdx.map fun (p,k) => ⟨p,visible s p,groupColumn groups k⟩
 
 def perturb (h : Target) : Target := h.map fun v =>
   {v with msgs := v.msgs.dropLast ++ [("事件",["错误","发生"])]}
 
-def bySeat (h : Target) : List Target := h :: h.map (fun v => [v])
+def bySeat (h : Target) : List Target := h :: h.map (fun v => [{v with counts := v.counts.filter (· != 0)}])
 
 def facePairs (l : Label) : List (String × String) :=
   let k := l.values.length / 2
@@ -205,7 +210,7 @@ def eligibility (seed : State) : IO Unit := do
     let ok := ["医生","护士"].contains a
     check a (r.hit == ok && r.first == ok && r.actors == (if ok then [a] else []))
     for yes in [true,false] do
-      let h := [Joint.View.mk "2" [("事件",["失踪",if yes then "发生" else "未发生"])]]
+      let h := [Joint.View.mk "2" [("事件",["失踪",if yes then "发生" else "未发生"])] []]
       check ("公告正反 " ++ a) (fits h t == (yes == ok))
       if fits h t && yes then
         check "效果入口" ((← normal t).node.point == 310)
@@ -300,7 +305,7 @@ def hermitOrigin (seed : State) : IO Unit := do
       check s!"优先级 {repr (n.labels.map (Occurrence.priority s h))} 原始 {repr n.labels} 排序 {repr ordered}" (ordered.head? == some l && n.labels.head? != some l)
       let disagree := h.map fun v => if v.seat == "1" then
         {v with msgs := [("事件",["前兆","未发生"])]} else v
-      let wrongTitle : Target := [⟨"0",[("事件",["错误","发生"])]⟩]
+      let wrongTitle : Target := [⟨"0",[("事件",["错误","发生"])],[]⟩]
       check "首列排序代替多席或标题核验" ((search {} disagree s 1).hit.isNone &&
         (search {} wrongTitle s 1).hit.isNone)
     let on := search {} h s 1
@@ -382,8 +387,8 @@ def friendly (seed : State) : IO Unit := do
   let at0 := visible t "0"
   check s!"声明 {repr at0}" (at0 == [publicMsg,receipt] && visible t "1" == [publicMsg] &&
     visible t "2" == [publicMsg])
-  check "私信或顺序错位" (!fits [⟨"0",[publicMsg,("参数",["护士","1"])]⟩] t &&
-    !fits [⟨"0",[receipt,publicMsg]⟩] t && !fits [⟨"0",[publicMsg]⟩] t)
+  check "私信或顺序错位" (!fits [⟨"0",[publicMsg,("参数",["护士","1"])],[]⟩] t &&
+    !fits [⟨"0",[receipt,publicMsg],[]⟩] t && !fits [⟨"0",[publicMsg],[]⟩] t)
   let q ← normal t
   let reject ← act t q (← pick q "拒绝")
   let accept ← act t q (← pick q "接受")
@@ -392,6 +397,8 @@ def friendly (seed : State) : IO Unit := do
   check "拒绝未保留次数" (field reject "friendUses" == field s "friendUses" &&
     field reject "friendRejected" != field s "friendRejected")
   check "接受错报" (seats.all fun p => visible accept p == visible t p)
+  check "未拒当边只登记一次" ((values (field accept "friendUses")).length == 1 &&
+    (values (field accept "completed")).length == 1)
   let retry ← go reject 48
   let again ← act retry (← normal retry) l
   check "重复公告" (visible again "0" == [publicMsg,receipt,refused,publicMsg,receipt])
@@ -399,8 +406,52 @@ def friendly (seed : State) : IO Unit := do
   for pt in [202,203,204,218,48] do finalState ← go finalState pt
   let menu ← normal finalState
   check "零效果仍应耗次" (field finalState "tokens" == field s "tokens" &&
-    field finalState "friendUses" != field s "friendUses" && !menu.accepts l)
+    field finalState "friendUses" == field accept "friendUses" &&
+    field finalState "completed" == field accept "completed" && !menu.accepts l)
   IO.println "⑥ 声明、仅 0 席方向私参、拒绝后重复公告、接受零效果仍扣次通过，私参和顺序首差在声明边"
+
+/-- 局部代入分别检查已到强制后处理、未到后处理及同一事件的三种控制方。 -/
+def resolutionOrder (seed : State) : IO Unit := do
+  let use := ((card "医生").pair (.n 1)).pair ((area "医院").pair ((text "").pair (texts [])))
+  let base := replaceAt seed "友好完成" [
+    ("m",.key "模组" "WM"),("phase",text "5"),("day",.n 1),("activeUse",.just use),
+    ("leader",.just (.key "席" "0")),("meter",.just (.n 1)),
+    ("loc",loc [("医生","医院")]),("roleMap",roles [("医生","巫师")])]
+  for demand in [[],["失败"],["主人公死亡"]] do
+    let result ← go (replaceAt base "友好完成" [("demands",texts demand)]) 218
+    let n ← normal result
+    check "巫师强制揭示" (seats.all fun i => visible result i == [("揭示",["医生","巫师"])])
+    check "巫师可选边" (if demand.isEmpty then n.node.point == 219 && n.labels.length == 2
+      else n.node.key == "任意步尾" && field result "meter" == .just (.n 1))
+  let lock := replaceAt base "拒绝判定" [
+    ("m",.key "模组" "LL"),("phase",text "6"),("roleMap",roles [("医生","平民")]),
+    ("x",.many .seq Casting.ruleT [.key "规则" "LL.R11"]),("letters",texts ["A","B","C"]),
+    ("沟通",cards ["护士","男学生","女学生","AI","教主"])]
+  let win ← go lock 201
+  check "LL 未拒登记后锁胜" (field win "winners" == .many .seq Deal.seatT [.key "席" "1"] &&
+    (values (field win "friendUses")).length == 1 && (values (field win "completed")).length == 1 &&
+    (← normal win).node.key == "任意步尾")
+  let early ← go (replaceAt win "七续" [("called",.b true)]) 314
+  check "AI 余段中断" ((← normal early).node.key == "友好返回" &&
+    field early "friendUses" == field win "friendUses")
+  let ai := eventState seed "AI" [("meter",.just (.n 0)),
+    ("loc",loc [("医生","都市"),("AI","都市")]),
+    ("roleMap",roles [("AI","童谣"),("医生","平民")])] "AHR.E11" "隙间的阳光"
+  for (phase,who) in [("5","J"),("6","0")] do
+    for title in ["冲动杀人","次元断层","次元歪曲","空想事件","绝望之暗","遗失物","隙间的阳光"] do
+      let called ← go (replaceAt ai "七调用" [("phase",text phase),("callTitle",text title)]) 303
+      let n ← normal called
+      check ("调用权 " ++ title) (n.mode == .pick [who])
+      let some l := n.labels.head? | throw (IO.userError "缺调用参数")
+      let r ← act called n l
+      check "调用回执受众" ((visible r who).any (·.1 == "选择") &&
+        !(visible r (if who == "J" then "0" else "J")).any (·.1 == "选择"))
+      if title == "空想事件" || title == "次元歪曲" || title == "遗失物" then
+        let t ← go (← go (← go r 311) 314) 314
+        check ("子段权限 " ++ title) ((← normal t).mode == .pick [who])
+  let real ← go (replaceAt ai "七调用" [("callTitle",text "隙间的阳光")]) 303
+  check "⑦阳光仍由队长决定" ((← normal (replaceAt real "七段" [("called",.b false)])).mode == .pick ["0"])
+  IO.println "巫师、锁胜登记、调用中断与 AI 内外层权限通过"
 
 def murder (seed : State) : IO Unit := do
   let base := replaceAt seed "九参数" [
@@ -523,7 +574,9 @@ def cycleLocal (seed : State) : IO Unit := do
     ("loc",loc [("医生","医院")]),("roleMap",roles [("医生","亲友")]),("dead",cards ["医生"])]
   let t ← go s 80
   check s!"轮末揭示 {repr (visible t "1")}" (seats.all fun p => visible t p ==
-    [("揭示",["医生","亲友"]),("失败",[])] )
+    [("同时",["揭示","失败"]),("揭示",["医生","亲友"]),("失败",[])] )
+  check "同时公告只引用公开结果" ((visible t "1").all readable &&
+    !readable ("同时",["揭示"]) && !readable ("同时",["盘面","幕后效果"]))
   check "保留揭示" (field t "oldFriends" == cards ["医生"])
   let u := replaceAt t "复原" [("loop",.n 2),("dueGrant",.b true),("phase",text "复原"),
     ("leader",.just (.key "席" "0"))]
@@ -534,7 +587,7 @@ def cycleLocal (seed : State) : IO Unit := do
       (messages.filter (·.1 == "手牌")).length == 1 &&
       (messages.any (fun m => m.1 == "手牌" && m.2.contains "希望+1")))
   check "到期清空" (field dealt "dueGrant" == .b false && field dealt "oldFriends" == cards ["医生"])
-  IO.println "局部 80 亲友揭示后失败，6 到期授牌每席看到三条公开授予和本人手牌，保留旧揭示"
+  IO.println "局部 80 亲友揭示与失败同批，6 到期授牌每席看到三条公开授予和本人手牌，保留旧揭示"
 
 def cross (j : Lean.Json) : IO Unit := do
   let labels : List Lean.Json ← IO.ofExcept (j.getObjValAs? _ "labels")
@@ -576,6 +629,7 @@ def main (args : List String) : IO Unit := do
   if args.isEmpty || args.contains "cross" then StageCases.cross (← StageCases.read "cross")
   if args.isEmpty || args.contains "powers" then
     StageCases.friendly seed
+    StageCases.resolutionOrder seed
     StageCases.murder seed
     StageCases.optional seed
     StageCases.orderCheck seed

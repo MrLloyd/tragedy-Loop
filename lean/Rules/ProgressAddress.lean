@@ -81,7 +81,7 @@ theorem event_continue {s k} (verified : verify Round.program = .ok ())
   intro mem
   apply guard_three (x := no Event.stop) (nx := Event.stop)
     (y := Event.called) (ny := no Event.called)
-    (a := .unit ⟨Event.address "七段" (i+1),[]⟩) (b := .unit ⟨"友好续成",[]⟩)
+    (a := .unit ⟨Event.address "七段" (i+1),[]⟩) (b := .unit ⟨"友好返回",[]⟩)
     (c := .unit ⟨"七现象",[]⟩) verified full mem (.inl rfl) (.inr rfl)
   have size : i + 1 < Event.stageCount := by
     rw [Event.catalogue_checked.2.2.2.2.1]

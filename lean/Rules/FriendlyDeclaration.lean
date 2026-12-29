@@ -112,6 +112,10 @@ def lockedB : E :=
     ((Finale.letterOf (v "字母席")).eq (txt "B"))
   .cond met (fieldsOf "获胜" b seatT) (f "winners")
 
+/-- 接受时即登记发动与限次。锁胜和其后中断均不撤销登记。 -/
+def useRecord := stamp.pair (actorSeat.pair active.first)
+def nextUses := (f "friendUses").cat (grantOne useRecord)
+def coded := fields [text actorSeat,text actor,text index]
 def acceptPatch (r : E) : Patch :=
   [("meter",.cond r refusalMeter (f "meter")),
    ("friendRejected",.cond r refused (f "friendRejected")),
@@ -119,7 +123,9 @@ def acceptPatch (r : E) : Patch :=
    ("winners",.cond r (f "winners") lockedB),
    ("raises",either (f "raises") (both r (moduleIs "WM"))),
    ("activeUse",.cond r absentUse (f "activeUse")),
-   ("followTargets",.empty .seq cardT)]
+   ("followTargets",.empty .seq cardT),
+   ("friendUses",.cond r (f "friendUses") nextUses),
+   ("completed",.cond r (f "completed") ((f "completed").cat (grantOne coded)))]
 def announceResponse (r : E) := E.cond r (Finale.publicMsg "拒绝" (fields [text actor])) silent
 
 /-- 已知是有限个互斥情形之一时，对前面的情形逐项取补。末项只在其余项均为假时出现。 -/

@@ -12,5 +12,5 @@
 ### Modified Capabilities
 
 ## Impact
-涉及对局记录、规则判定、策略和展示。公开表与商议时间见 facts/text/articles/156717aa7f6b1574.txt。剧作家全知是产品约定。
+依据 [arc42 第 02、05、08、09 节](../../../docs/architecture/README.md)及 ADR-002、005、009、017、[018](../../../docs/architecture/decisions/018-seat-decision-visibility.md)。剧作家决策严格模拟本人权限，仅依据规则、本人制作表、当时公开信息和本人可见记录。禁止使用主持端全局历史或其他席位的私信。该要求约束决策器，不改变正向发布、主人公联合求解器或房间权限。公开表与商议时间见[规则正文](../../../facts/text/articles/156717aa7f6b1574.txt)。
 

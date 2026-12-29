@@ -4,7 +4,7 @@
 
 ## 实际入口与放置前提
 
-从 [main](../../lean/ProtagonistMain.lean) 到 [handle](../../lean/Protagonist/Protocol.lean) 只通过 [intake](../../lean/Protagonist/Input.lean) 收取已授权的目标。目标逐席单独规范化，只有席 0、1、2。J 的牌面、参数和发生依据都不是输入。[one](../../lean/Protagonist/Schedule.lean) 取实际初始页或合法旧命中的后盘，使用 [search](../../lean/Protagonist/Search.lean)。后者取正式 normalize，在原始域上调用 nextRows、[choicesWith](../../lean/Protagonist/Stages.lean)，逐标签执行正式 execute，检验全列命中和不可修复的前缀不符。正式开关均开，因而 301 后盘若与目标不符，不会展开下一效果段。没有采用有效域屏蔽重复声明。
+从 [main](../../lean/Protagonist/Main.lean) 到 [handle](../../lean/Protagonist/Protocol.lean) 只通过 [intake](../../lean/Protagonist/Input.lean) 收取已授权的目标。消息逐席单独规范化，受众限于席 0、1、2。按 [ADR-019](../architecture/decisions/019-choice-order.md) 同时验证共同选择组串。下列既有重放计数属于修订前基线，不能替代新约定的运行验收。J 的牌面、参数和发生依据都不是输入。[one](../../lean/Protagonist/Schedule.lean) 取实际初始页或合法旧命中的后盘，使用 [search](../../lean/Protagonist/Search.lean)。后者取正式 normalize，在原始域上调用 nextRows、[choicesWith](../../lean/Protagonist/Stages.lean)，逐标签执行正式 execute，检验全列命中和不可修复的前缀不符。正式开关均开，因而 301 后盘若与目标不符，不会展开下一效果段。没有采用有效域屏蔽重复声明。
 
 [search_iff](../../lean/Protagonist/Soundness.lean) 对任意开关、目标、根、原始步数成立，显式前提是 PlacementLaw。反查条件没有加入原始解定义。[Interpretation.placed](../../lean/Protagonist/Equivalence.lean) 要求对所有 Start 成功的制作成立。这里按实际调用点从每条完整匹配路径反推这个前提。不能把它套给任意手工篡改牌区的孤立盘。
 
@@ -86,7 +86,7 @@
 $env:Path = (Resolve-Path .tools/lean-4.19.0-windows/bin).Path + ";" + $env:Path
 Push-Location lean
 try {
-  lake -f protagonist.toml build stageCases Protagonist.Equivalence ProtagonistMain
+  lake -f protagonist.toml build stageCases Protagonist.Equivalence Protagonist.Main
   lake -f protagonist.toml env lean audit/joint/Theorems.lean
   lake -f protagonist.toml env python -B -X utf8 audit/joint/stage_index.py
   .\.lake\build\bin\stageCases.exe

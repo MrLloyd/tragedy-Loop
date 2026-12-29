@@ -68,11 +68,14 @@ def reasons :=
 def causes := expr "G9.轮末依据"
 def failure := txt "失败"
 def recordLoss (g : E) := E.cond g (unique ((grantOne failure).cat (f "demands"))) (f "demands")
-def failureMsg (g : E) := E.cond (both g (no ((f "demands").has failure))) (Finale.publicMsg "失败" args0) silent
+def failureMsg (g : E) (reported : E := (f "demands").has failure) :=
+  E.cond (both g (no reported)) (Finale.publicMsg "失败" args0) silent
 def finalMessages :=
   let friends := flat "亡友" deadFriends msgT (Finale.publicMsg "揭示" (fields [text (v "亡友"),txt "亲友"]))
+  -- 轮末前主死与失败并存时，死时失败仅内部登记，不能抵扣独立轮末公告。
+  let reported := both ((f "demands").has failure) (no Stock.loss)
   let reasons := E.cond (empty causes) silent
-    ((failureMsg (.b true)).cat (grantOne (msg author "轮末失败依据" causes)))
+    ((failureMsg (.b true) reported).cat (grantOne (msg author "轮末失败依据" causes)))
   friends.cat reasons
 def reward := both (moduleIs "WM") (le (.n 2) meter)
 def rewardMsg :=

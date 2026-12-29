@@ -27,4 +27,4 @@ def run(root):
 
 
 if __name__ == "__main__":
-    sys.exit(run(Path(__file__).resolve().parent))
+    sys.exit(run(Path(__file__).resolve().parents[1]))

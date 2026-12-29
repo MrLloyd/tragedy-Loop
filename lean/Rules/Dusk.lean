@@ -47,7 +47,9 @@ def diver := keep "死时" (f "deathOrigins") Death.originT (v "死时").second.
 def keyDeath := anyOf "死时" (f "deathOrigins") (v "死时").second.second.first
 def failAfter := E.cond (both keyDeath (no ((f "demands").has (txt "失败"))))
   ((f "demands").cat (Death.words ["失败"])) (f "demands")
-def failMessage := E.cond (both keyDeath (no ((f "demands").has (txt "失败"))))
+/-- 同批实际主死时只隐藏死时失败公告。冻结值已计入军人保护，failAfter 仍登记。 -/
+def failMessage := E.cond (every [keyDeath,no Death.frozen.second.second,
+    no ((f "demands").has (txt "失败"))])
   (Death.announce "失败" noMessages) Death.nothing
 where
   noMessages := Death.words []

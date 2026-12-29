@@ -93,8 +93,10 @@ def ordinal := head track (missing.pair (.n 0))
 def previous := get (atIndex (f "eventPrev") slot noCard) cardElse
 def agent := get (atIndex (f "eventAgents") slot noSeat) (seat "J")
 def leader := get (f "leader") (seat "0")
-def owner := E.cond (either called (test key
-  ["BTX+.E4","LL.E5","MZ.E7","HSA.E10","WM.E9","AHR.E11"])) leader (seat "J")
+/-- ⑤傀儡调用 AI 时，外层和嵌套事件共用本阶段的剧作家决定权。 -/
+def owner := E.cond (every [called,moduleIs "AHR",(f "phase").eq (txt "5")]) (seat "J")
+  (.cond (either called (test key
+    ["BTX+.E4","LL.E5","MZ.E7","HSA.E10","WM.E9","AHR.E11"])) leader (seat "J"))
 def currentZone (a : E) :=
   E.cond (live.has a) (lookup "查虚位" (f "virtual") a (atArea a)) nowhere
 def zoneNow := E.cond (boards.has actorZone) actorZone (currentZone actor)

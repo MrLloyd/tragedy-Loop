@@ -35,11 +35,12 @@ Get-Content tests/paging.jsonl -Encoding utf8 | .\.lake\build\bin\forward.exe
 |step、replay|给 id 和 label 或 labels。原始标签须含 auto。成功返回新 id 与末边 entry，重放失败报告从零开始的日志位置|
 |expand|给 id 和选择或抽取的 labels。返回 result 和含自动步的完整 labels|
 |observe|给 id、seat（字符串 J、0、1、2）及可选前缀长度 length，返回初见和依序投影的消息|
+|observeGrouped|给 id、audience 和可选 length。主人公单席用字符串 0、1、2，三席用 joint 且 authorized 为 true。按同一整步前缀返回 views 和 choiceGroups，格式见[联合请求](Protagonist/README.md#请求)|
 |state、outcome|给 id，取完整内部状态含日志、胜者或 null。state 可加 `"layout":"core"` 使用兼容读取，详见[字段映射](audit/algebra/protocol.md)|
 |effective、effectivePage|取得按项目裁定筛选的有效域或页，使用和 enabled、page 相同的参数。实际槽值可超过 30，原始选择与重放保持原义|
 |solitude、compatible、audit|局部独处、同目标相容和规则包核验，均不推进对局|
 
-仅 observe 用于席位。其余查询能接触内部信息，进程本身不提供网络访问控制。有效整场终止针对 [F8](../docs/math/foundation/state.md) 定义的路径。原始合法重试仍可能无限。
+席位只用 observe 或 observeGrouped。前者保留原消息列，完整主人公查询用后者取得选择组。其余查询能接触内部信息，进程本身不提供网络访问控制。有效整场终止针对 [F8](../docs/math/foundation/state.md) 定义的路径。原始合法重试仍可能无限。
 
 ## 核验
 

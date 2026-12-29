@@ -28,7 +28,7 @@ def endingPhase (winner : E) (otherwise : String) : String × E :=
 
 def auxiliary : Row :=
   [("phase",.key "文本" "开局"),("answer",.null Finale.answerT),("blocked",.many .seq areaT []),
-   ("死亡",.many .seq cardT []),("沟通",.many .seq cardT [])]
+   ("死亡",.many .seq cardT []),("沟通",.many .seq cardT []),("settledLoc",.many .seq locT [])]
 
 def answer := get (f "answer") (.pair (.pair (card "") (txt "")) (role ""))
 def judged := E.call "G9.胜者" answer

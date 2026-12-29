@@ -30,9 +30,9 @@ def protectedCards : E :=
     (((klist "卡" ["大人物","大小姐"]).cat (f "protection")).has a)
   .cond (live.has (card "从者")) (keep "保护对象" live cardT ok) (.empty .seq cardT)
 
-def follow (moves : E) : E :=
+def follow (moves : E) (origins : E := f "origins") : E :=
   let a := v "被跟随"
-  let co := (lookup "视作起点" (f "origins") a (atArea a)).eq (atArea (card "从者"))
+  let co := (lookup "视作起点" origins a (atArea a)).eq (atArea (card "从者"))
   let moved := neg (lookup "实移" (v "直接移位") a (atArea a)) (atArea a)
   let options := flat "被跟随" (expr "G2.保护") (.opt cardT)
     (.cond (both co moved) (.one .seq (.un .just a)) (.empty .seq (.opt cardT)))
@@ -41,6 +41,16 @@ def follow (moves : E) : E :=
       (.bind "可跟随" options
         (.cond (empty (v "可跟随")) (.one .seq (.lit (.null cardT))) (v "可跟随"))))
     (.empty .seq (.opt cardT))
+
+/-- G3 的第一步只结清非从者位置。齐参步与原始提交共用资格公式，
+    胆小鬼选定的视作起点必须来自本次参数。未拆分时保留空表。 -/
+def settledPositions (moves : E) (direction : Bool) (origins : E := f "origins") : E :=
+  let xs := v "本批移动"
+  let others := keep "直接卡" xs locT (neg (v "直接卡").first (card "从者"))
+  let report := E.call "G2.直接" others
+  let split := if direction then E.b true else lt (.n 1) (follow xs origins).size
+  .bind "本批移动" moves (.cond (empty xs) (.empty .seq locT)
+    (.cond split report (.empty .seq locT)))
 
 def relocate (moves selected : E) : E :=
   let servant := card "从者"

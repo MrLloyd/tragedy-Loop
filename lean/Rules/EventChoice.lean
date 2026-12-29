@@ -52,7 +52,7 @@ def prep : Flow.Patch :=
    ("eventOld",f "loc"),("adds",projectAll chosenItems 0 countT),
    ("removes",projectAll chosenItems 1 countT),("moves",allMoves chosenItems),
    ("deathRequests",allDeaths chosenItems),("sources",ids),("serial",source),
-   ("followTargets",calledTargets)]
+   ("followTargets",calledTargets),("settledLoc",settledPositions (allMoves chosenItems) false)]
 def saved (xs : E) : Flow.Patch := [("eventSelected",xs)]
 
 /-- 孤守同地时先按卡合并坐标，恢复参数时仍向两位当事人分别发消息和请求。 -/

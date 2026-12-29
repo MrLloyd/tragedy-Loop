@@ -225,8 +225,14 @@ def marks (s : Snapshot) : IO Unit := do
     if seen.contains f.address then throw (IO.userError "死时重复入口")
     seen := f.address :: seen
     q ← step q
+  check (← read q "demands") (texts ["主人公死亡","失败"]) "死时失败仍须登记"
+  let some entry := u.log.getLast? | throw (IO.userError "缺少死亡提交")
   for who in ["J","0","1","2"] do
-    unless deathNotice q who == [["主人公死亡"],["失败"]] do
+    let msgs := Machine.project who entry.messages
+    unless msgs.head? == some ("同时",["盘面","主人公死亡"]) &&
+        msgs.map Prod.fst == ["同时","盘面","主人公死亡"] do
+      throw (IO.userError s!"{who} 同批死亡分组")
+    unless deathNotice q who == [["主人公死亡"]] do
       throw (IO.userError s!"{who} 死时通告顺序 {repr (deathNotice q who)}")
   for n in [4,5] do
     let day := alter t [("phase",.key "文本" "8"),("letters",texts ["B","C","A"]),
@@ -234,7 +240,7 @@ def marks (s : Snapshot) : IO Unit := do
     let w ← step (state day "交替")
     on w (if n == 4 then "九强制" else "九步尾")
     check (← read w "winners") (seq Deal.seatT (if n == 5 then [seat "2"] else [])) "LL.A 锁胜"
-  IO.println "LL 死亡并集与 A 的四/五界、主死后死时失败另报且轮末不重复通过"
+  IO.println "LL 死亡并集与 A 的四/五界、主死后死时失败只登记且轮末不补报通过"
 
 def grant (s : Snapshot) (h d : Bool) (name : String) : IO Unit :=
   do check (← sub s "G6.授予") (.pair (.b h) (.b d)) name

@@ -116,6 +116,21 @@ def view (p : Program) (s : State) (config : Json) (seat : String) (len : Nat) :
   let ms ← need "前缀无效" (observe s seat len)
   return Json.mkObj [("initial",← first p s config seat),("messages",toJson ms)]
 
+/-- F4 只计授权列中实际收到的选择回执。先投影再删零，整步齐参不拆分。 -/
+def choiceGroups (ids : Seats) (events : List Event) : List (List Nat) :=
+  events.filterMap fun e =>
+    let counts := ids.map fun i => (project i e.messages).countP (fun m => m.1 == "选择")
+    if counts.any (· != 0) then some counts else none
+
+def groupedView (p : Program) (s : State) (config : Json) (audience : String)
+    (authorized : Bool) (len : Nat) : Result Json := do
+  let people := ["0","1","2"]
+  let ids ← if audience == "joint" && authorized then pure people
+    else if people.contains audience then pure [audience]
+    else throw "须指定主人公单席或明示三席授权"
+  let views ← ids.mapM fun i => view p s config i len
+  return Json.mkObj [("views",toJson views),("choiceGroups",toJson (choiceGroups ids (s.log.take len)))]
+
 def menu (p : Program) (s : State) (policy : Policy := []) : Result Json := do
   let i ← effective p s policy
   let (mode,g,t,ls) ← match i with

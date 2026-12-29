@@ -60,16 +60,19 @@ def followChosen := get (nth (keep "从者选择" following (.opt cardT)
 def relocated (r : E) : Patch :=
   register ++ [("loc",.call "G2.移位" (.pair (f "moves") r)),("hermit",.b false),("origins",.empty .seq locT)]
 
+def closeMovement : String × E := ("settledLoc",.empty .seq locT)
+
 def placement : List Node :=
   [placeAt "后手放置" "放置0" "3" (seat "J"),
    placeAt "放置0" "放置1" "3" leader,
    placeAt "放置1" "放置2" "3" (.call "G5.轮值" (.n 1)),
    placeAt "放置2" "翻开" "4" (.call "G5.轮值" (.n 2)),
    std "翻开" 21 (patch revealWrites) silent (next "方向"),
-   std "方向" 22 (stashed ++ [("moves",expr "G6.移动")]) silent (next "方向提交"),
-   std "方向提交" 23 (relocated (get (nth following) (.lit (.null cardT)))) silent (next "方向尾")
+   std "方向" 22 (stashed ++ [("moves",expr "G6.移动"),
+       ("settledLoc",settledPositions (expr "G6.移动") true)]) silent (next "方向提交"),
+   std "方向提交" 23 (closeMovement :: relocated (get (nth following) (.lit (.null cardT)))) silent (next "方向尾")
      (guard := following.size.eq (.n 1)),
-   std "方向提交" 23 (relocated followChosen) (grantOne (msg people "跟随" x.second)) (next "方向尾")
+   std "方向提交" 23 (closeMovement :: relocated followChosen) (grantOne (msg people "跟随" x.second)) (next "方向尾")
      (.select people followMenu) "choice" (guard := lt (.n 1) following.size),
    std "方向尾" 24 stockClear silent (next "邪教"),
    std "邪教" 25 [("ignored",.empty .seq placeT)] silent (next "增加")
@@ -87,7 +90,7 @@ def budget : List (Nat × List String) :=
   let post := ["used","tokens"]
   let clear := stockClear.map Prod.fst
   [(10,take),(11,post),(12,clear),(13,[]),(14,["phase"]),(15,["loc"]),(16,take),(17,post),
-   (18,clear),(19,["phase"]),(20,["zones","placedAt","phase"]),(21,["zones"]),(22,take),
-   (23,["loc","used","hermit","origins"]),(24,clear),(25,["ignored"]),(26,take),(27,post),(28,clear),
+   (18,clear),(19,["phase"]),(20,["zones","placedAt","phase"]),(21,["zones"]),(22,"settledLoc"::take),
+   (23,["loc","used","hermit","origins","settledLoc"]),(24,clear),(25,["ignored"]),(26,take),(27,post),(28,clear),
    (29,take),(30,post),(31,clear),(32,["zones","placedAt","phase"])]
 end Rule.Round
