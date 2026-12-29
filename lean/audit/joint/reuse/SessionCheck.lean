@@ -134,6 +134,19 @@ theorem batches_link {s t} (h : Batches s t) :
     have a := run_link ok
     exact ⟨a.1.trans ih.1,ih.2.trans a.2⟩
 
+/-- 对受理后的真实起点直接使用带授权 Plan 的 once。 -/
+theorem verified_chain (s t : Session) (g : s.plan.Grant)
+    (h : Batches {s with table := {grant := some g}} t) (k : StepReuse.Key) :
+    let p : StepReuse.Plan (s.plan.owner s.version) := s.plan.scope s.version (some g)
+    let first : StepReuse.Trial p := {base := {}}
+    ∃ u : StepReuse.Trial p, snap t = ⟨s.plan,s.version,some g,u⟩ ∧
+      ∃ n, StepReuse.Chain k first n u ∧ n ≤ 1 := by
+  obtain ⟨u,e,n,c,_⟩ := real_chain (batches_link h).1 k
+  refine ⟨u,e,n,c,?_⟩
+  have lim := StepReuse.once (p := s.plan.scope s.version (some g))
+    (q := s.plan.scope s.version (some g)) _ k c
+  exact Nat.le_trans lim (by split <;> decide)
+
 theorem absolute {q v xs s t} (start : Session.start q v xs = .ok s)
     (g : s.plan.Grant) (h : Batches {s with table := {grant := some g}} t) :
     t.table.consumed + t.prior.length = xs.length := by
@@ -148,6 +161,7 @@ theorem projected {s : Session} (g : s.plan.Grant) (n : Nat) :
   rfl
 
 #print axioms install_ok
+#print axioms verified_chain
 #print axioms absolute
 #print axioms real_chain
 #print axioms batches_link
@@ -203,6 +217,19 @@ def verify (before after : Json) : Except String Unit := do
   for j in [app.setObjVal! "authorized" (.bool false),more 2 1] do
     let kept ← send (some f) j "invalid"
     unless tickets kept == tickets f && kept.version == 1 do throw "拒绝污染"
+  let views := (Key.items (Key.fld app "views")).map fun v =>
+    let ms := Key.items (Key.fld v "messages")
+    v.setObjVal! "messages" (toJson (ms ++ [toJson (("暗置",["甲","乙","丙"]) : Msg)]))
+  let auto := (app.setObjVal! "mode" (.str "auto")).setObjVal! "views" (toJson views)
+  let logged ← send (some f) auto "recorded"
+  unless logged.recorded.isSome && tickets logged == tickets f && logged.version == 1 do
+    throw "记录污染"
+  let head :: tail := Key.items (Key.fld before "views") | throw "缺席"
+  let change := head.setObjVal! "initial" ((Key.fld head "initial").setObjVal! "days" (toJson 3))
+  let blocked ← send (some f) (before.setObjVal! "views" (toJson (change :: tail))) "contradiction"
+  let stopped ← send (some blocked) (more 2 1) "contradiction"
+  unless (tickets stopped).isEmpty && stopped.turn == 0 && stopped.table.grant.isNone do
+    throw "冲突推进"
   let tmp ← send (some f) (app.setObjVal! "mode" (.str "temporary"))
   unless tickets tmp == tickets f && tmp.version == 1 do throw "临查污染"
   let a ← send (some f) app
@@ -216,7 +243,7 @@ def verify (before after : Json) : Except String Unit := do
   let reopened ← send (some b) before
   unless reopened.version == 3 && tickets reopened == tickets p do throw "重开污染"
   -- 构造错误控制点，只检验第二项失败时首项和私有表同时撤销。
-  let frame : Machine.Control.Frame := ⟨"",[]⟩
+  let frame : Rule.Control.Frame := ⟨"",[]⟩
   let bad := {x with state := {x.state with pc := .live (.resume frame frame) []}}
   let seed := {p with prior := [x,bad]}
   let first ← send (some seed) (more 1 1)
