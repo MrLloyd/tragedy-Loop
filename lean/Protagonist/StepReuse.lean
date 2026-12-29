@@ -48,11 +48,30 @@ inductive Key where
   | exec (w : String) (s : State) (n : Normal) (l : Label)
   deriving DecidableEq
 
--- 只定位桶。即便同串同深同点且标签模式相同，仍须逐字段判等。
+-- 仅用于分桶。模式、集合种类和类型仍由完整键逐字段判等。
+mutual
+  private def valueBucket : V → UInt64
+    | .n x => mixHash 0 (hash x)
+    | .b x => mixHash 1 (hash x)
+    | .key sort x => mixHash (mixHash 2 (hash sort)) (hash x)
+    | .pair x y => mixHash (mixHash 3 (valueBucket x)) (valueBucket y)
+    | .many _ _ xs => mixHash 4 (valuesBucket xs 0)
+    | .null _ => 5
+    | .just x => mixHash 6 (valueBucket x)
+
+  private def valuesBucket : List V → UInt64 → UInt64
+    | [], acc => acc
+    | x :: xs, acc => valuesBucket xs (mixHash acc (valueBucket x))
+end
+
+private def logBucket (s : State) : UInt64 :=
+  s.log.foldl (fun acc e => mixHash acc (valuesBucket e.label.values 0)) 0
+
 instance : Hashable Key where
   hash
-    | .norm w s => hash (w, s.log.length)
-    | .exec w s n l => hash (w, s.log.length, n.node.point, reprStr l)
+    | .norm w s => hash ((0 : Nat), w, s.log.length, logBucket s)
+    | .exec w s n l => hash ((1 : Nat), w, s.log.length, logBucket s,
+        n.node.point, valuesBucket l.values 0)
 
 def Output : Key → Type
   | .norm .. => Result (Option Normal)
