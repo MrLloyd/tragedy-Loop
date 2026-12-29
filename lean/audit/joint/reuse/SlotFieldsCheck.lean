@@ -114,3 +114,9 @@ end SlotFieldsCheck
 #print axioms Joint.SlotFields.decodeSlot
 #check Joint.SlotFields.loadSlots_of_reads
 #print axioms Joint.SlotFields.loadSlots_of_reads
+#check Joint.SlotFields.fetchAll
+#print axioms Joint.SlotFields.fetchAll
+#check Joint.SlotFields.cardKeys
+#print axioms Joint.SlotFields.cardKeys
+#check Joint.SlotFields.load
+#print axioms Joint.SlotFields.load

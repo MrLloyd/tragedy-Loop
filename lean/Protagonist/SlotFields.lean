@@ -335,8 +335,10 @@ theorem load {r} (h : Valid r) {x y}
   refine bindOK.mpr ⟨.key "规则" y',rfl,?_⟩
   refine bindOK.mpr ⟨.many .seq ruleT ws,rfl,?_⟩
   refine bindOK.mpr ⟨x',hx,?_⟩
-  simp only [hb,ha']
-  refine bindOK.mpr ⟨q,hq,?_⟩
+  refine bindOK.mpr ⟨q,?_,?_⟩
+  · refine Eq.trans ?_ hq
+    have z := congr (congrArg (fun b a => Make.loadSlots m {y := y', x := x', b, added := a}) hb) ha'
+    exact z
   refine bindOK.mpr ⟨_,hr,?_⟩
   refine bindOK.mpr ⟨_,hd,?_⟩
   simp only [if_pos rfl, if_true]
@@ -348,7 +350,7 @@ theorem load {r} (h : Valid r) {x y}
   refine bindOK.mpr ⟨_,hp,?_⟩
   split
   · refine bindOK.mpr ⟨PUnit.unit,rfl,?_⟩
+    exact bindOK.mpr ⟨_,hf,rfl⟩
   · rename_i bad; exact False.elim (bad eq)
-  exact bindOK.mpr ⟨_,hf,rfl⟩
 
 end Joint.SlotFields
