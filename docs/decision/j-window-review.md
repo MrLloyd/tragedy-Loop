@@ -34,7 +34,7 @@ S 包含合法初始化空帧，以及每次一个合法外部标签加最长自
 
 ## 可复算结果
 
-根目录 Python 3.12 开启断言运行[独立重放](../../decision/audit/j_window/check.py)、[补充实验](../../decision/audit/j_window/probes.py)和[原回归](../../decision/audit/verified_fix/check.py)，命令见[交接](../../DONE.md)。复用制作与外部标签，不调用既有判据计算期望。用 VerifiedHost 初始化，主轨用其引擎完整 expand，再逐边 step，按下一标签非自动或已走完取点。先算 J 预测再取 domain 和对照 pc、轮日阶段，末端比 J 观察。主轨并未逐停点调用宿主投递。
+根目录 Python 3.12 开启断言运行[独立重放](../../decision/audit/j_window/check.py)、[补充实验](../../decision/audit/j_window/probes.py)和[原回归](../../decision/audit/verified_fix/check.py)，在根目录用 python -B -X utf8 分别执行上述三个脚本。复用制作与外部标签，不调用既有判据计算期望。用 VerifiedHost 初始化，主轨用其引擎完整 expand，再逐边 step，按下一标签非自动或已走完取点。先算 J 预测再取 domain 和对照 pc、轮日阶段，末端比 J 观察。主轨并未逐停点调用宿主投递。
 
 |样本|路径|边|正|负|选择|抽取|终局|
 |---|---:|---:|---:|---:|---:|---:|---:|
