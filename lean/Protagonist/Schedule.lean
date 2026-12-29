@@ -83,6 +83,12 @@ def makePlan (q : Query) : Except String Plan := do
 
 def Plan.family (p : Plan) (r : Nat) := assemble p.seed p.plans r p.allowed
 
+theorem Plan.family_zero (p : Plan) (h : Make.noHermit p.seed = true) (c : Nat) :
+    p.family 0 = p.family c :=
+  by
+    unfold Plan.family
+    exact assemble_zero p.seed p.plans p.allowed true h c
+
 /-- 只复用同一查询、同一完整机器状态及同一余深的后续问题。
     correct 为内核检查的缓存不变量，编译时擦除。 -/
 structure Memo where
@@ -144,6 +150,10 @@ def suggest (q : Query) (w : String) : Except String (List Hit) :=
 def continueAt (q : Query) (x : Hit) :=
   checked x.writing x.candidate (forest true q.target x.state (q.budget 0))
 
+structure Plan.Shared (p : Plan) where
+  val : Family Json
+  property : ∀ c, val = p.family c
+
 structure Session where
   version : Nat
   plan : Plan
@@ -153,17 +163,36 @@ structure Session where
   prior : List Hit := []
   reason : Option String := none
   recorded : Option Query := none
+  shared : Option plan.Shared := none
 
 def Session.start (q : Query) (version : Nat) (prior : List Hit) :
     Except String Session := do
   let plan ← makePlan q
-  return {version,plan,initial := plan.family 0,prior}
+  let f := plan.family 0
+  let shared : Option plan.Shared :=
+    if h : Make.noHermit plan.seed then some ⟨f, plan.family_zero h⟩ else none
+  return {version,plan,initial := f,prior,shared}
 
 def Session.blocked (q : Query) (version : Nat) (reason : String) : Session :=
-  {version,plan := ⟨q,q.seed,[],allowAll⟩,initial := Family.ofList [],reason := some reason}
+  {version,plan := ⟨q,q.seed,[],allowAll⟩,initial := Family.ofList [],reason := some reason,shared := none}
 
 def Session.address (s : Session) := diagonal (s.turn / 3)
 def Session.keys (s : Session) := (s.saved.map Hit.key).eraseDups
+
+def Session.layer (s : Session) (c : Nat) : Family Json :=
+  if c == 0 then s.initial else
+    match s.shared with
+    | some f => f.val
+    | none => s.plan.family c
+
+theorem Session.layer_eq (s : Session) (c : Nat) :
+    s.layer c = if c == 0 then s.initial else s.plan.family c := by
+  unfold layer
+  split
+  · rfl
+  · cases s.shared with
+    | none => rfl
+    | some f => exact f.property c
 
 def Session.page (s : Session) : Except String (List Hit) :=
   let q := s.plan.q
@@ -174,10 +203,25 @@ def Session.page (s : Session) : Except String (List Hit) :=
     | none => .ok []
     | some j => suggest q j.compress
   else
-    let f := if a.cap == 0 then s.initial else s.plan.family a.cap
+    let f := s.layer a.cap
     match f.get a.page with
     | none => .ok []
     | some j => examine true q j.compress (q.budget a.cap)
+
+theorem Session.page_eq (s : Session) : s.page =
+    (let q := s.plan.q
+     let a := s.address
+     if s.turn % 3 == 2 then universal q a
+     else if s.turn % 3 == 0 then
+       match s.initial.get (s.turn / 3) with
+       | none => .ok []
+       | some j => suggest q j.compress
+     else
+       let f := if a.cap == 0 then s.initial else s.plan.family a.cap
+       match f.get a.page with
+       | none => .ok []
+       | some j => examine true q j.compress (q.budget a.cap)) := by
+  simp only [page, layer_eq]
 
 def Session.batch (s : Session) :=
   match s.prior with
@@ -216,4 +260,35 @@ def Session.run (s : Session) (work : Nat) : Except String (Session × Json) := 
   return (t,Json.mkObj [("version",toJson s.version),("status",.str "partial"),
     ("results",toJson results),("complete",.bool false)])
 
+namespace Session
+
+/-- 抹去唯一新增字段。补空值后仍能执行原层计算。 -/
+def forget (s : Session) : Session := {s with shared := none}
+
+theorem page_forget (s : Session) : s.forget.page = s.page := by
+  rw [page_eq, page_eq]
+  rfl
+
+theorem batch_forget (s : Session) : s.forget.batch = s.batch := by
+  simp only [batch, page_forget, show s.forget.prior = s.prior from rfl,
+    show s.forget.plan = s.plan from rfl]
+
+theorem advance_forget (s : Session) (n : Nat) :
+    s.forget.advance n = (s.advance n).map forget := by
+  induction n generalizing s with
+  | zero => rfl
+  | succ n ih =>
+    simp only [advance, one, batch_forget]
+    cases s.batch with
+    | error => rfl
+    | ok xs => exact ih (s.accept xs)
+
+theorem run_forget (s : Session) (n : Nat) :
+    s.forget.run n = (s.run n).map (fun (t,j) => (t.forget,j)) := by
+  simp only [run, advance_forget, show s.forget.reason = s.reason from rfl]
+  cases s.reason with
+  | some => rfl
+  | none => cases s.advance n <;> rfl
+
+end Session
 end Joint

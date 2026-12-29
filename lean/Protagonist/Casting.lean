@@ -214,6 +214,31 @@ def assemble (s : Seed) (plans : List Structure) (cap : Nat) (allowed : AllowSlo
     plans.map fun p => Make.branch s roster p cap allowed shrink
   Family.interleave (choices.filter (·.size != 0))
 
+def Make.noHermit (s : Seed) : Bool :=
+  (Make.delayed s).all fun r => !(r.board.map Prod.fst).contains "仙人"
+
+theorem Make.noHermit_iff (s : Seed) :
+    Make.noHermit s = true ↔ ∀ r ∈ Make.delayed s, "仙人" ∉ r.board.map Prod.fst := by
+  simp [Make.noHermit]
+
+theorem assemble_zero (s : Seed) (ps : List Structure) (allowed : AllowSlot)
+    (shrink : Bool) (h : Make.noHermit s = true) (c : Nat) :
+    assemble s ps 0 allowed shrink = assemble s ps c allowed shrink := by
+  have branches : ∀ r ∈ Make.delayed s, ∀ p : Structure,
+      Make.branch s r p 0 allowed shrink = Make.branch s r p c allowed shrink := by
+    intro r hr p
+    have absent := (Make.noHermit_iff s).mp h r hr
+    have ex : Make.extras s r p 0 = Make.extras s r p c := by
+      simp only [Make.extras, List.contains_iff_mem, absent, if_false]
+    simp only [Make.branch, ex]
+  simp only [assemble]
+  congr 2
+  rw [List.flatMap_def, List.flatMap_def]
+  apply congrArg List.flatten
+  apply List.map_congr_left
+  intro r hr
+  simp only [branches r hr]
+
 def generateWhere (s : Seed) (cap : Nat) (allowed : AllowSlot) : Family Json :=
   match prepare s with
   | .ok plans => assemble s plans cap allowed
