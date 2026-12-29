@@ -19,4 +19,12 @@
 
 ## 复验
 
-[ObservationCheck](ObservationCheck.lean) 的 31 条断言覆盖组序、同时、单席删零、跨席无共同切点、零步、空列、静默尾、规范化、9→11、部分尾和未知旁路。构造日志只测试投影。另用[正式样例](../choice-events.jsonl)第 1、85 行起的 MZ、LL 制作和原标签，分别重放至 4、5 步，零步及首次手牌均经 groupedView、intake 验三种单席与明示联合，错误初见拒绝。未逐一重放其余七配置。15 项传递公理检查只见 propext、Quot.sound、Classical.choice。原 [QueueCheck](QueueCheck.lean)、[RowCheck](RowCheck.lean)、[BuildCheck](BuildCheck.lean) 共 86 条通过。命令见[交付说明](../../../../DONE.md)。
+[ObservationCheck](ObservationCheck.lean) 的 31 条断言覆盖组序、同时、单席删零、跨席无共同切点、零步、空列、静默尾、规范化、9→11、部分尾和未知旁路。构造日志只测试投影。另用[正式样例](../choice-events.jsonl)第 1、85 行起的 MZ、LL 制作和原标签，分别重放至 4、5 步，零步及首次手牌均经 groupedView、intake 验三种单席与明示联合，错误初见拒绝。未逐一重放其余七配置。15 项传递公理检查只见 propext、Quot.sound、Classical.choice。原 [QueueCheck](QueueCheck.lean)、[RowCheck](RowCheck.lean)、[BuildCheck](BuildCheck.lean) 共 86 条通过。复算命令见下。
+
+在 lean 目录依次执行，任一命令失败即停止。
+
+    lake -f protagonist.toml build Protagonist.ObservationRelation:olean
+    lake -f protagonist.toml env lean audit/joint/reuse/QueueCheck.lean
+    lake -f protagonist.toml env lean audit/joint/reuse/RowCheck.lean
+    lake -f protagonist.toml env lean audit/joint/reuse/BuildCheck.lean
+    lake -f protagonist.toml env lean audit/joint/reuse/ObservationCheck.lean
