@@ -1,0 +1,1674 @@
+Build completed successfully.
+
+@Joint.SlotBridge.bindOK : ∀ {α β : Type} {x : Rule.Result α} {f : α → Rule.Result β} {y : β},
+  x >>= f = Except.ok y ↔ ∃ a, x = Except.ok a ∧ f a = Except.ok y
+'Joint.SlotBridge.bindOK' depends on axioms: [propext, Quot.sound]
+@Joint.SlotBridge.mapped : ∀ {α β : Type} [inst : Inhabited β] {f : α → Rule.Result β} {as : List α} {bs : List β},
+  List.mapM f as = Except.ok bs → bs = List.map (fun a => (Except.toOption (f a)).getD default) as
+'Joint.SlotBridge.mapped' depends on axioms: [propext, Quot.sound]
+Joint.SlotBridge.fetch : List (String × Joint.Slot) → String → Rule.Result Joint.Slot
+'Joint.SlotBridge.fetch' does not depend on any axioms
+@Joint.SlotBridge.load_data : ∀ {r : Rule.Row} {g : Joint.SlotRelation.Input} {xs : List Joint.Slot},
+  Joint.SlotRelation.Formal.load r Joint.allowAll = Except.ok (g, xs) →
+    g.allowed = Joint.allowAll ∧
+      ∃ ps,
+        Joint.SlotRelation.Formal.values r = Except.ok ps ∧
+          List.map Prod.fst ps = g.cards ∧
+            List.mapM (fun a => Joint.SlotBridge.fetch ps a.fst) g.sorted = Except.ok xs ∧
+              ∃ t vs,
+                Joint.SlotRelation.Formal.read r "F2.槽" = Except.ok (Rule.V.many Rule.Kind.seq t vs) ∧
+                  List.mapM Joint.Make.slot vs = Except.ok g.p.slots
+'Joint.SlotBridge.load_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Joint.SlotBridge.compared : ∀ {t : Rule.Ty} {us vs : List Rule.V} {ys zs : List Joint.Slot},
+  Rule.Binary.eq.apply (Rule.V.pack Rule.Kind.bag t us) (Rule.V.pack Rule.Kind.bag t vs) = Except.ok (Rule.V.b true) →
+    List.mapM Joint.Make.slot us = Except.ok ys → List.mapM Joint.Make.slot vs = Except.ok zs → ys.Perm zs
+'Joint.SlotBridge.compared' depends on axioms: [propext, Quot.sound]
+Joint.SlotBridge.value : List (String × Joint.Slot) → String → Joint.Slot
+'Joint.SlotBridge.value' does not depend on any axioms
+@Joint.SlotBridge.lookup_mem : ∀ {ps : List (String × Joint.Slot)} {a : String} {s : Joint.Slot},
+  (List.map Prod.fst ps).Nodup → (a, s) ∈ ps → List.lookup a ps = some s
+'Joint.SlotBridge.lookup_mem' depends on axioms: [propext, Quot.sound]
+@Joint.SlotBridge.reorder : ∀ {g : Joint.SlotRelation.Input} {ps : List (String × Joint.Slot)} {xs : List Joint.Slot},
+  g.cards.Nodup →
+    List.map Prod.fst ps = g.cards →
+      List.mapM (fun a => Joint.SlotBridge.fetch ps a.fst) g.sorted = Except.ok xs → xs.Perm (List.map Prod.snd ps)
+'Joint.SlotBridge.reorder' depends on axioms: [propext, Quot.sound]
+@Joint.SlotBridge.permits_all : ∀ {g : Joint.SlotRelation.Input},
+  g.allowed = Joint.allowAll →
+    ∀ (ns : List String) (xs : List Joint.Slot), xs.length = ns.length → g.permits ns xs = true
+'Joint.SlotBridge.permits_all' depends on axioms: [propext]
+@Joint.SlotBridge.read_size : ∀ {r : Rule.Row} {g : Joint.SlotRelation.Input} {xs : List Joint.Slot},
+  Joint.SlotRelation.Formal.load r Joint.allowAll = Except.ok (g, xs) →
+    xs.length = g.cards.length ∧ g.permits (List.map Prod.fst g.sorted) xs = true
+'Joint.SlotBridge.read_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.SlotBridge.uniq_sub : ∀ (vs : List Rule.V), (Rule.Space.uniq vs).Sublist vs
+'Joint.SlotBridge.uniq_sub' depends on axioms: [propext]
+Joint.SlotBridge.Distinct : Rule.Row → Joint.SlotRelation.Input → Prop
+'Joint.SlotBridge.Distinct' depends on axioms: [propext, Quot.sound]
+@Joint.SlotBridge.distinct_cards : ∀ {g : Joint.SlotRelation.Input} {r : Rule.Row},
+  Joint.SlotBridge.Distinct r g → g.cards.Nodup
+'Joint.SlotBridge.distinct_cards' depends on axioms: [propext, Quot.sound]
+Joint.SlotBridge.allocationRows : Rule.E
+'Joint.SlotBridge.allocationRows' does not depend on any axioms
+Joint.SlotBridge.allocation_shape : ∃ guard rows,
+  Rule.Casting.allocationOK =
+      Rule.E.bind "槽表" Rule.Casting.slots
+        (Rule.Casting.both guard ((Rule.Casting.mask rows).eq (Rule.Casting.mask (Rule.Casting.v "槽表")))) ∧
+    Joint.SlotBridge.allocationRows = Rule.E.bind "槽表" Rule.Casting.slots rows
+'Joint.SlotBridge.allocation_shape' does not depend on any axioms
+Joint.SlotBridge.readRows : Rule.Row → Rule.Result Rule.V
+'Joint.SlotBridge.readRows' depends on axioms: [propext, Quot.sound]
+Joint.SlotBridge.Evidence : Rule.Row → Prop
+'Joint.SlotBridge.Evidence' depends on axioms: [propext, Quot.sound]
+@Joint.SlotBridge.bridge : ∀ {r : Rule.Row} {g : Joint.SlotRelation.Input} {xs : List Joint.Slot},
+  Joint.SlotRelation.Formal.load r Joint.allowAll = Except.ok (g, xs) →
+    Joint.SlotBridge.Distinct r g → Joint.SlotBridge.Evidence r → Joint.SlotRelation.Bridge g xs
+'Joint.SlotBridge.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Joint.SlotBridge.support : ∀ {b : Joint.SlotRelation.Block} {i : Nat} {p : Joint.SlotRelation.Path}
+  {e : Joint.Support.Domain} {g : Joint.SlotRelation.Input} {xs : List Joint.Slot},
+  b.paths[i]? = some p →
+    e ∈ Joint.ObservationLayer.product b.external →
+      p.effective = Joint.SlotRelation.Choice.fixed g (some xs) →
+        Joint.SlotRelation.fromRaw p.raw Joint.allowAll = Except.ok (g, xs) →
+          (∀ (j : Lean.Json) (r : Rule.Row),
+              Lean.Json.parse p.raw = Except.ok j →
+                Rule.Casting.decode j = Except.ok r →
+                  Rule.Casting.Valid r →
+                    Joint.SlotRelation.Formal.load r Joint.allowAll = Except.ok (g, xs) →
+                      Joint.SlotBridge.Distinct r g ∧ Joint.SlotBridge.Evidence r) →
+            ∀ (n x y : Nat),
+              g.exactTest xs = true ∧
+                match Joint.SlotRelation.generate b n with
+                | (d, rs) =>
+                  Joint.SlotRelation.row b i e ⊆
+                    (Joint.Support.resume rs (Joint.Support.pump rs d rs x) y).branch.domain
+'Joint.SlotBridge.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.SlotBridge.unrestricted : ∀ (q : Joint.Query),
+  (Joint.Support.gainsOf q).isEmpty = true → Joint.Support.restrictSlots q = Joint.allowAll
+'Joint.SlotBridge.unrestricted' depends on axioms: [propext]
+Joint.SlotBridge.restricted : ∀ (q : Joint.Query),
+  (Joint.Support.gainsOf q).isEmpty = false →
+    ∀ (name : String) (back : Option String),
+      Joint.Support.restrictSlots q "FS.R3" ["FS.R6"] name Joint.Support.master back =
+        List.contains (Joint.Support.inference q).domain (Joint.Support.master, name)
+'Joint.SlotBridge.restricted' depends on axioms: [propext, Quot.sound]
+Joint.SlotFields.keys : List String
+'Joint.SlotFields.keys' does not depend on any axioms
+Joint.SlotFields.covered : Nat → Rule.Library → String → Bool
+'Joint.SlotFields.covered' does not depend on any axioms
+Joint.SlotFields.Agree : Rule.Row → Rule.Row → Prop
+'Joint.SlotFields.Agree' does not depend on any axioms
+Joint.SlotFields.visible : ∀ (r : Rule.Row) (k : String),
+  k ∈ Joint.SlotFields.keys → List.lookup k (Joint.SlotValid.view r).now = List.lookup k r
+'Joint.SlotFields.visible' depends on axioms: [propext]
+Joint.SlotFields.allowed : Rule.View × String → Prop
+'Joint.SlotFields.allowed' does not depend on any axioms
+@Joint.SlotFields.expression : ∀ {r t : Rule.Row},
+  Joint.SlotFields.Agree r t →
+    ∀ (l : Rule.Library) (e : Rule.E),
+      (∀ (wf : Rule.View × String), wf ∈ e.reads → Joint.SlotFields.allowed wf) →
+        (∀ (k : String),
+            k ∈ e.links →
+              ∀ (d : Rule.Formula) (ds : Rule.Library),
+                Rule.locate k l = some (d, ds) →
+                  ∀ (ρ : Rule.Row),
+                    Rule.eval ds (Joint.SlotValid.view r) ρ d.body = Rule.eval ds (Joint.SlotValid.view t) ρ d.body) →
+          ∀ (ρ : Rule.Row), Rule.eval l (Joint.SlotValid.view r) ρ e = Rule.eval l (Joint.SlotValid.view t) ρ e
+'Joint.SlotFields.expression' depends on axioms: [propext, Quot.sound]
+@Joint.SlotFields.nested : ∀ {r t : Rule.Row},
+  Joint.SlotFields.Agree r t →
+    ∀ (n : Nat) {l : Rule.Library} {k : String} {d : Rule.Formula} {ds : Rule.Library},
+      Joint.SlotFields.covered n l k = true →
+        Rule.locate k l = some (d, ds) →
+          ∀ (ρ : Rule.Row),
+            Rule.eval ds (Joint.SlotValid.view r) ρ d.body = Rule.eval ds (Joint.SlotValid.view t) ρ d.body
+'Joint.SlotFields.nested' depends on axioms: [propext, Quot.sound]
+@Joint.SlotFields.result : ∀ {r t : Rule.Row},
+  Joint.SlotFields.Agree r t →
+    ∀ {k : String},
+      Joint.SlotFields.covered 4 Rule.Casting.library k = true →
+        Joint.SlotRelation.Formal.read r k = Joint.SlotRelation.Formal.read t k
+'Joint.SlotFields.result' depends on axioms: [propext, Quot.sound]
+@Joint.SlotFields.bothReads : ∀ {r t : Rule.Row},
+  Joint.SlotFields.Agree r t →
+    Joint.SlotRelation.Formal.read r "F2.槽" = Joint.SlotRelation.Formal.read t "F2.槽" ∧
+      Joint.SlotRelation.Formal.read r "F2.自带身份" = Joint.SlotRelation.Formal.read t "F2.自带身份"
+'Joint.SlotFields.bothReads' depends on axioms: [propext, Quot.sound]
+@Joint.SlotFields.typed : ∀ {r : Rule.Row},
+  Rule.Casting.compatibleRow r = true →
+    ∀ {k : String} {t : Rule.Ty},
+      List.lookup k Rule.Casting.layout = some t → ∃ v, List.lookup k r = some v ∧ v.ty = t ∧ v.valid = true
+'Joint.SlotFields.typed' depends on axioms: [propext, Quot.sound]
+Joint.SlotFields.rulesList : ∀ (vs : List Rule.V),
+  Rule.V.validItems Rule.Casting.ruleT vs = true →
+    ∃ xs, vs = List.map (Rule.V.key "规则") xs ∧ List.mapM Joint.SlotValid.keyOf vs = Except.ok xs
+'Joint.SlotFields.rulesList' depends on axioms: [propext, Quot.sound]
+@Joint.SlotFields.optNat : ∀ {v : Rule.V},
+  v.ty = Rule.Ty.nat.opt → ∃ b, v = (Option.map (Rule.V.just ∘ Rule.V.n) b).getD (Rule.V.null Rule.Ty.nat)
+'Joint.SlotFields.optNat' depends on axioms: [propext]
+@Joint.SlotFields.optRole : ∀ {v : Rule.V},
+  v.ty = Rule.Casting.roleT.opt →
+    ∃ a, v = (Option.map (Rule.V.just ∘ Rule.V.key "身份") a).getD (Rule.V.null Rule.Casting.roleT)
+'Joint.SlotFields.optRole' depends on axioms: [propext]
+@Joint.SlotFields.projection : ∀ {r : Rule.Row},
+  Rule.Casting.compatibleRow r = true →
+    ∃ m y x b added,
+      Joint.SlotFields.Agree r (Joint.Make.fieldRow m { y := y, x := x, b := b, added := added }) ∧
+        List.mapM Joint.SlotValid.keyOf (List.map (Rule.V.key "规则") x) = Except.ok x
+'Joint.SlotFields.projection' depends on axioms: [propext, Quot.sound]
+Joint.SlotFields.Args : Rule.Row → String → Joint.Structure → Prop
+'Joint.SlotFields.Args' does not depend on any axioms
+@Joint.SlotFields.arguments : ∀ {r : Rule.Row},
+  Rule.Casting.compatibleRow r = true →
+    ∃ m y x b added,
+      let p := { y := y, x := x, b := b, added := added };
+      Joint.SlotFields.Args r m p ∧ Joint.SlotFields.Agree r (Joint.Make.fieldRow m p)
+'Joint.SlotFields.arguments' depends on axioms: [propext, Quot.sound]
+@Joint.SlotFields.atCall : ∀ {r : Rule.Row} {m : String} {p : Joint.Structure},
+  Rule.Casting.compatibleRow r = true → Joint.SlotFields.Args r m p → Joint.SlotFields.Agree r (Joint.Make.fieldRow m p)
+'Joint.SlotFields.atCall' depends on axioms: [propext, Quot.sound]
+@Joint.SlotFields.inventory : ∀ {r : Rule.Row} {m : String} {p q : Joint.Structure},
+  Rule.Casting.compatibleRow r = true →
+    Joint.SlotFields.Args r m p →
+      Joint.Make.loadSlots m p = Except.ok q →
+        ∃ t vs,
+          Joint.SlotRelation.Formal.read r "F2.槽" = Except.ok (Rule.V.many Rule.Kind.seq t vs) ∧
+            List.mapM Joint.Make.slot vs = Except.ok q.slots ∧
+              ∃ u given, Joint.SlotRelation.Formal.read r "F2.自带身份" = Except.ok (Rule.V.many Rule.Kind.seq u given)
+'Joint.SlotFields.inventory' depends on axioms: [propext, Quot.sound]
+@Joint.SlotFields.decodeList : ∀ {α : Type} {t : Rule.Ty} {f : Rule.V → Rule.Result α},
+  (∀ (v : Rule.V), v.ty = t → v.valid = true → ∃ a, f v = Except.ok a) →
+    ∀ (vs : List Rule.V), Rule.V.validItems t vs = true → ∃ xs, List.mapM f vs = Except.ok xs
+'Joint.SlotFields.decodeList' depends on axioms: [propext, Quot.sound]
+Joint.SlotFields.sourceKey : Rule.V → Rule.Result (String × Nat)
+'Joint.SlotFields.sourceKey' does not depend on any axioms
+Joint.SlotFields.decodeSlot : ∀ (v : Rule.V),
+  v.ty = Rule.Casting.slotT → v.valid = true → ∃ s, Joint.Make.slot v = Except.ok s
+'Joint.SlotFields.decodeSlot' depends on axioms: [propext, Quot.sound]
+@Joint.SlotFields.loadSlots_of_reads : ∀ {r : Rule.Row} {m : String} {p : Joint.Structure},
+  Rule.Casting.compatibleRow r = true →
+    Joint.SlotFields.Args r m p →
+      ∀ {x y : Rule.V},
+        Joint.SlotRelation.Formal.read r "F2.槽" = Except.ok x →
+          Joint.SlotRelation.Formal.read r "F2.自带身份" = Except.ok y → ∃ q, Joint.Make.loadSlots m p = Except.ok q
+'Joint.SlotFields.loadSlots_of_reads' depends on axioms: [propext, Quot.sound]
+@Joint.SlotFields.fetchAll : ∀ {ps : List (String × Joint.Slot)},
+  (List.map Prod.fst ps).Nodup →
+    ∀ (ls : List (String × List Joint.Slot)),
+      List.map Prod.fst ls ⊆ List.map Prod.fst ps →
+        ∃ xs, List.mapM (fun a => Joint.SlotBridge.fetch ps a.fst) ls = Except.ok xs
+'Joint.SlotFields.fetchAll' depends on axioms: [propext, Quot.sound]
+Joint.SlotFields.cardKeys : ∀ (ns : List String),
+  List.mapM Joint.SlotValid.keyOf (List.map (Rule.V.key "卡") ns) = Except.ok ns
+'Joint.SlotFields.cardKeys' depends on axioms: [propext, Quot.sound]
+@Joint.SlotFields.load : ∀ {r : Rule.Row},
+  Rule.Casting.Valid r →
+    ∀ {x y : Rule.V},
+      Joint.SlotRelation.Formal.read r "F2.槽" = Except.ok x →
+        Joint.SlotRelation.Formal.read r "F2.自带身份" = Except.ok y →
+          (∀ (ns : List String),
+              Joint.SlotRelation.Formal.read r "F1.A" =
+                  Except.ok (Rule.V.many Rule.Kind.seq Rule.Casting.cardT (List.map (Rule.V.key "卡") ns)) →
+                ns.contains "临时工？" = false ∧
+                  ∃ ps,
+                    Joint.SlotRelation.Formal.values r = Except.ok ps ∧
+                      List.map Prod.fst ps = List.filter Joint.Make.ordinary ns) →
+            ∀ (allow : Joint.AllowSlot), ∃ g xs, Joint.SlotRelation.Formal.load r allow = Except.ok (g, xs)
+'Joint.SlotFields.load' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.SlotReads.granted : ∀ (xs : Rule.Layout) {w : Rule.View} {k : String} {t : Rule.Ty},
+  Rule.grant
+        (List.map
+          (fun x =>
+            match x with
+            | (n, u) => { name := n, ty := u, read := [(0, Rule.View.now)], write := [] })
+          xs)
+        0 w k =
+      some t →
+    w = Rule.View.now ∧ List.lookup k xs = some t
+'Joint.SlotReads.granted' depends on axioms: [propext, Quot.sound]
+@Joint.SlotReads.readable : ∀ {r : Rule.Row},
+  Rule.Casting.compatibleRow r = true → Rule.Space.Safety.Readable Rule.Casting.schema 0 (Joint.SlotValid.view r)
+'Joint.SlotReads.readable' depends on axioms: [propext, Quot.sound]
+@Joint.SlotReads.total : ∀ {r : Rule.Row},
+  Rule.Casting.Valid r →
+    ∀ {k : String} {t : Rule.Ty} {e : Rule.E} {ds : Rule.Library},
+      Rule.locate k Rule.Casting.library = some (Rule.Casting.pureDef k t e, ds) →
+        Rule.Space.Safety.Returns (Joint.SlotRelation.Formal.read r k) t
+'Joint.SlotReads.total' depends on axioms: [propext, Quot.sound]
+@Joint.SlotReads.stock : ∀ {r : Rule.Row},
+  Rule.Casting.Valid r →
+    ∃ i us vs,
+      Rule.eval (Joint.SlotValid.castDef :: Joint.SlotValid.deps) (Joint.SlotValid.view r) Joint.SlotValid.unitRow
+            Joint.SlotBridge.allocationRows =
+          Except.ok (Rule.V.many i Rule.Casting.slotT us) ∧
+        Joint.SlotRelation.Formal.read r "F2.槽" = Except.ok (Rule.V.many Rule.Kind.seq Rule.Casting.slotT vs) ∧
+          Rule.Space.Safety.Elements vs Rule.Casting.slotT ∧
+            Rule.Binary.eq.apply (Rule.V.pack Rule.Kind.bag Rule.Casting.slotT us)
+                (Rule.V.pack Rule.Kind.bag Rule.Casting.slotT vs) =
+              Except.ok (Rule.V.b true)
+'Joint.SlotReads.stock' depends on axioms: [propext, Quot.sound]
+@Joint.SlotReads.givenRead : ∀ {r : Rule.Row},
+  Rule.Casting.Valid r →
+    ∃ ys,
+      Joint.SlotRelation.Formal.read r "F2.自带身份" = Except.ok (Rule.V.many Rule.Kind.seq Rule.Casting.roleT ys) ∧
+        Rule.Space.Safety.Elements ys Rule.Casting.roleT
+'Joint.SlotReads.givenRead' depends on axioms: [propext, Quot.sound]
+@Joint.SlotReads.columns : ∀ {r : Rule.Row},
+  Rule.Casting.Valid r →
+    ∃ us vs,
+      Joint.SlotBridge.readRows r = Except.ok (Rule.V.many Rule.Kind.seq Rule.Casting.slotT us) ∧
+        Joint.SlotRelation.Formal.read r "F2.槽" = Except.ok (Rule.V.many Rule.Kind.seq Rule.Casting.slotT vs) ∧
+          us.Perm vs
+'Joint.SlotReads.columns' depends on axioms: [propext, Quot.sound]
+@Joint.SlotReads.inventory : ∀ {r : Rule.Row} {m : String} {p : Joint.Structure},
+  Rule.Casting.Valid r →
+    Joint.SlotFields.Args r m p →
+      ∃ q vs ys,
+        Joint.Make.loadSlots m p = Except.ok q ∧
+          Joint.SlotRelation.Formal.read r "F2.槽" = Except.ok (Rule.V.many Rule.Kind.seq Rule.Casting.slotT vs) ∧
+            Joint.SlotRelation.Formal.read r "F2.自带身份" = Except.ok (Rule.V.many Rule.Kind.seq Rule.Casting.roleT ys) ∧
+              List.mapM Joint.Make.slot vs = Except.ok q.slots ∧
+                q.outsiders =
+                  List.filter (fun n => !ys.contains (Rule.V.key "身份" n) && !(m == "BTX+" && n == "因果残片"))
+                    (Joint.Make.identities m)
+'Joint.SlotReads.inventory' depends on axioms: [propext, Quot.sound]
+@Joint.SlotReads.loaded : ∀ {r : Rule.Row},
+  Rule.Casting.Valid r →
+    ∃ m p q vs,
+      Joint.SlotFields.Args r m p ∧
+        Joint.Make.loadSlots m p = Except.ok q ∧
+          Joint.SlotRelation.Formal.read r "F2.槽" = Except.ok (Rule.V.many Rule.Kind.seq Rule.Casting.slotT vs) ∧
+            List.mapM Joint.Make.slot vs = Except.ok q.slots
+'Joint.SlotReads.loaded' depends on axioms: [propext, Quot.sound]
+@Joint.SlotReads.load : ∀ {r : Rule.Row},
+  Rule.Casting.Valid r →
+    (∀ (ns : List String),
+        Joint.SlotRelation.Formal.read r "F1.A" =
+            Except.ok (Rule.V.many Rule.Kind.seq Rule.Casting.cardT (List.map (Rule.V.key "卡") ns)) →
+          ns.contains "临时工？" = false ∧
+            ∃ ps,
+              Joint.SlotRelation.Formal.values r = Except.ok ps ∧
+                List.map Prod.fst ps = List.filter Joint.Make.ordinary ns) →
+      ∀ (allow : Joint.AllowSlot), ∃ g xs, Joint.SlotRelation.Formal.load r allow = Except.ok (g, xs)
+'Joint.SlotReads.load' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.SlotRelation.civilian : Joint.Slot
+'Joint.SlotRelation.civilian' does not depend on any axioms
+Joint.SlotRelation.Input : Type
+'Joint.SlotRelation.Input' does not depend on any axioms
+Joint.SlotRelation.Input.names : Joint.SlotRelation.Input → List String
+'Joint.SlotRelation.Input.names' does not depend on any axioms
+Joint.SlotRelation.Input.cards : Joint.SlotRelation.Input → List String
+'Joint.SlotRelation.Input.cards' does not depend on any axioms
+Joint.SlotRelation.Input.stock : Joint.SlotRelation.Input → List Joint.Slot
+'Joint.SlotRelation.Input.stock' does not depend on any axioms
+Joint.SlotRelation.Input.domains : Joint.SlotRelation.Input → List (String × List Joint.Slot)
+'Joint.SlotRelation.Input.domains' does not depend on any axioms
+Joint.SlotRelation.Input.sorted : Joint.SlotRelation.Input → List (String × List Joint.Slot)
+'Joint.SlotRelation.Input.sorted' depends on axioms: [propext, Quot.sound]
+Joint.SlotRelation.Input.graph : Joint.SlotRelation.Input → List (List Joint.Slot)
+'Joint.SlotRelation.Input.graph' depends on axioms: [propext, Quot.sound]
+Joint.SlotRelation.Input.roles_eq : ∀ (g : Joint.SlotRelation.Input) {α : Type} (shrink : Bool)
+  (other : Unit → Joint.Family α),
+  Joint.Make.roles g.roster g.p g.allowed shrink other =
+    let outside :=
+      if g.names.contains "局外人" = true then List.map (fun k => [("局外人", some { front := k })]) g.p.outsiders else [[]];
+    let copy := if g.names.contains "模仿犯" = true then [("模仿犯", none)] else [];
+    if g.cards.length < g.p.slots.length then Joint.Family.ofList []
+    else
+      let extras := fun x => (Joint.Family.ofList outside).prod (other ());
+      Joint.Family.map
+        (fun x =>
+          match x with
+          | (xs, o, z) => ((List.map Prod.fst g.sorted).zip (List.map some xs) ++ o ++ copy, z))
+        (Joint.Make.assign g.graph g.stock shrink extras)
+'Joint.SlotRelation.Input.roles_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.SlotRelation.Input.order : ∀ (g : Joint.SlotRelation.Input), (List.map Prod.fst g.sorted).Perm g.cards
+'Joint.SlotRelation.Input.order' depends on axioms: [propext, Quot.sound]
+Joint.SlotRelation.Input.permits : Joint.SlotRelation.Input → List String → List Joint.Slot → Bool
+'Joint.SlotRelation.Input.permits' does not depend on any axioms
+Joint.SlotRelation.Input.fits : ∀ (g : Joint.SlotRelation.Input) (rs : List (String × List Joint.Slot)),
+  rs ⊆ g.domains →
+    ∀ (xs : List Joint.Slot),
+      xs ⊆ g.stock → (Joint.Matching.Fits (List.map Prod.snd rs) xs ↔ g.permits (List.map Prod.fst rs) xs = true)
+'Joint.SlotRelation.Input.fits' depends on axioms: [propext, Quot.sound]
+Joint.SlotRelation.Input.exactTest : Joint.SlotRelation.Input → List Joint.Slot → Bool
+'Joint.SlotRelation.Input.exactTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.SlotRelation.Input.exact_iff : ∀ (g : Joint.SlotRelation.Input) (xs : List Joint.Slot),
+  g.exactTest xs = true ↔ Joint.Matching.Valid g.graph g.stock xs
+'Joint.SlotRelation.Input.exact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.SlotRelation.Input.address : ∀ (g : Joint.SlotRelation.Input) (xs : List Joint.Slot) (shrink : Bool),
+  g.exactTest xs = true ↔
+    ∃ i,
+      i < (Joint.Matching.assignments g.graph g.stock shrink).size ∧
+        (Joint.Matching.assignments g.graph g.stock shrink).get i = some xs
+'Joint.SlotRelation.Input.address' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.SlotRelation.Input.length_ok : ∀ (g : Joint.SlotRelation.Input) {xs : List Joint.Slot},
+  g.exactTest xs = true → xs.length = g.cards.length ∧ g.p.slots.length ≤ g.cards.length
+'Joint.SlotRelation.Input.length_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.SlotRelation.Input.possible : Joint.SlotRelation.Input → Bool
+'Joint.SlotRelation.Input.possible' depends on axioms: [propext, Quot.sound]
+Joint.SlotRelation.Input.necessary : ∀ (g : Joint.SlotRelation.Input) {xs : List Joint.Slot},
+  g.exactTest xs = true → g.possible = true
+'Joint.SlotRelation.Input.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.SlotRelation.filled : List Joint.Slot → List Joint.Slot
+'Joint.SlotRelation.filled' does not depend on any axioms
+Joint.SlotRelation.padding : ∀ (xs : List Joint.Slot),
+  xs.Perm
+    (Joint.SlotRelation.filled xs ++
+      List.replicate (xs.length - (Joint.SlotRelation.filled xs).length) Joint.SlotRelation.civilian)
+'Joint.SlotRelation.padding' depends on axioms: [propext, Quot.sound]
+Joint.SlotRelation.bag_iff : ∀ (g : Joint.SlotRelation.Input) (xs : List Joint.Slot),
+  Joint.SlotRelation.filled g.p.slots = g.p.slots →
+    (g.exactTest xs = true ↔
+      xs.length = g.cards.length ∧
+        (Joint.SlotRelation.filled xs).Perm g.p.slots ∧ g.permits (List.map Prod.fst g.sorted) xs = true)
+'Joint.SlotRelation.bag_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.SlotRelation.Formal.resolved : Rule.E
+'Joint.SlotRelation.Formal.resolved' does not depend on any axioms
+Joint.SlotRelation.Formal.read : Rule.Row → String → Rule.Result Rule.V
+'Joint.SlotRelation.Formal.read' depends on axioms: [propext, Quot.sound]
+Joint.SlotRelation.Formal.values : Rule.Row → Rule.Result (List (String × Joint.Slot))
+'Joint.SlotRelation.Formal.values' depends on axioms: [propext, Quot.sound]
+@Joint.SlotRelation.Formal.required : {α : Type} → Option α → String → Rule.Result α
+'Joint.SlotRelation.Formal.required' does not depend on any axioms
+Joint.SlotRelation.Formal.load : Rule.Row → Joint.AllowSlot → Rule.Result (Joint.SlotRelation.Input × List Joint.Slot)
+'Joint.SlotRelation.Formal.load' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Joint.SlotRelation.Formal.parsed : ∀ {j : Lean.Json} {r : Rule.Row},
+  Rule.Casting.parse j = Except.ok r → Rule.Casting.decode j = Except.ok r ∧ Rule.Casting.Valid r
+'Joint.SlotRelation.Formal.parsed' depends on axioms: [propext, Quot.sound]
+Joint.SlotRelation.Choice : Type
+'Joint.SlotRelation.Choice' does not depend on any axioms
+Joint.SlotRelation.Choice.test : Joint.SlotRelation.Choice → Bool
+'Joint.SlotRelation.Choice.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.SlotRelation.Choice.gate : Joint.SlotRelation.Choice → String
+'Joint.SlotRelation.Choice.gate' does not depend on any axioms
+Joint.SlotRelation.Path : Type
+'Joint.SlotRelation.Path' does not depend on any axioms
+Joint.SlotRelation.Path.effective : Joint.SlotRelation.Path → Joint.SlotRelation.Choice
+'Joint.SlotRelation.Path.effective' does not depend on any axioms
+Joint.SlotRelation.Block : Type
+'Joint.SlotRelation.Block' does not depend on any axioms
+Joint.SlotRelation.indices : Joint.SlotRelation.Block → List Nat
+'Joint.SlotRelation.indices' does not depend on any axioms
+Joint.SlotRelation.atPath : Joint.SlotRelation.Block → Nat → Joint.SlotRelation.Choice
+'Joint.SlotRelation.atPath' does not depend on any axioms
+Joint.SlotRelation.accepted : Joint.SlotRelation.Block → Nat → Bool
+'Joint.SlotRelation.accepted' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.SlotRelation.tag : Joint.SlotRelation.Block → Nat → Joint.Support.Atom
+'Joint.SlotRelation.tag' does not depend on any axioms
+Joint.SlotRelation.part : Joint.SlotRelation.Block → Nat → Nat → Joint.Support.Atom
+'Joint.SlotRelation.part' does not depend on any axioms
+Joint.SlotRelation.row : Joint.SlotRelation.Block → Nat → Joint.Support.Domain → Joint.Support.Domain
+'Joint.SlotRelation.row' does not depend on any axioms
+Joint.SlotRelation.scope : Joint.SlotRelation.Block → List String
+'Joint.SlotRelation.scope' does not depend on any axioms
+Joint.SlotRelation.keys : ∀ (b : Joint.SlotRelation.Block) (i : Nat) {e : Joint.Support.Domain},
+  e ∈ Joint.ObservationLayer.product b.external →
+    List.map Prod.fst (Joint.SlotRelation.row b i e) = Joint.SlotRelation.scope b
+'Joint.SlotRelation.keys' depends on axioms: [propext, Quot.sound]
+@Joint.SlotRelation.unique_tag : ∀ {b : Joint.SlotRelation.Block} {i k : Nat} {e : Joint.Support.Domain},
+  Joint.SlotRelation.tag b i ∈ Joint.SlotRelation.row b k e → i = k
+'Joint.SlotRelation.unique_tag' depends on axioms: [propext, Quot.sound]
+Joint.SlotRelation.rows : Joint.SlotRelation.Block → (Nat → Bool) → List Joint.Support.Domain
+'Joint.SlotRelation.rows' does not depend on any axioms
+@Joint.SlotRelation.member : ∀ {b : Joint.SlotRelation.Block} {ok : Nat → Bool} {v : Joint.Support.Domain},
+  v ∈ Joint.SlotRelation.rows b ok ↔
+    ∃ i,
+      i ∈ Joint.SlotRelation.indices b ∧
+        ok i = true ∧ ∃ e, e ∈ Joint.ObservationLayer.product b.external ∧ Joint.SlotRelation.row b i e = v
+'Joint.SlotRelation.member' depends on axioms: [propext, Quot.sound]
+Joint.SlotRelation.relation : Joint.SlotRelation.Block → Joint.Support.Relation
+'Joint.SlotRelation.relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.SlotRelation.initial : Joint.SlotRelation.Block → Joint.Support.Branch
+'Joint.SlotRelation.initial' does not depend on any axioms
+Joint.SlotRelation.layer_scoped : ∀ (b : Joint.SlotRelation.Block), Joint.Support.Scoped (Joint.SlotRelation.relation b)
+'Joint.SlotRelation.layer_scoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.SlotRelation.result : Joint.SlotRelation.Block → Joint.Support.Domain
+'Joint.SlotRelation.result' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Joint.SlotRelation.witness : ∀ {b : Joint.SlotRelation.Block} {i : Nat} {e : Joint.Support.Domain},
+  i ∈ Joint.SlotRelation.indices b →
+    e ∈ Joint.ObservationLayer.product b.external →
+      Joint.SlotRelation.accepted b i = true →
+        Joint.SlotRelation.row b i e ⊆ (Joint.SlotRelation.initial b).domain ∧
+          ∀ (r : Joint.Support.Relation),
+            r ∈ [Joint.SlotRelation.relation b] → Joint.Support.Models (Joint.SlotRelation.row b i e) r
+'Joint.SlotRelation.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Joint.SlotRelation.stable_row : ∀ {b : Joint.SlotRelation.Block} {i : Nat} {e : Joint.Support.Domain},
+  i ∈ Joint.SlotRelation.indices b →
+    e ∈ Joint.ObservationLayer.product b.external →
+      (Joint.SlotRelation.row b i e ⊆ Joint.SlotRelation.result b ↔ Joint.SlotRelation.accepted b i = true)
+'Joint.SlotRelation.stable_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.SlotRelation.cells : Joint.SlotRelation.Block → List Joint.Support.BuildScan.Cell
+'Joint.SlotRelation.cells' does not depend on any axioms
+Joint.SlotRelation.readCell : Joint.SlotRelation.Block → Joint.Support.BuildScan.Cell → Option Joint.Support.Domain
+'Joint.SlotRelation.readCell' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.SlotRelation.plan : Joint.SlotRelation.Block → Joint.Support.BuildScan.Plan
+'Joint.SlotRelation.plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Joint.SlotRelation.enumerate : ∀ {α β : Type} (xs : List α) (f : α → β),
+  List.filterMap (fun k => Option.map f xs[k]?) (List.range xs.length) = List.map f xs
+'Joint.SlotRelation.enumerate' depends on axioms: [propext, Quot.sound]
+Joint.SlotRelation.built : ∀ (b : Joint.SlotRelation.Block),
+  Joint.Support.BuildScan.full (Joint.SlotRelation.plan b) = Joint.SlotRelation.relation b
+'Joint.SlotRelation.built' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.SlotRelation.generate : Joint.SlotRelation.Block → Nat → Joint.Support.Branch × List Joint.Support.Relation
+'Joint.SlotRelation.generate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.SlotRelation.restored : ∀ (b : Joint.SlotRelation.Block) (n : Nat),
+  Joint.SlotRelation.generate b n = (Joint.SlotRelation.initial b, [Joint.SlotRelation.relation b])
+'Joint.SlotRelation.restored' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Joint.SlotRelation.paused : ∀ {b : Joint.SlotRelation.Block} {i : Nat} {e : Joint.Support.Domain},
+  i ∈ Joint.SlotRelation.indices b →
+    e ∈ Joint.ObservationLayer.product b.external →
+      Joint.SlotRelation.accepted b i = true →
+        ∀ (n x y : Nat),
+          match Joint.SlotRelation.generate b n with
+          | (d, rs) =>
+            Joint.SlotRelation.row b i e ⊆ (Joint.Support.resume rs (Joint.Support.pump rs d rs x) y).branch.domain
+'Joint.SlotRelation.paused' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Joint.SlotRelation.scan_safe : ∀ {b : Joint.SlotRelation.Block} {i : Nat} {e : Joint.Support.Domain},
+  i ∈ Joint.SlotRelation.indices b →
+    e ∈ Joint.ObservationLayer.product b.external →
+      Joint.SlotRelation.accepted b i = true →
+        ∀ (d : Joint.Support.Branch),
+          Joint.SlotRelation.row b i e ⊆ d.domain →
+            ∀ (tail : List Joint.Support.Relation) (n : Nat),
+              let s := (Joint.Support.RowScan.start d (Joint.SlotRelation.relation b) tail).advance n;
+              Joint.SlotRelation.row b i e ⊆ s.old.domain ∧ Joint.SlotRelation.row b i e ⊆ s.finish.domain
+'Joint.SlotRelation.scan_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.SlotRelation.prepare : Nat →
+  List Joint.SlotRelation.Path → List (String × List String) → Option Joint.SlotRelation.Block
+'Joint.SlotRelation.prepare' does not depend on any axioms
+@Joint.SlotRelation.total : ∀ {b : Joint.SlotRelation.Block} {e : Joint.Support.Domain} {l : Nat}
+  {ps : List Joint.SlotRelation.Path} {dict : List (String × List String)},
+  Joint.SlotRelation.prepare l ps dict = some b →
+    e ∈ Joint.ObservationLayer.product b.external →
+      ∀ (k : Nat), (List.map Prod.fst (Joint.SlotRelation.row b k e)).Nodup ∧ b.paths = ps
+'Joint.SlotRelation.total' depends on axioms: [propext, Quot.sound]
+@Joint.SlotRelation.position : ∀ {b : Joint.SlotRelation.Block} {i : Nat} {e : Joint.Support.Domain}
+  {p : Joint.SlotRelation.Path},
+  b.paths[i]? = some p →
+    e ∈ Joint.ObservationLayer.product b.external →
+      (Joint.SlotRelation.row b i e ⊆ Joint.SlotRelation.result b ↔ p.effective.test = true)
+'Joint.SlotRelation.position' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Joint.SlotRelation.fixed_iff : ∀ {b : Joint.SlotRelation.Block} {i : Nat} {e : Joint.Support.Domain}
+  {p : Joint.SlotRelation.Path} {g : Joint.SlotRelation.Input} {xs : List Joint.Slot},
+  b.paths[i]? = some p →
+    e ∈ Joint.ObservationLayer.product b.external →
+      p.effective = Joint.SlotRelation.Choice.fixed g (some xs) →
+        g.names.contains "临时工？" = false →
+          (Joint.SlotRelation.row b i e ⊆ Joint.SlotRelation.result b ↔ Joint.Matching.Valid g.graph g.stock xs)
+'Joint.SlotRelation.fixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Joint.SlotRelation.partial_kept : ∀ {b : Joint.SlotRelation.Block} {i : Nat} {e : Joint.Support.Domain}
+  {p : Joint.SlotRelation.Path} {g : Joint.SlotRelation.Input} {xs : List Joint.Slot},
+  b.paths[i]? = some p →
+    e ∈ Joint.ObservationLayer.product b.external →
+      p.effective = Joint.SlotRelation.Choice.fixed g none →
+        Joint.Matching.Valid g.graph g.stock xs → Joint.SlotRelation.row b i e ⊆ Joint.SlotRelation.result b
+'Joint.SlotRelation.partial_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Joint.SlotRelation.unknown_kept : ∀ {b : Joint.SlotRelation.Block} {i : Nat} {e : Joint.Support.Domain}
+  {p : Joint.SlotRelation.Path},
+  b.paths[i]? = some p →
+    e ∈ Joint.ObservationLayer.product b.external →
+      p.effective = Joint.SlotRelation.Choice.unknown → Joint.SlotRelation.row b i e ⊆ Joint.SlotRelation.result b
+'Joint.SlotRelation.unknown_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Joint.SlotRelation.universal : ∀ {b : Joint.SlotRelation.Block} {i : Nat} {e : Joint.Support.Domain}
+  {p : Joint.SlotRelation.Path},
+  b.paths[i]? = some p →
+    e ∈ Joint.ObservationLayer.product b.external →
+      p.source = "U" → Joint.SlotRelation.row b i e ⊆ Joint.SlotRelation.result b
+'Joint.SlotRelation.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.SlotRelation.Bridge : Joint.SlotRelation.Input → List Joint.Slot → Prop
+'Joint.SlotRelation.Bridge' depends on axioms: [propext, Quot.sound]
+Joint.SlotRelation.fromRaw : String → Joint.AllowSlot → Rule.Result (Joint.SlotRelation.Input × List Joint.Slot)
+'Joint.SlotRelation.fromRaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Joint.SlotRelation.formal_iff : ∀ {g : Joint.SlotRelation.Input} {xs : List Joint.Slot} (raw : String)
+  (allow : Joint.AllowSlot),
+  Joint.SlotRelation.fromRaw raw allow = Except.ok (g, xs) ↔
+    ∃ j,
+      Lean.Json.parse raw = Except.ok j ∧
+        ∃ r,
+          (Rule.Casting.decode j = Except.ok r ∧ Rule.Casting.Valid r) ∧
+            ∃ t,
+              Joint.SlotRelation.Formal.read r "F2.获配" = Except.ok (Rule.V.null t) ∧
+                Joint.SlotRelation.Formal.load r allow = Except.ok (g, xs)
+'Joint.SlotRelation.formal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Joint.SlotRelation.formal_pause : ∀ {b : Joint.SlotRelation.Block} {i : Nat} {e : Joint.Support.Domain}
+  {p : Joint.SlotRelation.Path} {g : Joint.SlotRelation.Input} {xs : List Joint.Slot} {allow : Joint.AllowSlot},
+  b.paths[i]? = some p →
+    e ∈ Joint.ObservationLayer.product b.external →
+      p.effective = Joint.SlotRelation.Choice.fixed g (some xs) →
+        Joint.SlotRelation.fromRaw p.raw allow = Except.ok (g, xs) →
+          Joint.SlotRelation.Bridge g xs →
+            ∀ (n x y : Nat),
+              (∃ j r,
+                  Lean.Json.parse p.raw = Except.ok j ∧ Rule.Casting.decode j = Except.ok r ∧ Rule.Casting.Valid r) ∧
+                match Joint.SlotRelation.generate b n with
+                | (d, rs) =>
+                  Joint.SlotRelation.row b i e ⊆
+                    (Joint.Support.resume rs (Joint.Support.pump rs d rs x) y).branch.domain
+'Joint.SlotRelation.formal_pause' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.SlotRelation.checked : String → Joint.AllowSlot → Joint.SlotRelation.Choice
+'Joint.SlotRelation.checked' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.SlotRelation.checked_safe : ∀ (raw : String) (allow : Joint.AllowSlot),
+  (Joint.SlotRelation.checked raw allow).test = true
+'Joint.SlotRelation.checked_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Joint.SlotRows.same : ∀ {l m : Rule.Library} (s : Rule.Snapshot) (e : Rule.E),
+  (∀ (k : String), k ∈ e.links → Rule.locate k l = Rule.locate k m) →
+    ∀ (ρ : Rule.Row), Rule.eval l s ρ e = Rule.eval m s ρ e
+'Joint.SlotRows.same' depends on axioms: [propext, Quot.sound]
+Joint.SlotRows.leftDef : Rule.Formula
+'Joint.SlotRows.leftDef' does not depend on any axioms
+Joint.SlotRows.stockDef : Rule.Formula
+'Joint.SlotRows.stockDef' does not depend on any axioms
+Joint.SlotRows.tailLib : List Rule.Formula
+'Joint.SlotRows.tailLib' does not depend on any axioms
+Joint.SlotRows.left : ∀ (s : Rule.Snapshot) (ρ : Rule.Row),
+  Rule.eval Rule.Casting.library s ρ Joint.SlotBridge.allocationRows =
+    Rule.eval (Joint.SlotValid.castDef :: Joint.SlotValid.deps) s ρ Joint.SlotBridge.allocationRows
+'Joint.SlotRows.left' depends on axioms: [propext, Quot.sound]
+@Joint.SlotRows.extraCheck : ∀ {r : Rule.Row},
+  Rule.Casting.Valid r →
+    Rule.check Rule.Casting.schema 0 (Joint.SlotRows.leftDef :: Rule.Casting.library) = Except.ok ()
+'Joint.SlotRows.extraCheck' depends on axioms: [propext, Quot.sound]
+Joint.SlotRows.right : ∀ (r : Rule.Row) (x : Rule.V),
+  Joint.SlotRelation.Formal.read r "F2.槽" = Except.ok x ↔
+    Rule.check Rule.Casting.schema 0 Rule.Casting.library = Except.ok () ∧
+      Rule.eval Joint.SlotValid.deps (Joint.SlotValid.view r) Joint.SlotValid.unitRow Rule.Casting.slots = Except.ok x ∧
+        x.valid = true ∧ x.ty = Rule.Casting.seqT Rule.Casting.slotT
+'Joint.SlotRows.right' depends on axioms: [propext, Quot.sound]
+@Joint.SlotRows.appendStep : ∀ {z : Rule.V} {l : Rule.Library} {s : Rule.Snapshot} {ρ : List (String × Rule.V)}
+  {e : Rule.E} {t : Rule.Ty} {xs : List Rule.V} {y : Rule.V},
+  Rule.eval l s (("分配卡", y) :: ("累计.分配卡", Rule.V.many Rule.Kind.seq t xs) :: ρ) ((Rule.Casting.acc "分配卡").cat e) =
+      Except.ok z →
+    ∃ ys, z = Rule.V.many Rule.Kind.seq t (xs ++ ys)
+'Joint.SlotRows.appendStep' depends on axioms: [propext, Quot.sound]
+@Joint.SlotRows.sequence : ∀ {l : Rule.Library} {s : Rule.Snapshot} {ρ : List (String × Rule.V)} {e : Rule.E}
+  {t : Rule.Ty} {xs : List Rule.V} {z : Rule.V} (vs : List Rule.V),
+  List.foldlM (fun a y => Rule.eval l s (("分配卡", y) :: ("累计.分配卡", a) :: ρ) ((Rule.Casting.acc "分配卡").cat e))
+        (Rule.V.many Rule.Kind.seq t xs) vs =
+      Except.ok z →
+    ∃ ys, z = Rule.V.many Rule.Kind.seq t ys
+'Joint.SlotRows.sequence' depends on axioms: [propext, Quot.sound]
+@Joint.SlotRows.shape : ∀ {l : Rule.Library} {s : Rule.Snapshot} {ρ : Rule.Row} {z : Rule.V},
+  Rule.eval l s ρ Joint.SlotBridge.allocationRows = Except.ok z →
+    ∃ ys, z = Rule.V.many Rule.Kind.seq Rule.Casting.slotT ys
+'Joint.SlotRows.shape' depends on axioms: [propext, Quot.sound]
+@Joint.SlotRows.transfer : ∀ {t : Rule.Ty} {us vs : List Rule.V},
+  Rule.Binary.eq.apply (Rule.V.pack Rule.Kind.bag t us) (Rule.V.pack Rule.Kind.bag t vs) = Except.ok (Rule.V.b true) →
+    (Rule.V.many Rule.Kind.seq t vs).valid = true → us.Perm vs ∧ (Rule.V.many Rule.Kind.seq t us).valid = true
+'Joint.SlotRows.transfer' depends on axioms: [propext, Quot.sound]
+@Joint.SlotRows.raw : ∀ {r : Rule.Row},
+  Rule.Casting.Valid r →
+    ∃ j us vs,
+      Rule.eval Rule.Casting.library (Joint.SlotValid.view r) Joint.SlotValid.unitRow Joint.SlotBridge.allocationRows =
+          Except.ok (Rule.V.many Rule.Kind.seq Rule.Casting.slotT us) ∧
+        Rule.eval Joint.SlotValid.deps (Joint.SlotValid.view r) Joint.SlotValid.unitRow Rule.Casting.slots =
+            Except.ok (Rule.V.many j Rule.Casting.slotT vs) ∧
+          Rule.Binary.eq.apply (Rule.V.pack Rule.Kind.bag Rule.Casting.slotT us)
+              (Rule.V.pack Rule.Kind.bag Rule.Casting.slotT vs) =
+            Except.ok (Rule.V.b true)
+'Joint.SlotRows.raw' depends on axioms: [propext, Quot.sound]
+@Joint.SlotRows.columns : ∀ {r : Rule.Row} {g : Joint.SlotRelation.Input} {xs : List Joint.Slot},
+  Rule.Casting.Valid r →
+    Joint.SlotRelation.Formal.load r Joint.allowAll = Except.ok (g, xs) →
+      ∃ us vs,
+        Rule.eval (Joint.SlotValid.castDef :: Joint.SlotValid.deps) (Joint.SlotValid.view r) Joint.SlotValid.unitRow
+              Joint.SlotBridge.allocationRows =
+            Except.ok (Rule.V.many Rule.Kind.seq Rule.Casting.slotT us) ∧
+          Rule.eval Joint.SlotValid.deps (Joint.SlotValid.view r) Joint.SlotValid.unitRow Rule.Casting.slots =
+              Except.ok (Rule.V.many Rule.Kind.seq Rule.Casting.slotT vs) ∧
+            Joint.SlotBridge.readRows r = Except.ok (Rule.V.many Rule.Kind.seq Rule.Casting.slotT us) ∧
+              Joint.SlotRelation.Formal.read r "F2.槽" = Except.ok (Rule.V.many Rule.Kind.seq Rule.Casting.slotT vs) ∧
+                us.Perm vs ∧
+                  Rule.Binary.eq.apply (Rule.V.pack Rule.Kind.bag Rule.Casting.slotT us)
+                      (Rule.V.pack Rule.Kind.bag Rule.Casting.slotT vs) =
+                    Except.ok (Rule.V.b true)
+'Joint.SlotRows.columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.SlotRows.free : Rule.E → List String
+'Joint.SlotRows.free' does not depend on any axioms
+Joint.SlotRows.scope : ∀ (l : Rule.Library) (s : Rule.Snapshot) (e : Rule.E) {ρ τ : Rule.Row},
+  (∀ (k : String), k ∈ Joint.SlotRows.free e → List.lookup k ρ = List.lookup k τ) →
+    Rule.eval l s ρ e = Rule.eval l s τ e
+'Joint.SlotRows.scope' depends on axioms: [propext, Quot.sound]
+Joint.SlotRows.cardVar : Rule.E
+'Joint.SlotRows.cardVar' does not depend on any axioms
+Joint.SlotRows.face : Rule.E
+'Joint.SlotRows.face' does not depend on any axioms
+Joint.SlotRows.testFace : Rule.E
+'Joint.SlotRows.testFace' does not depend on any axioms
+Joint.SlotRows.leftItem : Rule.E
+'Joint.SlotRows.leftItem' does not depend on any axioms
+Joint.SlotRows.fullItem : Rule.E
+'Joint.SlotRows.fullItem' does not depend on any axioms
+Joint.SlotRows.env : Rule.V → Rule.V → Rule.V → Rule.Row
+'Joint.SlotRows.env' does not depend on any axioms
+Joint.SlotRows.independent : ∀ (s : Rule.Snapshot) (x a b z : Rule.V),
+  Rule.eval Rule.Casting.library s (Joint.SlotRows.env x a z) Joint.SlotRows.leftItem =
+    Rule.eval Rule.Casting.library s (Joint.SlotRows.env x b z) Joint.SlotRows.leftItem
+'Joint.SlotRows.independent' depends on axioms: [propext, Quot.sound]
+Joint.SlotRows.plain : Rule.V
+'Joint.SlotRows.plain' does not depend on any axioms
+Joint.SlotRows.blank : Rule.V
+'Joint.SlotRows.blank' does not depend on any axioms
+Joint.SlotRows.project : Rule.V → List Rule.V
+'Joint.SlotRows.project' depends on axioms: [propext]
+@Joint.SlotRows.item : ∀ {s : Rule.Snapshot} {ρ : Rule.Row} {t : Rule.Ty} {ws : List Rule.V},
+  Rule.eval Rule.Casting.library s ρ Joint.SlotRows.fullItem = Except.ok (Rule.V.many Rule.Kind.seq t ws) →
+    ∃ u,
+      Rule.eval Rule.Casting.library s ρ Joint.SlotRows.leftItem =
+        Except.ok (Rule.V.many Rule.Kind.seq u (List.flatMap Joint.SlotRows.project ws))
+'Joint.SlotRows.item' depends on axioms: [propext, Quot.sound]
+Joint.SlotRows.stepAt : Rule.Snapshot → Rule.V → Rule.E → Rule.V → Rule.V → Rule.Result Rule.V
+'Joint.SlotRows.stepAt' depends on axioms: [propext, Quot.sound]
+Joint.SlotRows.push : ∀ (s : Rule.Snapshot) (z x : Rule.V) (e : Rule.E) (t : Rule.Ty) (xs : List Rule.V),
+  Joint.SlotRows.stepAt s z e (Rule.V.many Rule.Kind.seq t xs) x = do
+    let v ← Rule.eval Rule.Casting.library s (Joint.SlotRows.env x (Rule.V.many Rule.Kind.seq t xs) z) e
+    Rule.Binary.append.apply (Rule.V.many Rule.Kind.seq t xs) v
+'Joint.SlotRows.push' depends on axioms: [propext, Quot.sound]
+Joint.SlotRows.named : Rule.Ty
+'Joint.SlotRows.named' does not depend on any axioms
+@Joint.SlotRows.together : ∀ {s : Rule.Snapshot} {z out : Rule.V} (vs xs : List Rule.V),
+  List.foldlM (Joint.SlotRows.stepAt s z Joint.SlotRows.fullItem) (Rule.V.many Rule.Kind.seq Joint.SlotRows.named xs)
+        vs =
+      Except.ok out →
+    ∃ ys,
+      out = Rule.V.many Rule.Kind.seq Joint.SlotRows.named ys ∧
+        List.foldlM (Joint.SlotRows.stepAt s z Joint.SlotRows.leftItem)
+            (Rule.V.many Rule.Kind.seq Rule.Casting.slotT (List.flatMap Joint.SlotRows.project xs)) vs =
+          Except.ok (Rule.V.many Rule.Kind.seq Rule.Casting.slotT (List.flatMap Joint.SlotRows.project ys))
+'Joint.SlotRows.together' depends on axioms: [propext, Quot.sound]
+Joint.SlotRows.decodePair : Rule.V → Rule.Result (String × Joint.Slot)
+'Joint.SlotRows.decodePair' does not depend on any axioms
+@Joint.SlotRows.ordered : ∀ {r : Rule.Row} {ps : List (String × Joint.Slot)},
+  Joint.SlotRelation.Formal.values r = Except.ok ps →
+    ∃ ys,
+      List.mapM Joint.SlotRows.decodePair ys = Except.ok ps ∧
+        Rule.V.validItems Joint.SlotRows.named ys = true ∧
+          Rule.eval Rule.Casting.library (Joint.SlotValid.view r) Joint.SlotValid.unitRow
+              Joint.SlotBridge.allocationRows =
+            Except.ok (Rule.V.many Rule.Kind.seq Rule.Casting.slotT (List.flatMap Joint.SlotRows.project ys))
+'Joint.SlotRows.ordered' depends on axioms: [propext, Quot.sound]
+@Joint.SlotRows.emptySlot : ∀ {x : Rule.V},
+  x.ty = Rule.Casting.slotT → Joint.Make.slot x = Except.ok Joint.SlotRelation.civilian → x = Joint.SlotRows.blank
+'Joint.SlotRows.emptySlot' depends on axioms: [propext, Quot.sound]
+@Joint.SlotRows.decoded : ∀ {ys : List Rule.V} {ps : List (String × Joint.Slot)},
+  Rule.V.validItems Joint.SlotRows.named ys = true →
+    List.mapM Joint.SlotRows.decodePair ys = Except.ok ps →
+      List.mapM Joint.Make.slot (List.flatMap Joint.SlotRows.project ys) =
+        Except.ok (Joint.SlotRelation.filled (List.map Prod.snd ps))
+'Joint.SlotRows.decoded' depends on axioms: [propext, Quot.sound]
+@Joint.SlotRows.evidence : ∀ {r : Rule.Row} {g : Joint.SlotRelation.Input} {xs : List Joint.Slot},
+  Rule.Casting.Valid r →
+    Joint.SlotRelation.Formal.load r Joint.allowAll = Except.ok (g, xs) → Joint.SlotBridge.Evidence r
+'Joint.SlotRows.evidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Joint.SlotRows.loaded : ∀ {r : Rule.Row} {g : Joint.SlotRelation.Input} {xs : List Joint.Slot},
+  Rule.Casting.Valid r →
+    Joint.SlotRelation.Formal.load r Joint.allowAll = Except.ok (g, xs) → Joint.SlotRelation.Bridge g xs
+'Joint.SlotRows.loaded' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Joint.SlotRows.acceptedRaw : ∀ {w : String} {g : Joint.SlotRelation.Input} {xs : List Joint.Slot},
+  Joint.SlotRelation.fromRaw w Joint.allowAll = Except.ok (g, xs) →
+    Joint.SlotRelation.checked w Joint.allowAll = Joint.SlotRelation.Choice.fixed g (some xs) ∧ g.exactTest xs = true
+'Joint.SlotRows.acceptedRaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Joint.SlotSupport.raw : ∀ {w : String} {j : Lean.Json} {r : Rule.Row},
+  Lean.Json.parse w = Except.ok j →
+    Rule.Casting.decode j = Except.ok r →
+      Rule.Casting.Valid r →
+        ∀ (allow : Joint.AllowSlot),
+          ∃ g xs,
+            Joint.SlotRelation.Formal.load r allow = Except.ok (g, xs) ∧
+              Joint.SlotRelation.fromRaw w allow = Except.ok (g, xs)
+'Joint.SlotSupport.raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.SlotSupport.Supported : String → Joint.AllowSlot → Prop
+'Joint.SlotSupport.Supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Joint.SlotSupport.allSlots : ∀ {w : String} {j : Lean.Json} {r : Rule.Row},
+  Lean.Json.parse w = Except.ok j →
+    Rule.Casting.decode j = Except.ok r → Rule.Casting.Valid r → Joint.SlotSupport.Supported w Joint.allowAll
+'Joint.SlotSupport.allSlots' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Joint.SlotSupport.noGains : ∀ {w : String} {j : Lean.Json} {r : Rule.Row},
+  Lean.Json.parse w = Except.ok j →
+    Rule.Casting.decode j = Except.ok r →
+      Rule.Casting.Valid r →
+        ∀ (q : Joint.Query),
+          (Joint.Support.gainsOf q).isEmpty = true → Joint.SlotSupport.Supported w (Joint.Support.restrictSlots q)
+'Joint.SlotSupport.noGains' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Joint.SlotSupport.dataOf : ∀ {r : Rule.Row} {g : Joint.SlotRelation.Input} {xs : List Joint.Slot}
+  {allow : Joint.AllowSlot},
+  Joint.SlotRelation.Formal.load r allow = Except.ok (g, xs) →
+    g.allowed = allow ∧
+      ∃ ps,
+        Joint.SlotRelation.Formal.values r = Except.ok ps ∧
+          List.map Prod.fst ps = g.cards ∧
+            List.mapM (fun a => Joint.SlotBridge.fetch ps a.fst) g.sorted = Except.ok xs ∧
+              ∃ t vs,
+                Joint.SlotRelation.Formal.read r "F2.槽" = Except.ok (Rule.V.many Rule.Kind.seq t vs) ∧
+                  List.mapM Joint.Make.slot vs = Except.ok g.p.slots
+'Joint.SlotSupport.dataOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.SlotSupport.Permitted : Joint.SlotRelation.Input → List (String × Joint.Slot) → Prop
+'Joint.SlotSupport.Permitted' does not depend on any axioms
+Joint.SlotSupport.permitsPairs : ∀ (g : Joint.SlotRelation.Input) (ps : List (String × Joint.Slot)),
+  g.permits (List.map Prod.fst ps) (List.map Prod.snd ps) = true ↔ Joint.SlotSupport.Permitted g ps
+'Joint.SlotSupport.permitsPairs' depends on axioms: [propext, Quot.sound]
+@Joint.SlotSupport.paired : ∀ {g : Joint.SlotRelation.Input} {xs : List Joint.Slot} {ps : List (String × Joint.Slot)},
+  g.cards.Nodup →
+    List.map Prod.fst ps = g.cards →
+      List.mapM (fun a => Joint.SlotBridge.fetch ps a.fst) g.sorted = Except.ok xs →
+        ∃ qs, qs.Perm ps ∧ List.map Prod.fst qs = List.map Prod.fst g.sorted ∧ List.map Prod.snd qs = xs
+'Joint.SlotSupport.paired' depends on axioms: [propext, Quot.sound]
+@Joint.SlotSupport.criterion : ∀ {r : Rule.Row} {g : Joint.SlotRelation.Input} {xs : List Joint.Slot}
+  {allow : Joint.AllowSlot},
+  Rule.Casting.Valid r →
+    Joint.SlotRelation.Formal.load r allow = Except.ok (g, xs) →
+      ∀ {ps : List (String × Joint.Slot)},
+        Joint.SlotRelation.Formal.values r = Except.ok ps →
+          g.allowed = allow ∧
+            List.map Prod.fst ps = g.cards ∧
+              (Joint.SlotRelation.filled xs).Perm g.p.slots ∧ (g.exactTest xs = true ↔ Joint.SlotSupport.Permitted g ps)
+'Joint.SlotSupport.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Joint.SlotSupport.master_iff : ∀ {r : Rule.Row} {g : Joint.SlotRelation.Input} {xs : List Joint.Slot}
+  (q : Joint.Query),
+  Rule.Casting.Valid r →
+    Joint.SlotRelation.Formal.load r (Joint.Support.restrictSlots q) = Except.ok (g, xs) →
+      ∀ {ps : List (String × Joint.Slot)},
+        Joint.SlotRelation.Formal.values r = Except.ok ps →
+          (g.exactTest xs = true ↔
+            (Joint.Support.gainsOf q).isEmpty = false →
+              g.p.y = "FS.R3" →
+                g.p.x = ["FS.R6"] →
+                  ∀ (z : String × Joint.Slot),
+                    z ∈ ps →
+                      z.snd.front = Joint.Support.master →
+                        (Joint.Support.master, z.fst) ∈ (Joint.Support.inference q).domain)
+'Joint.SlotSupport.master_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Joint.SlotSupport.original : ∀ {w : String} {j : Lean.Json} {r : Rule.Row},
+  Lean.Json.parse w = Except.ok j →
+    Rule.Casting.decode j = Except.ok r →
+      Rule.Casting.Valid r →
+        ∀ (allow : Joint.AllowSlot),
+          ∃ g xs ps,
+            Joint.SlotRelation.fromRaw w allow = Except.ok (g, xs) ∧
+              Joint.SlotRelation.Formal.load r allow = Except.ok (g, xs) ∧
+                Joint.SlotRelation.Formal.values r = Except.ok ps ∧
+                  List.map Prod.fst ps = g.cards ∧
+                    (∃ qs, qs.Perm ps ∧ List.map Prod.fst qs = List.map Prod.fst g.sorted ∧ List.map Prod.snd qs = xs) ∧
+                      (Joint.SlotRelation.filled xs).Perm g.p.slots ∧
+                        (g.exactTest xs = true ↔
+                          ∀ (z : String × Joint.Slot), z ∈ ps → allow g.p.y g.p.x z.fst z.snd.front z.snd.back = true)
+'Joint.SlotSupport.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.SlotValid.view : Rule.Row → Rule.Snapshot
+'Joint.SlotValid.view' does not depend on any axioms
+Joint.SlotValid.rest : List Rule.Formula
+'Joint.SlotValid.rest' does not depend on any axioms
+Joint.SlotValid.unitRow : Rule.Row
+'Joint.SlotValid.unitRow' does not depend on any axioms
+@Joint.SlotValid.root : ∀ {σ : Rule.Schema} {p : Nat} {l : Rule.Library} {s : Rule.Snapshot} {k : String} {a : Rule.V}
+  {d : Rule.Formula} {ds : Rule.Library} {x : Rule.V},
+  Rule.locate k l = some (d, ds) →
+    (Rule.query σ p l s k a = Except.ok x ↔
+      Rule.check σ p l = Except.ok () ∧
+        a.valid = true ∧
+          a.ty = d.input ∧
+            Rule.eval ds (Rule.restrict σ p s) [(d.arg, a)] d.body = Except.ok x ∧ x.valid = true ∧ x.ty = d.output)
+'Joint.SlotValid.root' depends on axioms: [propext, Quot.sound]
+@Joint.SlotValid.binding : ∀ {l : Rule.Library} {s : Rule.Snapshot} {ρ : Rule.Row} {k : String} {e b : Rule.E}
+  {x : Rule.V},
+  Rule.eval l s ρ (Rule.E.bind k e b) = Except.ok x →
+    ∃ y, Rule.eval l s ρ e = Except.ok y ∧ Rule.eval l s ((k, y) :: ρ) b = Except.ok x
+'Joint.SlotValid.binding' depends on axioms: [propext, Quot.sound]
+@Joint.SlotValid.branch : ∀ {l : Rule.Library} {s : Rule.Snapshot} {ρ : Rule.Row} {e b c : Rule.E} {x : Rule.V},
+  Rule.eval l s ρ (e.cond b c) = Except.ok x →
+    Rule.eval l s ρ e = Except.ok (Rule.V.b true) ∧ Rule.eval l s ρ b = Except.ok x ∨
+      Rule.eval l s ρ e = Except.ok (Rule.V.b false) ∧ Rule.eval l s ρ c = Except.ok x
+'Joint.SlotValid.branch' depends on axioms: [propext, Quot.sound]
+@Joint.SlotValid.step : ∀ {l : Rule.Library} {s : Rule.Snapshot} {ρ : Rule.Row} {k : String} {e : Rule.E}
+  {tail : List (String × Rule.E)},
+  Rule.eval l s ρ (Rule.Casting.firstProblem ((k, e) :: tail)) = Except.ok (Rule.V.null Rule.Casting.problemT) →
+    ∃ t,
+      Rule.eval l s ρ (Rule.Casting.expr k) = Except.ok (Rule.V.null t) ∧
+        Rule.eval l s (("诊断", Rule.V.null t) :: ρ) (Rule.Casting.firstProblem tail) =
+          Except.ok (Rule.V.null Rule.Casting.problemT)
+'Joint.SlotValid.step' depends on axioms: [propext, Quot.sound]
+@Joint.SlotValid.skipChecks : ∀ {l : Rule.Library} {s : Rule.Snapshot} {ρ : Rule.Row} {tail : List (String × Rule.E)}
+  (pre : List (String × Rule.E)),
+  Rule.eval l s ρ (Rule.Casting.firstProblem (pre ++ tail)) = Except.ok (Rule.V.null Rule.Casting.problemT) →
+    ∃ env, Rule.eval l s env (Rule.Casting.firstProblem tail) = Except.ok (Rule.V.null Rule.Casting.problemT)
+'Joint.SlotValid.skipChecks' depends on axioms: [propext, Quot.sound]
+@Joint.SlotValid.call : ∀ {l : Rule.Library} {s : Rule.Snapshot} {ρ : Rule.Row} {k : String} {d : Rule.Formula}
+  {ds : Rule.Library},
+  Rule.locate k l = some (d, ds) →
+    Rule.eval l s ρ (Rule.Casting.expr k) = Rule.eval ds s [(d.arg, Rule.V.b true)] d.body
+'Joint.SlotValid.call' depends on axioms: [propext, Quot.sound]
+Joint.SlotValid.test : Rule.E → String → Rule.E
+'Joint.SlotValid.test' does not depend on any axioms
+@Joint.SlotValid.passed : ∀ {l : Rule.Library} {s : Rule.Snapshot} {ρ : Rule.Row} {e : Rule.E} {field : String}
+  {t : Rule.Ty},
+  Rule.eval l s ρ (Joint.SlotValid.test e field) = Except.ok (Rule.V.null t) →
+    Rule.eval l s ρ e = Except.ok (Rule.V.b true) ∧ t = Rule.Casting.problemT
+'Joint.SlotValid.passed' depends on axioms: [propext, Quot.sound]
+Joint.SlotValid.castDef : Rule.Formula
+'Joint.SlotValid.castDef' does not depend on any axioms
+Joint.SlotValid.allocDef : Rule.Formula
+'Joint.SlotValid.allocDef' does not depend on any axioms
+Joint.SlotValid.deps : Rule.Library
+'Joint.SlotValid.deps' does not depend on any axioms
+@Joint.SlotValid.checks : ∀ {r : Rule.Row},
+  Rule.Casting.Valid r →
+    Rule.check Rule.Casting.schema 0 Rule.Casting.library = Except.ok () ∧
+      Rule.eval (Joint.SlotValid.castDef :: Joint.SlotValid.deps) (Joint.SlotValid.view r) Joint.SlotValid.unitRow
+            Rule.Casting.allocationOK =
+          Except.ok (Rule.V.b true) ∧
+        Rule.eval Joint.SlotValid.deps (Joint.SlotValid.view r) Joint.SlotValid.unitRow Rule.Casting.castOK =
+          Except.ok (Rule.V.b true)
+'Joint.SlotValid.checks' depends on axioms: [propext, Quot.sound]
+@Joint.SlotValid.reads : ∀ {r : Rule.Row},
+  Rule.Casting.Valid r →
+    Joint.SlotRelation.Formal.read r "F2.角色" = Except.ok (Rule.V.null Rule.Casting.problemT) ∧
+      Joint.SlotRelation.Formal.read r "F2.获配" = Except.ok (Rule.V.null Rule.Casting.problemT)
+'Joint.SlotValid.reads' depends on axioms: [propext, Quot.sound]
+@Joint.SlotValid.firstTest : ∀ {l : Rule.Library} {s : Rule.Snapshot} {ρ : Rule.Row} {e b : Rule.E},
+  Rule.eval l s ρ (Rule.Casting.both e b) = Except.ok (Rule.V.b true) → Rule.eval l s ρ e = Except.ok (Rule.V.b true)
+'Joint.SlotValid.firstTest' depends on axioms: [propext, Quot.sound]
+@Joint.SlotValid.distinctTest : ∀ {r : Rule.Row},
+  Rule.Casting.Valid r →
+    ∃ z,
+      Rule.eval Joint.SlotValid.deps (Joint.SlotValid.view r) Joint.SlotValid.unitRow Rule.Casting.slots = Except.ok z ∧
+        Rule.eval Joint.SlotValid.deps (Joint.SlotValid.view r) (("槽表", z) :: Joint.SlotValid.unitRow)
+            (Rule.Casting.distinctSeq Rule.Casting.names) =
+          Except.ok (Rule.V.b true)
+'Joint.SlotValid.distinctTest' depends on axioms: [propext, Quot.sound]
+Joint.SlotValid.nameDef : Rule.Formula
+'Joint.SlotValid.nameDef' does not depend on any axioms
+Joint.SlotValid.afterA : List Rule.Formula
+'Joint.SlotValid.afterA' does not depend on any axioms
+Joint.SlotValid.nameEval : ∀ (r ρ : Rule.Row),
+  Rule.eval Joint.SlotValid.deps (Joint.SlotValid.view r) ρ Rule.Casting.names =
+    Rule.eval Joint.SlotValid.afterA (Joint.SlotValid.view r) Joint.SlotValid.unitRow Joint.SlotValid.nameDef.body
+'Joint.SlotValid.nameEval' depends on axioms: [propext, Quot.sound]
+@Joint.SlotValid.compareNames : ∀ {l : Rule.Library} {s : Rule.Snapshot} {ρ : Rule.Row} {e : Rule.E} {vs : List Rule.V},
+  Rule.eval l s ρ (Rule.Casting.distinctSeq e) = Except.ok (Rule.V.b true) →
+    Rule.eval l s ρ e = Except.ok (Rule.V.many Rule.Kind.seq Rule.Casting.cardT vs) →
+      Rule.Binary.eq.apply (Rule.V.n vs.length)
+          (Rule.V.n
+            (Rule.arrange Rule.Kind.set (fun a b => decide ((Lean.toJson a).compress ≤ (Lean.toJson b).compress))
+                vs).length) =
+        Except.ok (Rule.V.b true)
+'Joint.SlotValid.compareNames' depends on axioms: [propext, Quot.sound]
+@Joint.SlotValid.found : ∀ {r : Rule.Row} {k : String} {x : Rule.V}, List.lookup k r = some x → (k, x) ∈ r
+'Joint.SlotValid.found' depends on axioms: [propext]
+@Joint.SlotValid.rosterType : ∀ {r : Rule.Row},
+  Rule.Casting.Valid r →
+    ∀ {x : Rule.V},
+      Rule.eval Joint.SlotValid.afterA (Joint.SlotValid.view r) Joint.SlotValid.unitRow Rule.Casting.roster =
+          Except.ok x →
+        x.ty = Rule.Casting.seqT Rule.Casting.castT ∧ x.valid = true
+'Joint.SlotValid.rosterType' depends on axioms: [propext, Quot.sound]
+Joint.SlotValid.addName : Rule.Row → Rule.V → Rule.V → Rule.Result Rule.V
+'Joint.SlotValid.addName' depends on axioms: [propext, Quot.sound]
+Joint.SlotValid.nameFold : ∀ (r : Rule.Row) (xs : List Rule.V),
+  Rule.V.validItems Rule.Casting.castT xs = true →
+    ∀ (ns : List String),
+      ∃ more,
+        List.foldlM (Joint.SlotValid.addName r)
+            (Rule.V.many Rule.Kind.seq Rule.Casting.cardT (List.map (Rule.V.key "卡") ns)) xs =
+          Except.ok (Rule.V.many Rule.Kind.seq Rule.Casting.cardT (List.map (Rule.V.key "卡") more))
+'Joint.SlotValid.nameFold' depends on axioms: [propext, Quot.sound]
+@Joint.SlotValid.nameKeys : ∀ {r : Rule.Row},
+  Rule.Casting.Valid r →
+    ∃ ns,
+      Rule.eval Joint.SlotValid.afterA (Joint.SlotValid.view r) Joint.SlotValid.unitRow Joint.SlotValid.nameDef.body =
+        Except.ok (Rule.V.many Rule.Kind.seq Rule.Casting.cardT (List.map (Rule.V.key "卡") ns))
+'Joint.SlotValid.nameKeys' depends on axioms: [propext, Quot.sound]
+@Joint.SlotValid.cardRead : ∀ {r : Rule.Row},
+  Rule.Casting.Valid r →
+    ∃ ns,
+      ns.Nodup ∧
+        Joint.SlotRelation.Formal.read r "F1.A" =
+            Except.ok (Rule.V.many Rule.Kind.seq Rule.Casting.cardT (List.map (Rule.V.key "卡") ns)) ∧
+          ∀ (g : Joint.SlotRelation.Input), g.names = ns → Joint.SlotBridge.Distinct r g
+'Joint.SlotValid.cardRead' depends on axioms: [propext, Quot.sound]
+Joint.SlotValid.keyOf : Rule.V → Rule.Result String
+'Joint.SlotValid.keyOf' does not depend on any axioms
+@Joint.SlotValid.loadNames : ∀ {r : Rule.Row} {allow : Joint.AllowSlot} {g : Joint.SlotRelation.Input}
+  {xs : List Joint.Slot},
+  Joint.SlotRelation.Formal.load r allow = Except.ok (g, xs) →
+    ∃ t vs,
+      Joint.SlotRelation.Formal.read r "F1.A" = Except.ok (Rule.V.many Rule.Kind.seq t vs) ∧
+        List.mapM Joint.SlotValid.keyOf vs = Except.ok g.names
+'Joint.SlotValid.loadNames' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Joint.SlotValid.distinct : ∀ {r : Rule.Row} {allow : Joint.AllowSlot} {g : Joint.SlotRelation.Input}
+  {xs : List Joint.Slot},
+  Rule.Casting.Valid r → Joint.SlotRelation.Formal.load r allow = Except.ok (g, xs) → Joint.SlotBridge.Distinct r g
+'Joint.SlotValid.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Joint.SlotValid.masks : ∀ {l : Rule.Library} {s : Rule.Snapshot} {ρ : Rule.Row} {a b : Rule.E},
+  Rule.eval l s ρ ((Rule.Casting.mask a).eq (Rule.Casting.mask b)) = Except.ok (Rule.V.b true) →
+    ∃ i j t us vs,
+      Rule.eval l s ρ a = Except.ok (Rule.V.many i t us) ∧
+        Rule.eval l s ρ b = Except.ok (Rule.V.many j t vs) ∧
+          Rule.Binary.eq.apply (Rule.V.pack Rule.Kind.bag t us) (Rule.V.pack Rule.Kind.bag t vs) =
+            Except.ok (Rule.V.b true)
+'Joint.SlotValid.masks' depends on axioms: [propext, Quot.sound]
+@Joint.SlotValid.allocation : ∀ {r : Rule.Row},
+  Rule.Casting.Valid r →
+    ∃ i j t us vs,
+      Rule.eval (Joint.SlotValid.castDef :: Joint.SlotValid.deps) (Joint.SlotValid.view r) Joint.SlotValid.unitRow
+            Joint.SlotBridge.allocationRows =
+          Except.ok (Rule.V.many i t us) ∧
+        Rule.eval Joint.SlotValid.deps (Joint.SlotValid.view r) Joint.SlotValid.unitRow Rule.Casting.slots =
+            Except.ok (Rule.V.many j t vs) ∧
+          Rule.Binary.eq.apply (Rule.V.pack Rule.Kind.bag t us) (Rule.V.pack Rule.Kind.bag t vs) =
+            Except.ok (Rule.V.b true)
+'Joint.SlotValid.allocation' depends on axioms: [propext, Quot.sound]
+@Joint.SlotValid.parsed : ∀ {j : Lean.Json} {r : Rule.Row},
+  Rule.Casting.parse j = Except.ok r →
+    Rule.Casting.decode j = Except.ok r ∧
+      Joint.SlotRelation.Formal.read r "F2.角色" = Except.ok (Rule.V.null Rule.Casting.problemT) ∧
+        Joint.SlotRelation.Formal.read r "F2.获配" = Except.ok (Rule.V.null Rule.Casting.problemT) ∧
+          ∀ {allow : Joint.AllowSlot} {g : Joint.SlotRelation.Input} {xs : List Joint.Slot},
+            Joint.SlotRelation.Formal.load r allow = Except.ok (g, xs) → Joint.SlotBridge.Distinct r g ∧ g.cards.Nodup
+'Joint.SlotValid.parsed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Joint.SlotValues.excluded : ∀ {r : Rule.Row},
+  Rule.Casting.Valid r →
+    ∀ {ns : List String},
+      Joint.SlotRelation.Formal.read r "F1.A" =
+          Except.ok (Rule.V.many Rule.Kind.seq Rule.Casting.cardT (List.map (Rule.V.key "卡") ns)) →
+        ns.contains "临时工？" = false
+'Joint.SlotValues.excluded' depends on axioms: [propext, Quot.sound]
+Joint.SlotValues.label : Rule.V → String
+'Joint.SlotValues.label' does not depend on any axioms
+@Joint.SlotValues.oneCard : ∀ {s : Rule.Snapshot} {a z u b : Rule.V} {n : String},
+  Rule.eval Rule.Casting.library s (Joint.SlotRows.env ((Rule.V.key "卡" n).pair b) a z) Joint.SlotRows.fullItem =
+      Except.ok u →
+    ∃ t ws,
+      u = Rule.V.many Rule.Kind.seq t ws ∧ List.map Joint.SlotValues.label ws = List.filter Joint.Make.ordinary [n]
+'Joint.SlotValues.oneCard' depends on axioms: [propext, Quot.sound]
+Joint.SlotValues.sync : ∀ (r : Rule.Row) {z out : Rule.V} (vs : List Rule.V),
+  Rule.V.validItems Rule.Casting.castT vs = true →
+    ∀ (ns : List String) (xs : List Rule.V),
+      List.map Joint.SlotValues.label xs = List.filter Joint.Make.ordinary ns →
+        List.foldlM (Joint.SlotRows.stepAt (Joint.SlotValid.view r) z Joint.SlotRows.fullItem)
+              (Rule.V.many Rule.Kind.seq Joint.SlotRows.named xs) vs =
+            Except.ok out →
+          ∃ ms ys,
+            out = Rule.V.many Rule.Kind.seq Joint.SlotRows.named ys ∧
+              List.foldlM (Joint.SlotValid.addName r)
+                    (Rule.V.many Rule.Kind.seq Rule.Casting.cardT (List.map (Rule.V.key "卡") ns)) vs =
+                  Except.ok (Rule.V.many Rule.Kind.seq Rule.Casting.cardT (List.map (Rule.V.key "卡") ms)) ∧
+                List.map Joint.SlotValues.label ys = List.filter Joint.Make.ordinary ms
+'Joint.SlotValues.sync' depends on axioms: [propext, Quot.sound]
+Joint.SlotValues.decode : ∀ (ys : List Rule.V),
+  Rule.V.validItems Joint.SlotRows.named ys = true →
+    ∃ ps,
+      List.mapM Joint.SlotRows.decodePair ys = Except.ok ps ∧ List.map Prod.fst ps = List.map Joint.SlotValues.label ys
+'Joint.SlotValues.decode' depends on axioms: [propext, Quot.sound]
+Joint.SlotValues.fullDef : Rule.Formula
+'Joint.SlotValues.fullDef' does not depend on any axioms
+@Joint.SlotValues.checked : ∀ {r : Rule.Row},
+  Rule.Casting.Valid r →
+    Rule.check Rule.Casting.schema 0 (Joint.SlotValues.fullDef :: Rule.Casting.library) = Except.ok ()
+'Joint.SlotValues.checked' depends on axioms: [propext, Quot.sound]
+@Joint.SlotValues.values : ∀ {r : Rule.Row},
+  Rule.Casting.Valid r →
+    ∀ {ns : List String},
+      Joint.SlotRelation.Formal.read r "F1.A" =
+          Except.ok (Rule.V.many Rule.Kind.seq Rule.Casting.cardT (List.map (Rule.V.key "卡") ns)) →
+        ∃ ps,
+          Joint.SlotRelation.Formal.values r = Except.ok ps ∧ List.map Prod.fst ps = List.filter Joint.Make.ordinary ns
+'Joint.SlotValues.values' depends on axioms: [propext, Quot.sound]
+@Joint.SlotValues.load : ∀ {r : Rule.Row},
+  Rule.Casting.Valid r → ∀ (allow : Joint.AllowSlot), ∃ g xs, Joint.SlotRelation.Formal.load r allow = Except.ok (g, xs)
+'Joint.SlotValues.load' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+显式声明 218
+SlotBridgeCheck.lean
+FS 4/3
+BTX 3/2
+BTX+ 3/2
+MZ 4/4
+MC 5/5
+HSA 5/5
+WM 6/6
+AHR 7/7
+LL 6/6
+'Joint.SlotBridge.allocation_shape' does not depend on any axioms
+'Joint.SlotBridge.uniq_sub' depends on axioms: [propext]
+'Joint.SlotBridge.distinct_cards' depends on axioms: [propext, Quot.sound]
+'Joint.SlotBridge.restricted' depends on axioms: [propext, Quot.sound]
+'Joint.SlotBridge.bindOK' depends on axioms: [propext, Quot.sound]
+'Joint.SlotBridge.mapped' depends on axioms: [propext, Quot.sound]
+'Joint.SlotBridge.load_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.SlotBridge.compared' depends on axioms: [propext, Quot.sound]
+'Joint.SlotBridge.lookup_mem' depends on axioms: [propext, Quot.sound]
+'Joint.SlotBridge.reorder' depends on axioms: [propext, Quot.sound]
+'Joint.SlotBridge.permits_all' depends on axioms: [propext]
+'Joint.SlotBridge.read_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.SlotBridge.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.SlotBridge.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.SlotBridge.unrestricted' depends on axioms: [propext]
+'Rule.Casting.legal_iff' depends on axioms: [propext, Quot.sound]
+'Joint.SlotRelation.formal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.SlotRelation.bag_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.SlotRelation.formal_pause' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.SlotRelation.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SlotCheck.lean
+FS 普通卡 4，必填 3
+BTX 普通卡 3，必填 2
+BTX+ 普通卡 3，必填 2
+MZ 普通卡 4，必填 4
+MC 普通卡 5，必填 5
+HSA 普通卡 5，必填 5
+WM 普通卡 6，必填 6
+AHR 普通卡 7，必填 7
+LL 普通卡 6，必填 6
+'Joint.SlotRelation.Input.roles_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.SlotRelation.Input.order' depends on axioms: [propext, Quot.sound]
+'Joint.SlotRelation.Input.fits' depends on axioms: [propext, Quot.sound]
+'Joint.SlotRelation.Input.exact_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.SlotRelation.Input.address' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.SlotRelation.Input.length_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.SlotRelation.Input.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.SlotRelation.padding' depends on axioms: [propext, Quot.sound]
+'Joint.SlotRelation.bag_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.SlotRelation.Formal.parsed' depends on axioms: [propext, Quot.sound]
+'Joint.SlotRelation.formal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.SlotRelation.total' depends on axioms: [propext, Quot.sound]
+'Joint.SlotRelation.unique_tag' depends on axioms: [propext, Quot.sound]
+'Joint.SlotRelation.layer_scoped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.SlotRelation.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.SlotRelation.stable_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.SlotRelation.built' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.SlotRelation.restored' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.SlotRelation.paused' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.SlotRelation.scan_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.SlotRelation.position' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.SlotRelation.fixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.SlotRelation.partial_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.SlotRelation.unknown_kept' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.SlotRelation.formal_pause' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.SlotRelation.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.SlotRelation.checked_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SlotFieldsCheck.lean
+OK FS 3
+OK FS.R5/1 4
+OK FS.R5/2 5
+OK BTX 2
+OK BTX/双源 2
+OK BTX+ 2
+OK BTX+/双源 2
+OK MZ 4
+OK MC 5
+OK HSA 5
+OK WM 6
+OK WM/y2 5
+OK AHR 7
+OK LL 6
+OK LL/增添 4
+Joint.SlotFields.visible (r : Rule.Row) (k : String) (hk : k ∈ Joint.SlotFields.keys) :
+  List.lookup k (Joint.SlotValid.view r).now = List.lookup k r
+'Joint.SlotFields.visible' depends on axioms: [propext]
+Joint.SlotFields.expression {r t : Rule.Row} (h : Joint.SlotFields.Agree r t) (l : Rule.Library) (e : Rule.E)
+  (a : ∀ (wf : Rule.View × String), wf ∈ e.reads → Joint.SlotFields.allowed wf)
+  (b :
+    ∀ (k : String),
+      k ∈ e.links →
+        ∀ (d : Rule.Formula) (ds : Rule.Library),
+          Rule.locate k l = some (d, ds) →
+            ∀ (ρ : Rule.Row),
+              Rule.eval ds (Joint.SlotValid.view r) ρ d.body = Rule.eval ds (Joint.SlotValid.view t) ρ d.body)
+  (ρ : Rule.Row) : Rule.eval l (Joint.SlotValid.view r) ρ e = Rule.eval l (Joint.SlotValid.view t) ρ e
+'Joint.SlotFields.expression' depends on axioms: [propext, Quot.sound]
+Joint.SlotFields.nested {r t : Rule.Row} (h : Joint.SlotFields.Agree r t) (n : Nat) {l : Rule.Library} {k : String}
+  {d : Rule.Formula} {ds : Rule.Library} (hc : Joint.SlotFields.covered n l k = true)
+  (hl : Rule.locate k l = some (d, ds)) (ρ : Rule.Row) :
+  Rule.eval ds (Joint.SlotValid.view r) ρ d.body = Rule.eval ds (Joint.SlotValid.view t) ρ d.body
+'Joint.SlotFields.nested' depends on axioms: [propext, Quot.sound]
+Joint.SlotFields.result {r t : Rule.Row} (h : Joint.SlotFields.Agree r t) {k : String}
+  (hc : Joint.SlotFields.covered 4 Rule.Casting.library k = true) :
+  Joint.SlotRelation.Formal.read r k = Joint.SlotRelation.Formal.read t k
+'Joint.SlotFields.result' depends on axioms: [propext, Quot.sound]
+Joint.SlotFields.bothReads {r t : Rule.Row} (h : Joint.SlotFields.Agree r t) :
+  Joint.SlotRelation.Formal.read r "F2.槽" = Joint.SlotRelation.Formal.read t "F2.槽" ∧
+    Joint.SlotRelation.Formal.read r "F2.自带身份" = Joint.SlotRelation.Formal.read t "F2.自带身份"
+'Joint.SlotFields.bothReads' depends on axioms: [propext, Quot.sound]
+Joint.SlotFields.typed {r : Rule.Row} (h : Rule.Casting.compatibleRow r = true) {k : String} {t : Rule.Ty}
+  (hk : List.lookup k Rule.Casting.layout = some t) : ∃ v, List.lookup k r = some v ∧ v.ty = t ∧ v.valid = true
+'Joint.SlotFields.typed' depends on axioms: [propext, Quot.sound]
+Joint.SlotFields.rulesList (vs : List Rule.V) (h : Rule.V.validItems Rule.Casting.ruleT vs = true) :
+  ∃ xs, vs = List.map (Rule.V.key "规则") xs ∧ List.mapM Joint.SlotValid.keyOf vs = Except.ok xs
+'Joint.SlotFields.rulesList' depends on axioms: [propext, Quot.sound]
+Joint.SlotFields.optNat {v : Rule.V} (h : v.ty = Rule.Ty.nat.opt) :
+  ∃ b, v = (Option.map (Rule.V.just ∘ Rule.V.n) b).getD (Rule.V.null Rule.Ty.nat)
+'Joint.SlotFields.optNat' depends on axioms: [propext]
+Joint.SlotFields.optRole {v : Rule.V} (h : v.ty = Rule.Casting.roleT.opt) :
+  ∃ a, v = (Option.map (Rule.V.just ∘ Rule.V.key "身份") a).getD (Rule.V.null Rule.Casting.roleT)
+'Joint.SlotFields.optRole' depends on axioms: [propext]
+Joint.SlotFields.projection {r : Rule.Row} (h : Rule.Casting.compatibleRow r = true) :
+  ∃ m y x b added,
+    Joint.SlotFields.Agree r (Joint.Make.fieldRow m { y := y, x := x, b := b, added := added }) ∧
+      List.mapM Joint.SlotValid.keyOf (List.map (Rule.V.key "规则") x) = Except.ok x
+'Joint.SlotFields.projection' depends on axioms: [propext, Quot.sound]
+Joint.SlotFields.arguments {r : Rule.Row} (h : Rule.Casting.compatibleRow r = true) :
+  ∃ m y x b added,
+    let p := { y := y, x := x, b := b, added := added };
+    Joint.SlotFields.Args r m p ∧ Joint.SlotFields.Agree r (Joint.Make.fieldRow m p)
+'Joint.SlotFields.arguments' depends on axioms: [propext, Quot.sound]
+Joint.SlotFields.atCall {r : Rule.Row} {m : String} {p : Joint.Structure} (h : Rule.Casting.compatibleRow r = true)
+  (ha : Joint.SlotFields.Args r m p) : Joint.SlotFields.Agree r (Joint.Make.fieldRow m p)
+'Joint.SlotFields.atCall' depends on axioms: [propext, Quot.sound]
+Joint.SlotFields.inventory {r : Rule.Row} {m : String} {p q : Joint.Structure} (h : Rule.Casting.compatibleRow r = true)
+  (ha : Joint.SlotFields.Args r m p) (hs : Joint.Make.loadSlots m p = Except.ok q) :
+  ∃ t vs,
+    Joint.SlotRelation.Formal.read r "F2.槽" = Except.ok (Rule.V.many Rule.Kind.seq t vs) ∧
+      List.mapM Joint.Make.slot vs = Except.ok q.slots ∧
+        ∃ u given, Joint.SlotRelation.Formal.read r "F2.自带身份" = Except.ok (Rule.V.many Rule.Kind.seq u given)
+'Joint.SlotFields.inventory' depends on axioms: [propext, Quot.sound]
+Joint.SlotFields.decodeList {α : Type} {t : Rule.Ty} {f : Rule.V → Rule.Result α}
+  (one : ∀ (v : Rule.V), v.ty = t → v.valid = true → ∃ a, f v = Except.ok a) (vs : List Rule.V)
+  (ok : Rule.V.validItems t vs = true) : ∃ xs, List.mapM f vs = Except.ok xs
+'Joint.SlotFields.decodeList' depends on axioms: [propext, Quot.sound]
+Joint.SlotFields.decodeSlot (v : Rule.V) (ty : v.ty = Rule.Casting.slotT) (ok : v.valid = true) :
+  ∃ s, Joint.Make.slot v = Except.ok s
+'Joint.SlotFields.decodeSlot' depends on axioms: [propext, Quot.sound]
+Joint.SlotFields.loadSlots_of_reads {r : Rule.Row} {m : String} {p : Joint.Structure}
+  (h : Rule.Casting.compatibleRow r = true) (ha : Joint.SlotFields.Args r m p) {x y : Rule.V}
+  (hs : Joint.SlotRelation.Formal.read r "F2.槽" = Except.ok x)
+  (hg : Joint.SlotRelation.Formal.read r "F2.自带身份" = Except.ok y) : ∃ q, Joint.Make.loadSlots m p = Except.ok q
+'Joint.SlotFields.loadSlots_of_reads' depends on axioms: [propext, Quot.sound]
+Joint.SlotFields.fetchAll {ps : List (String × Joint.Slot)} (nd : (List.map Prod.fst ps).Nodup)
+  (ls : List (String × List Joint.Slot)) (sub : List.map Prod.fst ls ⊆ List.map Prod.fst ps) :
+  ∃ xs, List.mapM (fun a => Joint.SlotBridge.fetch ps a.fst) ls = Except.ok xs
+'Joint.SlotFields.fetchAll' depends on axioms: [propext, Quot.sound]
+Joint.SlotFields.cardKeys (ns : List String) :
+  List.mapM Joint.SlotValid.keyOf (List.map (Rule.V.key "卡") ns) = Except.ok ns
+'Joint.SlotFields.cardKeys' depends on axioms: [propext, Quot.sound]
+Joint.SlotFields.load {r : Rule.Row} (h : Rule.Casting.Valid r) {x y : Rule.V}
+  (hs : Joint.SlotRelation.Formal.read r "F2.槽" = Except.ok x)
+  (hg : Joint.SlotRelation.Formal.read r "F2.自带身份" = Except.ok y)
+  (remaining :
+    ∀ (ns : List String),
+      Joint.SlotRelation.Formal.read r "F1.A" =
+          Except.ok (Rule.V.many Rule.Kind.seq Rule.Casting.cardT (List.map (Rule.V.key "卡") ns)) →
+        ns.contains "临时工？" = false ∧
+          ∃ ps,
+            Joint.SlotRelation.Formal.values r = Except.ok ps ∧
+              List.map Prod.fst ps = List.filter Joint.Make.ordinary ns)
+  (allow : Joint.AllowSlot) : ∃ g xs, Joint.SlotRelation.Formal.load r allow = Except.ok (g, xs)
+'Joint.SlotFields.load' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SlotReadsCheck.lean
+FS 槽 3 自带 3
+BTX 槽 2 自带 2
+BTX+ 槽 2 自带 2
+MZ 槽 4 自带 4
+MC 槽 5 自带 5
+HSA 槽 5 自带 5
+WM 槽 6 自带 6
+AHR 槽 7 自带 10
+LL 槽 6 自带 6
+Joint.SlotReads.granted (xs : Rule.Layout) {w : Rule.View} {k : String} {t : Rule.Ty}
+  (h :
+    Rule.grant
+        (List.map
+          (fun x =>
+            match x with
+            | (n, u) => { name := n, ty := u, read := [(0, Rule.View.now)], write := [] })
+          xs)
+        0 w k =
+      some t) :
+  w = Rule.View.now ∧ List.lookup k xs = some t
+'Joint.SlotReads.granted' depends on axioms: [propext, Quot.sound]
+Joint.SlotReads.readable {r : Rule.Row} (h : Rule.Casting.compatibleRow r = true) :
+  Rule.Space.Safety.Readable Rule.Casting.schema 0 (Joint.SlotValid.view r)
+'Joint.SlotReads.readable' depends on axioms: [propext, Quot.sound]
+Joint.SlotReads.total {r : Rule.Row} (h : Rule.Casting.Valid r) {k : String} {t : Rule.Ty} {e : Rule.E}
+  {ds : Rule.Library} (loc : Rule.locate k Rule.Casting.library = some (Rule.Casting.pureDef k t e, ds)) :
+  Rule.Space.Safety.Returns (Joint.SlotRelation.Formal.read r k) t
+'Joint.SlotReads.total' depends on axioms: [propext, Quot.sound]
+Joint.SlotReads.stock {r : Rule.Row} (h : Rule.Casting.Valid r) :
+  ∃ i us vs,
+    Rule.eval (Joint.SlotValid.castDef :: Joint.SlotValid.deps) (Joint.SlotValid.view r) Joint.SlotValid.unitRow
+          Joint.SlotBridge.allocationRows =
+        Except.ok (Rule.V.many i Rule.Casting.slotT us) ∧
+      Joint.SlotRelation.Formal.read r "F2.槽" = Except.ok (Rule.V.many Rule.Kind.seq Rule.Casting.slotT vs) ∧
+        Rule.Space.Safety.Elements vs Rule.Casting.slotT ∧
+          Rule.Binary.eq.apply (Rule.V.pack Rule.Kind.bag Rule.Casting.slotT us)
+              (Rule.V.pack Rule.Kind.bag Rule.Casting.slotT vs) =
+            Except.ok (Rule.V.b true)
+'Joint.SlotReads.stock' depends on axioms: [propext, Quot.sound]
+Joint.SlotReads.givenRead {r : Rule.Row} (h : Rule.Casting.Valid r) :
+  ∃ ys,
+    Joint.SlotRelation.Formal.read r "F2.自带身份" = Except.ok (Rule.V.many Rule.Kind.seq Rule.Casting.roleT ys) ∧
+      Rule.Space.Safety.Elements ys Rule.Casting.roleT
+'Joint.SlotReads.givenRead' depends on axioms: [propext, Quot.sound]
+Joint.SlotReads.columns {r : Rule.Row} (h : Rule.Casting.Valid r) :
+  ∃ us vs,
+    Joint.SlotBridge.readRows r = Except.ok (Rule.V.many Rule.Kind.seq Rule.Casting.slotT us) ∧
+      Joint.SlotRelation.Formal.read r "F2.槽" = Except.ok (Rule.V.many Rule.Kind.seq Rule.Casting.slotT vs) ∧ us.Perm vs
+'Joint.SlotReads.columns' depends on axioms: [propext, Quot.sound]
+Joint.SlotReads.inventory {r : Rule.Row} {m : String} {p : Joint.Structure} (h : Rule.Casting.Valid r)
+  (ha : Joint.SlotFields.Args r m p) :
+  ∃ q vs ys,
+    Joint.Make.loadSlots m p = Except.ok q ∧
+      Joint.SlotRelation.Formal.read r "F2.槽" = Except.ok (Rule.V.many Rule.Kind.seq Rule.Casting.slotT vs) ∧
+        Joint.SlotRelation.Formal.read r "F2.自带身份" = Except.ok (Rule.V.many Rule.Kind.seq Rule.Casting.roleT ys) ∧
+          List.mapM Joint.Make.slot vs = Except.ok q.slots ∧
+            q.outsiders =
+              List.filter (fun n => !ys.contains (Rule.V.key "身份" n) && !(m == "BTX+" && n == "因果残片"))
+                (Joint.Make.identities m)
+'Joint.SlotReads.inventory' depends on axioms: [propext, Quot.sound]
+Joint.SlotReads.loaded {r : Rule.Row} (h : Rule.Casting.Valid r) :
+  ∃ m p q vs,
+    Joint.SlotFields.Args r m p ∧
+      Joint.Make.loadSlots m p = Except.ok q ∧
+        Joint.SlotRelation.Formal.read r "F2.槽" = Except.ok (Rule.V.many Rule.Kind.seq Rule.Casting.slotT vs) ∧
+          List.mapM Joint.Make.slot vs = Except.ok q.slots
+'Joint.SlotReads.loaded' depends on axioms: [propext, Quot.sound]
+Joint.SlotReads.load {r : Rule.Row} (h : Rule.Casting.Valid r)
+  (remaining :
+    ∀ (ns : List String),
+      Joint.SlotRelation.Formal.read r "F1.A" =
+          Except.ok (Rule.V.many Rule.Kind.seq Rule.Casting.cardT (List.map (Rule.V.key "卡") ns)) →
+        ns.contains "临时工？" = false ∧
+          ∃ ps,
+            Joint.SlotRelation.Formal.values r = Except.ok ps ∧
+              List.map Prod.fst ps = List.filter Joint.Make.ordinary ns)
+  (allow : Joint.AllowSlot) : ∃ g xs, Joint.SlotRelation.Formal.load r allow = Except.ok (g, xs)
+'Joint.SlotReads.load' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SlotRowsCheck.lean
+FS 4/3
+BTX 3/2
+BTX+ 3/2
+MZ 4/4
+MC 5/5
+HSA 5/5
+WM 6/6
+AHR 7/7
+LL 6/6
+Joint.SlotRows.same {l m : Rule.Library} (s : Rule.Snapshot) (e : Rule.E)
+  (h : ∀ (k : String), k ∈ e.links → Rule.locate k l = Rule.locate k m) (ρ : Rule.Row) :
+  Rule.eval l s ρ e = Rule.eval m s ρ e
+'Joint.SlotRows.same' depends on axioms: [propext, Quot.sound]
+Joint.SlotRows.left (s : Rule.Snapshot) (ρ : Rule.Row) :
+  Rule.eval Rule.Casting.library s ρ Joint.SlotBridge.allocationRows =
+    Rule.eval (Joint.SlotValid.castDef :: Joint.SlotValid.deps) s ρ Joint.SlotBridge.allocationRows
+'Joint.SlotRows.left' depends on axioms: [propext, Quot.sound]
+Joint.SlotRows.extraCheck {r : Rule.Row} (h : Rule.Casting.Valid r) :
+  Rule.check Rule.Casting.schema 0 (Joint.SlotRows.leftDef :: Rule.Casting.library) = Except.ok ()
+'Joint.SlotRows.extraCheck' depends on axioms: [propext, Quot.sound]
+Joint.SlotRows.right (r : Rule.Row) (x : Rule.V) :
+  Joint.SlotRelation.Formal.read r "F2.槽" = Except.ok x ↔
+    Rule.check Rule.Casting.schema 0 Rule.Casting.library = Except.ok () ∧
+      Rule.eval Joint.SlotValid.deps (Joint.SlotValid.view r) Joint.SlotValid.unitRow Rule.Casting.slots = Except.ok x ∧
+        x.valid = true ∧ x.ty = Rule.Casting.seqT Rule.Casting.slotT
+'Joint.SlotRows.right' depends on axioms: [propext, Quot.sound]
+Joint.SlotRows.appendStep {z : Rule.V} {l : Rule.Library} {s : Rule.Snapshot} {ρ : List (String × Rule.V)} {e : Rule.E}
+  {t : Rule.Ty} {xs : List Rule.V} {y : Rule.V}
+  (h :
+    Rule.eval l s (("分配卡", y) :: ("累计.分配卡", Rule.V.many Rule.Kind.seq t xs) :: ρ) ((Rule.Casting.acc "分配卡").cat e) =
+      Except.ok z) :
+  ∃ ys, z = Rule.V.many Rule.Kind.seq t (xs ++ ys)
+'Joint.SlotRows.appendStep' depends on axioms: [propext, Quot.sound]
+Joint.SlotRows.sequence {l : Rule.Library} {s : Rule.Snapshot} {ρ : List (String × Rule.V)} {e : Rule.E} {t : Rule.Ty}
+  {xs : List Rule.V} {z : Rule.V} (vs : List Rule.V)
+  (h :
+    List.foldlM (fun a y => Rule.eval l s (("分配卡", y) :: ("累计.分配卡", a) :: ρ) ((Rule.Casting.acc "分配卡").cat e))
+        (Rule.V.many Rule.Kind.seq t xs) vs =
+      Except.ok z) :
+  ∃ ys, z = Rule.V.many Rule.Kind.seq t ys
+'Joint.SlotRows.sequence' depends on axioms: [propext, Quot.sound]
+Joint.SlotRows.shape {l : Rule.Library} {s : Rule.Snapshot} {ρ : Rule.Row} {z : Rule.V}
+  (h : Rule.eval l s ρ Joint.SlotBridge.allocationRows = Except.ok z) :
+  ∃ ys, z = Rule.V.many Rule.Kind.seq Rule.Casting.slotT ys
+'Joint.SlotRows.shape' depends on axioms: [propext, Quot.sound]
+Joint.SlotRows.transfer {t : Rule.Ty} {us vs : List Rule.V}
+  (eq :
+    Rule.Binary.eq.apply (Rule.V.pack Rule.Kind.bag t us) (Rule.V.pack Rule.Kind.bag t vs) = Except.ok (Rule.V.b true))
+  (hv : (Rule.V.many Rule.Kind.seq t vs).valid = true) : us.Perm vs ∧ (Rule.V.many Rule.Kind.seq t us).valid = true
+'Joint.SlotRows.transfer' depends on axioms: [propext, Quot.sound]
+Joint.SlotRows.raw {r : Rule.Row} (h : Rule.Casting.Valid r) :
+  ∃ j us vs,
+    Rule.eval Rule.Casting.library (Joint.SlotValid.view r) Joint.SlotValid.unitRow Joint.SlotBridge.allocationRows =
+        Except.ok (Rule.V.many Rule.Kind.seq Rule.Casting.slotT us) ∧
+      Rule.eval Joint.SlotValid.deps (Joint.SlotValid.view r) Joint.SlotValid.unitRow Rule.Casting.slots =
+          Except.ok (Rule.V.many j Rule.Casting.slotT vs) ∧
+        Rule.Binary.eq.apply (Rule.V.pack Rule.Kind.bag Rule.Casting.slotT us)
+            (Rule.V.pack Rule.Kind.bag Rule.Casting.slotT vs) =
+          Except.ok (Rule.V.b true)
+'Joint.SlotRows.raw' depends on axioms: [propext, Quot.sound]
+Joint.SlotRows.columns {r : Rule.Row} {g : Joint.SlotRelation.Input} {xs : List Joint.Slot} (h : Rule.Casting.Valid r)
+  (load : Joint.SlotRelation.Formal.load r Joint.allowAll = Except.ok (g, xs)) :
+  ∃ us vs,
+    Rule.eval (Joint.SlotValid.castDef :: Joint.SlotValid.deps) (Joint.SlotValid.view r) Joint.SlotValid.unitRow
+          Joint.SlotBridge.allocationRows =
+        Except.ok (Rule.V.many Rule.Kind.seq Rule.Casting.slotT us) ∧
+      Rule.eval Joint.SlotValid.deps (Joint.SlotValid.view r) Joint.SlotValid.unitRow Rule.Casting.slots =
+          Except.ok (Rule.V.many Rule.Kind.seq Rule.Casting.slotT vs) ∧
+        Joint.SlotBridge.readRows r = Except.ok (Rule.V.many Rule.Kind.seq Rule.Casting.slotT us) ∧
+          Joint.SlotRelation.Formal.read r "F2.槽" = Except.ok (Rule.V.many Rule.Kind.seq Rule.Casting.slotT vs) ∧
+            us.Perm vs ∧
+              Rule.Binary.eq.apply (Rule.V.pack Rule.Kind.bag Rule.Casting.slotT us)
+                  (Rule.V.pack Rule.Kind.bag Rule.Casting.slotT vs) =
+                Except.ok (Rule.V.b true)
+'Joint.SlotRows.columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.SlotRows.scope (l : Rule.Library) (s : Rule.Snapshot) (e : Rule.E) {ρ τ : Rule.Row}
+  (h : ∀ (k : String), k ∈ Joint.SlotRows.free e → List.lookup k ρ = List.lookup k τ) :
+  Rule.eval l s ρ e = Rule.eval l s τ e
+'Joint.SlotRows.scope' depends on axioms: [propext, Quot.sound]
+Joint.SlotRows.independent (s : Rule.Snapshot) (x a b z : Rule.V) :
+  Rule.eval Rule.Casting.library s (Joint.SlotRows.env x a z) Joint.SlotRows.leftItem =
+    Rule.eval Rule.Casting.library s (Joint.SlotRows.env x b z) Joint.SlotRows.leftItem
+'Joint.SlotRows.independent' depends on axioms: [propext, Quot.sound]
+Joint.SlotRows.item {s : Rule.Snapshot} {ρ : Rule.Row} {t : Rule.Ty} {ws : List Rule.V}
+  (h : Rule.eval Rule.Casting.library s ρ Joint.SlotRows.fullItem = Except.ok (Rule.V.many Rule.Kind.seq t ws)) :
+  ∃ u,
+    Rule.eval Rule.Casting.library s ρ Joint.SlotRows.leftItem =
+      Except.ok (Rule.V.many Rule.Kind.seq u (List.flatMap Joint.SlotRows.project ws))
+'Joint.SlotRows.item' depends on axioms: [propext, Quot.sound]
+Joint.SlotRows.push (s : Rule.Snapshot) (z x : Rule.V) (e : Rule.E) (t : Rule.Ty) (xs : List Rule.V) :
+  Joint.SlotRows.stepAt s z e (Rule.V.many Rule.Kind.seq t xs) x = do
+    let v ← Rule.eval Rule.Casting.library s (Joint.SlotRows.env x (Rule.V.many Rule.Kind.seq t xs) z) e
+    Rule.Binary.append.apply (Rule.V.many Rule.Kind.seq t xs) v
+'Joint.SlotRows.push' depends on axioms: [propext, Quot.sound]
+Joint.SlotRows.together {s : Rule.Snapshot} {z out : Rule.V} (vs xs : List Rule.V)
+  (h :
+    List.foldlM (Joint.SlotRows.stepAt s z Joint.SlotRows.fullItem) (Rule.V.many Rule.Kind.seq Joint.SlotRows.named xs)
+        vs =
+      Except.ok out) :
+  ∃ ys,
+    out = Rule.V.many Rule.Kind.seq Joint.SlotRows.named ys ∧
+      List.foldlM (Joint.SlotRows.stepAt s z Joint.SlotRows.leftItem)
+          (Rule.V.many Rule.Kind.seq Rule.Casting.slotT (List.flatMap Joint.SlotRows.project xs)) vs =
+        Except.ok (Rule.V.many Rule.Kind.seq Rule.Casting.slotT (List.flatMap Joint.SlotRows.project ys))
+'Joint.SlotRows.together' depends on axioms: [propext, Quot.sound]
+Joint.SlotRows.ordered {r : Rule.Row} {ps : List (String × Joint.Slot)}
+  (v : Joint.SlotRelation.Formal.values r = Except.ok ps) :
+  ∃ ys,
+    List.mapM Joint.SlotRows.decodePair ys = Except.ok ps ∧
+      Rule.V.validItems Joint.SlotRows.named ys = true ∧
+        Rule.eval Rule.Casting.library (Joint.SlotValid.view r) Joint.SlotValid.unitRow
+            Joint.SlotBridge.allocationRows =
+          Except.ok (Rule.V.many Rule.Kind.seq Rule.Casting.slotT (List.flatMap Joint.SlotRows.project ys))
+'Joint.SlotRows.ordered' depends on axioms: [propext, Quot.sound]
+Joint.SlotRows.emptySlot {x : Rule.V} (ty : x.ty = Rule.Casting.slotT)
+  (h : Joint.Make.slot x = Except.ok Joint.SlotRelation.civilian) : x = Joint.SlotRows.blank
+'Joint.SlotRows.emptySlot' depends on axioms: [propext, Quot.sound]
+Joint.SlotRows.decoded {ys : List Rule.V} {ps : List (String × Joint.Slot)}
+  (ty : Rule.V.validItems Joint.SlotRows.named ys = true) (h : List.mapM Joint.SlotRows.decodePair ys = Except.ok ps) :
+  List.mapM Joint.Make.slot (List.flatMap Joint.SlotRows.project ys) =
+    Except.ok (Joint.SlotRelation.filled (List.map Prod.snd ps))
+'Joint.SlotRows.decoded' depends on axioms: [propext, Quot.sound]
+Joint.SlotRows.evidence {r : Rule.Row} {g : Joint.SlotRelation.Input} {xs : List Joint.Slot} (h : Rule.Casting.Valid r)
+  (load : Joint.SlotRelation.Formal.load r Joint.allowAll = Except.ok (g, xs)) : Joint.SlotBridge.Evidence r
+'Joint.SlotRows.evidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.SlotRows.loaded {r : Rule.Row} {g : Joint.SlotRelation.Input} {xs : List Joint.Slot} (h : Rule.Casting.Valid r)
+  (load : Joint.SlotRelation.Formal.load r Joint.allowAll = Except.ok (g, xs)) : Joint.SlotRelation.Bridge g xs
+'Joint.SlotRows.loaded' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.SlotRows.acceptedRaw {w : String} {g : Joint.SlotRelation.Input} {xs : List Joint.Slot}
+  (read : Joint.SlotRelation.fromRaw w Joint.allowAll = Except.ok (g, xs)) :
+  Joint.SlotRelation.checked w Joint.allowAll = Joint.SlotRelation.Choice.fixed g (some xs) ∧ g.exactTest xs = true
+'Joint.SlotRows.acceptedRaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SlotSupportCheck.lean
+def Joint.SlotSupport.Supported : String → AllowSlot → Prop :=
+fun w allow =>
+  ∃ g xs,
+    fromRaw w allow = Except.ok (g, xs) ∧
+      checked w allow = Choice.fixed g (some xs) ∧
+        g.exactTest xs = true ∧
+          g.possible = true ∧
+            (∀ (shrink : Bool),
+                ∃ k,
+                  k < (Matching.assignments g.graph g.stock shrink).size ∧
+                    (Matching.assignments g.graph g.stock shrink).get k = some xs) ∧
+              ∀ (b : Block) (i : Nat) (p : Path) (e : Domain),
+                b.paths[i]? = some p →
+                  p.raw = w →
+                    p.effective = checked w allow →
+                      e ∈ ObservationLayer.product b.external →
+                        ∀ (n x y : Nat),
+                          match SlotRelation.generate b n with
+                          | (d, rs) => SlotRelation.row b i e ⊆ (resume rs (pump rs d rs x) y).branch.domain
+def Joint.SlotSupport.Permitted : Input → List (String × Slot) → Prop :=
+fun g ps => ∀ (z : String × Slot), z ∈ ps → g.allowed g.p.y g.p.x z.fst z.snd.front z.snd.back = true
+@SlotSupport.raw : ∀ {w : String} {j : Json} {r : Row},
+  Json.parse w = Except.ok j →
+    Casting.decode j = Except.ok r →
+      Casting.Valid r →
+        ∀ (allow : AllowSlot), ∃ g xs, Formal.load r allow = Except.ok (g, xs) ∧ fromRaw w allow = Except.ok (g, xs)
+'Joint.SlotSupport.raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SlotSupport.allSlots : ∀ {w : String} {j : Json} {r : Row},
+  Json.parse w = Except.ok j → Casting.decode j = Except.ok r → Casting.Valid r → SlotSupport.Supported w allowAll
+'Joint.SlotSupport.allSlots' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SlotSupport.noGains : ∀ {w : String} {j : Json} {r : Row},
+  Json.parse w = Except.ok j →
+    Casting.decode j = Except.ok r →
+      Casting.Valid r → ∀ (q : Query), (gainsOf q).isEmpty = true → SlotSupport.Supported w (restrictSlots q)
+'Joint.SlotSupport.noGains' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SlotSupport.dataOf : ∀ {r : Row} {g : Input} {xs : List Slot} {allow : AllowSlot},
+  Formal.load r allow = Except.ok (g, xs) →
+    g.allowed = allow ∧
+      ∃ ps,
+        Formal.values r = Except.ok ps ∧
+          List.map Prod.fst ps = g.cards ∧
+            List.mapM (fun a => SlotBridge.fetch ps a.fst) g.sorted = Except.ok xs ∧
+              ∃ t vs,
+                Formal.read r "F2.槽" = Except.ok (V.many Kind.seq t vs) ∧ List.mapM Make.slot vs = Except.ok g.p.slots
+'Joint.SlotSupport.dataOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+SlotSupport.permitsPairs : ∀ (g : Input) (ps : List (String × Slot)),
+  g.permits (List.map Prod.fst ps) (List.map Prod.snd ps) = true ↔ SlotSupport.Permitted g ps
+'Joint.SlotSupport.permitsPairs' depends on axioms: [propext, Quot.sound]
+@SlotSupport.paired : ∀ {g : Input} {xs : List Slot} {ps : List (String × Slot)},
+  g.cards.Nodup →
+    List.map Prod.fst ps = g.cards →
+      List.mapM (fun a => SlotBridge.fetch ps a.fst) g.sorted = Except.ok xs →
+        ∃ qs, qs.Perm ps ∧ List.map Prod.fst qs = List.map Prod.fst g.sorted ∧ List.map Prod.snd qs = xs
+'Joint.SlotSupport.paired' depends on axioms: [propext, Quot.sound]
+@SlotSupport.criterion : ∀ {r : Row} {g : Input} {xs : List Slot} {allow : AllowSlot},
+  Casting.Valid r →
+    Formal.load r allow = Except.ok (g, xs) →
+      ∀ {ps : List (String × Slot)},
+        Formal.values r = Except.ok ps →
+          g.allowed = allow ∧
+            List.map Prod.fst ps = g.cards ∧
+              (filled xs).Perm g.p.slots ∧ (g.exactTest xs = true ↔ SlotSupport.Permitted g ps)
+'Joint.SlotSupport.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SlotSupport.master_iff : ∀ {r : Row} {g : Input} {xs : List Slot} (q : Query),
+  Casting.Valid r →
+    Formal.load r (restrictSlots q) = Except.ok (g, xs) →
+      ∀ {ps : List (String × Slot)},
+        Formal.values r = Except.ok ps →
+          (g.exactTest xs = true ↔
+            (gainsOf q).isEmpty = false →
+              g.p.y = "FS.R3" →
+                g.p.x = ["FS.R6"] →
+                  ∀ (z : String × Slot), z ∈ ps → z.snd.front = master → (master, z.fst) ∈ (inference q).domain)
+'Joint.SlotSupport.master_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@SlotSupport.original : ∀ {w : String} {j : Json} {r : Row},
+  Json.parse w = Except.ok j →
+    Casting.decode j = Except.ok r →
+      Casting.Valid r →
+        ∀ (allow : AllowSlot),
+          ∃ g xs ps,
+            fromRaw w allow = Except.ok (g, xs) ∧
+              Formal.load r allow = Except.ok (g, xs) ∧
+                Formal.values r = Except.ok ps ∧
+                  List.map Prod.fst ps = g.cards ∧
+                    (∃ qs, qs.Perm ps ∧ List.map Prod.fst qs = List.map Prod.fst g.sorted ∧ List.map Prod.snd qs = xs) ∧
+                      (filled xs).Perm g.p.slots ∧
+                        (g.exactTest xs = true ↔
+                          ∀ (z : String × Slot), z ∈ ps → allow g.p.y g.p.x z.fst z.snd.front z.snd.back = true)
+'Joint.SlotSupport.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+主谋原子与增密交叉四例通过
+FS 普通 4 全允与全拒绝通过
+BTX 普通 3 全允与全拒绝通过
+BTX+ 普通 3 全允与全拒绝通过
+MZ 普通 4 全允与全拒绝通过
+MC 普通 5 全允与全拒绝通过
+HSA 普通 5 全允与全拒绝通过
+WM 普通 6 全允与全拒绝通过
+AHR 普通 7 全允与全拒绝通过
+LL 普通 6 全允与全拒绝通过
+
+SlotValidCheck.lean
+FS 4/3
+BTX 3/2
+BTX+ 3/2
+MZ 4/4
+MC 5/5
+HSA 5/5
+WM 6/6
+AHR 7/7
+LL 6/6
+Joint.SlotValid.root {σ : Schema} {p : Nat} {l : Library} {s : Snapshot} {k : String} {a : V} {d : Formula}
+  {ds : Library} {x : V} (loc : locate k l = some (d, ds)) :
+  query σ p l s k a = Except.ok x ↔
+    check σ p l = Except.ok () ∧
+      a.valid = true ∧
+        a.ty = d.input ∧ eval ds (restrict σ p s) [(d.arg, a)] d.body = Except.ok x ∧ x.valid = true ∧ x.ty = d.output
+'Joint.SlotValid.root' depends on axioms: [propext, Quot.sound]
+Joint.SlotValid.binding {l : Library} {s : Snapshot} {ρ : Row} {k : String} {e b : E} {x : V}
+  (h : eval l s ρ (E.bind k e b) = Except.ok x) :
+  ∃ y, eval l s ρ e = Except.ok y ∧ eval l s ((k, y) :: ρ) b = Except.ok x
+'Joint.SlotValid.binding' depends on axioms: [propext, Quot.sound]
+Joint.SlotValid.branch {l : Library} {s : Snapshot} {ρ : Row} {e b c : E} {x : V}
+  (h : eval l s ρ (e.cond b c) = Except.ok x) :
+  eval l s ρ e = Except.ok (V.b true) ∧ eval l s ρ b = Except.ok x ∨
+    eval l s ρ e = Except.ok (V.b false) ∧ eval l s ρ c = Except.ok x
+'Joint.SlotValid.branch' depends on axioms: [propext, Quot.sound]
+Joint.SlotValid.step {l : Library} {s : Snapshot} {ρ : Row} {k : String} {e : E} {tail : List (String × E)}
+  (h : eval l s ρ (firstProblem ((k, e) :: tail)) = Except.ok (V.null problemT)) :
+  ∃ t,
+    eval l s ρ (expr k) = Except.ok (V.null t) ∧
+      eval l s (("诊断", V.null t) :: ρ) (firstProblem tail) = Except.ok (V.null problemT)
+'Joint.SlotValid.step' depends on axioms: [propext, Quot.sound]
+Joint.SlotValid.skipChecks {l : Library} {s : Snapshot} {ρ : Row} {tail : List (String × E)} (pre : List (String × E))
+  (h : eval l s ρ (firstProblem (pre ++ tail)) = Except.ok (V.null problemT)) :
+  ∃ env, eval l s env (firstProblem tail) = Except.ok (V.null problemT)
+'Joint.SlotValid.skipChecks' depends on axioms: [propext, Quot.sound]
+Joint.SlotValid.call {l : Library} {s : Snapshot} {ρ : Row} {k : String} {d : Formula} {ds : Library}
+  (loc : locate k l = some (d, ds)) : eval l s ρ (expr k) = eval ds s [(d.arg, V.b true)] d.body
+'Joint.SlotValid.call' depends on axioms: [propext, Quot.sound]
+Joint.SlotValid.passed {l : Library} {s : Snapshot} {ρ : Row} {e : E} {field : String} {t : Ty}
+  (h : eval l s ρ (test e field) = Except.ok (V.null t)) : eval l s ρ e = Except.ok (V.b true) ∧ t = problemT
+'Joint.SlotValid.passed' depends on axioms: [propext, Quot.sound]
+Joint.SlotValid.checks {r : Row} (h : Valid r) :
+  check schema 0 library = Except.ok () ∧
+    eval (castDef :: deps) (view r) unitRow allocationOK = Except.ok (V.b true) ∧
+      eval deps (view r) unitRow castOK = Except.ok (V.b true)
+'Joint.SlotValid.checks' depends on axioms: [propext, Quot.sound]
+Joint.SlotValid.reads {r : Row} (h : Valid r) :
+  Formal.read r "F2.角色" = Except.ok (V.null problemT) ∧ Formal.read r "F2.获配" = Except.ok (V.null problemT)
+'Joint.SlotValid.reads' depends on axioms: [propext, Quot.sound]
+Joint.SlotValid.firstTest {l : Library} {s : Snapshot} {ρ : Row} {e b : E}
+  (h : eval l s ρ (both e b) = Except.ok (V.b true)) : eval l s ρ e = Except.ok (V.b true)
+'Joint.SlotValid.firstTest' depends on axioms: [propext, Quot.sound]
+Joint.SlotValid.distinctTest {r : Row} (h : Valid r) :
+  ∃ z,
+    eval deps (view r) unitRow slots = Except.ok z ∧
+      eval deps (view r) (("槽表", z) :: unitRow) (distinctSeq names) = Except.ok (V.b true)
+'Joint.SlotValid.distinctTest' depends on axioms: [propext, Quot.sound]
+Joint.SlotValid.nameEval (r ρ : Row) : eval deps (view r) ρ names = eval afterA (view r) unitRow nameDef.body
+'Joint.SlotValid.nameEval' depends on axioms: [propext, Quot.sound]
+Joint.SlotValid.compareNames {l : Library} {s : Snapshot} {ρ : Row} {e : E} {vs : List V}
+  (h : eval l s ρ (distinctSeq e) = Except.ok (V.b true)) (he : eval l s ρ e = Except.ok (V.many Kind.seq cardT vs)) :
+  Binary.eq.apply (V.n vs.length)
+      (V.n (arrange Kind.set (fun a b => decide ((Lean.toJson a).compress ≤ (Lean.toJson b).compress)) vs).length) =
+    Except.ok (V.b true)
+'Joint.SlotValid.compareNames' depends on axioms: [propext, Quot.sound]
+Joint.SlotValid.found {r : Row} {k : String} {x : V} (h : List.lookup k r = some x) : (k, x) ∈ r
+'Joint.SlotValid.found' depends on axioms: [propext]
+Joint.SlotValid.rosterType {r : Row} (h : Valid r) {x : V} (hx : eval afterA (view r) unitRow roster = Except.ok x) :
+  x.ty = seqT castT ∧ x.valid = true
+'Joint.SlotValid.rosterType' depends on axioms: [propext, Quot.sound]
+Joint.SlotValid.nameFold (r : Row) (xs : List V) (ok : V.validItems castT xs = true) (ns : List String) :
+  ∃ more,
+    List.foldlM (addName r) (V.many Kind.seq cardT (List.map (V.key "卡") ns)) xs =
+      Except.ok (V.many Kind.seq cardT (List.map (V.key "卡") more))
+'Joint.SlotValid.nameFold' depends on axioms: [propext, Quot.sound]
+Joint.SlotValid.nameKeys {r : Row} (h : Valid r) :
+  ∃ ns, eval afterA (view r) unitRow nameDef.body = Except.ok (V.many Kind.seq cardT (List.map (V.key "卡") ns))
+'Joint.SlotValid.nameKeys' depends on axioms: [propext, Quot.sound]
+Joint.SlotValid.cardRead {r : Row} (h : Valid r) :
+  ∃ ns,
+    ns.Nodup ∧
+      Formal.read r "F1.A" = Except.ok (V.many Kind.seq cardT (List.map (V.key "卡") ns)) ∧
+        ∀ (g : Input), g.names = ns → SlotBridge.Distinct r g
+'Joint.SlotValid.cardRead' depends on axioms: [propext, Quot.sound]
+Joint.SlotValid.loadNames {r : Row} {allow : AllowSlot} {g : Input} {xs : List Slot}
+  (h : Formal.load r allow = Except.ok (g, xs)) :
+  ∃ t vs, Formal.read r "F1.A" = Except.ok (V.many Kind.seq t vs) ∧ List.mapM keyOf vs = Except.ok g.names
+'Joint.SlotValid.loadNames' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.SlotValid.distinct {r : Row} {allow : AllowSlot} {g : Input} {xs : List Slot} (h : Valid r)
+  (load : Formal.load r allow = Except.ok (g, xs)) : SlotBridge.Distinct r g
+'Joint.SlotValid.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Joint.SlotValid.masks {l : Library} {s : Snapshot} {ρ : Row} {a b : E}
+  (h : eval l s ρ ((mask a).eq (mask b)) = Except.ok (V.b true)) :
+  ∃ i j t us vs,
+    eval l s ρ a = Except.ok (V.many i t us) ∧
+      eval l s ρ b = Except.ok (V.many j t vs) ∧
+        Binary.eq.apply (V.pack Kind.bag t us) (V.pack Kind.bag t vs) = Except.ok (V.b true)
+'Joint.SlotValid.masks' depends on axioms: [propext, Quot.sound]
+Joint.SlotValid.allocation {r : Row} (h : Valid r) :
+  ∃ i j t us vs,
+    eval (castDef :: deps) (view r) unitRow SlotBridge.allocationRows = Except.ok (V.many i t us) ∧
+      eval deps (view r) unitRow slots = Except.ok (V.many j t vs) ∧
+        Binary.eq.apply (V.pack Kind.bag t us) (V.pack Kind.bag t vs) = Except.ok (V.b true)
+'Joint.SlotValid.allocation' depends on axioms: [propext, Quot.sound]
+Joint.SlotValid.parsed {j : Json} {r : Row} (h : parse j = Except.ok r) :
+  Casting.decode j = Except.ok r ∧
+    Formal.read r "F2.角色" = Except.ok (V.null problemT) ∧
+      Formal.read r "F2.获配" = Except.ok (V.null problemT) ∧
+        ∀ {allow : AllowSlot} {g : Input} {xs : List Slot},
+          Formal.load r allow = Except.ok (g, xs) → SlotBridge.Distinct r g ∧ g.cards.Nodup
+'Joint.SlotValid.parsed' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+SlotValuesCheck.lean
+FS 普通 4
+BTX 普通 3
+BTX+ 普通 3
+MZ 普通 4
+MC 普通 5
+HSA 普通 5
+WM 普通 6
+AHR 普通 7
+LL 普通 6
+Joint.SlotValues.excluded {r : Rule.Row} (h : Rule.Casting.Valid r) {ns : List String}
+  (hr :
+    Joint.SlotRelation.Formal.read r "F1.A" =
+      Except.ok (Rule.V.many Rule.Kind.seq Rule.Casting.cardT (List.map (Rule.V.key "卡") ns))) :
+  ns.contains "临时工？" = false
+'Joint.SlotValues.excluded' depends on axioms: [propext, Quot.sound]
+Joint.SlotValues.oneCard {s : Rule.Snapshot} {a z u b : Rule.V} {n : String}
+  (h :
+    Rule.eval Rule.Casting.library s (Joint.SlotRows.env ((Rule.V.key "卡" n).pair b) a z) Joint.SlotRows.fullItem =
+      Except.ok u) :
+  ∃ t ws, u = Rule.V.many Rule.Kind.seq t ws ∧ List.map Joint.SlotValues.label ws = List.filter Joint.Make.ordinary [n]
+'Joint.SlotValues.oneCard' depends on axioms: [propext, Quot.sound]
+Joint.SlotValues.sync (r : Rule.Row) {z out : Rule.V} (vs : List Rule.V)
+  (ok : Rule.V.validItems Rule.Casting.castT vs = true) (ns : List String) (xs : List Rule.V)
+  (eq : List.map Joint.SlotValues.label xs = List.filter Joint.Make.ordinary ns)
+  (h :
+    List.foldlM (Joint.SlotRows.stepAt (Joint.SlotValid.view r) z Joint.SlotRows.fullItem)
+        (Rule.V.many Rule.Kind.seq Joint.SlotRows.named xs) vs =
+      Except.ok out) :
+  ∃ ms ys,
+    out = Rule.V.many Rule.Kind.seq Joint.SlotRows.named ys ∧
+      List.foldlM (Joint.SlotValid.addName r)
+            (Rule.V.many Rule.Kind.seq Rule.Casting.cardT (List.map (Rule.V.key "卡") ns)) vs =
+          Except.ok (Rule.V.many Rule.Kind.seq Rule.Casting.cardT (List.map (Rule.V.key "卡") ms)) ∧
+        List.map Joint.SlotValues.label ys = List.filter Joint.Make.ordinary ms
+'Joint.SlotValues.sync' depends on axioms: [propext, Quot.sound]
+Joint.SlotValues.decode (ys : List Rule.V) (ok : Rule.V.validItems Joint.SlotRows.named ys = true) :
+  ∃ ps,
+    List.mapM Joint.SlotRows.decodePair ys = Except.ok ps ∧ List.map Prod.fst ps = List.map Joint.SlotValues.label ys
+'Joint.SlotValues.decode' depends on axioms: [propext, Quot.sound]
+Joint.SlotValues.checked {r : Rule.Row} (h : Rule.Casting.Valid r) :
+  Rule.check Rule.Casting.schema 0 (Joint.SlotValues.fullDef :: Rule.Casting.library) = Except.ok ()
+'Joint.SlotValues.checked' depends on axioms: [propext, Quot.sound]
+Joint.SlotValues.values {r : Rule.Row} (h : Rule.Casting.Valid r) {ns : List String}
+  (hr :
+    Joint.SlotRelation.Formal.read r "F1.A" =
+      Except.ok (Rule.V.many Rule.Kind.seq Rule.Casting.cardT (List.map (Rule.V.key "卡") ns))) :
+  ∃ ps, Joint.SlotRelation.Formal.values r = Except.ok ps ∧ List.map Prod.fst ps = List.filter Joint.Make.ordinary ns
+'Joint.SlotValues.values' depends on axioms: [propext, Quot.sound]
+Joint.SlotValues.load {r : Rule.Row} (h : Rule.Casting.Valid r) (all
