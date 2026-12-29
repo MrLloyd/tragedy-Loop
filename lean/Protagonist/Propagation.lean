@@ -531,7 +531,163 @@ def gainsOf (q : Query) : List Gain :=
 def master := "主谋"
 def originVar (i : Nat) := "⑤#" ++ toString i
 
-def network (people : List String) (gs : List Gain) : Branch × List Relation :=
+namespace BuildScan
+
+abbrev Cell := String × Bool
+
+/-- 仅冻结坐标顺序，不求值。低位每两格进一，高位按位置计。 -/
+structure Plan where
+  reason : String
+  vars : List String
+  cells : List Cell
+  read : Cell → Option Domain
+  rejection : String
+
+def source (people : List String) (p : Gain × Nat) : Plan :=
+  let u := originVar p.2
+  ⟨"轮" ++ p.1.cycle ++ " " ++ u ++ " " ++ p.1.area ++ "的可用来源", [master,u],
+    people.flatMap (fun a => [(a,false),(a,true)]),
+    fun (a,k) => if k then some [(master,a),(u,"流言")]
+      else if p.1.here.contains a then some [(master,a),(u,"同区")] else none,
+    "不在同区名单"⟩
+
+def quota (p q : Gain × Nat) : Option Plan :=
+  let a := originVar p.2
+  let b := originVar q.2
+  if p.2 < q.2 && q.1.cycle == p.1.cycle then
+    some ⟨"轮" ++ p.1.cycle ++ " 流言四起至多一次", [a,b],
+      [("流言",false),("流言",true),("同区",false),("同区",true)],
+      fun (v,k) => if v == "流言" && k then none else
+        some [(a,v),(b,if v == "流言" || k then "同区" else "流言")],
+      "同轮双流言"⟩
+  else none
+
+def plans (people : List String) (gs : List Gain) :=
+  let ns := gs.zipIdx
+  ns.map (source people) ++ ns.flatMap fun p => ns.filterMap (quota p)
+
+structure State where
+  layer : Nat
+  original : Branch
+  fixed : List Plan
+  todo : List Plan
+  built : List Relation := []
+  seen : List Domain := []
+  offset : Nat := 0
+  rejected : List (Nat × Nat × String) := []
+
+def start (layer : Nat) (b : Branch) (ps : List Plan) : State :=
+  ⟨layer,b,ps,ps,[],[],0,[]⟩
+
+def cursor (s : State) := (s.built.length, s.offset / 2, s.offset % 2)
+
+def step (s : State) : State :=
+  match s.todo with
+  | [] => s
+  | p :: ps =>
+    match p.cells with
+    | [] => {s with todo := ps, offset := 0, seen := [], built := ⟨p.reason,p.vars,s.seen.reverse⟩ :: s.built}
+    | c :: cs =>
+      let t := {s with todo := {p with cells := cs} :: ps, offset := s.offset + 1}
+      match p.read c with
+      | none => {t with rejected := (s.built.length,s.offset,p.rejection) :: s.rejected}
+      | some row => {t with seen := row :: s.seen}
+
+def advance : Nat → State → State
+  | 0, s => s
+  | n+1, s => advance n (step s)
+
+theorem advance_add (m n : Nat) (s : State) :
+    advance n (advance m s) = advance (m+n) s := by
+  induction m generalizing s with
+  | zero => simp [advance]
+  | succ m ih => rw [Nat.succ_add, advance, advance, ih]
+
+def cost : List Plan → Nat
+  | [] => 0
+  | p :: ps => p.cells.length + 1 + cost ps
+
+theorem progress (s : State) (h : s.todo ≠ []) :
+    cost (step s).todo + 1 = cost s.todo := by
+  unfold step
+  split
+  · contradiction
+  · rename_i p ps e
+    split
+    · rename_i f
+      simp [e,f,cost,Nat.add_comm]
+    · rename_i c cs f
+      dsimp only
+      split <;> simp [e,f,cost] <;> omega
+
+theorem complete (n : Nat) (s : State) (h : cost s.todo ≤ n) :
+    (advance n s).todo = [] := by
+  induction n generalizing s with
+  | zero =>
+    simp only [advance]
+    cases e : s.todo <;> simp [e,cost] at h ⊢ <;> omega
+  | succ n ih =>
+    apply ih (step s)
+    cases e : s.todo
+    · simp [step,e,cost]
+    · have := progress s (by simp [e])
+      omega
+
+/-- 仅供证明的后缀解释。 -/
+def full (p : Plan) : Relation := ⟨p.reason,p.vars,p.cells.filterMap p.read⟩
+
+def decode (s : State) : List Relation :=
+  s.built.reverse ++ match s.todo with
+  | [] => []
+  | p :: ps => ⟨p.reason,p.vars,s.seen.reverse ++ (full p).rows⟩ :: ps.map full
+
+theorem invariant (s : State) :
+    (step s).layer = s.layer ∧ (step s).original = s.original ∧
+    (step s).fixed = s.fixed ∧ decode (step s) = decode s := by
+  unfold step
+  split
+  · exact ⟨rfl,rfl,rfl,rfl⟩
+  · rename_i p ps e
+    split
+    · rename_i f
+      simp [decode,e,f,full]
+      cases ps <;> simp [full]
+    · rename_i c cs f
+      dsimp only
+      split <;> rename_i g <;> simp [decode,e,f,full,g]
+
+theorem saved (n : Nat) (s : State) :
+    (advance n s).layer = s.layer ∧ (advance n s).original = s.original ∧
+    (advance n s).fixed = s.fixed ∧ decode (advance n s) = decode s := by
+  induction n generalizing s with
+  | zero => exact ⟨rfl,rfl,rfl,rfl⟩
+  | succ n ih =>
+    obtain ⟨a,b,c,d⟩ := ih (step s)
+    obtain ⟨w,x,y,z⟩ := invariant s
+    exact ⟨a.trans w,b.trans x,c.trans y,d.trans z⟩
+
+def finish (s : State) : Branch × List Relation :=
+  let t := advance (cost s.todo) s
+  (t.original,t.built.reverse)
+
+theorem finish_eq (s : State) : finish s = (s.original,decode s) := by
+  obtain ⟨_,b,_,d⟩ := saved (cost s.todo) s
+  dsimp only [finish]
+  rw [b, ← d]
+  simp [decode,complete _ s (Nat.le_refl _)]
+
+theorem resume (n : Nat) (s : State) : finish (advance n s) = finish s := by
+  rw [finish_eq,finish_eq,(saved n s).2.1,(saved n s).2.2.2]
+
+theorem generate (l : Nat) (b : Branch) (ps : List Plan) :
+    finish (start l b ps) = (b,ps.map full) := by
+  rw [finish_eq]
+  cases ps <;> simp [start,decode,full]
+
+end BuildScan
+
+/-- 原式仅供等式核对，执行入口只走扫描器。 -/
+def networkFormula (people : List String) (gs : List Gain) : Branch × List Relation :=
   let names := gs.zipIdx
   let d := (people.map (master,·)) ++ names.flatMap fun (_,i) =>
     [(originVar i,"同区"),(originVar i,"流言")]
@@ -550,10 +706,71 @@ def network (people : List String) (gs : List Gain) : Branch × List Relation :=
     else none
   (⟨d,[]⟩,source ++ quota)
 
+open BuildScan in
+def networkStart (people : List String) (gs : List Gain) : State :=
+  let d := people.map (master,·) ++ gs.zipIdx.flatMap fun (_,i) =>
+    [(originVar i,"同区"),(originVar i,"流言")]
+  start 0 ⟨d,[]⟩ (plans people gs)
+
+def network (people : List String) (gs : List Gain) : Branch × List Relation :=
+  BuildScan.finish (networkStart people gs)
+
+theorem network_resume (people : List String) (gs : List Gain) (n : Nat) :
+    BuildScan.finish (BuildScan.advance n (networkStart people gs)) = network people gs :=
+  BuildScan.resume _ _
+
+namespace BuildScan
+
+theorem source_eq (people : List String) (g : Gain) (i : Nat) :
+    full (source people (g,i)) =
+      Relation.mk ("轮" ++ g.cycle ++ " " ++ originVar i ++ " " ++ g.area ++ "的可用来源")
+        [master,originVar i] (people.flatMap fun a =>
+          (if g.here.contains a then ["同区","流言"] else ["流言"]).map fun v =>
+            [(master,a),(originVar i,v)]) := by
+  simp only [full,source,Relation.mk.injEq,true_and]
+  induction people with
+  | nil => rfl
+  | cons a as ih =>
+    simp only [List.flatMap_cons,List.filterMap_append,ih]
+    cases h : g.here.contains a <;> simp only [List.filterMap_cons,h,Bool.false_eq_true,
+      if_true,if_false,List.filterMap_nil] <;> rfl
+
+theorem quota_eq (g h : Gain) (i j : Nat) :
+    (quota (g,i) (h,j)).map full =
+    if i < j && h.cycle == g.cycle then
+      some (Relation.mk ("轮" ++ g.cycle ++ " 流言四起至多一次") [originVar i,originVar j]
+        [[(originVar i,"流言"),(originVar j,"同区")],[(originVar i,"同区"),(originVar j,"流言")],
+          [(originVar i,"同区"),(originVar j,"同区")]])
+    else none := by
+  unfold quota
+  dsimp only
+  split <;> rfl
+
+end BuildScan
+
+open BuildScan in
+theorem network_eq (people : List String) (gs : List Gain) :
+    network people gs = networkFormula people gs := by
+  unfold network networkStart
+  dsimp only
+  rw [BuildScan.generate]
+  simp only [plans,networkFormula,List.map_append,List.map_map,
+    List.map_flatMap,List.map_filterMap,Function.comp_def]
+  congr 2
+  · apply congrArg (fun f => gs.zipIdx.map f)
+    funext ⟨g,i⟩
+    exact source_eq people g i
+  · apply congrArg (fun f => gs.zipIdx.flatMap f)
+    funext ⟨g,i⟩
+    apply congrArg (fun f => gs.zipIdx.filterMap f)
+    funext ⟨h,j⟩
+    exact quota_eq g h i j
+
 theorem network_scoped (people : List String) (gs : List Gain) :
     ∀ r ∈ (network people gs).2, Scoped r := by
   intro r hr
-  simp only [network, List.mem_append, List.mem_map, List.mem_flatMap,
+  rw [network_eq] at hr
+  simp only [networkFormula, List.mem_append, List.mem_map, List.mem_flatMap,
     List.mem_filterMap] at hr
   rcases hr with ⟨⟨g,i⟩, _, rfl⟩ | ⟨⟨g,i⟩, _, ⟨h,j⟩, _, eq⟩
   · intro row hm x hx
@@ -583,5 +800,24 @@ def restrictSlots (q : Query) : AllowSlot :=
     let b := inference q
     fun y x name front _ =>
       y != "FS.R3" || x != ["FS.R6"] || front != master || b.domain.contains (master,name)
+
+theorem inference_eq (q : Query) :
+    inference q =
+      let (b,rs) := networkFormula (((q.seed.board.map Prod.fst) ++ ["神灵","转校生"]).eraseDups)
+        (gainsOf q)
+      propagate rs b := by
+  unfold inference
+  rw [network_eq]
+
+theorem restrictSlots_eq (q : Query) :
+    restrictSlots q =
+      if (gainsOf q).isEmpty then allowAll else
+        let (b,rs) := networkFormula (((q.seed.board.map Prod.fst) ++ ["神灵","转校生"]).eraseDups)
+          (gainsOf q)
+        fun y x name front _ =>
+          y != "FS.R3" || x != ["FS.R6"] || front != master ||
+            (propagate rs b).domain.contains (master,name) := by
+  unfold restrictSlots
+  rw [inference_eq]
 
 end Joint.Support
