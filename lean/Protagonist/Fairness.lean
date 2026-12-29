@@ -47,7 +47,7 @@ theorem pending_iff {s : Session} (base : s.Covered) (x : Hit) :
 
 private theorem accept_covered {s : Session} {xs : List Hit} (base : s.Covered)
     (result : s.batch = .ok xs) (valid : ∀ x ∈ xs, ValidHit s.plan.q x) :
-    (s.accept xs).Covered := by
+    Covered {s.accept xs with table := s.workItem.2} := by
   refine ⟨base.ready,?_,?_,?_⟩
   · intro x hx
     rcases List.mem_append.mp hx with h | h
@@ -84,8 +84,9 @@ theorem advance_ok {s : Session} (base : s.Covered) (n : Nat) :
     obtain ⟨xs,res,valid⟩ := batch_ok s base.prior
     obtain ⟨t,run,covered,plan,version,count,delta,more⟩ := ih (accept_covered base res valid)
     refine ⟨t,?_,covered,plan,version,?_,delta ++ xs.reverse,?_⟩
-    · simp only [advance,one,res,Except.map,Except.bind,run]
-    · have := accept_clock s xs
+    · simp only [advance,one_eq,res,Except.map,Except.bind,run]
+    · change (s.accept xs).turn + n + t.prior.length = t.turn + (s.accept xs).prior.length at count
+      have := accept_clock s xs
       omega
     · rw [more,List.append_assoc]
       rfl

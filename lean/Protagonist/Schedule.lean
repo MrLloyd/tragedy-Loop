@@ -1,3 +1,4 @@
+import Protagonist.Initialization
 import Protagonist.Propagation
 import Protagonist.History
 import Protagonist.Writing
@@ -154,6 +155,9 @@ structure Plan.Shared (p : Plan) where
   val : Family Json
   property : ∀ c, val = p.family c
 
+structure Plan.Table (p : Plan) (version : Nat) where
+  entries : List (Init.Entry p.q) := []
+
 structure Session where
   version : Nat
   plan : Plan
@@ -164,6 +168,7 @@ structure Session where
   reason : Option String := none
   recorded : Option Query := none
   shared : Option plan.Shared := none
+  table : plan.Table version := {}
 
 def Session.start (q : Query) (version : Nat) (prior : List Hit) :
     Except String Session := do
@@ -234,7 +239,83 @@ def Session.accept (s : Session) (xs : List Hit) : Session :=
     turn := if s.prior.isEmpty then s.turn + 1 else s.turn
     saved := xs.reverse ++ s.saved}
 
-def Session.one (s : Session) := s.batch.map s.accept
+namespace Session
+
+inductive Source where
+  | hint
+  | tree (fast : Bool) (depth : Nat)
+
+/-- turn 唯一确定该计划内的原下标。来源和深度只供本次续行使用。 -/
+structure Ticket where
+  turn : Nat
+  source : Source
+  w : String
+
+abbrev Work (s : Session) := Except String (List Hit) × s.plan.Table s.version
+
+def visit (s : Session) (k : Ticket) : s.Work :=
+  let (t,es) := Init.fetch k.w s.table.entries
+  let q := s.plan.q
+  let answer := match t.val.result with
+    | .error _ | .ok (_, .ok none) => .ok []
+    | .ok (_, .error e) => .error e
+    | .ok (j, .ok (some root)) =>
+      match k.source with
+      | .hint =>
+        let r := search {} q.target root (q.budget 0)
+        if r.failed then .error "提示页求值失败"
+        else .ok (r.hit.toList.map (Hit.mk k.w j))
+      | .tree fast d => checked k.w j (forest fast q.target root d)
+  (answer,⟨es⟩)
+
+theorem visit_eq (s : Session) (k : Ticket) : (s.visit k).1 =
+    match k.source with
+    | .hint => suggest s.plan.q k.w
+    | .tree fast d => examine fast s.plan.q k.w d := by
+  simp only [visit, Init.fetch_eq]
+  cases k.source <;> simp only [suggest,examine] <;> cases Json.parse k.w with
+  | error => rfl
+  | ok j =>
+    simp only [Except.map]
+    cases begin? s.plan.q j with
+    | error => rfl
+    | ok o => cases o <;> rfl
+
+def workItem (s : Session) : s.Work :=
+  match s.prior with
+  | x :: _ => (continueAt s.plan.q x,s.table)
+  | [] =>
+    let a := s.address
+    if s.turn % 3 == 2 then
+      let b := diagonal a.cap
+      s.visit ⟨s.turn,.tree false b.page,writing b.cap a.page⟩
+    else if s.turn % 3 == 0 then
+      match s.initial.get (s.turn / 3) with
+      | none => (.ok [],s.table)
+      | some j => s.visit ⟨s.turn,.hint,j.compress⟩
+    else
+      match (s.layer a.cap).get a.page with
+      | none => (.ok [],s.table)
+      | some j => s.visit ⟨s.turn,.tree true (s.plan.q.budget a.cap),j.compress⟩
+
+theorem workItem_eq (s : Session) : s.workItem.1 = s.batch := by
+  simp only [workItem,batch,page,universal]
+  cases s.prior with
+  | cons => rfl
+  | nil =>
+    simp only
+    (repeat' split) <;> simp only [visit_eq]
+
+def one (s : Session) : Except String Session :=
+  let (answer,table) := s.workItem
+  answer.map fun xs => {s.accept xs with table}
+
+/-- 仅在证明中分开投影。执行入口只取一次 workItem。 -/
+theorem one_eq (s : Session) : s.one =
+    s.batch.map (fun xs => {s.accept xs with table := s.workItem.2}) := by
+  simp only [one,workItem_eq]
+
+end Session
 
 def Session.advance (s : Session) : Nat → Except String Session
   | 0 => .ok s
@@ -262,7 +343,7 @@ def Session.run (s : Session) (work : Nat) : Except String (Session × Json) := 
 
 namespace Session
 
-/-- 抹去唯一新增字段。补空值后仍能执行原层计算。 -/
+/-- 仅抹去制作族共享字段。补空值后仍能执行原层计算。 -/
 def forget (s : Session) : Session := {s with shared := none}
 
 theorem page_forget (s : Session) : s.forget.page = s.page := by
@@ -278,10 +359,15 @@ theorem advance_forget (s : Session) (n : Nat) :
   induction n generalizing s with
   | zero => rfl
   | succ n ih =>
-    simp only [advance, one, batch_forget]
+    have cache : s.forget.workItem.2 = s.workItem.2 := by
+      simp only [workItem,layer_eq,show s.forget.prior = s.prior from rfl,
+        show s.forget.turn = s.turn from rfl,show s.forget.address = s.address from rfl,
+        show s.forget.initial = s.initial from rfl,show s.forget.plan = s.plan from rfl]
+      split <;> first | rfl | (repeat' split) <;> rfl
+    simp only [advance, one_eq, batch_forget, cache]
     cases s.batch with
     | error => rfl
-    | ok xs => exact ih (s.accept xs)
+    | ok xs => exact ih {s.accept xs with table := s.workItem.2}
 
 theorem run_forget (s : Session) (n : Nat) :
     s.forget.run n = (s.run n).map (fun (t,j) => (t.forget,j)) := by
@@ -289,6 +375,47 @@ theorem run_forget (s : Session) (n : Nat) :
   cases s.reason with
   | some => rfl
   | none => cases s.advance n <;> rfl
+
+def strip (s : Session) : Session := {s with table := {}}
+
+theorem one_strip (s : Session) :
+    s.one.map strip = s.strip.batch.map s.strip.accept := by
+  have same : s.strip.page = s.page := by
+    rw [page_eq,page_eq]
+    rfl
+  have batchSame : s.strip.batch = s.batch := by
+    simp only [batch,same,show s.strip.prior = s.prior from rfl,
+      show s.strip.plan = s.plan from rfl]
+  rw [one_eq,batchSame]
+  cases s.batch <;> rfl
+
+/-- 仅作归纳规格，按原 batch 和 accept 逐项计费。 -/
+noncomputable def originalSteps (s : Session) : Nat → Except String Session
+  | 0 => .ok s
+  | n+1 => (s.batch.map s.accept).bind (fun t => t.originalSteps n)
+
+theorem advance_strip (s : Session) (n : Nat) :
+    (s.advance n).map strip = s.strip.originalSteps n := by
+  induction n generalizing s with
+  | zero => rfl
+  | succ n ih =>
+    rw [advance,originalSteps,← one_strip]
+    cases s.one with
+    | error => rfl
+    | ok t => exact ih t
+
+theorem run_strip (s : Session) (work : Nat) :
+    (s.run work).map (fun (t,j) => (t.strip,j)) = (do
+      if let some reason := s.strip.reason then
+        return (s.strip,Json.mkObj [("status",.str "contradiction"),("version",toJson s.strip.version),
+          ("reason",.str reason),("results",.arr #[])])
+      let t ← s.strip.originalSteps work
+      let delta := (t.saved.take (t.saved.length - s.strip.saved.length)).reverse
+      let results := (additions s.strip.keys delta).map Hit.wire
+      return (t,Json.mkObj [("version",toJson s.strip.version),("status",.str "partial"),
+        ("results",toJson results),("complete",.bool false)])) := by
+  rw [run,← advance_strip,show s.strip.reason = s.reason from rfl]
+  cases s.reason <;> cases s.advance work <;> rfl
 
 end Session
 end Joint
