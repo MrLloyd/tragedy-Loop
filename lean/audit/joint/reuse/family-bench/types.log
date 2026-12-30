@@ -1,0 +1,39 @@
+Joint.Make.noHermit_iff (s : Seed) :
+  Make.noHermit s = true ↔ ∀ (r : Make.Roster), r ∈ Make.delayed s → ¬"仙人" ∈ List.map Prod.fst r.board
+Joint.assemble_zero (s : Seed) (ps : List Structure) (allowed : AllowSlot) (shrink : Bool) (h : Make.noHermit s = true)
+  (c : Nat) : assemble s ps 0 allowed shrink = assemble s ps c allowed shrink
+Joint.Plan.family_zero (p : Plan) (h : Make.noHermit p.seed = true) (c : Nat) : p.family 0 = p.family c
+Joint.Session.layer_eq (s : Session) (c : Nat) : s.layer c = if (c == 0) = true then s.initial else s.plan.family c
+Joint.Session.page_eq (s : Session) :
+  s.page =
+    let q := s.plan.q;
+    let a := s.address;
+    if (s.turn % 3 == 2) = true then universal q a
+    else
+      if (s.turn % 3 == 0) = true then
+        match s.initial.get (s.turn / 3) with
+        | none => Except.ok []
+        | some j => suggest q j.compress
+      else
+        let f := if (a.cap == 0) = true then s.initial else s.plan.family a.cap;
+        match f.get a.page with
+        | none => Except.ok []
+        | some j => examine true q j.compress (q.budget a.cap)
+Joint.Session.page_forget (s : Session) : s.forget.page = s.page
+Joint.Session.advance_forget (s : Session) (n : Nat) : s.forget.advance n = Except.map Session.forget (s.advance n)
+Joint.Session.run_forget (s : Session) (n : Nat) :
+  s.forget.run n =
+    Except.map
+      (fun x =>
+        match x with
+        | (t, j) => (t.forget, j))
+      (s.run n)
+'Joint.Make.noHermit_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.assemble_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.Plan.family_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.Session.layer_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.Session.page_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.Session.page_forget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.Session.batch_forget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.Session.advance_forget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Joint.Session.run_forget' depends on axioms: [propext, Classical.choice, Quot.sound]
