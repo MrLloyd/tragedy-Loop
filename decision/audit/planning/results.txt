@@ -1,0 +1,23 @@
+2026-12-30  Windows  Python 3.12.10  启用断言
+从根目录运行以下四项，退出码均为 0。未重建程序。
+python -B -X utf8 decision/audit/planning/check.py
+python -B -X utf8 decision/audit/visibility/check.py
+python -B -X utf8 decision/audit/visibility_guard/check.py
+python -B -X utf8 decision/audit/noninterference/check.py
+
+沿用 author_view.prepare 核对正式记录、清单和摘要。
+forward.exe 931c8fd1c8f11c7343ee024d41d5c6e35feb13c9b4d17411b91776fe335bf5fe
+status.exe cd1001dfcf822dfe876325c07f08fc269bc36200f7c28eea8c38a167313ad6c9
+status.lean 5edd4abec171b53669dd212d56edddf3b60636a02ce8173593f114de0a42ef79
+
+定向重放 13 条路径，64 个切点含终局，每点轮换四席，核对 status 角色键。
+丁 7，乙 12，乙竖 4，乙换角 6，开议 4，手下 5，代行1、代行2 各 3，
+癸对、换位各 3，癸转 4，乙揭示、乙换角揭示各 5。
+丁在 2 共同、13 个人、首题共同，后题关闭。乙 56 后轮关闭，66、67 按新窗。
+乙暗置 14、15 输入相同，17 公开分化。换角后主人公同观输入相同。
+揭示对照 58 公开相同，59 分化，73 输入不同。匿名 97 同输入换收件人，
+癸转 98 关闭，99 只开放公开资格。手下 57/58、代行 40/44 同观异控制均拒绝。
+强制碰撞下比较冷热值、原句柄回退重刷、同值副本、异会话、回看、重选、关闭。
+注入混合控制组、受众逆序和三种查询超时，旧授权均不可用。故障为人工负测。
+原型正式回放与碰撞通过，防护五局通过，非干扰两轮 582 次检查、94 次回看、46 个碰撞桶。
+有限样本不证明全部历史、构建来源或宿主鉴权。不签核整组。
