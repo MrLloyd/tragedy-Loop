@@ -1,0 +1,18 @@
+# 联合求解入口与证明的对应关系
+
+适用域和投影见[原始定义](../../../../docs/inverse/solution-space.md)和[编码前证明](../../../../docs/inverse/joint-frontier.md)。本页核对当前候选的实参。程序只接收授权观察与协议控制，试验用制作、标签和路径长度均由验收侧掌握。[公理复核](proofs.py)对同一入口、源码、声明及检查脚本留存[摘要和逐声明记录](proofs.json)。共 105 个不同声明，传递依赖均在 propext、Classical.choice、Quot.sound 范围内。
+
+|实际调用和实参|核对的定义、定理及边界|
+|---|---|
+|[Main](../../../Protagonist/Main.lean) → [serve、request、handle](../../../Protagonist/Protocol.lean)|[Theorems](../Theorems.lean) 以及 [Check](Check.lean) 的 main_entry 以定义相等固定唯一入口。serve 用上一行返回的第一分量作为下一行的 old。[Entry](Entry.lean) 的 request_linked、requests_linked、requests_once 直接作用于 request 和该 foldl。IO 读写、编译器和内存分配不作为 Lean 证明的对象，另以[独立原生程序](isolated.py)和[调用实测](trace.md)核对。|
+|open → intake → Session.start q version [] → installGrant j fresh → run work|intake 解析授权席号、首见、完整列和选择分组。权限来自本次请求，联合须显式授权和逐列席号。installGrant 检验 seatsFor 与目标顺序。Check 的 granted、opened 从正常新建成功推出空进度、授权存在及首批 Covered。无正常计划时，解析失败不提交，已证冲突用 blocked，空表满足 Stored，无搜索结果。只有明确重开允许新建独立记账周期。|
+|append → versioned → extendsOld → 安装本次授权 → prev.resume granted|同时检验上次正常目标和 recorded 的前缀关系。旧会话不传给 installGrant 清表。Session.append_covered 的实参来自新建的空 saved、旧 Stored 和通过的 resume。Entry 的 Linked.resume、handle_linked 还覆盖冲突版本。新计划按新目标重建，turn 原值保留，since 标出本版本开始位置，旧测试的页结果不能直接发布。|
+|auto、temporary、more 与失败|auto 仅在 logOnly 和无冲突时保存 recorded，Session.record_covered 和 Linked.recorded 保持原正常计划。临查只取副本结果，失败用 commit 的旧会话，failed_keeps、request_trace 及 requests_once 覆盖任意非 open 交错。more 只对 versioned 选中的同一会话调用 run。未提交副本的计算不计入正式历史的已完成工作。|
+|[Session.pick、visit、accept](../../../Protagonist/Schedule.lean)|prior 为旧命中原串加其余已存原串，按串去重。一串内所有已生成历史都保留。其后按 turn 的三个余数分别领取提示、结构、原串。Session.visit_ok、batch_ok、advance_ok、advance_add、run_covered 核对实际有限页、任意分批与游标。Session.Covered.past 的约束仅涉及 since 之后实际走过的完整页，见 [Covered](../../../Protagonist/Fairness.lean)。|
+|[Init.fetch](../../../Protagonist/Initialization.lean) 及原串继承|键为原 Unicode 写法 w，compute 的实际分支为 Json.parse、Casting.parse、Flow.beginGame Round.program Round.extra 和 q.agrees。fetch_eq、stable、carried 对已验证的 extendsOld 保证初见和旧条目等价。跨会话无全局表。owner_eq 只用经检查的受众和列顺序，模型和规则在同一进程内固定，隔离还依赖每次 open 创建私有空表。|
+|[runPump → runSweep → runLeaf → runFresh、runEdges](../../../Protagonist/FrontierRun.lean)|[Traversal.Run](../../../Protagonist/StepTraversal.lean) 同时携带与 [pump](../../../Protagonist/Frontier.lean) 的等式及真实请求序列 Calls。stopped 允许省去不改变结果的空轮。快速页只取 nextRows，部分叶保存正规形与已取标签。完整页只补差集，遇到命中仍可延伸。Good.pump_more、pump_good、complete 和 [Check](Check.lean) 的 partition、after_run、after_resume 把每个具体原串的节点和真实未决边接回 ValidHit。覆盖等价不单独断言无重复，唯一入边另见数学证明和插桩检查。|
+|[单步请求](../../../Protagonist/StepReuse.lean) → 正式 normalize、execute|固定每个 w 和完整 State，执行另含 Normal 与原标签。状态含日志、待登记、轮限和控制，正规形由同一状态确定。页地址仅记来源，不能充当跨版本身份。[FrontierTrace](../../../Protagonist/FrontierTrace.lean) 的 counted、advanced、resumed、Trace.of_run、Trace.once 对每个键核算未中票，切换前结清计数，转交结果且不转交旧票。Entry.requests_once 给出旧键后续未中零次、其他最多一次和 turn 不后退。票外调用由[独立探针](trace.py)核查。|
+|[FrontierCut.choose](../../../Protagonist/FrontierCut.lean) → resumeOrder、accept|按版本从近到远，在每条完整日志上找授权列与组同时精确匹配的最后整步。nearest、root_iff、recognized、unchanged、at_iff 与[逐例记录](cuts.md)核对。已生成叶直接沿用，切点用于归属及排序。尚未经过该点或同边跨过时保留原始路径进度，无共同点只回到原始定义的覆盖范围。截短日志仅作比较，不能作为正向续行状态。|
+|固定目标持续 more → [投影](../../../Protagonist/Projection.lean)|late_iff、page_eventually、eventual_hit、history_union_iff、per_history 和 [Run](../Run.lean) 的 whole_history_iff 核对任意有限写法、标签史及各席初见一致前提。原串页在任意有限 turn 之后仍能覆盖指定深度。key_union_iff、additions_iff、additions_unique、report_iff 核对按版本新增的游戏键。历史在内部按完整路径保留，去私文只在 Hit.wire。无限换目标、大量工作未完成或有限空批均不承诺穷尽。|
+
+[独立复审](implementation-review.md)和[反例审查](../../../../docs/inverse/joint-frontier-counterexamples.md)分开检验上述前提。所有结果以普通进程内的有限成功计算为条件。正式代码没有求解截止时间，资源耗尽或测试中止均不得转换为无解。

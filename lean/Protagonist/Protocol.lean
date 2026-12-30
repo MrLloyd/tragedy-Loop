@@ -72,10 +72,15 @@ def handle (old : Memory) (j : Json) : Except String Reply := do
       return (some {s with recorded := some q},Json.mkObj [("status",.str "recorded"),
         ("version",toJson s.version),("boundary",.str marker.tag),("results",.arr #[])])
   let version := (old.map (·.version)).getD 0 + 1
-  let run := match reason with
-    | some why => (Session.blocked q version why).run work
-    | none => (Session.start q version ((base.map (·.saved)).getD [])).bind fun s =>
-      (installGrant j s).bind (·.run work)
+  let run := do
+    let fresh ← match reason with
+      | some why => pure (Session.blocked q version why)
+      | none => Session.start q version []
+    let granted ← installGrant j fresh
+    let current ← match base with
+      | none => pure granted
+      | some prev => prev.resume granted
+    current.run work
   let (mem,reply) := commit old run
   if mode == "temporary" then
     return (old, ((reply.setObjVal! "version" .null).setObjVal! "temporary" (.bool true)).setObjVal!

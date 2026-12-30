@@ -123,8 +123,15 @@ def isolation(work, env, release, oracle_only):
         record["协议"] = verify(native, oracle, cwd=work, env=env)
         audit_only = [HERE / "FailureCheck.lean", HERE / "fixtures/same.json"]
         record["故障测试输入"] = dict(stage(src, work) for src in audit_only)
-        result = run(work, env, lake, "-f", "protagonist.toml", "env", "lean",
-                     "--run", "audit/joint/FailureCheck.lean")
+        # Lean 4.19 解释器无法加载依赖类型 match 的私有 splitter。
+        # 正式入口及其依赖清单固定后，才另编译同一份故障验收。
+        (work / "failure.toml").write_text(
+            (work / "protagonist.toml").read_text("utf8") +
+            '\n[[lean_exe]]\nname = "failureCheck"\nroot = "audit.joint.FailureCheck"\n',
+            encoding="utf8")
+        run(work, env, lake, "-f", "failure.toml", "build", "failureCheck")
+        result = run(work, env, bins / "failureCheck.exe")
+        assert sha(native) == record["联合入口"]
         assert result.endswith("故障前后会话、游标及后续输出一致"), result
         record["故障测试"] = result.splitlines()[-1]
         print(record["故障测试"], flush=True)

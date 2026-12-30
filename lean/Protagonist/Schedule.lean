@@ -1,4 +1,5 @@
-import Protagonist.StepTraversal
+import Protagonist.FrontierRun
+import Protagonist.FrontierCut
 import Protagonist.Initialization
 import Protagonist.Propagation
 import Protagonist.History
@@ -156,13 +157,13 @@ structure Plan.Shared (p : Plan) where
   val : Family Json
   property : ∀ c, val = p.family c
 
-def Plan.owner (p : Plan) (v : Nat) : StepReuse.Owner :=
-  ⟨v,1,1,1,p.q.audience,p.q.target.map View.seat⟩
+def Plan.owner (p : Plan) (_v : Nat) : StepReuse.Owner :=
+  ⟨0,1,1,1,p.q.audience,p.q.target.map View.seat⟩
 
 abbrev Plan.Grant (p : Plan) :=
   {allow : Bool // seatsFor p.q.audience allow = .ok (p.q.target.map View.seat)}
 
--- 版本只在本进程的独立计划表内编号。重开、追加和临查不查其他表。
+-- 表在会话内独占。版本绑定票据，重开分配空表。
 def Plan.scope (p : Plan) (v : Nat) (g : Option p.Grant) :
     StepReuse.Scope (p.owner v) g.isSome :=
   ⟨v,v,p.q,(g.map Subtype.val).getD false,by
@@ -171,6 +172,7 @@ def Plan.scope (p : Plan) (v : Nat) (g : Option p.Grant) :
     | some a => exact a.property, rfl,rfl⟩
 
 structure Plan.Table (p : Plan) (version : Nat) where
+  decks : List (String × Frontier.Deck) := []
   entries : List (Init.Entry p.q) := []
   consumed : Nat := 0
   grant : Option p.Grant := none
@@ -181,8 +183,11 @@ structure Session where
   plan : Plan
   initial : Family Json
   turn : Nat := 0
+  since : Nat := 0
   saved : List Hit := []
-  prior : List Hit := []
+  prior : List String := []
+  anchors : List (Nat × Target) := []
+  routes : List (Option (Nat × Nat)) := []
   reason : Option String := none
   recorded : Option Query := none
   shared : Option plan.Shared := none
@@ -194,7 +199,7 @@ def Session.start (q : Query) (version : Nat) (prior : List Hit) :
   let f := plan.family 0
   let shared : Option plan.Shared :=
     if h : Make.noHermit plan.seed then some ⟨f, plan.family_zero h⟩ else none
-  return {version,plan,initial := f,prior,shared}
+  return {version,plan,initial := f,prior := prior.map Hit.writing,shared}
 
 def Session.blocked (q : Query) (version : Nat) (reason : String) : Session :=
   {version,plan := ⟨q,q.seed,[],allowAll⟩,initial := Family.ofList [],reason := some reason,shared := none}
@@ -246,130 +251,98 @@ theorem Session.page_eq (s : Session) : s.page =
        | some j => examine true q j.compress (q.budget a.cap)) := by
   simp only [page, layer_eq]
 
-def Session.batch (s : Session) :=
-  match s.prior with
-  | [] => s.page
-  | x :: _ => continueAt s.plan.q x
+namespace Session
 
-def Session.accept (s : Session) (xs : List Hit) : Session :=
+structure Ticket where
+  w : String
+  fast : Bool
+  depth : Nat
+  address : StepReuse.Address
+
+def pick (s : Session) : Option Ticket :=
+  let q := s.plan.q
+  let a := s.address
+  match s.prior with
+  | w :: _ => some ⟨w,true,q.budget 0,⟨.prior,s.table.consumed,[]⟩⟩
+  | [] =>
+    if s.turn % 3 == 2 then
+      let b := diagonal a.cap
+      some ⟨writing b.cap a.page,false,b.page,⟨.raw,s.turn,[]⟩⟩
+    else if s.turn % 3 == 0 then
+      (s.initial.get (s.turn / 3)).map fun j =>
+        ⟨j.compress,true,q.budget 0,⟨.hint,s.turn,[]⟩⟩
+    else
+      ((s.layer a.cap).get a.page).map fun j =>
+        ⟨j.compress,true,q.budget a.cap,⟨.structured,s.turn,[]⟩⟩
+
+/-- 正常命中记录其最近旧版与共同整步，顺序与 saved 一致。 -/
+def accept (s : Session) (xs : List Hit) (table : s.plan.Table s.version) : Session :=
   {s with
     prior := s.prior.drop 1
     turn := if s.prior.isEmpty then s.turn + 1 else s.turn
-    saved := xs.reverse ++ s.saved}
+    saved := xs.reverse ++ s.saved
+    routes := xs.reverse.map (fun x => FrontierCut.choose s.anchors x.state) ++ s.routes
+    table := {table with consumed := if s.prior.isEmpty then table.consumed else table.consumed + 1}}
 
-namespace Session
+def startDeck (ds : List (String × Frontier.Deck)) (w : String) (root : State) :=
+  (ds.lookup w).getD (.seed root)
 
-inductive Source where
-  | hint
-  | tree (fast : Bool) (depth : Nat)
+def saveDeck (ds : List (String × Frontier.Deck)) (w : String) (r : Frontier.Deck) :=
+  (w,r) :: ds.filter (fun x => x.1 != w)
 
-/-- turn 唯一确定该计划内的原下标。来源和深度只供本次续行使用。 -/
-structure Ticket where
-  turn : Nat
-  source : Source
-  w : String
+def finish (q : Query) (w : String) (j : Json) (r : Frontier.Deck) :=
+  (r.states.filter (exactView q.target)).map (Hit.mk w j)
 
-abbrev Work (s : Session) := Except String (List Hit) × s.plan.Table s.version
-
-open StepReuse.Traversal
-
-abbrev Answer := Except String (List Hit)
-
-def finishHint (w : String) (j : Json) (r : Report) : Answer :=
-  if r.failed then .error "提示页求值失败"
-  else .ok (r.hit.toList.map (Hit.mk w j))
-
-def rooted (s : Session) (k : Ticket) (j : Json) (root : State) :
-    Run s.table.trial (match k.source with
-      | .hint => finishHint k.w j (search {} s.plan.q.target root (s.plan.q.budget 0))
-      | .tree fast d => checked k.w j (forest fast s.plan.q.target root d)) := by
-  cases h : k.source with
-  | hint =>
-    exact StepReuse.Traversal.map (fun _ => search {} s.plan.q.target root (s.plan.q.budget 0))
-      (hint k.w root (s.plan.q.budget 0) s.table.trial k.turn) (finishHint k.w j)
-  | tree fast d =>
-    cases fast
-    · exact StepReuse.Traversal.map (fun _ => forest false s.plan.q.target root d)
-        (full k.w root d s.table.trial (.raw k.turn)) (checked k.w j)
-    · exact StepReuse.Traversal.map (fun _ => forest true s.plan.q.target root d)
-        (full k.w root d s.table.trial (.structured k.turn)) (checked k.w j)
-
-def dispatch (s : Session) (k : Ticket)
-    (r : Except String (Json × Except String (Option State))) :
-    Run s.table.trial (match r with
-      | .error _ | .ok (_, .ok none) => .ok []
-      | .ok (_, .error e) => .error e
-      | .ok (j, .ok (some root)) => match k.source with
-        | .hint => finishHint k.w j (search {} s.plan.q.target root (s.plan.q.budget 0))
-        | .tree fast d => checked k.w j (forest fast s.plan.q.target root d) : Answer) := by
-  split
-  · exact done s.table.trial (.ok [] : Answer)
-  · exact done s.table.trial (.ok [] : Answer)
-  · rename_i _ e; exact done s.table.trial (.error e : Answer)
-  · exact rooted s k _ _
-
-def visit (s : Session) (k : Ticket) : s.Work :=
+def visit (s : Session) (k : Ticket) : Except String Session :=
   let (t,es) := Init.fetch k.w s.table.entries
-  let r := (s.dispatch k t.val.result).val
-  (r.value,{s.table with entries := es, trial := r.trial})
-
-theorem visit_eq (s : Session) (k : Ticket) : (s.visit k).1 =
-    match k.source with
-    | .hint => suggest s.plan.q k.w
-    | .tree fast d => examine fast s.plan.q k.w d := by
-  simp only [visit, (dispatch _ _ _).property.1, Init.fetch_eq]
-  cases k.source <;> simp only [suggest,examine] <;> cases Json.parse k.w with
-  | error => rfl
-  | ok j =>
-    simp only [Except.map]
-    cases begin? s.plan.q j with
-    | error => rfl
-    | ok o => cases o <;> rfl
-
-def priorItem (s : Session) (x : Hit) : s.Work :=
-  let r := (full x.writing x.state (s.plan.q.budget 0) s.table.trial
-    (.prior s.table.consumed)).val
-  (checked x.writing x.candidate r.value,
-    {s.table with consumed := s.table.consumed + 1, trial := r.trial})
-
-theorem priorItem_eq (s : Session) (x : Hit) :
-    (s.priorItem x).1 = continueAt s.plan.q x :=
-  congrArg (checked x.writing x.candidate) (full x.writing x.state (s.plan.q.budget 0)
-    s.table.trial (.prior s.table.consumed)).property.1
-
-def workItem (s : Session) : s.Work :=
-  match s.prior with
-  | x :: _ => s.priorItem x
-  | [] =>
-    let a := s.address
-    if s.turn % 3 == 2 then
-      let b := diagonal a.cap
-      s.visit ⟨s.turn,.tree false b.page,writing b.cap a.page⟩
-    else if s.turn % 3 == 0 then
-      match s.initial.get (s.turn / 3) with
-      | none => (.ok [],s.table)
-      | some j => s.visit ⟨s.turn,.hint,j.compress⟩
-    else
-      match (s.layer a.cap).get a.page with
-      | none => (.ok [],s.table)
-      | some j => s.visit ⟨s.turn,.tree true (s.plan.q.budget a.cap),j.compress⟩
-
-theorem workItem_eq (s : Session) : s.workItem.1 = s.batch := by
-  simp only [workItem,batch,page,universal]
-  cases s.prior with
-  | cons => exact priorItem_eq ..
-  | nil =>
-    simp only
-    (repeat' split) <;> simp only [visit_eq]
+  let tab := {s.table with entries := es}
+  match t.val.result with
+  | .error _ | .ok (_, .ok none) => .ok (s.accept [] tab)
+  | .ok (_, .error e) => .error e
+  | .ok (j, .ok (some root)) =>
+    let deck := startDeck tab.decks k.w root
+    let r := (Frontier.runPump k.w k.address k.fast s.plan.q.target tab.trial deck k.depth).val
+    if r.value.failed then .error "正式原始边求值失败"
+    else .ok (s.accept (finish s.plan.q k.w j r.value)
+      {tab with trial := r.trial, decks := saveDeck tab.decks k.w r.value})
 
 def one (s : Session) : Except String Session :=
-  let (answer,table) := s.workItem
-  answer.map fun xs => {s.accept xs with table}
+  match s.pick with
+  | some k => s.visit k
+  | none => .ok (s.accept [] s.table)
 
-/-- 仅在证明中分开投影。执行入口只取一次 workItem。 -/
-theorem one_eq (s : Session) : s.one =
-    s.batch.map (fun xs => {s.accept xs with table := s.workItem.2}) := by
-  simp only [one,workItem_eq]
+theorem owner_eq {s t : Session} (ext : t.plan.q.extendsOld s.plan.q = true) :
+    s.plan.owner s.version = t.plan.owner t.version := by
+  simp only [Query.extendsOld,Bool.and_eq_true,decide_eq_true_eq,beq_iff_eq] at ext
+  obtain ⟨⟨⟨⟨aud,_⟩,_⟩,seats⟩,_⟩ := ext
+  simp only [Plan.owner,aud,seats]
+
+/-- Owner 的等式只沿同一会话中已通过检查的追加传递。新版本不保留旧票。 -/
+def inheritCells {s t : Session} (ext : t.plan.q.extendsOld s.plan.q = true) :
+    StepReuse.Trial (t.plan.scope t.version t.table.grant) :=
+  {base := (owner_eq ext) ▸ StepReuse.commit s.table.trial}
+
+/-- 一个旧命中串可对应多条历史。其余原串先续已抵达某个可靠切点的叶。
+    未到达或跨过全部旧点的工作仍在队列中。 -/
+def resumeOrder (s : Session) : List String :=
+  let anchors := (s.version,s.plan.q.target) :: s.anchors
+  let pending := s.table.decks.partition fun (_,d) =>
+    d.todo.any fun x => (FrontierCut.choose anchors x.state).isSome
+  (s.saved.map Hit.writing ++ (pending.1 ++ pending.2).map Prod.fst).eraseDups
+
+def inheritFrom (s t : Session) (ext : t.plan.q.extendsOld s.plan.q = true) : Session :=
+  {t with
+    turn := s.turn
+    since := s.turn
+    prior := s.resumeOrder
+    anchors := (s.version,s.plan.q.target) :: s.anchors
+    table := {t.table with
+      entries := s.table.entries.map (Init.carry ext)
+      decks := s.table.decks, trial := inheritCells ext}}
+
+def resume (s t : Session) : Except String Session :=
+  if ext : t.plan.q.extendsOld s.plan.q then .ok (inheritFrom s t ext)
+  else .error "禁止跨受众或改写旧记录"
 
 end Session
 
@@ -397,81 +370,4 @@ def Session.run (s : Session) (work : Nat) : Except String (Session × Json) := 
   return (t,Json.mkObj [("version",toJson s.version),("status",.str "partial"),
     ("results",toJson results),("complete",.bool false)])
 
-namespace Session
-
-/-- 仅抹去制作族共享字段。补空值后仍能执行原层计算。 -/
-def forget (s : Session) : Session := {s with shared := none}
-
-theorem page_forget (s : Session) : s.forget.page = s.page := by
-  rw [page_eq, page_eq]
-  rfl
-
-theorem batch_forget (s : Session) : s.forget.batch = s.batch := by
-  simp only [batch, page_forget, show s.forget.prior = s.prior from rfl,
-    show s.forget.plan = s.plan from rfl]
-
-theorem advance_forget (s : Session) (n : Nat) :
-    s.forget.advance n = (s.advance n).map forget := by
-  induction n generalizing s with
-  | zero => rfl
-  | succ n ih =>
-    have cache : s.forget.workItem.2 = s.workItem.2 := by
-      simp only [workItem,layer_eq,show s.forget.prior = s.prior from rfl,
-        show s.forget.turn = s.turn from rfl,show s.forget.address = s.address from rfl,
-        show s.forget.initial = s.initial from rfl,show s.forget.plan = s.plan from rfl]
-      split <;> first | rfl | (repeat' split) <;> rfl
-    simp only [advance, one_eq, batch_forget, cache]
-    cases s.batch with
-    | error => rfl
-    | ok xs => exact ih {s.accept xs with table := s.workItem.2}
-
-theorem run_forget (s : Session) (n : Nat) :
-    s.forget.run n = (s.run n).map (fun (t,j) => (t.forget,j)) := by
-  simp only [run, advance_forget, show s.forget.reason = s.reason from rfl]
-  cases s.reason with
-  | some => rfl
-  | none => cases s.advance n <;> rfl
-
-def strip (s : Session) : Session := {s with table := {}}
-
-theorem one_strip (s : Session) :
-    s.one.map strip = s.strip.batch.map s.strip.accept := by
-  have same : s.strip.page = s.page := by
-    rw [page_eq,page_eq]
-    rfl
-  have batchSame : s.strip.batch = s.batch := by
-    simp only [batch,same,show s.strip.prior = s.prior from rfl,
-      show s.strip.plan = s.plan from rfl]
-  rw [one_eq,batchSame]
-  cases s.batch <;> rfl
-
-/-- 仅作归纳规格，按原 batch 和 accept 逐项计费。 -/
-noncomputable def originalSteps (s : Session) : Nat → Except String Session
-  | 0 => .ok s
-  | n+1 => (s.batch.map s.accept).bind (fun t => t.originalSteps n)
-
-theorem advance_strip (s : Session) (n : Nat) :
-    (s.advance n).map strip = s.strip.originalSteps n := by
-  induction n generalizing s with
-  | zero => rfl
-  | succ n ih =>
-    rw [advance,originalSteps,← one_strip]
-    cases s.one with
-    | error => rfl
-    | ok t => exact ih t
-
-theorem run_strip (s : Session) (work : Nat) :
-    (s.run work).map (fun (t,j) => (t.strip,j)) = (do
-      if let some reason := s.strip.reason then
-        return (s.strip,Json.mkObj [("status",.str "contradiction"),("version",toJson s.strip.version),
-          ("reason",.str reason),("results",.arr #[])])
-      let t ← s.strip.originalSteps work
-      let delta := (t.saved.take (t.saved.length - s.strip.saved.length)).reverse
-      let results := (additions s.strip.keys delta).map Hit.wire
-      return (t,Json.mkObj [("version",toJson s.strip.version),("status",.str "partial"),
-        ("results",toJson results),("complete",.bool false)])) := by
-  rw [run,← advance_strip,show s.strip.reason = s.reason from rfl]
-  cases s.reason <;> cases s.advance work <;> rfl
-
-end Session
 end Joint

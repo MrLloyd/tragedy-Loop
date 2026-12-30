@@ -1,0 +1,234 @@
+{
+  "config": {
+    "m": "MC",
+    "seats": 4,
+    "talk": 0,
+    "special": "",
+    "loops": 1,
+    "days": 1,
+    "calendar": [
+      {
+        "day": 1,
+        "title": "银色子弹",
+        "note": "",
+        "event": "MC.E11",
+        "actor": "小女孩",
+        "secret": ""
+      }
+    ],
+    "d": 0,
+    "title": "MC",
+    "y": "MC.R5",
+    "x": [
+      "MC.R9",
+      "MC.R10"
+    ],
+    "roster": [
+      {
+        "name": "黑猫",
+        "role": {
+          "front": "主谋",
+          "back": null
+        },
+        "origin": "神社",
+        "sources": []
+      },
+      {
+        "name": "小女孩",
+        "role": {
+          "front": "亲友",
+          "back": null
+        },
+        "origin": "学校",
+        "sources": []
+      },
+      {
+        "name": "职员",
+        "role": {
+          "front": "杀人狂",
+          "back": null
+        },
+        "origin": "都市",
+        "sources": [
+          [
+            "MC.R9",
+            1
+          ]
+        ]
+      },
+      {
+        "name": "医生",
+        "role": {
+          "front": "杀人狂",
+          "back": null
+        },
+        "origin": "医院",
+        "sources": [
+          [
+            "MC.R10",
+            1
+          ]
+        ]
+      }
+    ],
+    "extra": {}
+  },
+  "inputs": [
+    {
+      "pick": {
+        "group": [
+          "0",
+          "1",
+          "2"
+        ],
+        "arg": {
+          "leader": {
+            "i": 0
+          }
+        }
+      }
+    },
+    {
+      "pick": {
+        "group": [
+          "J"
+        ],
+        "arg": {
+          "choice": {
+            "name": "结束",
+            "args": []
+          }
+        }
+      }
+    },
+    {
+      "pick": {
+        "group": [
+          "J"
+        ],
+        "arg": {
+          "play": {
+            "cards": [
+              [
+                "竖向移动",
+                1
+              ],
+              [
+                "禁止友好",
+                1
+              ],
+              [
+                "横向移动",
+                1
+              ]
+            ],
+            "targets": [
+              "神社",
+              "学校",
+              "医院"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "pick": {
+        "group": [
+          "0"
+        ],
+        "arg": {
+          "play": {
+            "cards": [
+              [
+                "不安+1",
+                1
+              ]
+            ],
+            "targets": [
+              "小女孩"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "pick": {
+        "group": [
+          "1"
+        ],
+        "arg": {
+          "play": {
+            "cards": [
+              [
+                "友好+1",
+                1
+              ]
+            ],
+            "targets": [
+              "神社"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "pick": {
+        "group": [
+          "2"
+        ],
+        "arg": {
+          "play": {
+            "cards": [
+              [
+                "友好+1",
+                1
+              ]
+            ],
+            "targets": [
+              "学校"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "pick": {
+        "group": [
+          "J"
+        ],
+        "arg": {
+          "choice": {
+            "name": "结束",
+            "args": []
+          }
+        }
+      }
+    },
+    {
+      "pick": {
+        "group": [
+          "0"
+        ],
+        "arg": {
+          "choice": {
+            "name": "结束",
+            "args": []
+          }
+        }
+      }
+    },
+    {
+      "pick": {
+        "group": [
+          "J"
+        ],
+        "arg": {
+          "choice": {
+            "name": "结束",
+            "args": []
+          }
+        }
+      }
+    }
+  ]
+}

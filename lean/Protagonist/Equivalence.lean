@@ -150,28 +150,10 @@ theorem suggest_ok (q w) : Productive q (suggest q w) := by
       obtain ⟨ls,_,r,v⟩ := search_sound (Option.mem_def.mp (Option.mem_toList.mp hu))
       exact ⟨hj,s,init,replay_reach r,v⟩
 
-theorem batch_ok (s : Session) (old : ∀ x ∈ s.prior, Anchored s.plan.q x) :
-    ∃ xs, s.batch = .ok xs ∧ ∀ x ∈ xs, ValidHit s.plan.q x := by
-  change Productive s.plan.q s.batch
-  unfold Session.batch
-  cases hp : s.prior with
-  | cons x xs =>
-    obtain ⟨parsed,root,init,path⟩ := old x (by simp [hp])
-    exact checked_ok parsed init path _ _
-  | nil =>
-    simp only [Session.page]
-    split
-    · exact examine_ok ..
-    · split <;> split
-      · exact empty_ok _
-      · exact suggest_ok ..
-      · exact empty_ok _
-      · exact examine_ok ..
-
-theorem universal_iff (q : Query) (x : Hit) :
-    (∃ i xs, universal q (diagonal i) = .ok xs ∧ x ∈ xs) ↔ ValidHit q x := by
+theorem late_iff (q : Query) (x : Hit) (limit : Nat) :
+    (∃ i ≥ limit, ∃ xs, universal q (diagonal i) = .ok xs ∧ x ∈ xs) ↔ ValidHit q x := by
   constructor
-  · rintro ⟨i,xs,hit,hx⟩
+  · rintro ⟨i,_,xs,hit,hx⟩
     unfold universal at hit
     obtain ⟨ys,e,ok⟩ := examine_ok false q (writing (diagonal (diagonal i).cap).cap
       (diagonal i).page) (diagonal (diagonal i).cap).page
@@ -182,17 +164,29 @@ theorem universal_iff (q : Query) (x : Hit) :
     rintro ⟨p,s,init,path,view⟩
     obtain ⟨ls,replayed⟩ := reach_replay path
     obtain ⟨m,n,encode⟩ := writing_surj w
-    let b : Address := ⟨m,ls.length⟩
+    let d := ls.length + limit
+    let b : Address := ⟨m,d⟩
     let a : Address := ⟨tri (b.cap+b.page)+b.page,n⟩
-    have noerr := forest_total (c:=j) (s:=s) ⟨s,init.1,.initial⟩ false q.target ls.length
-    have mem := forest_complete (h := q.target) (s:=s) (d:=ls.length) (t:=t)
-      ⟨ls,Nat.le_refl _,replayed,view⟩
-    refine ⟨tri (a.cap+a.page)+a.page, (forest false q.target s ls.length).states.map (Hit.mk w j), ?_, ?_⟩
+    have noerr := forest_total (c:=j) (s:=s) ⟨s,init.1,.initial⟩ false q.target d
+    have mem := forest_complete (h := q.target) (s:=s) (d:=d) (t:=t)
+      ⟨ls,Nat.le_add_right _ _,replayed,view⟩
+    refine ⟨tri (a.cap+a.page)+a.page, ?_, (forest false q.target s d).states.map (Hit.mk w j), ?_, ?_⟩
+    · have large (i : Nat) : i ≤ tri i := by
+        induction i with
+        | zero => exact Nat.le_refl 0
+        | succ i ih => rw [tri]; omega
+      have h := large (a.cap+a.page)
+      dsimp [a,b,d] at h ⊢
+      omega
     · rw [fair]
       unfold universal
       have e : diagonal a.cap = b := fair b
       change Json.parse w = .ok j at p
       simp only [e,a,b,encode,examine,p,start_iff.mpr init,checked,noerr,Bool.false_eq_true,if_false]
     · exact List.mem_map.mpr ⟨t,mem,rfl⟩
+
+theorem universal_iff (q : Query) (x : Hit) :
+    (∃ i xs, universal q (diagonal i) = .ok xs ∧ x ∈ xs) ↔ ValidHit q x := by
+  simpa using late_iff q x 0
 
 end Joint

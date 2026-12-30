@@ -171,6 +171,27 @@ def publicWords (base : Sample) : IO Unit := do
     "MZ 消息种类同名或特殊字符在输出中丢失"
   IO.println "MZ 单席公开名为终局、说明含零字符，重放相同，初见错字无命中"
 
+/-- 参考端先穷举每条正向边。受测端只把地址固定到同一原串及深度。
+    每份初始查询尚差一步就追加两次，中间一次未领取工作。 -/
+def incremental (q : Query) (sample : Sample) (want : List State) (d : Nat) : IO Unit := do
+  let some root ← IO.ofExcept (begin? q sample.c) | throw (IO.userError "核对初见")
+  let first ← query sample.c root q.audience
+  let base ← IO.ofExcept (Session.start first 1 [])
+  let page := fun depth => Session.Ticket.mk sample.w false depth ⟨.raw,0,[]⟩
+  let seen ← IO.ofExcept (base.visit (page (d-1)))
+  let mid ← IO.ofExcept (seen.resume (← IO.ofExcept (Session.start q 2 [])))
+  let current ← IO.ofExcept (mid.resume (← IO.ofExcept (Session.start q 3 [])))
+  check (current.turn == seen.turn && current.prior.contains sample.w) "连续追加丢失地址或旧节点"
+  let got ← IO.ofExcept (current.visit (page d))
+  let hits := got.saved.filter (fun x => x.state.log.length ≤ d)
+  difference "递推逐历史" (want.map (sample.w, labels ·)) (hits.map fun x => (x.writing,x.path))
+  difference "递推键" (want.map fun _ => refKey sample.c) (hits.map Hit.key)
+  check (hits.all (fun x => want.contains x.state)) "递推后盘"
+  let later ← IO.ofExcept (got.resume (← IO.ofExcept (Session.start q 4 [])))
+  let checkedAgain ← IO.ofExcept (later.visit (page 0))
+  difference "同目标续行" (got.saved.map Hit.path) (checkedAgain.saved.map Hit.path)
+  check (checkedAgain.routes.all (fun r => (r.map Prod.fst) == some 3)) "未选择最近同目标切点"
+
 def matrix : IO Unit := do
   let cs ← IO.ofExcept (fromJson? (α := List Json) (← read "tests/configs.json"))
   let names := ["FS","BTX","BTX+","MZ","MC","HSA","WM","AHR","LL"]
@@ -199,6 +220,7 @@ def matrix : IO Unit := do
       let mut count := 0
       for sample in samples do
         let want ← observeAll sample a expected
+        incremental q sample want d
         count := count + want.length
         if m == "LL" && a != "joint" then
           let both ← want.mapM fun t => observation sample.c t "joint"
@@ -208,7 +230,7 @@ def matrix : IO Unit := do
           compareFull s!"{m}/{a} fast={fast}" q sample want d fast
       let total := if m == "LL" && a != "joint" then 4 else 2
       check (count == total) s!"{m}/{a} 初盘见证数 {count}"
-      IO.println s!"{m}/{a} 深度 {d}，原始前缀 {(samples.map (·.levels.length)).sum}，历史 {count}，键 1，通用及放置检查各自历史漏/多 0/0，键漏/多 0/0"
+      IO.println s!"{m}/{a} 深度 {d}，原始前缀 {(samples.map (·.levels.length)).sum}，历史 {count}，键 1，连续追加、同目标、通用及放置检查各自历史漏/多 0/0，键漏/多 0/0"
     if m == "FS" || m == "LL" then
       let q ← query c begin "joint"
       let want ← observation c begin "joint"
@@ -266,26 +288,24 @@ def consumed (c : Json) (path spent : List Json) (common : State) : IO (State ×
   check ((← observation c x "joint") == (← observation c y "joint")) "异耗在第 90 步前已经可辨"
   return (x,y)
 
-def repeatTarget (q : Query) (xs : List Hit) : IO Unit := do
-  let initial ← IO.ofExcept (Session.start q 1 [])
-  let stored := initial.accept xs
-  check (stored.keys.length == 1 && stored.saved.length == 2 &&
-    (additions [] xs).length == 1) "按键发布改变保存的历史"
-  let reset ← IO.ofExcept (Session.start q 2 stored.saved)
-  check (reset.saved.isEmpty && reset.keys.isEmpty && reset.turn == 0 &&
-    reset.prior.length == 2) "同目标追加没有重建"
-  let (next,reply) ← IO.ofExcept (reset.run 2)
-  check (next.turn == 0 && next.prior.isEmpty && next.keys == stored.keys &&
-    (xs.map Hit.path).all (next.saved.map Hit.path).contains &&
-    (items (field reply "results")).length == 1) "同目标新版本漏发或漏历史"
-
+/-- 限定同一原串的两条已抵达续点。两份完整状态共享工作地址，保留各自的限次和日志。 -/
 def slices (c : Json) (x y z : State) : IO Unit := do
   let old ← query c y "joint"
   let newer ← query c z "joint"
   check (newer.extendsOld old) "旧目标和新目标的追加方向"
+  let init ← IO.ofExcept (Session.start old 1 [])
   let sameKey : List Hit := [⟨c.compress,c,y⟩,⟨c.compress,c,x⟩]
-  repeatTarget old sameKey
-  let pending ← IO.ofExcept (Session.start newer 2 sameKey)
+  let ds : Frontier.Deck := {todo := [⟨x,none⟩,⟨y,none⟩]}
+  let stored := init.accept sameKey {init.table with decks := [(c.compress,ds)]}
+  check (stored.keys.length == 1 && stored.saved.length == 2 &&
+    (additions [] sameKey).length == 1) "按键发布改变保存的历史"
+  let reset ← IO.ofExcept (stored.resume (← IO.ofExcept (Session.start old 2 [])))
+  let (next,reply) ← IO.ofExcept (reset.run 1)
+  check (next.turn == stored.turn && next.prior.isEmpty && next.keys == stored.keys &&
+    (sameKey.map Hit.path).all (next.saved.map Hit.path).contains &&
+    (items (field reply "results")).length == 1) "同目标新版本漏发或漏历史"
+  let pending ← IO.ofExcept (next.resume (← IO.ofExcept (Session.start newer 3 [])))
+  let pending := {pending with prior := "" :: pending.prior}
   let (failed,miss) ← IO.ofExcept (pending.run 1)
   let (passed,found) ← IO.ofExcept (failed.run 1)
   let (combined,one) ← IO.ofExcept (pending.run 2)
@@ -306,7 +326,7 @@ def alternative : IO Unit := do
   let (lost,_,_) ← resumeAgainst y 2 c "joint" z "已耗不能借次"
   check (still.contains z && lost.isEmpty) "同键异耗后续筛选"
   slices c x y z
-  IO.println s!"FS 第 32–38 步两来源均保留，第 90 步同目标重建两条原路径再发一键，92 步已耗支空、未耗支 {still.length} 条，连续 1+1 与一次 2 相同"
+  IO.println s!"FS 第 32–38 步两来源均保留，第 90 步同目标沿用两条原路径再发一键，92 步已耗支空、未耗支 {still.length} 条，连续 1+1 与一次 2 相同"
 
 def doctorConfig (actor : String) : Json :=
   let card := fun (a z role : String) => Json.mkObj [("name",.str a),("origin",.str z),

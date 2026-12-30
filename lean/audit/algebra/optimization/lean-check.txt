@@ -1,0 +1,13 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+'Audit.Forward.batch_install' depends on axioms: [propext, Quot.sound]
+'Audit.Forward.certificate_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Forward.certificate_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Forward.normalized_step' depends on axioms: [propext, Quot.sound]
+'Audit.Forward.projection_after' depends on axioms: [propext, Quot.sound]
+'Audit.Forward.projection_mid' depends on axioms: [propext, Quot.sound]
+'Audit.Forward.index_read' depends on axioms: [propext, Quot.sound]
+'Audit.Forward.prefix_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Forward.rows_page' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Forward.fixed_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Forward.placement_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.Forward.page_execute' depends on axioms: [propext, Classical.choice, Quot.sound]

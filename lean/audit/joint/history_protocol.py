@@ -66,15 +66,16 @@ def run(origin):
     example = [json.loads(x) for x in (HERE/"example.jsonl").read_bytes().splitlines()]
     with client(native,None,None) as send, client(native,None,None) as other:
         a,b,c = [send(x) for x in example]
-        assert [len(x["results"]) for x in [a,b,c]] == [1,0,1]
+        assert [len(x["results"]) for x in [a,b,c]] == [1,1,0]
+        assert [x["version"] for x in [a,b,c]] == [1,2,2]
         reopen = {k:v for k,v in example[1].items() if k!="version"}
-        assert c["results"] == other(dict(reopen,op="open"))["results"]
+        assert b["results"] == other(dict(reopen,op="open"))["results"]
         combined=send(sample(6))
         assert combined["version"]==3
         small=send(more(3,3))
         large=other(dict(sample(6),work=4))
         assert combined["results"]+small["results"]==large["results"]
-        print("撤下旧键，另一历史恢复同键，首层、完整页及原串格的 1+3 与 4 一致")
+        print("新版首批即恢复同键，续批不重发，首层、完整页及原串格的 1+3 与 4 一致")
 
 if __name__=="__main__":
     if not __debug__:

@@ -22,7 +22,7 @@ python -B -X utf8 preview/build_status.py
 
 [主人公联合求解器](lean/Protagonist/README.md)使用正式 Lean 正向模型。可以仅凭初见查询，也可以在首轮正常复原后到决战入口或直接终局之间，用单席或明示授权的三席完整观察打开查询。用 `append` 提交扩展后的完整历史，用 `more` 继续当前版本。每批返回已核实的游戏键和候选，空片段仍可继续。程序不会读取主持端剧本。
 
-**联合入口已启用。** 见[第六步验收](lean/audit/joint/history-verification.md)及[启动复验](lean/audit/joint/verification.md)。启动器会拒绝运行与发布清单摘要不符的程序。在仓库根目录用 PowerShell 试运行[单席示例](lean/audit/joint/example.jsonl)。
+**当前增量求解改动尚未发布。** 见[增量验收](lean/audit/joint/frontier/README.md)。此前的发布记录见[第六步验收](lean/audit/joint/history-verification.md)及[启动复验](lean/audit/joint/verification.md)。启动器会拒绝运行与发布清单摘要不符的程序。在仓库根目录用 PowerShell 试运行[单席示例](lean/audit/joint/example.jsonl)。
 
 ```powershell
 $env:Path = (Resolve-Path .tools/lean-4.19.0-windows/bin).Path + ";" + $env:Path

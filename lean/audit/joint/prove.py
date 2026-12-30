@@ -48,7 +48,7 @@ def audit(candidate=False):
     declarations = {**roots("Theorems"), **roots("CastingProof"), **roots("Run")}
     required = {"Joint." + k for k in (
         "Session.key_union_iff", "Session.history_union_iff", "Session.pending_iff", "Session.eventual_hit",
-        "Session.append_covered", "per_history", "report_iff", "batch_ok", "universal_iff", "forest_total",
+        "Session.append_covered", "per_history", "report_iff", "Session.batch_ok", "universal_iff", "forest_total",
         "forest_complete", "forest_fast_complete", "forest_sound", "writing_surj", "search_iff", "Support.propagate_iff", "Make.assigned_pages_iff",
         "preparation_pages_iff", "choicesWith_exact", "Matching.mask_iff", "Occurrence.limit_iff", "Occurrence.interval_support")}
     if not required <= declarations.keys():

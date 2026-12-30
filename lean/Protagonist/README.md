@@ -4,7 +4,7 @@
 
 ## 运行
 
-**正式入口已启用。** 已通过[第六步验收](../audit/joint/history-verification.md)与[启动复验](../audit/joint/verification.md)。仅构建不会更新发布清单。如果已安装同版程序，可直接运行示例。
+**当前源码含未发布的增量求解改动。** [第六步验收](../audit/joint/history-verification.md)与[启动复验](../audit/joint/verification.md)对应此前封存的程序。仅构建不会更新发布清单，下面的启动命令要求程序与清单摘要一致。见[本次验收](../audit/joint/frontier/README.md)。
 
 Windows x64，仓库本地 Lean 4.19.0，Python 3.11 以上。根目录执行以下 PowerShell。首次构建只需前五行。最后一行将示例的三个请求按顺序交给同一进程。
 
@@ -33,8 +33,14 @@ Get-Content -Encoding utf8 lean/audit/joint/example.jsonl | python -B -X utf8 le
 - 单席每列交 initial 和 messages，联合每列另加字符串 seat，依次为 0、1、2。对正式 observeGrouped 的 views 按其原始顺序附 seat，禁止重排。初见与消息取[正式观察](../../docs/inverse/observation-solver.md)的对应字段。initial 必含 m、loops、days、talk、d、calendar、rules、roles、incidents、secret，其中 secret 为 null。messages 为按原顺序排列的 `[种类,参数数组]`。不用交主持端制作、标签、候选、实际原始步数或其他席的私信。
 - choiceGroups 放在请求顶层，与 views 一起取自正向 observeGrouped 的同一前缀。每一行表示同一步各授权席收到的“选择”回执条数。非负整数，列序与 views 相同，整行不能全零，各列总数须与对应回执数相等。总共零条或一条时可省略。单席删掉无本人回执的行。多条回执的老记录要从原对局重取，不能直接合并三份单席列。
 - 例中若 0 席先选、1 席后选，联合输入为 `"choiceGroups":[[1,0,0],[0,1,0]]`。若二人同时选则为 `"choiceGroups":[[1,1,0]]`。两案的 0 席单独输入均为 `[[1]]`。同席连续选两次为 `[[1],[1]]`，同时选两次为 `[[2]]`。这里仅列举本段，open 与 append 都要交完整记录。
-- work 是正整数。一次工作延伸一个旧命中或核验一个有限地址。地址可能为空，也可能需要展开很多合法路径。额度不表示毫秒、解数或原始边数。
-- open 建立新版本。append 需要当前版本、同受众和逐席完整扩展，禁止改动先前的初见、消息或选择组，不能向已提交组中补入另一席。成功后清空旧版结果，逐项优先续走旧证人，同时从初见起重新覆盖旧版未决和跨过旧记录的路径。同目标追加也重新验中才发布。more 只传当前版本和额度。每个进程一个会话，首个受理版本为 1。
+- work 是正整数。一次工作处理一份继承的原始写法（含它的各条路径），或核验一个有限地址。地址可能为空，也可能需要展开很多合法路径。额度不表示毫秒、解数或原始边数。
+- open 建立新版本。append 需要当前版本、同受众和逐席完整扩展，禁止改动先前的初见、消息或选择组，不能向已提交组中补入另一席。成功后清空旧版发布结果，继承旧版已算节点、未处理的分支和下一个地址。优先续算有旧证人的写法，随后处理其他已开始的写法。同目标追加也要对本版核实后再发布。more 只传当前版本和额度。每个进程一个会话，首个受理版本为 1。
+
+## 求解时间与测试截止
+
+正式求解器和[启动器](run_protagonist.py)不设求解时限。即使单项工作超过 5 秒，也继续计算。耗时不会触发剪枝、丢弃历史或改变正确性判定。正常查询按 `work` 分批返回，收到 `partial` 后用同版本 `more` 续算。分批返回不意味着已经穷尽解空间。
+
+只有测试程序可以给样本设置截止时间。例如[性能复测](../audit/joint/reuse/suffix-paths/README.md)中的 5 秒截止只限制该项测量。到点未命中记为测试中止，不能判定无解、搜索完成或求解错误。正确性对照需要比较双方实际完成的相同工作。
 
 ## 查询和历史
 
@@ -46,7 +52,9 @@ open 和 append 可选 mode。省略时为 normal，明确查询所交记录。�
 - auto 在 append 时依[可见边界](Boundary.lean)判读，明确的③逐张和⑧交替只记录，返回 recorded 并保持正常版本。后续 append 仍须含已记录前缀。more 继续上次求解的目标。其余时点查完整输入。boundary 是按已交付观察提供的提示，不是对隐藏阶段的断言。
 - 交付端按[边界表](../../docs/inverse/joint-increment-boundaries.md)提交实际到达的发布。包括②结束、④跟随前已结清的实移、⑥成功或拒绝及其反馈、⑦有预定时判定和发生后实际出口。消息不足以区分时直接查所交记录。空日、提前中断不补造后续。
 
-单个地址内 [forest](History.lean) 每次传递同一原始状态，在首个授权前缀冲突剪去后继。相容末端来自各子树的并，命中后仍核对静默延伸。工作队列先尝试每条旧历史，再按首层提示、结构展开、Unicode 原串展开轮转。首层提示可短路，同一键的其他路径仍在完整展开及未决域中。每个命中保存原串和带完整日志的状态，[对角地址](Schedule.lean)表示未查格；游戏键只用于发布。原串枚举用于保证全域覆盖，深层格可能极昂贵。详见[具体表示与双向证明](../../docs/inverse/joint-history-search.md)。
+[调度器](Schedule.lean)按原始写法保存[搜索进度](Frontier.lean)。例如同一角色在两条解释中盘面相同，一条已经用过轮限能力，另一条尚未使用。对外只发一个键，内部两条路径、完整状态和日志都保留。追加后从各自停点继续。旧观察在一次发布的中途截断时，已经越过消息末尾的分支也保留，补齐后重新比对。选择[共同整步](FrontierCut.lean)时只用授权列及分组，无法切开时保留该分支此前可用的工作。
+
+继承队列清空后按首层提示、结构页和原串页轮转。快速页遇到完全匹配的停点可暂停，保留尚未尝试的标签，完整原串页会核对静默后继及剩余标签。已计算的根、正规形和边不重新求值。重新比较旧日志、扫描队列和过滤结果仍有开销。深层原串页可能很晚才到，内存随已生成的历史增长。每批结果的顺序和首次出现在哪一批都可能改变。详见[数学依据](../../docs/inverse/joint-frontier.md)。
 
 ## 读取答复
 
@@ -65,4 +73,4 @@ open 和 append 可选 mode。省略时为 normal，明确查询所交记录。�
 
 轮初核对初见、商议与整批复原。① 检查登场，②③④ 核对暗置、翻开、实移、跟随、结算和回收，⑤⑨ 检查强制与可选来源，⑥ 检查声明、私参、回复和完成，⑦ 先判实际发生再逐段核验。正常出口经过⑧才更新队长，提前中断沿正式出口。各步都以原始边为单位，允许在完整发布后查询。
 
-[本次历史和键差分](../audit/joint/history-cases.md) · [逐规则复验](../audit/joint/rule-verification.md) · [数学层与适用前提](../../docs/inverse/joint-proof.md) · [实现和验收](../audit/joint/verification.md) · [独立构建、权限及性能](../audit/joint/validation.md) · [六阶段逐项检查](../../docs/inverse/joint-stage-acceptance.md)
+[本次历史和键差分](../audit/joint/frontier/history.txt) · [第六步历史差分](../audit/joint/history-cases.md) · [逐规则复验](../audit/joint/rule-verification.md) · [数学层与适用前提](../../docs/inverse/joint-proof.md) · [实现和验收](../audit/joint/verification.md) · [独立构建、权限及性能](../audit/joint/validation.md) · [六阶段逐项检查](../../docs/inverse/joint-stage-acceptance.md)

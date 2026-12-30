@@ -114,12 +114,12 @@ def exercise(record):
         received = launch(queries)
         require([r["version"] for r in received] == [1, 2, 2] and
                 all(r["status"] == "partial" for r in received), "版本或状态不符")
-        require([len(r["results"]) for r in received] == [1, 0, 1], "旧解未撤下或未恢复")
+        require([len(r["results"]) for r in received] == [1, 1, 0], "新版首批未恢复或续批重发")
         later = json.loads(queries.splitlines()[1])
         later["op"] = "open"
         later.pop("version")
         again, = launch((json.dumps(later) + "\n").encode())
-        require(again["version"] == 1 and again["results"] == received[-1]["results"], "重开不同")
+        require(again["version"] == 1 and again["results"] == received[1]["results"], "重开不同")
     require(not work.exists(), "临时目录未清理")
     print("缺清单、缺程序、异版、停用标记均阻断。仅凭单席记录重开，候选和游戏键一致。")
 

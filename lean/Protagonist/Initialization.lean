@@ -81,3 +81,25 @@ theorem retained {q : Query} (w v : String) (es : List (Entry q)) :
     · simp [lookup,e,Ne.symm e]
 
 end Joint.Init
+
+namespace Joint.Init
+
+theorem stable {prev q : Query} (ext : q.extendsOld prev = true) (w : String) :
+    compute prev w = compute q w := by
+  simp only [Query.extendsOld,Bool.and_eq_true,decide_eq_true_eq] at ext
+  obtain ⟨⟨⟨⟨_,hdr⟩,_⟩,seats⟩,_⟩ := ext
+  have e : prev.agrees = q.agrees := by funext j s; simp only [Query.agrees,hdr,seats]
+  unfold compute
+  rw [e]
+
+def carry {prev q : Query} (ext : q.extendsOld prev = true) (x : Entry prev) : Entry q :=
+  ⟨x.writing,x.tree,x.correct.trans (stable ext _)⟩
+
+theorem carried {prev q : Query} (ext : q.extendsOld prev = true) (es : List (Entry prev))
+    (w : String) : (lookup w (es.map (carry ext))).isSome = (lookup w es).isSome := by
+  induction es with
+  | nil => rfl
+  | cons x es ih =>
+    by_cases e : x.writing = w <;> simp [lookup,carry,e,ih]
+
+end Joint.Init

@@ -43,7 +43,7 @@
 
 按 ADR-017 只维护一个求解器。[源码和启动器](../../lean/Protagonist/)统一放在 `lean/Protagonist`，[验收](../../lean/audit/joint/)放在 `lean/audit/joint`，[数学定义与证明](../inverse/)放在 `docs/inverse`。[Lake 配置](../../lean/protagonist.toml)在 Lean 项目根目录指定主模块 `Protagonist.Main`。
 
-**现有实现**　[联合入口](../../lean/Protagonist/Main.lean)只接收单席或明示授权的三席完整观察与查询控制。制作分支跨日、跨轮共享，候选必须由同一制作和同一条合法路径解释所有授权列。正向保留九阶段。现行六阶段搜索将②③纳入④，⑧归正常出口。追加观察后，[调度器](../../lean/Protagonist/Schedule.lean)优先延伸旧命中并重新覆盖全域。程序只依赖求解器自身及正式 Calculus、Space、Finite、Rules。测试、资料快照和 UI 不进入程序。见[调用前提与构建验收](../../lean/audit/joint/verification.md)。
+**现有实现**　[联合入口](../../lean/Protagonist/Main.lean)只接收单席或明示授权的三席完整观察与查询控制。制作分支跨日、跨轮共享，候选必须由同一制作和同一条合法路径解释所有授权列。正向保留九阶段。现行六阶段搜索将②③纳入④，⑧归正常出口。追加观察后，[调度器](../../lean/Protagonist/Schedule.lean)在当前源码中继承同一会话的完整节点、未决兄弟和全域游标，优先续算旧命中所属写法。切点、全域公平性及发布状态见[增量求解验收](../../lean/audit/joint/frontier/README.md)。程序只依赖求解器自身及正式 Calculus、Space、Finite、Rules。测试、资料快照和 UI 不进入程序。见[调用前提与构建验收](../../lean/audit/joint/verification.md)。
 
 **数学层的查询时点**　按[完整历史提案](../../openspec/changes/prove-joint-full-history-increment/proposal.md)保留每个剧本的全部相容合法历史。④实移后的查询按后续[阶段边界提案](../../openspec/changes/prove-joint-stage-boundaries/design.md)处理。下表描述[数学模型](../inverse/joint-increment-boundaries.md)的正常查询时点，现行程序尚未实现这套自动调度。
 

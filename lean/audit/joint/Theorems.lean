@@ -65,7 +65,7 @@ example (o : Switches) (h : Target) (s : State) (d : Nat) (law : PlacementLaw h 
 #print axioms Joint.checked_ok
 #print axioms Joint.examine_ok
 #print axioms Joint.suggest_ok
-#print axioms Joint.batch_ok
+#print axioms Joint.Session.batch_ok
 #print axioms Joint.universal_iff
 #print axioms Joint.restore_path
 #print axioms Joint.per_history

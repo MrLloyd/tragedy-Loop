@@ -66,7 +66,7 @@ theorem report_iff {s t : Session} {n reply} (base : s.Covered)
       (batch.map Hit.key).Nodup ∧
       (∀ k, k ∈ batch.map Hit.key ↔ k ∉ s.keys ∧ k ∈ t.keys) ∧
       (∀ x ∈ batch, ValidHit s.plan.q x) := by
-  obtain ⟨covered,plan,_,_,delta,saved⟩ := Session.run_covered base run
+  obtain ⟨covered,plan,_,_,_,delta,saved⟩ := Session.run_covered base run
   have advance := Session.run_steps base.ready n
   rw [run] at advance
   have e : s.advance n = .ok t := advance.symm
