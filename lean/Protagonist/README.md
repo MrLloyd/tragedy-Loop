@@ -4,6 +4,8 @@
 
 ## 运行
 
+当前工作树另含[第五层联合传播](../audit/joint/propagation/README.md)。追加会先用新目标续算旧命中写法，再逐票复核已耗地址，最后推进普通页。因此某次 `more` 可以已消费工作但普通游标未增加。当前发布清单没有签发这一构建，摘要不符时启动器会拒绝运行。校验和复算方式见[入口与证据](../audit/joint/propagation/Calls.md)。
+
 **当前源码含未发布的增量求解改动。** [第六步验收](../audit/joint/history-verification.md)与[启动复验](../audit/joint/verification.md)对应此前封存的程序。仅构建不会更新发布清单，下面的启动命令要求程序与清单摘要一致。见[本次验收](../audit/joint/frontier/README.md)。
 
 Windows x64，仓库本地 Lean 4.19.0，Python 3.11 以上。根目录执行以下 PowerShell。首次构建只需前五行。最后一行将示例的三个请求按顺序交给同一进程。
@@ -74,3 +76,5 @@ open 和 append 可选 mode。省略时为 normal，明确查询所交记录。�
 轮初核对初见、商议与整批复原。① 检查登场，②③④ 核对暗置、翻开、实移、跟随、结算和回收，⑤⑨ 检查强制与可选来源，⑥ 检查声明、私参、回复和完成，⑦ 先判实际发生再逐段核验。正常出口经过⑧才更新队长，提前中断沿正式出口。各步都以原始边为单位，允许在完整发布后查询。
 
 [本次历史和键差分](../audit/joint/frontier/history.txt) · [第六步历史差分](../audit/joint/history-cases.md) · [逐规则复验](../audit/joint/rule-verification.md) · [数学层与适用前提](../../docs/inverse/joint-proof.md) · [实现和验收](../audit/joint/verification.md) · [独立构建、权限及性能](../audit/joint/validation.md) · [六阶段逐项检查](../../docs/inverse/joint-stage-acceptance.md)
+
+[第五层与第四层对接复核](../audit/joint/propagation/Connection.md)列出当前入口的证明条件、原位实参、复编命令和验收范围。

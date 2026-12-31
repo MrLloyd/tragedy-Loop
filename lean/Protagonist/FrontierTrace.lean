@@ -67,7 +67,11 @@ private theorem transfer_credit {o' b'} (t : Trial p) (q : Scope o' b') (e : o =
   subst o'
   simp [credit,lookup,committedScope]
 
-def leftRoot (s : Session) (w : String) := spare s.table.entries w
+/-- 原串首次解析计一次。完整初始化树与提前拒绝证书其中之一即免去再次解析。 -/
+def rootBudget {p : Plan} {v} (tab : p.Table v) (w : String) :=
+  if tab.rejected.any (fun x => x.val == w) then 0 else spare tab.entries w
+
+def leftRoot (s : Session) (w : String) := rootBudget s.table w
 def leftStep (s : Session) (k : Key) := credit s.table.trial k
 def spent (s : Session) (k : Key) := paid s.table.trial k
 
@@ -88,29 +92,44 @@ theorem resumed {s next t : Session} (ok : s.resume next = .ok t) (w : String) (
   · rename_i ext
     cases ok
     refine ⟨⟨?_,?_,Nat.le_refl _⟩,rfl,rfl⟩
-    · simp only [leftRoot,spare,Session.inheritFrom,Init.carried,Nat.zero_add]
+    · simp only [leftRoot,rootBudget,spare,Session.inheritFrom,Init.carried,RawSupport.same,Nat.zero_add]
     · rw [Nat.zero_add]
       exact (transfer_credit s.table.trial _ (Session.owner_eq ext) k).symm
   · contradiction
 
 private def Page (s t : Session) (w : String) (k : Key) (r : Nat) : Prop :=
     Balance s t w k r (spent t k - spent s k) ∧ spent s k ≤ spent t k ∧
-    t.turn = (if s.prior.isEmpty then s.turn+1 else s.turn) ∧ t.prior = s.prior.drop 1
+    s.turn + 1 + t.backlog = t.turn + s.backlog
 
 private theorem accepted {s : Session} {tab : s.plan.Table s.version} {w k r}
-    (xs : List Hit) (root : leftRoot s w = r + spare tab.entries w)
+    (xs : List Hit) (root : leftRoot s w = r + rootBudget tab w)
     (step : credit s.table.trial k = (paid tab.trial k - paid s.table.trial k) + credit tab.trial k)
     (incr : paid s.table.trial k ≤ paid tab.trial k) :
     Page s (s.accept xs tab) w k r := by
-  refine ⟨⟨root,step,?_⟩,incr,rfl,rfl⟩
+  refine ⟨⟨root,step,?_⟩,incr,s.accept_clock xs tab⟩
   simp only [Session.accept]
   split <;> omega
 
+def rootAttempt (s : Session) (a : Session.Ticket) (w : String) :=
+  if a.w = w then leftRoot s w else 0
+
 private theorem visited {s t : Session} {a : Session.Ticket} (ok : s.visit a = .ok t)
-    (w : String) (k : Key) : Page s t w k (fetching s.table.entries a.w w) := by
-  have root := fetch_balance s.table.entries a.w w
+    (w : String) (k : Key) : Page s t w k (rootAttempt s a w) := by
   unfold Session.visit at ok
-  dsimp only at ok
+  rcases Session.rootChoice_spec s a with ⟨_,e,_,_,ds⟩ | e
+  · rw [e] at ok
+    cases ok
+    refine accepted _ ?_ (by simp) (Nat.le_refl _)
+    by_cases h : a.w = w <;> simp [rootAttempt,leftRoot,rootBudget,ds,h,Session.ruledOut]
+  have root : leftRoot s w = rootAttempt s a w +
+      rootBudget {s.table with entries := (Init.fetch a.w s.table.entries).2} w := by
+    have balance := fetch_balance s.table.entries a.w w
+    unfold leftRoot rootAttempt
+    simp only [leftRoot,rootBudget]
+    split
+    · simp
+    · exact balance
+  simp only [e] at ok
   split at ok
   · cases ok
     exact accepted _ root (by simp) (Nat.le_refl _)
@@ -129,23 +148,23 @@ private theorem visited {s t : Session} {a : Session.Ticket} (ok : s.visit a = .
 
 def rootCall (s : Session) (w : String) :=
   match s.pick with
-  | some a => fetching s.table.entries a.w w
-  | none => 0
+  | .ticket a => rootAttempt s a w
+  | .empty | .defer _ => 0
 
 private theorem one_page {s t : Session} (ok : s.one = .ok t) (w : String) (k : Key) :
     Page s t w k (rootCall s w) := by
   unfold Session.one at ok
   unfold rootCall
   cases e : s.pick with
-  | some a =>
+  | ticket a =>
     rw [e] at ok
     exact visited ok w k
-  | none =>
+  | empty | defer _ =>
     rw [e] at ok
     cases ok
-    exact accepted _ (by simp [leftRoot]) (by simp) (Nat.le_refl _)
+    exact accepted _ (by simp [leftRoot,rootBudget]) (by simp) (Nat.le_refl _)
 
-/-- 只在证明中数成功路径上 Init.fetch 的未中次数。 -/
+/-- 只在证明中数成功路径上完整树与拒绝证书均未中的次数。 -/
 def rootCalls (s : Session) (w : String) : Nat → Nat
   | 0 => 0
   | n+1 => rootCall s w + match s.one with
@@ -154,7 +173,7 @@ def rootCalls (s : Session) (w : String) : Nat → Nat
 
 theorem advanced {s t : Session} {n} (ok : s.advance n = .ok t) (w : String) (k : Key) :
     Balance s t w k (rootCalls s w n) (spent t k - spent s k) ∧
-    spent s k ≤ spent t k ∧ t.turn + s.prior.length = s.turn + n + t.prior.length := by
+    spent s k ≤ spent t k ∧ t.turn + s.backlog = s.turn + n + t.backlog := by
   induction n generalizing s with
   | zero =>
     cases ok
@@ -165,14 +184,13 @@ theorem advanced {s t : Session} {n} (ok : s.advance n = .ok t) (w : String) (k 
     | error _ => simp [first,Except.bind] at ok
     | ok u =>
       simp only [first,Except.bind] at ok
-      obtain ⟨a,pa,turn,next⟩ := one_page first w k
+      obtain ⟨a,pa,turn⟩ := one_page first w k
       obtain ⟨b,pb,clock⟩ := ih ok
       have plus : spent t k - spent s k = spent u k - spent s k + (spent t k - spent u k) := by
         omega
       rw [plus,rootCalls,first]
       refine ⟨a.trans b,Nat.le_trans pa pb,?_⟩
-      rw [turn,next] at clock
-      cases p : s.prior <;> simp [p] at clock ⊢ <;> omega
+      omega
 
 /-- 只串接成功提交的同会话工作。重开新局、临查副本和失败回滚须分开统计。
     版本切换前先结清当前票序列，携带执行结果并清空旧票。 -/
@@ -220,9 +238,18 @@ theorem once (h : Trace s t w k r e) :
     r ≤ (if (Init.lookup w s.table.entries).isSome then 0 else 1) ∧
     e ≤ (if (lookup s.table.trial k).isSome then 0 else 1) ∧ s.turn ≤ t.turn := by
   obtain ⟨roots,steps,clock⟩ := h.balance
-  change r ≤ leftRoot s w ∧ e ≤ leftStep s k ∧ _
-  rw [roots,steps]
-  exact ⟨Nat.le_add_right ..,Nat.le_add_right ..,clock⟩
+  have bound : leftRoot s w ≤ spare s.table.entries w := by
+    unfold leftRoot rootBudget
+    split <;> omega
+  rw [roots] at bound
+  change _ ∧ e ≤ leftStep s k ∧ _
+  rw [steps]
+  exact ⟨Nat.le_trans (Nat.le_add_right ..) bound,Nat.le_add_right ..,clock⟩
+
+theorem rejected_once (h : Trace s t w k r e) (done : s.ruledOut w = true) : r = 0 := by
+  have root := h.balance.roots
+  have z : leftRoot s w = 0 := if_pos done
+  omega
 
 theorem no_replay (h : Trace s t w k r e)
     (rootDone : (Init.lookup w s.table.entries).isSome = true)

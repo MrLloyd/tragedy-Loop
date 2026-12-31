@@ -149,7 +149,7 @@ theorem head_support {row : List α} {rest : Graph α} {stock xs : List α} {x :
 
 open Rule.Space
 
-private def atIndex (shrink : Bool) : Graph α → List α → Nat → Option (List α)
+def atIndex (shrink : Bool) : Graph α → List α → Nat → Option (List α)
   | [], stock, i => if stock.isEmpty && i == 0 then some [] else none
   | row::rest, stock, i => do
     let opts := supported row rest stock shrink

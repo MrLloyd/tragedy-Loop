@@ -1,0 +1,3242 @@
+{
+  "Lean": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
+  "文件": {
+    "audit/joint/propagation/ActionTheorems.lean": "1aa783528de3d249787be6db53a4da36da7cc12e99a004711501b65f5764a382",
+    "audit/joint/propagation/EntryTheorems.lean": "3cfdd8e2b72fa5a9c6dab9514e9284fe9bd2bd499ed00886e27c7b46a8638e30",
+    "audit/joint/propagation/FourthTheorems.lean": "fdeaf2123ee03bc22e4527188fbe71b8a912889299a42b97325cbb5e720381db",
+    "audit/joint/propagation/ModuleTheorems.lean": "ed8185d0d75d2470d6d3a231e18c560aeead3e99680017d6d2d2226acd42eaea",
+    "audit/joint/propagation/PlotTheorems.lean": "f686e993b1168d0cbdad56651a69a6b15ca9ba2bdeb808f8c822d052e3738251",
+    "audit/joint/propagation/ScheduleTheorems.lean": "c53ce4d6a527ff42fe3de5eafd6771a2090e109a76c37ec5c080e7416be7c2fc",
+    "audit/joint/propagation/verify_proofs.py": "1922e2ab39d96b3a345d32b546dc09caeda1c0625ce616c20bad22b0a1f3213c",
+    "Protagonist/Action.lean": "f44d844657954533d15eadb3529cd7d4ed1d0eac1ae1b8862ffd7b7b872a6bb2",
+    "Protagonist/ActionCards.lean": "fc9d2c6fe7d4162d290ca78177f29c2025d7371b348564eee27d39f9775209db",
+    "Protagonist/ActionFactor.lean": "08cbcc994c9cfd9ff26272f450ed1647074dbb0ba66dc07bf7065c0038630784",
+    "Protagonist/ActionProjection.lean": "4611ffcda5a6b417a6e57d25e09519aef99e6e509a2fdfb6cb28a288f2b8a400",
+    "Protagonist/ActionRaw.lean": "f8b3f20595f0984c09f8ef6e9ea0137439307b798150ad29bc1bed8b032de4b3",
+    "Protagonist/Boundary.lean": "860502279dc72f71db4a535707d708fd65391c16861898880fb8f19e59a6a146",
+    "Protagonist/Canonical.lean": "6b698a1c285f741d169bb071a9ddae0d9b36fa51220d2f9d6a23bd45416f82a8",
+    "Protagonist/Cards.lean": "444c703c61412609a8ff4bb659ecc25bfbf0311fedb5870cbfe51604de1d587a",
+    "Protagonist/CastAddress.lean": "ef1b38a3f7bd5c76679e20309403807d3ae224cd7baf54bc2c3b5ede7031bfa7",
+    "Protagonist/CastAt.lean": "44c981f0f7a2b8029e2a072afd2b0b80f508f8745272fcf907450d269a816a74",
+    "Protagonist/CastConfig.lean": "1d553e52d664022d6666b625e2f49f086a8ac0bed4ea405beb725184ab5b583a",
+    "Protagonist/CastDelivery.lean": "5279eea3682cc34021e8ea9392d12751984c9ce93c93c63a9f1cc7b361968eef",
+    "Protagonist/CastFilter.lean": "f6003c1411be8233f27b864acd2505089eb0b4048ddbc54d337ad2c633086095",
+    "Protagonist/CastFSAll.lean": "44f37fa3b24d1df477fb0e2d006c41feba6d8c920b618f3147ab4d82b4a9ac4b",
+    "Protagonist/CastFSOrder.lean": "124080632167b4cde0ad43e68e5f6c6db0237d9152aeab303d5f0373a2df8bd4",
+    "Protagonist/CastFSTable.lean": "eba68f854a5047109a9a3f8854f649068fc62227e1d8fa86732a52c1ff3ff339",
+    "Protagonist/Casting.lean": "1cf584e5fb50782d10a8672614f430e560b4c941c72fcc5b0c2215ea32e7a412",
+    "Protagonist/CastMaster.lean": "7d17c8c8447294b81586b6887e60efd72a204217a59ea1454abfc54728f36a6d",
+    "Protagonist/CastMimic.lean": "6aed3f1eef0458a82a891ab1d2a10cec3effd94fcb53bafd089acf0b78142df4",
+    "Protagonist/CastOwners.lean": "26c2f24c6b7c11f3d7bc8b781666e7233336a7d964ea16788c6c0f4d5b54ad2f",
+    "Protagonist/CastPlot.lean": "9081f2d96a3264427f51404a16792ccb97dcd4422225ea74bedaa71b6f0501e7",
+    "Protagonist/CastProof.lean": "790ebfe2bfa30b6be59299199b2e5277c41874f104343fa1825459bcbd712eef",
+    "Protagonist/CastReset.lean": "4045692b0940744a500d329fbea3c9da4240849221b0adcbe165282cf407ee05",
+    "Protagonist/CastSelection.lean": "5213b0261e726ab414dc588c5fc81cd8122772e0bffb3cb5df9b31e18ced8a98",
+    "Protagonist/CastSkill.lean": "6c379c65ad3c88b13865163d258a36da2e5be12b87e18e60c477b4e03beffcd5",
+    "Protagonist/CastStage.lean": "3c23d910b13a428cf5e7e131cfd0ff923a2869ce534a9ce6e0efc529ea5312ac",
+    "Protagonist/CastTransfer.lean": "cb4e1d9a2c8330c9dee2db77bbf8dc9b3a3c5226ca24431296db7f1e6c7930be",
+    "Protagonist/CastWire.lean": "fb0e6cbded538441a9db42a2f85ceb5df8e2401d520d76ad24ed6bc0dcdd513b",
+    "Protagonist/CastWireCopy.lean": "27e8c461a86adc9a81c3fdc4d856675fa28e13d6e25461cc44caec6cf296ccdc",
+    "Protagonist/CastWireDecoded.lean": "bcecc8734fcb72e35112449920d35835c7b526b5d30cdbde7fc357682bc02d6d",
+    "Protagonist/CastWireFields.lean": "288841f42f46c9ffe1367a25775338f1f54dbe62e8ce01a626ae907e2c2455a4",
+    "Protagonist/CastWireNames.lean": "000c4e101d1f329b2668e417e368c812aa3dddc6cec0a3c4a5d5d5346083646d",
+    "Protagonist/CastWireSubset.lean": "492c71b816d7a76bd6f709b125ad2a4caf91933534a2dfe952ebb41ed848c293",
+    "Protagonist/CastWireSupport.lean": "bc0efab6efd67f3428f6fb8afb2c94701130a0e1eafdc5f0ae5d910a0b10655d",
+    "Protagonist/EffectSupport.lean": "5cf785cd4e53bff3ee03631ad537a3ac7468ddc3c98baf4bd7e246a6b3b448e5",
+    "Protagonist/EntryCoverage.lean": "6c17f68eab13cf63799680e821fcea0b12f9d332571258b9a1b3a3195c1e17ee",
+    "Protagonist/EntryPartition.lean": "6baf0843b0e99d260513aebbd7dc526a55baa27bd0b6944e7b9a6dac76155ad2",
+    "Protagonist/EntrySources.lean": "f91aa3d0ccb2c8c913456b92a45cae53203572ec3d5d7b233331920f48523b3d",
+    "Protagonist/Equivalence.lean": "0af0e2b8fd87e414b0ded3ddc1aefd5434d47380d05de47a91b59ddfac9aebb3",
+    "Protagonist/Factor.lean": "ffe348d203bbe32c8e8cdd463f8191fbdc698746c424fbcfb99ff994bb3416d9",
+    "Protagonist/FactorJoin.lean": "5763b55eb0350f59978ac86ef22ad894e3e701703e519ec77da8872540df2571",
+    "Protagonist/Fairness.lean": "c1ff0c64303c9af5c8b13b5aee4a2824be671b3afc75d5ca50beb1ba26864dba",
+    "Protagonist/Family.lean": "5f2b0e6b1a7dfcaef0c62b9da026291feb5ffe20056c8b8e6df52331a4919f0f",
+    "Protagonist/FirstSupport.lean": "0a69648b5ecaca4a64dd14669159e933932df603cf471feeac0eb0449582cb4c",
+    "Protagonist/Fourth.lean": "f80e9afaa814d9c0244566764d0f2083d271a37367c3f495615c3f5ddb4be701",
+    "Protagonist/FourthAncestry.lean": "158361266bf1f11f68c12f5856dac921e68d9be7e618f4aab443bde130688c6f",
+    "Protagonist/FourthArguments.lean": "63b215e97870df79629a6b4fe26ba200a3f533c65fd5013c455eea400969c95e",
+    "Protagonist/FourthArrange.lean": "5f84ee6c15025352ace699f684adabe0cdab73055857976e3219a61d035ed0ff",
+    "Protagonist/FourthDispatch.lean": "e2245506926d8a13654d4234aa406468b152c20cb446fa4c8fbb6089c6c58d01",
+    "Protagonist/FourthModule.lean": "af6b062e025ab74784ebf861bab9844304269c2a798cba96077f2f307cf4d0c3",
+    "Protagonist/FourthOpening.lean": "729b6216adf7263f6cfa9a62b640045568bffeda5af293f83845f6a51e670d8f",
+    "Protagonist/FourthPermit.lean": "472372d77db6d7b0dd82342329fc39375e19819474bba0bc9634ad928e04f58e",
+    "Protagonist/FourthPosition.lean": "0b80229eee99acbf2c7f1fafe79e124d6ac4ea6961c9df9416160038c81ae015",
+    "Protagonist/FourthReady.lean": "1a08570361c47cf2b1d5eb4ee83f7dd3cf0992ab170622a45b21d4ca4e8344d6",
+    "Protagonist/FourthReindex.lean": "201e65e07dc692e356d335e7757fe1e2ac483e1a4e159c71123e9f4e3eea4dc3",
+    "Protagonist/FourthRelocate.lean": "56a135b0e9c6e7bb1d1a4464a255f5eadaffee3dbfa4e99897f33c88a4480ae8",
+    "Protagonist/FourthSelection.lean": "a8bb98d80f4614b7e4ef56724ed305c6961a58c134cc6bdb50707b9489e5ba14",
+    "Protagonist/Frontier.lean": "d92b0be43caff29b096b4942fa188468a6db390d181c5e87de0dc886a04e6426",
+    "Protagonist/FrontierCut.lean": "400c8ca8350b2503c3bb114755c06b672e39ca4882c670a260a8c2fcad11b85c",
+    "Protagonist/FrontierProof.lean": "084a763f9ecb9965ce4c4a18e45d254e8fb0b13b12f37c4199c8ee0b3175fc01",
+    "Protagonist/FrontierRun.lean": "7f5b25c647bb9829120fad0824c005ede4857189fb486447476fd0e4f9e0f9f5",
+    "Protagonist/FrontierTrace.lean": "39638c3913ae2adfbfbda088c39e2262514a8c47f04c0c7176374d7770cb8f01",
+    "Protagonist/GameKey.lean": "351da27ab7b980071a393f3b7876e7f200d7dd50d0fd9930b9748d0a6d9047ea",
+    "Protagonist/History.lean": "b9dab1d4416378d5687171d39e7ffca15171819a206e1ecb9cb408d29d534dd1",
+    "Protagonist/HistoryProof.lean": "c6ec1a5e714f8052b49dc00f0794cb881379185d047e00fbcecac540e4085c3d",
+    "Protagonist/Initialization.lean": "3ecded3bc02dcf8770c6f4a3293ca560c2b885c6ee5e69ea8932d9671b02933e",
+    "Protagonist/Input.lean": "c0e5acbfd82473839d50f36b901da0e7dc72ec45ef65c0cfff8afaba55f14348",
+    "Protagonist/Interval.lean": "cc9cad5da6c5c4b3cc7d8b5c45d4fa616409b24f84ca08568d824ae9b3225dae",
+    "Protagonist/IntervalComplete.lean": "6c83fcbfe1e92e4822cd78a08a85e306733151814fe2cf91081e3fa0316c6609",
+    "Protagonist/IntervalProof.lean": "f02645393f9a79695f3f0de05d62f5dd65dce0bea5de134a5a83b139a1a2c390",
+    "Protagonist/IntervalStamp.lean": "58d55bfa2e57b6e221ec768110f9f82029251f57b27d839d3a4b67ea6004148a",
+    "Protagonist/JointRelation.lean": "73b992a35af4af5ff4a3601d8c30df2ddb27966715ecb5b16ce0816c9b0c30cb",
+    "Protagonist/Main.lean": "a524303f6781eb8922ece51d5adf2d721ba8862b0db6a292413b09f134c6393b",
+    "Protagonist/Matching.lean": "965fa8f0cd4d52575de2a5695b01b64c581734bd49bdc0dafa67d21b88ae1ce1",
+    "Protagonist/ModuleActor.lean": "bd8ad33b60274855e27c4ca1f2eac52106d1790b0a0f8898aa41effcca78fe58",
+    "Protagonist/ModuleActual301.lean": "d7aa267fda3da732206445bc99e0ee2ea91bc86e3efb140d0f913dc9f9cb7c9e",
+    "Protagonist/ModuleAddress.lean": "2f7883f50e876fe1a6f79bd5b45b9c4658cc556fb52dfab2a6d5df50c76c38a6",
+    "Protagonist/ModuleAnyOf.lean": "3a0f31d30adf8df2f7a97444db14a10da42c5d463a7a8b55d388a6228ab2aa13",
+    "Protagonist/ModuleBatch.lean": "b9f01a5ab7c3c91ab451db182d25b3e155874e1e6dfcc4bb285f18d83c93e10c",
+    "Protagonist/ModuleBoardActive.lean": "76e251c63d0c9c8d7f446b3141aba155fd31222477c97b7ba4c6298f62809392",
+    "Protagonist/ModuleBoardAmounts.lean": "9496dbf7d2e303eb066073e37f8a38c0702076ed5eb172fcc30f2d03ec62b2ef",
+    "Protagonist/ModuleBoardLive.lean": "271225a748a2281e2d09f70f59da91c2e17775cfb9d4a48cb4ca3dd3df057a6c",
+    "Protagonist/ModuleBoardPayload.lean": "92eba5a20a675397c2cdfbd341c833115b7a26773df288654b8735631e72b700",
+    "Protagonist/ModuleBoardPeople.lean": "f2ee1b1d8d09039abd623c975fdf2663750ee7abeee5c2a20775ce463c8262d2",
+    "Protagonist/ModuleBoardPlan.lean": "2312fcc72333f2a3da239d35accbd9777424cef813bfa424761884ef489eaccf",
+    "Protagonist/ModuleBoardStock.lean": "c5dc6520f79455879b17e629f779999c1de9e5adb3ec9acfc427dfe861cb7b41",
+    "Protagonist/ModuleBoardTotals.lean": "77ad8bb65c8a5aa44d9a8361f519ee4337ce6a41b6472c4261b3ae9b1ebfb001",
+    "Protagonist/ModuleBridge.lean": "7a6244c58665a7fda04a0cd022d9614667e11ef400052945fcd87f5afa445888",
+    "Protagonist/ModuleCalendar.lean": "679013d13ab8cc2432a251f282cd392ac92d0476f0db4ae29d3b35558e9a454a",
+    "Protagonist/ModuleCleanCast.lean": "3f111f55dba952fcc1fbb8036f6bb7aebaea884794a971dc3b77f45451072a89",
+    "Protagonist/ModuleCleanEval.lean": "64ba297b48b125703b3363a4920cd9d83b48a9760d0d0359f1fa44a48bbfb6fb",
+    "Protagonist/ModuleCleanLib.lean": "5c73b46d96048472ea811046d5a23a7117d59048b78f166f275c243771359eb9",
+    "Protagonist/ModuleCleanOffer.lean": "5e211b9b45a444c86e33fe2f6cc51307cf72189649947ff64818f260a81efca4",
+    "Protagonist/ModuleCleanOps.lean": "7ec7a4ff7ae4110adde7955a84bb22b2abc1ac3a221286d3f0e786981b8f31f7",
+    "Protagonist/ModuleCleanStatic.lean": "81ca0ca4bb49eef95173ee19347b96db4a46b67baf417e8fbd386cca5a26e700",
+    "Protagonist/ModuleCleanStep.lean": "97d16151e0006781a41fb2386c044f07be3109d5e82f0ca17ffb6ad1eb5b3a92",
+    "Protagonist/ModuleCleanTyped.lean": "08bd33bc6ab6e858e34f342acb57de6076680f91ee825d2042e3d25c4587e739",
+    "Protagonist/ModuleCleanValue.lean": "27d116d57d80f082515ade42670cc9802c6bb87a14f0ae64de36ed46895974db",
+    "Protagonist/ModuleClockFlow.lean": "ff6f00a865d9e41b85b7e413f522ccb972270e0202e0bb56e0c91a8b436d44ae",
+    "Protagonist/ModuleCover.lean": "a22b944c5adfe4fb90ddf655e011ba4fab1c07bd33b706b0432f02e3a9cee30d",
+    "Protagonist/ModuleCurrent.lean": "7c824fcc11e04f95ba93c5a017ee128ff9718a9e74ef7f2445be4020404b3812",
+    "Protagonist/ModuleCycle.lean": "4d12770c89cfc36dee57fed92452793f678eeaa4c49992e7421a3d4063e3b971",
+    "Protagonist/ModuleDate.lean": "1269dc6be8c5b056a1350d82641656a091c38f431490271e173a10b810fb9f2f",
+    "Protagonist/ModuleDeadFriends.lean": "08d33f1fdd73709a823b41058d5d76d0704dfd5d0e03a4fbea88053ca25c405a",
+    "Protagonist/ModuleDealt.lean": "c6678ccd8728b3d274e32f0b57edeb446e3042301e1aa797951e66af3b5c2d8c",
+    "Protagonist/ModuleDecimal.lean": "f371d3dd771891ec3d61e3f5fcb54e4ade8dc0b1c48a5d7e7bc9f1d78c351c28",
+    "Protagonist/ModuleDeltaKeys.lean": "103ff67b74327eb8634aa55a13d99ac983c9fb628a9e38e757d801bb480b4a4c",
+    "Protagonist/ModuleDeltaLines.lean": "6b6f4e6c0138b8bfecaaa34cb0dc8931a906d0a3b003d6cf4f47132abb298be9",
+    "Protagonist/ModuleDeltaSingle.lean": "b3815f969ef468b97f92a87faa2b9329c1538a8e24fc346fe7b8e2e543dd6086",
+    "Protagonist/ModuleDeltaWrite.lean": "f0012b35de4747d45572adab84fc91a12dd6ecb9708bc0018f9f552dbb94baff",
+    "Protagonist/ModuleDisclosure.lean": "65568527164482ff59d466707377effcfeaf2e53aaf2cf7f863aa9408681d84e",
+    "Protagonist/ModuleDisclosureBatch.lean": "277e01ae1701d790186f9149a921e65ef9b9fbc0599b59f3105c713819212653",
+    "Protagonist/ModuleDisclosureClosed.lean": "57efab93be8b07ea63b18210876ef25b72cde4d1b6c2514ab313a89ea272b5f3",
+    "Protagonist/ModuleDisclosureFlag.lean": "b01c98b1afeb4cec6001a116c53c528f3cab59ac0b206e7fa872f21d7ea33054",
+    "Protagonist/ModuleDisclosureOrder.lean": "495c46f6b6cb173d4457fa06dcf2e9b4d9755318dc73087a72ae293af47029f2",
+    "Protagonist/ModuleDisclosureRead.lean": "460ee729349fe49067a1a9fa7466dc8be820d32a5ac22a70a1acd04d1b1b9683",
+    "Protagonist/ModuleDisclosureStays.lean": "c7c5d89370b308327d459050d6e8846f86e590342627d4cdca84dd215d0e2890",
+    "Protagonist/ModuleEighty.lean": "9bcf7d88c7a6078450fe46c249425b127bac402f957261465400550056922ce6",
+    "Protagonist/ModuleEndActual.lean": "9e5b336763dff6f85ac1b5d00c161f9f7d918a3734b45b0d22852523b173c38e",
+    "Protagonist/ModuleEndAll.lean": "322e691c40501ffd703ebdd25261a586783f7b7348d250af02dde7d0f23641d7",
+    "Protagonist/ModuleEndAlternate.lean": "be0ad68b3bd13b52078b99720a62e9fd30ecfaed27bafd84b192ab8c3ff64234",
+    "Protagonist/ModuleEndArea.lean": "4d9a7be183c1c7f06846ac54f8936d179f6b8f1adccf94ada61eca925fddbaff",
+    "Protagonist/ModuleEndButterfly.lean": "c8d38b750b661e013028d484fdfa67dcbf37ecdc456ffd8538b57e13d9555420",
+    "Protagonist/ModuleEndCatalog.lean": "e33c8fac5618e1dd07b6e1d9ab40db9f7b047bc1d5ed48c43d2de8477f2eea42",
+    "Protagonist/ModuleEndCombine.lean": "8ab46fb5f29c14c0124777cd2cd20cd277e780aa39a2b78c021cc2498d99a15d",
+    "Protagonist/ModuleEndCondition.lean": "4e2bfa9897ca09c3e70359bc398220f2e907bb239328d775c92d2cc7dc3681a7",
+    "Protagonist/ModuleEndCounts.lean": "a4ab6fe40a4f894963d3d2f392d9bd56926ed3b60beeb934ca594de876038e6b",
+    "Protagonist/ModuleEndDaily.lean": "ac334f3085f0bc8cbf86d7815eb49f6eaf659fc4fb96e029ce7d03883df2c49d",
+    "Protagonist/ModuleEndDelivered.lean": "c700ded5417a4932f2e2ff608f6b78c755d9a50055e89d0f0659fc17ddb00618",
+    "Protagonist/ModuleEndDemandAction.lean": "10d4bfaab33f80e3f4b822b6f20b75398cf987cb9d667a4b12c3647768aed672",
+    "Protagonist/ModuleEndDemandCommit.lean": "2c1ac5196f70cc451fed55f67dcdf87047f870bb5eb81fde974de5e8fbdd5957",
+    "Protagonist/ModuleEndDemandExtra.lean": "50f316435b26cabd069838a67162000bbbd368b9973c795db951d348f2469a59",
+    "Protagonist/ModuleEndDemandFailure.lean": "14411da63acdf9c23cc882b47835fb15f835428609a769839866709d6d1cd9bd",
+    "Protagonist/ModuleEndDemandHero.lean": "8e308a1d9f19f72717fca2e727ee18c1e694caef64abddcde421df46a48f8940",
+    "Protagonist/ModuleEndDemandJoint.lean": "1ed5bedeb40a1d722c2ff74f8a9f1d3a56dcbff3c0a3b219533334414ca9eb5a",
+    "Protagonist/ModuleEndDemandMove.lean": "98a6ec0f7ed840ecf26329ed620e58b6c880df8b791e66e3bf9dd8716d101d6d",
+    "Protagonist/ModuleEndDemandPath.lean": "bd67c4ce388a47145990cdf42a84ddaf9018da18285c7faade41c15aa0fa114a",
+    "Protagonist/ModuleEndDemandReceipt.lean": "45ceed95cee17a6ed1d5457195a7f685da5055807736ef57f7ead2995cdd90ea",
+    "Protagonist/ModuleEndDemandSafe.lean": "449ab0d426c81d1839704e281f075119440407b6d2611d69c4157e35ef60d18d",
+    "Protagonist/ModuleEndDemandSent.lean": "19717d12421042e767685a1cce28452c754c8022a40bc2f6c1aaa5a61273a946",
+    "Protagonist/ModuleEndDemandTail.lean": "94a1e9d0509f76d5cfb42e4795075f37ca3b3909810a14872a669df3f15ccc7d",
+    "Protagonist/ModuleEndDemandTrigger.lean": "6c4dd67031f26127cf4ce73e205e4f964b62f19edf4e21079de7fc865dc489b4",
+    "Protagonist/ModuleEndDemandWindow.lean": "652fba45d9c09e909975518a7ed18446c5158ffd4b45fdf29f67f169b684b452",
+    "Protagonist/ModuleEndDemandWrite.lean": "6132ee89b89f4add4c26ced67874d5bbffaad12588b77469a87c3d76658c4cbc",
+    "Protagonist/ModuleEndFormula.lean": "a633877583ba4b19af12f9830fa60a5f13a8c126d3bf026ae5ca4737ef599246",
+    "Protagonist/ModuleEndGuard.lean": "2f65e0e766870764f0cf38ca243b0c8889362d6ec6eda0fa82bc8204ebd6dc2c",
+    "Protagonist/ModuleEndHistory.lean": "cedabef8138c8a50dd75b6e6519b7f613290b2319a621a0ce85f2ff74c55fb62",
+    "Protagonist/ModuleEndInferred.lean": "d2550e18fa90887d26b18936a7d519052c4baec39185facb08020cf9320fa6a0",
+    "Protagonist/ModuleEndJournal.lean": "98bc7adce49bedb05a9308797694db511dcab0bae65cec9edd080cc4323470da",
+    "Protagonist/ModuleEndJudged.lean": "2b54b2dcee2b2ff79aed906274c0af598a33ac7a108fa7201d861752bbb0a899",
+    "Protagonist/ModuleEndKeys.lean": "7229af56c11b5a646b1c2cdb03d75b243e0f2038a9f498892feb01ac0f64ff8e",
+    "Protagonist/ModuleEndKeysEval.lean": "fa1bfb6c44c6ee900f5cfba07f36dcb5ebd933390e0e13bc69b2e55c4d77f308",
+    "Protagonist/ModuleEndKnown.lean": "9033e35ad9bcfccfd73e3bcf2240b82f7eacc4a1da9dad646701a57516e66a9c",
+    "Protagonist/ModuleEndLiterals.lean": "6061d9e20b949dabdf5487c7d77b983bb35350e983d5f82034dd8d911976c274",
+    "Protagonist/ModuleEndMzFriendly.lean": "306f6675ff3b5020d5fc1d56479e03a991a343e1ce41c908949ff3a329122c61",
+    "Protagonist/ModuleEndMzFrozen.lean": "ba7d48c71eb0dd66154d61d0d0465fd33d0fbaca71bfd869b264d53e03851091",
+    "Protagonist/ModuleEndMzResult.lean": "0631f5e543b8f49bcd70102219de63a6b34c8694eb533356336e31610cb5bbaf",
+    "Protagonist/ModuleEndMzStep.lean": "a9e06fea6248804534f2b803b86259d04392be94c961484886ea84ce33ea2fdc",
+    "Protagonist/ModuleEndMzTable.lean": "309a01628847886155ebf8e3e292c1f1eae400c583a85cf16cd3e9e4b8372fb8",
+    "Protagonist/ModuleEndNonempty.lean": "efb8420219110d5979819e399b99cc3589e4461f1829fde74bdcd56282368a61",
+    "Protagonist/ModuleEndOccurrence.lean": "771633dd3fbbdfefc0c77747b49e06f5b26772f051508879fff6b5e4f5dd917d",
+    "Protagonist/ModuleEndOCD.lean": "22321aaeb0781a622543a6dd750d026d77536b7c1d696112b481ec452a212b32",
+    "Protagonist/ModuleEndOnset.lean": "4a4f2485f6bc762bdb7f2732bb0b2ba29a884179ad192ee74854652a9023b37f",
+    "Protagonist/ModuleEndOrigin.lean": "f5952f6de347fc146a7960ee130526eac2c5777f2c42e305344b4459809cdc6b",
+    "Protagonist/ModuleEndOriginal.lean": "83b7ba93634e3c01570a4564da58d02c5759a68d99a121e0d2fa732ef1a3ae6c",
+    "Protagonist/ModuleEndPeople.lean": "e7f8603703e9e7b2c76effe8a5ebc022d49c3764c327d5f2387743688bae518d",
+    "Protagonist/ModuleEndPlaced.lean": "85d3fb151782eba8fd9d4dc8f38868ddfec9377b134e63534c7e3a02879c4aae",
+    "Protagonist/ModuleEndPrefix.lean": "a4fc11e99e2fd121d8701e435650e5373373b107c2ee8e1bece6b9fc9c98541f",
+    "Protagonist/ModuleEndRawSlot.lean": "751d7e026661232dd1577b790c729b76a0b3f04ee7bdda33d5569f4ca9eb03f7",
+    "Protagonist/ModuleEndResult.lean": "3c07599ddccb69a13afac0006df19792f4108e0375e82edcc27dd0a6c4e20c9e",
+    "Protagonist/ModuleEndRoles.lean": "fa13713c6f6748e184fa15b840caf8e324ad687527976d9fe40fb5f71945986b",
+    "Protagonist/ModuleEndRuleChoice.lean": "d43c87f540205cad8ed1b59e0af9d4b2cacae2fa6cb16b40c78e048d7e80c6fb",
+    "Protagonist/ModuleEndSides.lean": "d40a5e62d5e78a89e57819ddc7a6e91e89fbd210da2561bdf41c52d99b93d05a",
+    "Protagonist/ModuleEndSource.lean": "d134d49db635ea445205eaa2195deaf3df34ca06ba26ba8fcf6cfe8de41cec25",
+    "Protagonist/ModuleEndSpecial.lean": "cfc9dd6a7ae03881f31319cdcbffbd1fdbd04b3a58a1ca52222687107b8ed7a5",
+    "Protagonist/ModuleEndStockAt.lean": "200f5cf98d8d264905500e7d19e4fd4591efa86cb46808de76bbace2f6385ff6",
+    "Protagonist/ModuleEndSwitch.lean": "b705c9868be11511621644930189f9fdd9d82248badf7a08b9d7d1de02657e3e",
+    "Protagonist/ModuleEndTrace.lean": "75845eb4e2746e893d44fac8313577860cf2e98667d575fd8b91a035a3671fca",
+    "Protagonist/ModuleEndWire.lean": "af5bcf61f9fbed4fe57a94bfb759a8744a38cb61f03de949ef18fb26ddf4add0",
+    "Protagonist/ModuleEndWitch.lean": "bda6fa99c2a2b000653575b42738b61980cd46a1129ceddd8bff888bdb8d3818",
+    "Protagonist/ModuleEndWmBatch.lean": "889c134f65d45ef78d6a390aeaf3274dc9b005207ee9930966c42aae86f4fefe",
+    "Protagonist/ModuleEndWmDeath.lean": "0255d31644bc431df4b8925cec8ed1485ada319219884ded7ad4998489c62cc2",
+    "Protagonist/ModuleEndWmFriendly.lean": "e97e5db056d1cccd9b89d4b6caeda3f35875f832c00112875ce361990e338168",
+    "Protagonist/ModuleEndWmReset.lean": "971c028b8591f736a7188af230f79d1677bf1b612404004aa9ebd58a693da708",
+    "Protagonist/ModuleEndWmResult.lean": "51eecba52b217b6d4c86aab8fafe9bbd31d19b6113ff61818df57c31a6f31ec7",
+    "Protagonist/ModuleEndWmState.lean": "fe55af934b86a3af2462848291c3479819e57512b71eb7f6e79512b4aff04fa1",
+    "Protagonist/ModuleEndWmSteps.lean": "d3d1ed31fea3085a82278a0150fd037de12e34f2dec4b170a8958db647774415",
+    "Protagonist/ModuleEndWritten.lean": "5d4f92e93db10e21fcd79feb3d83314b8b62a7fac051e24d4669bb64ce141cf6",
+    "Protagonist/ModuleEvaluate.lean": "258a22af23597c1e28814db17827fdd1b4b2d5cf0e90acba2897633e2e0cf1ee",
+    "Protagonist/ModuleEventActor.lean": "0373359ef7e4cbb382ace730d7002880e8b23f459a6b10ace6cd9fdc47db9638",
+    "Protagonist/ModuleEventActors.lean": "096933252ba4b730cb796e407bdc157b887f6e171d00568115254db1324f1e06",
+    "Protagonist/ModuleEventAdvance.lean": "88536a5477f0ee1e55bc641c1dc086900c46be31df8e2feeb18b5912b50434e4",
+    "Protagonist/ModuleEventAffected.lean": "15403f1d1879df1c0c740a16a33182b80851980fc6275391a94aa19498fd13fe",
+    "Protagonist/ModuleEventAI.lean": "a3ccf01cb61244a4dfc04c35583f2db43224bdaac871af9089f7ca5a3894a975",
+    "Protagonist/ModuleEventAreaBatch.lean": "dc6cc34123f2e143a55b66db4cf53b748fcc057e0ac8b6de95085226442ebffc",
+    "Protagonist/ModuleEventAreaDebit.lean": "edbd0d298143d1b624f6b714dce5d1b3597edb116ad96ae3322884787743427d",
+    "Protagonist/ModuleEventAreaEffect.lean": "eb90aa59ff53e18a1dd6f902b3b6096909eb004cc9a5250d6efe781dc0014127",
+    "Protagonist/ModuleEventAreaFold.lean": "62df96279ebeac559c4e027cedebe2614b36154ea84ed118a2d1a096ef6e9570",
+    "Protagonist/ModuleEventAreaKey.lean": "480c63dd05cbc83a904a32feb30d58bb1b37624a04faf321fb92fe7a430d03f9",
+    "Protagonist/ModuleEventAreaQuota.lean": "e53044ccda86bc333e81ebe1d94f420c65049944cc581f20bd8bc71f14e6c047",
+    "Protagonist/ModuleEventAreaRead.lean": "874229819100af04b3ff8a11968ee3a26f0d7ce884a2b73552b5d4dcd257fdfa",
+    "Protagonist/ModuleEventBalance.lean": "18dfb3bda51c283ceb620d98df77d50fd703fe922f1e6fef79d48a7bba048cea",
+    "Protagonist/ModuleEventBan.lean": "f375283d95b2a311a30b7c25b884bcaff053cc720db78238fd7e143a9915877d",
+    "Protagonist/ModuleEventBasis.lean": "f7bd929104c6d89ace5a15af6718b0262e1fa914808dc3de7e18c1f01e488ec1",
+    "Protagonist/ModuleEventBatchPoint.lean": "334451badcd8c8d94bbcd4c1b850b7cd8b8559841e5deb1f249a3d259272badc",
+    "Protagonist/ModuleEventBefore.lean": "593ce08274f472b99ac4dffe8630f1a03840bb27206ccd85d10935bb7940d9ec",
+    "Protagonist/ModuleEventBound.lean": "aa08f14a05be996ddbe1890e37869857f07b92c921d3218f434ee19601641104",
+    "Protagonist/ModuleEventCandidates.lean": "d9cd6155d7acded7c6150f491f7c3aaa50ddd5e9956998d12fccc4aa2a35d956",
+    "Protagonist/ModuleEventClaim.lean": "54eb1ea6745e1333b660597400d0f1ff899c8a1a1a614f08c80a1aa2f839fc65",
+    "Protagonist/ModuleEventComponent.lean": "c6be296658df0a88f88692177a38195b38a5fac26246df1ed389884e38965451",
+    "Protagonist/ModuleEventConfession.lean": "1ba9f9f926f284b784b3bb8effbbf185dc6beea3e3a5ec6f237a6e830e9583ac",
+    "Protagonist/ModuleEventCosts.lean": "8c1e3f9ffb067ca851e92c50342c5538a8e6bba22ae7575041072d86269f4d73",
+    "Protagonist/ModuleEventCriteria.lean": "393619b1ccd2b4136ec4e6da709294ddc0c6e1cb948faef09ba9f7d21dab585d",
+    "Protagonist/ModuleEventCrowd.lean": "e4405dd189884c265f4d9bba148e55ada78da0dd26f0335135b5b86af32df058",
+    "Protagonist/ModuleEventDamage.lean": "c662cbb9f0a024a94987954b7f4f7ecc5e471af4eaedfde6aba13d40342520d3",
+    "Protagonist/ModuleEventDeathSet.lean": "6a5f9df5a1ba6c1d86f6e92e9578e6233fa18a63616e7389158c927aed068332",
+    "Protagonist/ModuleEventDebit.lean": "d37f02f2f3395ad03a89c63148171762967111a449aa99334d766b0a52b1e1c3",
+    "Protagonist/ModuleEventDetect.lean": "b539cc339c096a7356d6dad300dcc4ecfa475054f2f44adc919417deb39ee531",
+    "Protagonist/ModuleEventDirectory.lean": "12de8349b378b9898d1894e2176f01eabebe112f2061b7c58c16da41b53df5d4",
+    "Protagonist/ModuleEventDispatch.lean": "d296480f2c421cbff0d910bf4d77081d78048d544febffceadc3c6e8dca2623a",
+    "Protagonist/ModuleEventEnvelope.lean": "51b546de9c3d66c3f62f1f901bb5fd3270e7364050889982f4340a5585df5681",
+    "Protagonist/ModuleEventFailureClear.lean": "682641f80d7d6c7ceec992fb639ae54a8757041dafaf57e9df87d805daa85547",
+    "Protagonist/ModuleEventFailureControl.lean": "fa9011dcf820de4254b0a27459ac30556afe65c1bb3485d301ae24883c800bc8",
+    "Protagonist/ModuleEventFailureHero.lean": "01e94a290c1d89dc0a69d2a8e32bc9f3d76cc0795bbafc9a5f9d3a07ad21e05d",
+    "Protagonist/ModuleEventFailurePath.lean": "0b77a64adc71128e9fb7f3cd09c9f2107e3e33a4961f238e6092b3f8fcb6adfa",
+    "Protagonist/ModuleEventFailureSection.lean": "bed7c0b506f4577f47eb42e324ace5d186580502d9e0f378c65ae9b531544c4f",
+    "Protagonist/ModuleEventFailureStep.lean": "a595c97587a681ef65bc37039c27d5ff0ce8f499d9dad782d6cdfea11c81a57a",
+    "Protagonist/ModuleEventFailureWitness.lean": "cf9aea66b2f90622d268f262045e3bd8ce3745d31a4a08d18b8c062f53e0b0d5",
+    "Protagonist/ModuleEventFool.lean": "ebdb069d126cc10e38ad1aac2e21ce9e753d69d82644138dee3c593ed1e2dafd",
+    "Protagonist/ModuleEventFoolCost.lean": "3b3586000252c08c266b17624b35ab2437b41c808fb952389c64dcda26edb3e7",
+    "Protagonist/ModuleEventFoolDebit.lean": "b0c754cf239d94c79903d91da4d9faeb3bde565463ef34236bfe2db25e8616d5",
+    "Protagonist/ModuleEventFoolOrigin.lean": "4346b1394e21faab9debe0bcd69344fa3e5a8195b928ad1d906aeca54772274f",
+    "Protagonist/ModuleEventForce.lean": "0ee10a766d5e3838139f69d780ca81063dd5f9e1ab554178b92af735a6143368",
+    "Protagonist/ModuleEventFrozen.lean": "2410126ed3eaca88e4636f3b06420b43f2b6b59b51ae3c1adfbca056f6e60845",
+    "Protagonist/ModuleEventGauge.lean": "0a35296e110b23178a90f796e6557818796226dc50faf94608cedd1b75141145",
+    "Protagonist/ModuleEventHero.lean": "7703e492ba75837c2c77a44d6ea63eb91750db7854f997ab5a6f6f6c1b3b4c90",
+    "Protagonist/ModuleEventHold.lean": "53c8edc47e06763a57611283e118dfbee4bdbffede9183e858cacc8a2e04394c",
+    "Protagonist/ModuleEventLater.lean": "04c910f74155e076d3b1af8ebbe1b4e70be2b90934c4452c2f30ffdda5d2d0be",
+    "Protagonist/ModuleEventLive.lean": "c51c02924aa5c5028ab47fcdd0192a13da674d22ecb65911d22f7af4f13147a3",
+    "Protagonist/ModuleEventLLMotion.lean": "352d36712b318dfe6a963a2aae8be659a75d29bd7bdeb65c41821b21e01c91b5",
+    "Protagonist/ModuleEventMeeting.lean": "e13bb89389d75e4dc02914c8d603ddc9f597875158bb3fe34220b1f2f416f372",
+    "Protagonist/ModuleEventMenu.lean": "8ba6eaaaccfb84a1b6c7a7b28bf5213364504ff0c49fa5556921f3ff61f40c96",
+    "Protagonist/ModuleEventNative.lean": "ac511f3bbbac9dbc58f4d012ef8ffd1f828336a7ff0ebe93cff9962be3be04cd",
+    "Protagonist/ModuleEventNear.lean": "bb83871d8ec84ddac6e22184002a288733fe59f9587a738ff7f53ad70d6cd84a",
+    "Protagonist/ModuleEventNet.lean": "de52de36b98e24f172048524f8cca4e70542c927da03da7073475ffd2faa8d61",
+    "Protagonist/ModuleEventNodes.lean": "45e5fc35f380c1a0ae495912cf364171f28331c01ab5180c7a1dbcab5dfdc80e",
+    "Protagonist/ModuleEventOpening.lean": "b2cf1ee98e7f72ae2de7fafdd803e88cd6704aee94df1869121be32c929723f0",
+    "Protagonist/ModuleEventOriginEval.lean": "2aa83ea66b58c96ab5555d6812ab7f35f57c5aad006cd885ceee57488fc16497",
+    "Protagonist/ModuleEventOriginKeys.lean": "61602915f8699567579fc06af7fa6fc9b0b92c6cb6b9ab724600e7f539629e54",
+    "Protagonist/ModuleEventOriginTable.lean": "354024efcba9b0cdbabf6349aa65f4fa503212d54eea8426e55986cad07a3a12",
+    "Protagonist/ModuleEventPaired.lean": "15512283bd8376c7d2d721656666e72b0229fcf94bd6288505ce47abdaac69ba",
+    "Protagonist/ModuleEventPhysical.lean": "95fa97246d7aa4b3dfef04050b1a8caa338c4a9ef55b990598cae7b17d44c4bd",
+    "Protagonist/ModuleEventPrepare.lean": "a08c5e855047e0023db69a251e6bdaeea13d0df259faa26622b39ab25cab9ccb",
+    "Protagonist/ModuleEventProductSize.lean": "5de6bf3768b62888c37f38f1376ea9d0d8636adcd69dc23beb07a6fa2f782380",
+    "Protagonist/ModuleEventProtect.lean": "1b57a48699d8d826928a3359ebd431c7c309defba3f0f9c1eb42d46ca5be1098",
+    "Protagonist/ModuleEventQuiet.lean": "8b1ae5a6a2015f41c5bbde0d0e909558873d063d1bfc21c92faa950268018d32",
+    "Protagonist/ModuleEventReach.lean": "a68a8347e68e2eb32218a0509ab48ed0ebfa1c6cbe544d10616e829cdf1c15cb",
+    "Protagonist/ModuleEventRead.lean": "c8543ee334b08d6c081ca6f6400b66a99430cfe5916c73968bb2d5a5ea90576f",
+    "Protagonist/ModuleEventRemoval.lean": "20c5eae69ed0c9c43f2baa27fe8626dd283a5f3696d856cfb59afde6381b40ea",
+    "Protagonist/ModuleEventRevealed.lean": "24a33b67864ffb38c13911d817f87599339f3000161c75419b950e0400c9e58e",
+    "Protagonist/ModuleEvents.lean": "d79462f12ca153ac4a93e0fb08ef331ab113e303eb18d213fd763b51a219f639",
+    "Protagonist/ModuleEventScoped.lean": "387735c072f9aa6882319de6b04b8bf91844e7dd4ba5deec67c522e7c50a8b36",
+    "Protagonist/ModuleEventScore.lean": "1c94ea16011b68c2f3d91d99fd62051f0de7e4dc2ee1a6ccef4e6a54abd85881",
+    "Protagonist/ModuleEventSection.lean": "25ac69b1fb13f0b0107bc72f99bfce1a55302a8e4e92c746a8e69df2bf834607",
+    "Protagonist/ModuleEventSelected.lean": "a2b0de284464937cb3a11d57addd8784a33e10c2feda953aa013be7592055275",
+    "Protagonist/ModuleEventSettled.lean": "8af5390843d5ebbe0a0e96dc60ff0f4c0c69b68e3d934faa7b508d7a491b4ea3",
+    "Protagonist/ModuleEventStaff.lean": "db3b6994bf14373b462f6d5c76e1cf2520d58b01c4ec7217a4e0b922eef6ebc6",
+    "Protagonist/ModuleEventStatement.lean": "f73171487936e90892eccc57b7d9c55da0b62a99403fd10462fcd7073a025eb7",
+    "Protagonist/ModuleEventStation.lean": "d43382bb33ab91bfa481920ac37939117bd0fbba815901c896368bba6cb38236",
+    "Protagonist/ModuleEventSteady.lean": "6014052190cb16163785fab4b7b5796c4368d221fe28b61095bb760bad5b40d2",
+    "Protagonist/ModuleEventStill.lean": "edb213c4cfdf6ab990fa0506added206f1c31f0bee82f51b44775fa0ba33dbc8",
+    "Protagonist/ModuleEventSubstitute.lean": "2efaf0bd27126bc796f5a653bf46df61131fe36a7cb9f89aa43376bab88ba0ac",
+    "Protagonist/ModuleEventTag.lean": "7a058d307f9ccb41f04c0d4cec2dbafc4b6c2f347897b138f1c12195dfb1f6a0",
+    "Protagonist/ModuleEventTally.lean": "d696084ad7cfa2647b15e126d582ad2a411a058d9284595909983c48b0362e17",
+    "Protagonist/ModuleEventTerrain.lean": "eb7e76ae13188cf8728aa84b50b158428c1caf718c1dbc0a0a0eff13bc821b59",
+    "Protagonist/ModuleEventThreshold.lean": "e39a12c2fca93d11123ae466212afc2b3bc1e7b097cd0f369ece9310641c2a93",
+    "Protagonist/ModuleEventTracks.lean": "559843973aa528616fc44cb487ac6b1e44f4125ad3a10c27085163e785b6af47",
+    "Protagonist/ModuleEventTrait.lean": "6c6907e0190b63c2f7685e896c477de0dc8c93fcc2f2d7cc5768037450a75f17",
+    "Protagonist/ModuleEventTrial.lean": "5d74e99d4484495988bc750e85304c9dfd3cbfea5dcacbacd2d25d9ee47ec2bc",
+    "Protagonist/ModuleEventUnhurt.lean": "ceebc86a53a85fc87cbbe4ccba9a2af918a72495c8484f46b73894da29d0f204",
+    "Protagonist/ModuleEventVirtual.lean": "cf56e33d0a937954554394186f25b1a4975d38969f5bd97539e43947808c7fb2",
+    "Protagonist/ModuleEventWidth.lean": "d98426827d75914ec0a0ed43e63b9201208fcc621facbc84f2a1f7ed2338960b",
+    "Protagonist/ModuleFaceCopy.lean": "bf5484b79fd503ba8becdd5bfd977ab902f4f009b0fede04bee6bd14db7cf2db",
+    "Protagonist/ModuleFaceInit.lean": "220bfa37d66a2322a66fcc49f8aa921adb82cc80c9e337e20293cc82dc4b6fdf",
+    "Protagonist/ModuleFaceLookup.lean": "6ddce80fc4525d86340bdb4925c79e6d84d4fe0a6239728078c70418d55a564e",
+    "Protagonist/ModuleFaceRead.lean": "a07f4b86f7355771268a51e5c9361ac09c0d113cb8a500d80b96cb7db70c9ab0",
+    "Protagonist/ModuleFaceReset.lean": "5be9bbd1f89ef817b340c74bcc3866791ef08c44ee18d2f43f32e0290b74f2f0",
+    "Protagonist/ModuleFaces.lean": "d57a98e4bed60192ae67227174a8edc9a4310b44642b38e5182598d3b399882b",
+    "Protagonist/ModuleForget.lean": "75558c73a6a8e90674e76de31309f1c2b7a18307d0de9d91fbd8b1fc4290c88a",
+    "Protagonist/ModuleGrant.lean": "6cd80f293fcf8b54bf8d898d8c33669ab583a76e81c04ca09c98b7399ceb22f1",
+    "Protagonist/ModuleGrid.lean": "01b55145d6f8f26094db1f1ca8d8e1a85b7f57d411ec9fb4aeb481e9ee2eb4ef",
+    "Protagonist/ModuleHeader.lean": "0e99863874f2d4399d5740f83ce2a691e91e081c1f6e886c9f67b583f1301ea5",
+    "Protagonist/ModuleHeaderCount.lean": "18878324e67225ec491b27c4208dbd4450b99698829b263f5de15a4ca1cd257f",
+    "Protagonist/ModuleHop.lean": "34f26e6eed9f9d4570504c86e274fb68c14d434a478fc2a4d731b5e061542952",
+    "Protagonist/ModuleIdentity.lean": "44b65829f9351d25fdcf8dcbe0aa6894d177c2a13c218868fad537d7d89ee547",
+    "Protagonist/ModuleIncidentActor.lean": "8bb0c2c3597588369d14bc50a1d04e1e909c4e7f38e909f35da27c8789e59909",
+    "Protagonist/ModuleIncidentAdjacency.lean": "d062a824ac76e36d667acd7210146cb0c639c6a7fdb74576532e4ecb21f11fb3",
+    "Protagonist/ModuleIncidentAligned.lean": "2e14f4e3e7b5d5a03e8c713479a16d31e0ce8584ef279a72d28c6fc75a464b90",
+    "Protagonist/ModuleIncidentArea.lean": "951d9d54434fc9126ae96d3dda7be959205159e32a404152df3170b7bedb3a0b",
+    "Protagonist/ModuleIncidentAttach.lean": "1d819ae7491b8cbccbbfd8e4604a75dfca39d1bdfdf440cf716bbd4c28d80665",
+    "Protagonist/ModuleIncidentBatch.lean": "4fdc327563b03bd7ed38a6b723400127694ddfb22c7e935aad88f425b51a0dcd",
+    "Protagonist/ModuleIncidentBlocked.lean": "f6535f30f3da9e1d30aa12ee511c85b2ec9fed4a60e9cd5866067d503b98bb13",
+    "Protagonist/ModuleIncidentBody.lean": "9b8fd756a385f17477b2ce00fc612c80a1154880b2ffcfcd1543e4acc7e77193",
+    "Protagonist/ModuleIncidentCalm.lean": "a244a6aaf153444ad9445c1854982970c9682e64ccb54ad8b48602c94e2900a1",
+    "Protagonist/ModuleIncidentDeaths.lean": "fe0ca47b029bd486165b9ed6f6a11235c4f97bcf69e3667ed63f040e695342d2",
+    "Protagonist/ModuleIncidentExitEleven.lean": "048b17363a9f25108b95a5eaf423293c4b602a729d4528783ffda83b7570c5fb",
+    "Protagonist/ModuleIncidentFake.lean": "2d0045e3b30942be5f87c0018c4437960d837068a7cf5925029dc1bd36118c8f",
+    "Protagonist/ModuleIncidentFields.lean": "0017a42b55f17ecc43e7322227064ff9d8667952d1e25de655fd2fc65e27f02e",
+    "Protagonist/ModuleIncidentFixed.lean": "1caff645311650da6a934cf5b8785e440600c64e302a88b3dbfb512a2c032452",
+    "Protagonist/ModuleIncidentHero.lean": "220379cc13c2cbc48c913d6591bfcebc4db35e4ff037bb9e392ea22d3e113088",
+    "Protagonist/ModuleIncidentHosts.lean": "7bfd0c88c4becf8610ce11bb190386859809b1ab28edd0f873be4e2005ee772a",
+    "Protagonist/ModuleIncidentHounds.lean": "d0fd165351cadf54fcb61cb4b91c0a37f210eb772c87bd74056b88223e37743f",
+    "Protagonist/ModuleIncidentIntro.lean": "bd18cb4d815f7534d1cb390433a7a0ba49e37f26ffe1229d534dc639d98c640f",
+    "Protagonist/ModuleIncidentMeter.lean": "59090540296f0a57c4fc3ae94ec1e959d2dbc0a5dc7f5a7574e5f0f8be707928",
+    "Protagonist/ModuleIncidentOpening.lean": "66864472e91e77a86ed48217f750d70a125b8fd87c6a8e5f0adcb5aaae3957ac",
+    "Protagonist/ModuleIncidentOrigin.lean": "001c048e19ae74af08fa5b20acadf146590641a2d75edfcc223eb5f887eca558",
+    "Protagonist/ModuleIncidentPhase.lean": "92a2fb1cec3e9027d3645ade25c5377cdcc062ae716e4c75d053158c4d6a16e0",
+    "Protagonist/ModuleIncidentPredict.lean": "97a86f57553236337e96963e584f4500f2f53f2f7acc40b2a2f682bd8fe20f48",
+    "Protagonist/ModuleIncidentPrefix.lean": "a38503f29ff5ccb7b27a902caaf1042e0660fb605854cc4bc8adf03cb192dbdb",
+    "Protagonist/ModuleIncidentPublic.lean": "c8ee28a18dc278ff3b29f78fde947597ee06a29e8a7c45abda00c70b0dcd0270",
+    "Protagonist/ModuleIncidentRequests.lean": "4803815d6f74e009e10ce23cc9f59685679bcde7a01a0d08372735b8c012e436",
+    "Protagonist/ModuleIncidentSeries.lean": "8a536a64acfacb1e5f9e5f3d191b286b62dfb879dfd221f703ea2f1d003189a9",
+    "Protagonist/ModuleIncidentSilver.lean": "2ecfb85f50e95f3088fce1b561b018633d3d2384d87586af61e998975ab17428",
+    "Protagonist/ModuleIncidentSilverDemand.lean": "3052110556986e9e4fc74f7ddc3a3634f104581e13cddf1141c42415152550f3",
+    "Protagonist/ModuleIncidentSilverTail.lean": "c6dedc7ac056b7aec85bc41f0865baaeef6ca29e1c5ae8012ba18a1273e1691d",
+    "Protagonist/ModuleIncidentSilverWalk.lean": "dd5a81d03080068cd2ab62e899f9fe7a804cb1edc0070daf18bdff04524eb4a1",
+    "Protagonist/ModuleIncidentSimple.lean": "d2408d1cd2f4f737bc968144fbbb6bd65dc569108387818bc6bf509f7da93c46",
+    "Protagonist/ModuleIncidentSolo.lean": "707dcc44dec388bd0f0ed36de213f92549913b388338bba2fb9dd7846492e16c",
+    "Protagonist/ModuleIncidentStatic.lean": "bbdd55ebbae8060188ac6d9efac6b714c689db4abf071757c03153d32b8f283d",
+    "Protagonist/ModuleIncidentTokens.lean": "f00b7c3fe9ce5abbbe8d56900357e7cc16dd58891a8df35c3dc7f9487d90afb0",
+    "Protagonist/ModuleIncidentTrack.lean": "a5c9daee2e194d754464139db59c78f9515d710eae349fe2a897a7db96250543",
+    "Protagonist/ModuleIncidentTrigger.lean": "62fb270091a5cba0b8c9104de002d0cf8d675fcc3b34119dff6161f7beb82239",
+    "Protagonist/ModuleIncidentWords.lean": "76de4703c70cd7053c9682136b2d97ba87171bc96ded8328112060856da4a169",
+    "Protagonist/ModuleIncidentZone.lean": "d2be07d27e195fe2d5de7091dcbaabfbf4369c3b886e24d9db77395dfa09aac6",
+    "Protagonist/ModuleIntact.lean": "4e44476fd719b85e051996e9d1d669fdf49377750cd5669836605c888df5f870",
+    "Protagonist/ModuleJsonDecode.lean": "a9aa402f9b69e25c64db296683cc9f3d075b698a26ee2546f6b6667bd8311403",
+    "Protagonist/ModuleJsonFields.lean": "22063e119b8f2d1a777f51fe2fc1d2c4d8bb70b59c16dab69d62cc900625f6e1",
+    "Protagonist/ModuleJsonFragment.lean": "aca12b40c854108936f11b4559b7effdfdbb6d9ba524ff90ad11d274ab2eb8a7",
+    "Protagonist/ModuleJsonPayload.lean": "580ed0e171d210292e659b96260a8ca52781e50f5f41dd2b42555d6a3dde3730",
+    "Protagonist/ModuleJsonProof.lean": "9ceb3372c7e4f33a00efc6963636789921c6039c0572ce9c11562a1faa6e031d",
+    "Protagonist/ModuleJsonTransfer.lean": "d45a40d39f4b4aa5a7d42cbe6121b7279cab55ab4f4af21b70d0a05a6f418ee1",
+    "Protagonist/ModuleLetterActual.lean": "2fbc01001d08dfb7e317230e46173255a567506ef7e8bb53d268397836b727c5",
+    "Protagonist/ModuleLetterAnnounce.lean": "2a720cca8725d9962b89ecc640a61210793f821aae0a1c71abd462d5d71b6d90",
+    "Protagonist/ModuleLetterBank.lean": "915b1f6cb3dbc9823bda44f62057abee1f6fba9cba1e4413f415208d69688db6",
+    "Protagonist/ModuleLetterComplete.lean": "9a21fee7f01f7a88c17032d7e92e88af378f1e30e574b6134745ea9a680f3953",
+    "Protagonist/ModuleLetterDraw.lean": "739c8f08ee4997cf954f9ff0ca754e1eb87d9c6edc1a9f8a6e40f0061fd68a2e",
+    "Protagonist/ModuleLetterDuring.lean": "67a33c5f23016db2dd71f5c7cc5077e2c44c3fc72fab768998762b673b7c9d32",
+    "Protagonist/ModuleLetterEligible.lean": "497120fb6bd33dd3637a96efba497a63a6314853f8fa71add109605706fec73b",
+    "Protagonist/ModuleLetterEmit.lean": "a240c85248a4ef898e9e5e3faa123401ad146d5759e6453dcefb037ee22ed27b",
+    "Protagonist/ModuleLetterEntities.lean": "0b817074903e47d173020f8ff111039d4c152354ef0c0709037e941ae8160d39",
+    "Protagonist/ModuleLetterFinal.lean": "0052ffbb02464da29c34f7bc33e606e1ab31a183b79fc225c4e274484c37b851",
+    "Protagonist/ModuleLetterFriendly.lean": "e939e3991a6f78a454175ee4a94cc0f6da058f0527f79c43f18f2897fd00e131",
+    "Protagonist/ModuleLetterHalt.lean": "be1416779914b75bdb35fa496a3cd1d3362367b85d6fa4d879e66c9a4d9a71d0",
+    "Protagonist/ModuleLetterLock.lean": "2cd437bdde7691c3c2107e705c560a74cdc0a525e4c56f9b2d6174ad30a6ee57",
+    "Protagonist/ModuleLetterLottery.lean": "e404f70e9d4f4b2a4a168b4faae934d4de90accf9be7617f7876f19a07f87904",
+    "Protagonist/ModuleLetterPass.lean": "0d4b228003cf5d11ef88e77766d78c8ab20ec995c80700a15fa4a8cdcd4d91de",
+    "Protagonist/ModuleLetterPrior.lean": "bfbe319fc39bd41177e1c89fd276935ead0932ee16945df7ee16119e2f809c94",
+    "Protagonist/ModuleLetterRaised.lean": "0a45a46a222d127e99b9777e6c8c85a2143fa8b97f73c23d3e0a4c1f2a5f8aae",
+    "Protagonist/ModuleLetterRoute.lean": "c4bf75bcf6cd39f7b57d2cef31d40974a0c155e27cc2879366f7aa397111db98",
+    "Protagonist/ModuleLetterSaved.lean": "04bb6264a870ffcc0fbfef239d14cf37fb2a8e2f152eee5e06e4e6b993227508",
+    "Protagonist/ModuleLetterSeats.lean": "5911b13e123a25e13b8e5dc0f4b50d4aef4c69c56b11c9b9cbd145b113ea6833",
+    "Protagonist/ModuleLetterTick.lean": "f7459eeb869f53f7c961e5f01bc6181f410a06534a48f69d2a9129a658384329",
+    "Protagonist/ModuleLetterVictory.lean": "16aaf5ea71d8a399f6758c43a39a4aace0f9806da4351cc861188147267fc694",
+    "Protagonist/ModuleListed.lean": "89395d7d55764e538851a46eee873963d37b4a6bedf781cf224f592201a8a78d",
+    "Protagonist/ModuleLivingGrid.lean": "8368d9d5333487c404a5b04985155c78526cc447c100db94a8bab792b534f75e",
+    "Protagonist/ModuleLivingKeys.lean": "78c951a34de46cdac2554920fc1ad801baa11382234884665550b42aa3e24661",
+    "Protagonist/ModuleLivingWrite.lean": "498ca53a269f21e6348227a8ff421d8f41921558e71ce1dc67a2153f08ccfba0",
+    "Protagonist/ModuleMarkerGrid.lean": "c77f7dc4957656c3c6be3378e5c22e4687936424f33fa084dc927d367d9bb9dd",
+    "Protagonist/ModuleMarkerUpdate.lean": "8ac7bdec1957129a7030d566410fa0aeaaa7e50a50365e1591b102552ebd2dc5",
+    "Protagonist/ModuleNotice.lean": "38d250c0a7e0e9002a174d3c0e87758ff4dc8844342661cd425c73981d93e165",
+    "Protagonist/ModuleNoticeActive.lean": "04ab9097f40650e83917df24a54ea54c1991e30787bf7ae4ee0c312930c5ba65",
+    "Protagonist/ModuleNoticeAnnounce.lean": "d293d0a1c9814b19a96af10af4ba34e89a78ef6d4be0bc1d0418a33d3cae0a4b",
+    "Protagonist/ModuleNoticeBase.lean": "e852e36e44c362514e29f9aa6f0225bb37823537808ddc6a044724d03c135b6a",
+    "Protagonist/ModuleNoticeFive.lean": "3960c6ce597c876d85ebf8c6468ccb742083be0e549aa877d5511d3e77223dd0",
+    "Protagonist/ModuleNoticeIdentity.lean": "4496330b9df3508cacad051f83a0546cdff51712b5a25788be90ea6e6e98398d",
+    "Protagonist/ModuleNoticeInner.lean": "2c55b3d1e211cc9a2ce2f6a40206fe0f6b4f9cf8ff93bcd462247351dae8da8b",
+    "Protagonist/ModuleNoticeOther.lean": "2706e755ebb124a7ddc39f290235e69a2f4399ce0732705277dfaaa59fe340c1",
+    "Protagonist/ModuleNoticePair.lean": "92f0e41fc1b7f86830fc3c3e96e878891c829cb54cb5f74fad4c8d3dae405864",
+    "Protagonist/ModuleNoticePermit.lean": "063d7e501359eabfbf48c743724c8099da78debd05068bf68a7b1b675d261d32",
+    "Protagonist/ModuleNoticeRead.lean": "2e3644dc6d1fc10ee42232e8ddd2769a7ca6988233a95d8a95f4d776ab867c01",
+    "Protagonist/ModuleNoticeReward.lean": "bd916617125e3fd7bae6f5c89c238bf3e8da610edb407ec75d9f4bfb6c0c25c7",
+    "Protagonist/ModuleNoticeSent.lean": "93d83a6ddc898e7adb998e3682e90c78dc3286ab84fede1c3fcb64c3e0a80430",
+    "Protagonist/ModuleNoticeSix.lean": "4676d3225dd4bea4fbb6283a1a5932c94a4e2f5ad2d643a21271d13f56941a56",
+    "Protagonist/ModuleOpening.lean": "48a55cbd7c83245f306bc6d1066eb7aff6019f5a95d16fc7ace79e9e85f51808",
+    "Protagonist/ModuleOrdinal.lean": "7d9f27bb6f68b4143d9808c2c5491969887c5aa2d7b4eff3ea4ab9373ff4e52e",
+    "Protagonist/ModuleOrigins.lean": "8d839679679b78bf4a4ab86116bcc2a9bbc45d0d4c5dbcfae7f5bcaa4875f428",
+    "Protagonist/ModuleOriginsActor.lean": "1381594489d1dbf2d4e74028287209384406e051571135c1239ea9daab43ca75",
+    "Protagonist/ModuleOriginsCheck.lean": "dfc03fef39889023a6125bf09e9c5fa2657e27ed4068846ff1bc6f59d7249825",
+    "Protagonist/ModuleOriginsEvent.lean": "7a840e197b5e49a77b49829cebe153fd4e9d835f027d1e9d6dcde7b2f339bf31",
+    "Protagonist/ModuleOriginsLocal.lean": "a193172b9eec8749a1e27fecb4234ad4edc9b43165149ccc62bef91af92de08b",
+    "Protagonist/ModuleOriginsNotice.lean": "9448dbc3a5d639217c321a2f83ab539808525b8e77ddefc2754ac5ff0071d8a1",
+    "Protagonist/ModuleOriginsStart.lean": "ca6217c482298ef0de2d11a6d8798df90f4434696a9a647018036cbcf961a741",
+    "Protagonist/ModulePanel.lean": "c2922740412dae30fa3b6501beaf6111dc9c1068729375795425563e015d6046",
+    "Protagonist/ModulePanelCases.lean": "a23c3e8a4609dcb87541ceadeefef3d5da6ab583c565753d3c46131b0519ebb6",
+    "Protagonist/ModulePanelHead.lean": "4f0881db18873b31956fd2e74e6ba50791dded31fe6d31432f4a9ca449e34202",
+    "Protagonist/ModulePanelTime.lean": "8be5f2dc2af8535e1f64739d540c3783bdf851ac524135c42c2439725416b54c",
+    "Protagonist/ModulePass.lean": "9f68f85a4b9a3540c6208407287ff1a4c4e67cd9dbd18b2595fcfeee6f020a09",
+    "Protagonist/ModulePhaseSection.lean": "d52203f33fa23c7108554458f95a73ffa64e3323e9327e267a8f91e8c1b7d288",
+    "Protagonist/ModulePlacedAlien.lean": "8de17353b3fda659abdc62126d6940773b8b4c4b9f8c09470987f25af307d89b",
+    "Protagonist/ModulePlacedAnnounce.lean": "85cf89a74a1e3310162310c99f3fecdbb9626623a97e7a23657df68e2adab06a",
+    "Protagonist/ModulePlacedBoth.lean": "5ffe23b0ab3e6e6d6f9b47059fa528a2c9c9e2cfea7a648bd441a90dd31d8e6e",
+    "Protagonist/ModulePlacedCells.lean": "b2c975ffa83e690d9c5153768686d06ece9bd056ac9a25af28f7885320e71e2a",
+    "Protagonist/ModulePlacedCount.lean": "80b3c5ce26d56572ce4d633dad70ab0007e7d76e42b05014f2b761e02630779c",
+    "Protagonist/ModulePlacedDeath.lean": "b4bbab335ddcd06c7e2018a2505c5eeff2191f1968d111b78b8a11582980ea46",
+    "Protagonist/ModulePlacedDeathActual.lean": "dbdfccc4567a8e7849fff951a9affe96ca5f63d69d798a9f99fee2e4ed76608f",
+    "Protagonist/ModulePlacedDeathRows.lean": "6828c28f75ef684d4569db4526c9b143ab6aff545e8ef98abff39c08294e4655",
+    "Protagonist/ModulePlacedDirect.lean": "a0be29512a1b9b81bca10c443c31796b3c7860a7d9b635df931a508e0730b909",
+    "Protagonist/ModulePlacedEligibility.lean": "3b6422fff3025b036d9eb2cc32ba3f93ab0b288d29eaf61a03751ddb84e16e73",
+    "Protagonist/ModulePlacedEnd.lean": "bb82edc8d4bf9c248cf3785076ab7571f415d584a7ad8d53b942879a496d877a",
+    "Protagonist/ModulePlacedFriendly.lean": "0b1c754806bc88d321bcada78570da16e501f483834acb9fbfcc2aecf8ff59f0",
+    "Protagonist/ModulePlacedImpact.lean": "f8cb9b1225ed1ad599df6c0f93272bd30f31e9c5228f235e53f9525fc1ae4834",
+    "Protagonist/ModulePlacedImpactDates.lean": "d404780ba1fcf0bffd7cb3c243103460ae1198e2c44080c86d8cf774f5d6fedc",
+    "Protagonist/ModulePlacedImpactMessages.lean": "86f11696ae6ebe6a514192e60e024bf964908550ad45a30a4d3be369f7cc16f7",
+    "Protagonist/ModulePlacedImpactRows.lean": "5118673757c9816dd80eeb57d4e603f24a1261a9a02788463850266c241d385d",
+    "Protagonist/ModulePlacedKeyFace.lean": "c5c5b41f6b5bd9437e0f6af8a3be7712bfaaacbeebe1324699b959b941e6ac2d",
+    "Protagonist/ModulePlacedKeyOnly.lean": "4f667a0e6f538f8a503b6eed330ceffd65ce41af882cd44997377fd766915380",
+    "Protagonist/ModulePlacedKeys.lean": "da7135ba841df44e29f4bac2a82b56e90cb29fdddd2233adafc0f0fe0fa1bf91",
+    "Protagonist/ModulePlacedKeyTransfer.lean": "06291152b608b8bbd1cdb66957b0594759e08932677430706277aeec328866ec",
+    "Protagonist/ModulePlacedMove.lean": "aa0f5ce03a0c036ec3e1483080184dbcc9b8fbf3de538b8cfdd417003f4b085d",
+    "Protagonist/ModulePlacedNative.lean": "830913a2a9ee20c24c6146196e49de30fcc45822a39f9ce259f0877bc912ad32",
+    "Protagonist/ModulePlacedPath.lean": "ed1ebb38ec569e31f7492eca788eec7edf19d7f3c4fd3673279e212c6574261e",
+    "Protagonist/ModulePlacedPhase.lean": "0ebd77ac76063020c5784cfa8b840f35c04ac50ae2699996fc4bbc3f30ec0b59",
+    "Protagonist/ModulePlacedPrefix.lean": "a7dddede26cf16f1fb06bb4175fa079fc6a552e8345eaac41c2542495a97600f",
+    "Protagonist/ModulePlacedRequest.lean": "910c2373792fd280b24ec42e6248bd77348387283b11c3f55dfed014f16c71c5",
+    "Protagonist/ModulePlacedReset.lean": "2c568e3f226c46758ffa28546bd4a6e7820aec0aa8e0faec4df7d73c9436b3bf",
+    "Protagonist/ModulePlacedRoles.lean": "3fc83182ac7e2579142fb2fdbe0277f6b72f4e416cbbfa7e02d6311d44410069",
+    "Protagonist/ModulePlacedRule.lean": "10b94933d0329bf7f98ddc2fabed2c27615357d27735436b6663e69ba625ab4a",
+    "Protagonist/ModulePlacedTail.lean": "a23bc9ca13b06f99b451ea0c3ab52f0f857231015cf6ea502fd95055ed8a0045",
+    "Protagonist/ModulePlacedTrace.lean": "c0c7ecda18dc23b8d72b2dca1375136f7440437ff3df9441e2df69eb290617d8",
+    "Protagonist/ModulePlacedTrigger.lean": "691f7dbbb0a06532ec5f87bb6461d09af7cc9ce91859996c7dac795ac62ea763",
+    "Protagonist/ModulePlacedUpdate.lean": "b8b69e518cc570672d69fb6f5f9d1a7d4a3df963e59f8d6702e786d3984e91eb",
+    "Protagonist/ModulePlotTime.lean": "48d9627be562941f2b576e8fe69c385703ce74fcaad7c8e035f81300d9555726",
+    "Protagonist/ModuleProof.lean": "3afecffd3df4986df7bb129e12a752000cfb24612269f1adf6d2d8d425484a46",
+    "Protagonist/ModulePublish.lean": "e1546233c1f4c9709dfc750363af0e8a5132d2a3a1caf88461b5617bc8739ab4",
+    "Protagonist/ModuleRaw.lean": "e03824fc7bcb61ccf3ee6564ff06722593a0dac4d0f1d39703e2c302dc7f3ed3",
+    "Protagonist/ModuleRawName.lean": "c06d8d043ebd484c7ef15774dcd90fd4dfdac6892eab7465a24142002299d9f4",
+    "Protagonist/ModuleRawOrder.lean": "f6487c368d4143a1d59e1a55f84e42687432d2f0fd04ed024d00eb26bd09eae3",
+    "Protagonist/ModuleReadChain.lean": "ea14c80a537910b2984b27ff9a5056aecfae25f24c4a080da36e17b73bde944e",
+    "Protagonist/ModuleReadDate.lean": "52ed85d961f3b413a80823e0790ad161eff653c0b167b0b8ef23043ce2607ee6",
+    "Protagonist/ModuleReadNames.lean": "c839a69ba04cb7800c4de7ae487cce692a9e1ba71b8a2dff580b6caf8cc0be5d",
+    "Protagonist/ModuleReadProof.lean": "af93715e1b444a32c3e7c888672dacdbd912d6354df0307f72114b2d9282ec31",
+    "Protagonist/ModuleRealBoard.lean": "c933b1616eb1bea2492de7e8f116c750e9b43104a5ab336f20d9c59d3458e746",
+    "Protagonist/ModuleRealCount.lean": "e27ca8c04a7b7e0f4d104936fdab0882dc95dd70ac69ce1d482a685ab6f53a7c",
+    "Protagonist/ModuleRoundAccount.lean": "e689d078195f6bf6c37acd740ef8a1ea8e02316848e25cd6b7db9fd448601101",
+    "Protagonist/ModuleRoundAccrue.lean": "3de79e4c1df13e1f1e42413401a840cbe7a3639547e6e9d8b31ec35e736f8565",
+    "Protagonist/ModuleRoundAI.lean": "602b0359aec486ed677b075880f8f53cf61aa6287193c8d48a68bfe46c810e70",
+    "Protagonist/ModuleRoundAttach.lean": "f661b8f89d42e8c214c6071bfada72e6c4b6a780d50f45d6c7df7561985427e9",
+    "Protagonist/ModuleRoundBoards.lean": "53dd8fe3c5ed66dce382ff362b4727185b003e45e28de65492ee710d86257f65",
+    "Protagonist/ModuleRoundBulletin.lean": "793e7cce0eaa6820d3cae7fa6f617f019fd3c5c97275d508265185fded61295c",
+    "Protagonist/ModuleRoundCards.lean": "6cbf839a9487bb191a2a865c7a1d429824bd8e7b6bbd6039706ecc924d5cf038",
+    "Protagonist/ModuleRoundConditions.lean": "bf5ee78209c7e78626bc0f94dedfe7b51de95a37e916c413e3d253e92513c377",
+    "Protagonist/ModuleRoundCourse.lean": "9fbb42f52da079d7a240e29436f14752229224b1bd93ee8bc197da1605e7a173",
+    "Protagonist/ModuleRoundDeal.lean": "71666244a03b076952d1bc514a41670079a4eea689367de9c7386013a6d59ec3",
+    "Protagonist/ModuleRoundDebt.lean": "8d255d77edef2a4ffa53baae4c029854ce68805c2cb0464208ad94032d25c1d8",
+    "Protagonist/ModuleRoundDues.lean": "1cfb94c589d85ac5b5d32d4db2000ea07f4c675ae0522b5caac50d17927b1f16",
+    "Protagonist/ModuleRoundEntry.lean": "9a6ab2f1e09265a45dc04359e1b49601431910df04e3d0bf9452a20b4218e98f",
+    "Protagonist/ModuleRoundForced.lean": "d29c7fb423255fb81780b49a3c8af47bce45620940ec14cea3dab54bac636bfa",
+    "Protagonist/ModuleRoundGrant.lean": "1c483cf9ec185099ce38448dfb6420a5ef0d96f0082a206725be32d6c0224242",
+    "Protagonist/ModuleRoundGrants.lean": "ebafa993a24b0a9c5fc37a3ad58fe674ad5e1bfefa208c50790449decf90d94d",
+    "Protagonist/ModuleRoundHistory.lean": "41644285f398717b1bcf3b8c95cc75e9945e7bbff7a1c284ce99575d7ab3caea",
+    "Protagonist/ModuleRoundHolder.lean": "4a0a23298edac36e87d8006655a27124a6b85f300a332622244ce4a61f210d47",
+    "Protagonist/ModuleRoundImpact.lean": "6dbc378ee9078c95ce0eade0fb5c4f94ac8897b85dab7cd0f7022579a0417b54",
+    "Protagonist/ModuleRoundInitial.lean": "081248d817949eafd659fa0761d4cf08fb25e6ba1d23323599e047279f5c2419",
+    "Protagonist/ModuleRoundInputs.lean": "a21e288eb8aea1e18e7a79025108cbd394455b01e1214dee58413edd5599135c",
+    "Protagonist/ModuleRoundLive.lean": "02c0ecbd4744629a4a6370c75259650237a63a5e884c518ea94606876e46b93c",
+    "Protagonist/ModuleRoundMail.lean": "1d4ea2f3e898c96318b689bee5228264b492836a6c7fac81bb7fab05032f67ae",
+    "Protagonist/ModuleRoundMenu.lean": "18fe7c1cb44caf6e9077d57abb712e740d34dfba70a71715606f8e935d0a4f36",
+    "Protagonist/ModuleRoundMeter.lean": "151acb9d77b80cd68110c963788f7165ccab619eca3b36427380049f73d28f4f",
+    "Protagonist/ModuleRoundMZ.lean": "122cdaaa89d65dd5c2d5d0bf932d663cc3353a06a4ab679ce0f3f4228827d497",
+    "Protagonist/ModuleRoundOpening.lean": "65cadae145484b2135aa7c64bacfad5c9ea374daba9e21f5db401677378eb7f3",
+    "Protagonist/ModuleRoundOption.lean": "605fef9b82db5e0faaa19c28c153b7a2b391667b99ea01ad9194d9f2dc782631",
+    "Protagonist/ModuleRoundOrder.lean": "51397d4cdd13b23b431883bc9fe0c608bf65403c87bdb0117fa44b8dd538999a",
+    "Protagonist/ModuleRoundPast.lean": "fa64512bce5e3c680e48090dace0183ed7ee023996460c4aa87fd31f9edb2d04",
+    "Protagonist/ModuleRoundPhase.lean": "75093d130f618beb66fdb22db5a07b4aed92d90b0ff54eaadb6ee83277ca3725",
+    "Protagonist/ModuleRoundPortion.lean": "c42ea974bcd5e3aa897c768138e14b9714fa4acfa240df028b01f47967194b35",
+    "Protagonist/ModuleRoundPrepare.lean": "b228d5122e43a7ebfcc71f4a7d3ba74ebeb03f4a4e5013828fc39d502aedb751",
+    "Protagonist/ModuleRoundProduct.lean": "042e7f07e4650a639316cbafa1e0525613d81f3bd3292a9023a92110a4a9107f",
+    "Protagonist/ModuleRoundReason.lean": "f02b3acea7755cf4a5b3f9b09ba0bfddbee462223cce490b330cc3ece390fe78",
+    "Protagonist/ModuleRoundRelay.lean": "6ee1fa5dbb0d483223555719d7722f8174b2ad8019ba6d02369e5d16a583d85f",
+    "Protagonist/ModuleRounds.lean": "f210d96c157a4a5bcd83e493de6c4892ec3db6ae9ef76cea618d6b2631c0fbb2",
+    "Protagonist/ModuleRoundScholar.lean": "650d15389a41c8581d32b581d5e96c244baa48c332517ad6439c5d6b2629bb6e",
+    "Protagonist/ModuleRoundSeats.lean": "a7a9d0fe794db51a7568c62bbf4a0dc3bae7251ed0506669921333e701e941e5",
+    "Protagonist/ModuleRoundSnapshot.lean": "ae7b0daf0fb23c9d3f9fae7704bab84842b8e40f9b4501c669ed24ae9e820750",
+    "Protagonist/ModuleRoundStart.lean": "63a8ebc5286e795900c39109f75f291c9114402a3374e2d460fac141e7266f0c",
+    "Protagonist/ModuleRoundTable.lean": "4806c0fb808668a2f98da1e4ef614739fe59a8a3fc72b73613a5adc152a2478c",
+    "Protagonist/ModuleRoundTrack.lean": "3b520501e1eec5b6ce26bcd387c6e464b52fd909bbf341d7a47e1ce3fb635d9f",
+    "Protagonist/ModuleRoundWalk.lean": "51a216bce8f6ac33ea1da9289b902120abe12e790b80a294939b652c6ad7ea96",
+    "Protagonist/ModuleRoundWill.lean": "ee9677f7720bab82c5dc6537924622d6eae3760b6c5666e0ba9939171ae5efeb",
+    "Protagonist/ModuleRuleFold.lean": "dc7514cae9beae5f5a9115542e687a9cfd00a72c67d548bc96d2f45bae417c35",
+    "Protagonist/ModuleRuleSides.lean": "391ae6b506a296730b0031e5ad716746787475c66eb097eda46e35d301fd301a",
+    "Protagonist/ModuleSchedule.lean": "e75e8f1faac501479567483adf08f5bf02198c6d37a8bfe56d2295fd06f4b518",
+    "Protagonist/ModuleSites.lean": "9bbc40f9eff3ad6644b183a4d376c945437dcf8310445bcc15a42a62d45f8a40",
+    "Protagonist/ModuleSourceProof.lean": "4563ff3975f5cebd048e5f944e7ee61ac5ce2e1197c9d2fe9cb55b8fac71a10e",
+    "Protagonist/ModuleSupplies.lean": "9e87c35db4dc88f8af872796e96e4097b6acd29c033f118dd4d1667bff90c0ef",
+    "Protagonist/ModuleSupplyGrid.lean": "9084e60dc1139f32bd0e00eda95542b1e7a8374203f342a5fa4673a5fec3644b",
+    "Protagonist/ModuleSupplyPanel.lean": "d0f9b8696ef9189d1d2921f86e4692f0fc1793bf665e15cc7346c823799d56fd",
+    "Protagonist/ModuleSupplyWrite.lean": "2a9a0ce88ae86c2b6d8828f647ae15179da5c189bb9a9061f095cf54929b37f4",
+    "Protagonist/ModuleSupport.lean": "a55e116a3aa0d9b219ea8a7a44b48e6f3312e3c53d7fe9fe46e2749391e6c6bd",
+    "Protagonist/ModuleTagBatch.lean": "b2b118b6c4f2dd59806602fe9233551ddd1ca3c6bf337e22236ffb56cdb49293",
+    "Protagonist/ModuleTagHold.lean": "e013287b1920f07b1abfa9d2899d49122b254e8998828782738e5db9dcf44335",
+    "Protagonist/ModuleTagNodes.lean": "8ff5a399ed2ba84acd89ef9b248118a505112fc272107940fe3942f680981593",
+    "Protagonist/ModuleTagPoint.lean": "e5907f0050288f51bb8974f33802e6c8a5aa70871e6d2618540a118a651cf291",
+    "Protagonist/ModuleTitleFact.lean": "00fc2cef5ee8dd253a6bc93787cb24b7caf2d44ddb60893487c3980b16822e55",
+    "Protagonist/ModuleTitleTable.lean": "2c81b6b714bbc15052775faa5b95ba6414f038e65d153ba01e07c7ac76819ff1",
+    "Protagonist/ModuleTrace.lean": "a9912c1e2fff18f468f32c77605497679efe0b3455658791be3fbb21a851625c",
+    "Protagonist/ModuleTraceEnd.lean": "ef4e063c37594cf78a930794bdf6235882e778d603f56fbc8ed610d2e7ba5e79",
+    "Protagonist/ModuleTransport.lean": "97a79c958bade75affd336dcaf36116f8a3169a5f8c4bdafc7999b6ef50ffe25",
+    "Protagonist/ModuleUseActor.lean": "a87de00985cd7d086cb41585f914cd20990bfdc46ec63c495e98bb9327d7d690",
+    "Protagonist/ModuleUseAlternate.lean": "a8ba3026f79770517efb1720a6fb4a99a074ec3c4d7a8a60e2a4759fc0751fb9",
+    "Protagonist/ModuleUseClaim.lean": "7f38f51173fa470c3c446f46fb38bb571b21656a099ac2e4a83fad8e749b794c",
+    "Protagonist/ModuleUseCompleted.lean": "8439365b35bb3051ffe83219d81ae04a2801b4a4b55856b361af2ac04a54352d",
+    "Protagonist/ModuleUseDate.lean": "84ac6d839545574ad4e63c1fc476166dac8bf5f990da72a29621f5bde93c0d44",
+    "Protagonist/ModuleUseDeny.lean": "d15e9fa4019fd363353f4b565e67b206dd89ae9869ebdac22ec53b810302c4a8",
+    "Protagonist/ModuleUseDenyFlags.lean": "e77e3ae989c0d8469276b28a4f89f5a3885503ca89acd3b6f7c6d391cf32e206",
+    "Protagonist/ModuleUseDenySide.lean": "0656143c77a1b91e793f8fb7b04c3be69eddd882a04cc4dac069e68228b66b3f",
+    "Protagonist/ModuleUseDirect.lean": "3749e5ddf264c829138f82f895c6a8f0f798778cfcfaf31b699ff1604a362056",
+    "Protagonist/ModuleUseDisguise.lean": "86499c81229d82beca3f6ef887d31a6ddad31425e7fa7dc797cfb847c5548ef7",
+    "Protagonist/ModuleUseDues.lean": "9f710e6fc7b148e5de0c41c704c2c30a49d9353ec83910887c39b6bce3cd6070",
+    "Protagonist/ModuleUseEnd.lean": "2deec325205ce1bfefc89c0ada20ca5c4d2c9c3980fd550c03a49bd40fa1b3dd",
+    "Protagonist/ModuleUseExpenses.lean": "b381938c205b176a3234803410ebc3c776bfd1a111095f0a9e28fdd133725488",
+    "Protagonist/ModuleUseFixed.lean": "4a44023d553205333c83c5e910819641553a8f140f7a3e3103bea99c8a6f91c5",
+    "Protagonist/ModuleUseFlags.lean": "77e1644f597bab1eefb7eda01b8668517c9dd2adf46ff42fd601194bfd863b50",
+    "Protagonist/ModuleUseFollow.lean": "8daa0c7b6230c2c8514768d5fdf77f6447fb4b9b7a95621e7d0f877e135fe852",
+    "Protagonist/ModuleUseForced.lean": "fc10eeb1662939b9bb9f14a9dc26a153b5252baf96d980de002fa9868299e6d2",
+    "Protagonist/ModuleUseMimic.lean": "59c2f848998aad9eb3d6b91534008a40f098a59d34f75d1af783e5d61a3f881b",
+    "Protagonist/ModuleUseNames.lean": "856ac3ea00ee3c4f734d20f06cd8cb2f7c3f375e7e36f5ba7dd2b7f744f6eea0",
+    "Protagonist/ModuleUseNinja.lean": "1dd28ea9915181162de63a53f62dda73fab7dd10405b09f6697604e31534714e",
+    "Protagonist/ModuleUseNinjaRead.lean": "6849c39efbe62d71e134b55d4b396c97aa6ec7dde18cc7838cbe25f0e6429316",
+    "Protagonist/ModuleUseOrigin.lean": "f523862c7faf6fdc85444470f933664aa752a8ec51a0f838a3c21e61edb45b00",
+    "Protagonist/ModuleUsePayment.lean": "e5c2f02d2d4f363989052b5807bc92fbeca6ddce6e7d7af369509b470fd79bfd",
+    "Protagonist/ModuleUsePerson.lean": "e8bdbd0715a43c656dce1cd42d9f8380453c86da1f3561df6070a605dc96dd5f",
+    "Protagonist/ModuleUsePositive.lean": "71928dcb9765f93caa1b8282a157837b6c856f42348a0eb5699c639a41881522",
+    "Protagonist/ModuleUseReveal.lean": "d395a5c76228cf2526220998ea49e5ef5544e8058c97591c4850335f55897ef9",
+    "Protagonist/ModuleUseRole.lean": "c69df6f495823f6d39855d4f766f5f9b2cf826c22794dcf250c3d7298aa45d20",
+    "Protagonist/ModuleUseRoute.lean": "936f887e25adabd46a82fc75d29b71bc2837fb8b1a4056aba1930415ffac6559",
+    "Protagonist/ModuleUseSame.lean": "424924e59c645f704d51ddafb076f9a2255ba2f22a9f1d09acce4a7e0f1fccbf",
+    "Protagonist/ModuleUseSide.lean": "f2fa7e2ffb2731100e8c454346c31366d86960b099f0429768d17db3bfaadd70",
+    "Protagonist/ModuleUseStamp.lean": "726f97451c58336b6d0a6c54148cad2dee3fe64dad3440a3fb8fbbd14abb8af6",
+    "Protagonist/ModuleUseStay.lean": "1d8c3656e55061f48c6b779c17587e27d68390b35c4b4c21a2e143a586b5e352",
+    "Protagonist/ModuleUseStock.lean": "c965d246b55a7d92322bbc3f143efdacc6748fd1a5fa0c6ad24041556301db36",
+    "Protagonist/ModuleUseTarget.lean": "edf5e89cd4aa84780b50e32e94503ad8700752ddccc92ee71f74eea3d8179329",
+    "Protagonist/ModuleUseTrait.lean": "255241da9a86f3e6044ae502d4feb3cc4acacfd3f76fcb60bf5490ab0ded62c2",
+    "Protagonist/ModuleUseUntouched.lean": "5d11101d0f3fbdcead11908249a506526fe4d78e0a5b2a6b52e46a3c173f55a8",
+    "Protagonist/ModuleVariety.lean": "793ecab0fdebf2836b420eed6ad41194cbb64b26593d3e3153c68eb8fece74b5",
+    "Protagonist/ModuleWiden.lean": "09d99ffb8cd0c951d2c74c5b6d2737986977448bd33ee4a8099e2bb9e7f32ea9",
+    "Protagonist/ModuleWitness.lean": "b647a381b2e308ba0b49bf2b36f42020b1ce98f29f52fe58389873e1a466323e",
+    "Protagonist/ModuleWriteCases.lean": "98ab9e9ef01c1ce3421d00ce5f953f6969b01df8de17a288a15799894f80ee3a",
+    "Protagonist/Observation.lean": "262188078fc0fc95af6d8e9d466329861b22f7e01d28b80cd6a9f7ea75df4f01",
+    "Protagonist/ObservationLayer.lean": "ac2bbc67629d51024d1279058cae1e3d51d1d68fed8aae8ba179468a0d96c438",
+    "Protagonist/ObservationRelation.lean": "4d0059d3ce0e459b661e36d0c860a50bd710fd9a0b0eea1a30e4023752fab8be",
+    "Protagonist/Occurrence.lean": "124febff34e14b798eae51ca37e4beca4d9d9b7a1ce6e2f2aeebc03030d6ea73",
+    "Protagonist/PartialRead.lean": "6f8c6de7c0d95a66b0301658ce37413802b0bd7118f17e2fc0b4ea390ae209cd",
+    "Protagonist/PlotActual.lean": "fff5700b6af0201675d4774d553190e434534333342b63602aa787783a576247",
+    "Protagonist/PlotBalance.lean": "0a6ba8336bae01b40a51ead4cdbd8a8fe764a7d3de28b62c9dae030ef32af13e",
+    "Protagonist/PlotBook.lean": "6cc6dd6c6c27524d6946ffa2fadffc107bef6cf9889f561dcc2a396e5f8233d6",
+    "Protagonist/PlotCharged.lean": "23a4e0c6865075c861b2eeefadde700c3350fde0a1367da65ce95bdc79075e52",
+    "Protagonist/PlotDeath.lean": "45ab570e7c1dd8cb590215692525efab45890984be529dbf7f7ff65e571183ad",
+    "Protagonist/PlotExclusive.lean": "01e00303f587eff438aa561c0d8d7a5e13778fbb6d4a98bdd730e8c0bbee3d45",
+    "Protagonist/PlotForce.lean": "1f67fc692727b289fe32cd65d004ced060f79d8341f2addbb8d69d07f32dbdd6",
+    "Protagonist/PlotFresh.lean": "4e9453aa32589672dd19cc7ef2a172d3a0a1fdeffbc5c12d27d83c2991e3cc7f",
+    "Protagonist/PlotGift.lean": "52adf7ad5de3190d3e839de6bfc43edb6d50200e3d8e43198754ea1782dad7c2",
+    "Protagonist/PlotGiftGate.lean": "d5c0a8a31db0b5178286bba6d23153043a351f8b2ce60998f8c05d46da76eb5f",
+    "Protagonist/PlotGrid.lean": "3952dee0895663992161c49cf430a9af25df42b8b3699d10383c3237391890e0",
+    "Protagonist/PlotGridWrite.lean": "3da0722dc41f2f27851b2491cba81021db199f2d172bb4a0afdde489157ad36a",
+    "Protagonist/PlotIncident.lean": "5be8ddc34c1cd364818ee4c457f767bdf9046c3560ae01950e3d5f7024451f6a",
+    "Protagonist/PlotInitial.lean": "fb14b544610177ae8102ba53943743c368fe6c1932915b0c0225599450435fd7",
+    "Protagonist/PlotLedger.lean": "b3dfa169fd43086bfbcb8cb12365412a7c1c18f3ee79d88c5d7667e79e748ccd",
+    "Protagonist/PlotOffers.lean": "bf99fc4a3489fd7de220d9472632c9e292225955f8ff8e504d22daead3eaf499",
+    "Protagonist/PlotOrigins.lean": "3decf7a207f0ab5999d96d504af7087347d2935e1f6102fdd307d3ba455c1742",
+    "Protagonist/PlotPanel.lean": "f2367db1d1a76af5337e9cabde39b137e72ff83cb8496a49915d36124a6b8ff2",
+    "Protagonist/PlotPanelClean.lean": "662af4f6c3d73751f4f2a0ab2a41743f884eb6b8d64bee21742ec55347e36a05",
+    "Protagonist/PlotPanelExtra.lean": "ae6efa368d56b4379bfce28bc66e7ed5fc76f159f941181edb662324af808079",
+    "Protagonist/PlotPanelFields.lean": "c31354072052b3a72a8e3d7a14d83cbb7d34a4010d445067548f0416ef13202b",
+    "Protagonist/PlotPanelLoc.lean": "82c191980ed7138147de3f054135ca7779e694f3d504b35f3832a41e901b494e",
+    "Protagonist/PlotPanelToken.lean": "79cd36f62f989ac307831538e9d2696e9560985c0fbe2b13dd6f9b7504ec6e9f",
+    "Protagonist/PlotProjection.lean": "8217840decc26b77e730b4debe6dfa6da7a2b354b9bfbc19fb1d87087ec5be0c",
+    "Protagonist/PlotProof.lean": "0a09f92d02341fe8c20612c2f2780bebff10238ebac328e721c0a8a1d2e6ec52",
+    "Protagonist/PlotPublic.lean": "e6f5ac9b95a8569111c188a1a0cda37d18d57d3593cee50286a00a6fbda53cb8",
+    "Protagonist/PlotReach.lean": "7d12413b798635791715af78984b1105ec9ac38a2f18970f22711fd793f5d30f",
+    "Protagonist/PlotReplaySync.lean": "e8716516960fdfb013411fab7410b49b6b49447efbafbc0c5ecc7f82b2716f11",
+    "Protagonist/PlotSettled.lean": "a21e4cbe046cf462ba2bb34b03efb152952a2d8ccf0652aa04f2c96265181e48",
+    "Protagonist/PlotSites.lean": "c8906d0bc4f57f8beab1ae95f8c0b7459d0b219673e5cf408e440a9a4b07da2a",
+    "Protagonist/PlotStage.lean": "734a931c1218c21bdef088f6ecf6c4f030ec0c22d34e1fa3ffdba60693743774",
+    "Protagonist/PlotStageStep.lean": "5a5eb9f25f432b175f6dfc244cd4e8d43eb970daa84313cdcab35fe6d710cdf5",
+    "Protagonist/PlotSupport.lean": "560ed22f718d50179f018e1ada59ea20e37a33aa9031e756be8b6b9cd2022d86",
+    "Protagonist/PlotUnique.lean": "54dc8ada83d8c5fde406bddfc7c5b64312eb34aae5f9dbe5c201b207e55bdc7d",
+    "Protagonist/Projection.lean": "97706f7ffaf01a5ea16142d3e3f6edf15101f56f908a113d07b58e761028ac90",
+    "Protagonist/Propagation.lean": "1674c3326c6fc682d0e3bbe10fff57a736937a95309ee76ed5dbb1eec6cd3e21",
+    "Protagonist/Protocol.lean": "bd98f8c2869401207022cbb96fbc80e5e05bbdb03d9b397a5b6d4b2cb860bec7",
+    "Protagonist/RawProof.lean": "de4b642c06175cc3e7cd3d4995cfef2b865b43eae17620f6198a8bafca7a4c39",
+    "Protagonist/RawSupport.lean": "d392b085a045aba1f6101239ccca209f2b9c0491014dfde199ed23304a04ccb0",
+    "Protagonist/Receipt.lean": "9465cf8f64852ae45609e29bd2b03da9d9aaca2f8d9fc06f790e372dba000694",
+    "Protagonist/ReceiptBatch.lean": "a42ab14d5b125b2a341c5e809341beae12186daa74f97fd21f602d2345271b06",
+    "Protagonist/ReceiptProof.lean": "8837f7030ddb3fcc7fdfc5f96acc45b76fa8ed9d648e6a15dd600a6fcdf6695c",
+    "Protagonist/Schedule.lean": "e249a1225c3741b2a3ad4f47a417c9d6e7ab65ba47154bb4005ba0d6628ba60e",
+    "Protagonist/ScheduleProtocol.lean": "4e836f9d3cd4cbd25210f7373e05f0fed634251b2458f0035d08fed9800adda7",
+    "Protagonist/ScheduleRecovery.lean": "3e6c01154b7efb464449a8b36dcb465fa4bc6fff90cd479b2608b22906cea508",
+    "Protagonist/Search.lean": "fbc0d289e1691d70fe7d7d4ca27c30f718487a3fb7acdd625bf770563adbe3fd",
+    "Protagonist/SlotBridge.lean": "360e2149807e58f0dd10d89e79c40a6bcdf3633eab6f74d6dcc59e0768148f52",
+    "Protagonist/SlotFields.lean": "574ba7e708bfa70d8a84cb1dce709c076eff0134e11cb3389e169b5739b9afc9",
+    "Protagonist/SlotPrior.lean": "92119c2be49dbaf1ec5754f99a95f39d1394a414a89789f9058b212f7fc73bf0",
+    "Protagonist/SlotPriorDirect.lean": "4352a354f953af6ede6932926713b0bfd24963e546856e167498713af66ff323",
+    "Protagonist/SlotPriorForced.lean": "44e6e85b1d46566d71ad1451d43469e5ddd692615582ec91ece2d35a39929f00",
+    "Protagonist/SlotPriorLedger.lean": "98d04dedee56c96dbe7b41f000569a7d7b117d5ca64d309d56ff65b1acc755d1",
+    "Protagonist/SlotPriorOther.lean": "f78df4b15a011dbe4fc318b828f936b1a7f152fee534e323cd7186a1a49fe8d0",
+    "Protagonist/SlotPriorPanel.lean": "a0ed1916a17b5c5cb7174dc094f31d8eab58c8baef82a431b4dc709794ccdd4d",
+    "Protagonist/SlotPriorPermit.lean": "ccb74f627a3e07fbab9029dc723b08ceac528cfa3c433d9bc7090e3df2cf1733",
+    "Protagonist/SlotPriorReport.lean": "89805fd6f5f0ca7760f934e66ff82d44481448769bdd1e3a8e49b4b6afa39661",
+    "Protagonist/SlotPriorRise.lean": "7b36a0ee192dd087b559e62fc4a915512e3760956fd1262fd529b4f17d190c3d",
+    "Protagonist/SlotReads.lean": "914fba61976d6eb5f583c45f15b1ab52f7ba39344344ea218d23977c03731c32",
+    "Protagonist/SlotRelation.lean": "c859e93bac3e769c387bd0336ddf81f84bbc2fc6eebafaffecdebeae06d30b3d",
+    "Protagonist/SlotRows.lean": "ca005f9a2eacc171ddaa7820ab01a34b66167b81a11584f64e5d95eeb1ec04b4",
+    "Protagonist/SlotSupport.lean": "24f3b424b247501b1e4f4239176a1b5cb62b0fa875f8733dc66d84d0d366860b",
+    "Protagonist/SlotValid.lean": "9d4eb196274c16c84cc3289867e7b26f0ea70e336e594fc3b38e3faecbac961e",
+    "Protagonist/SlotValues.lean": "a8df985f78b6f2ee7112b8968ae7f8b47ceb254314c8c0ba423d8b290c155d67",
+    "Protagonist/Soundness.lean": "e54e3aa325d8dd308c7973503702dfcee576780bb4851b280fe756138dcbbcef",
+    "Protagonist/Sources.lean": "08c1d508f782b1ed2fbf62d96f19320582348120751c45bcc868a4396535b1c6",
+    "Protagonist/Stages.lean": "fde7b3e4bc46742e72e420f283275a8157b90e0c74fc7de9efc690223fc11637",
+    "Protagonist/StepReuse.lean": "20528eb481449981d671651847f0881271998fd89b30712e39028536c2d899d4",
+    "Protagonist/StepTraversal.lean": "abf9dc394c6d73ccf91fb6a85f6118dcc3c672a791132b502c1669036cc90a92",
+    "Protagonist/Writing.lean": "8b0a5110d3d5fe87229d706f968a6bf354718f317b8323e1b84eb115aa18863d"
+  },
+  "编译": [
+    "Protagonist.Action",
+    "Protagonist.CastPlot",
+    "Protagonist.EntryCoverage",
+    "Protagonist.FourthArguments",
+    "Protagonist.FourthOpening",
+    "Protagonist.FourthReady",
+    "Protagonist.FrontierTrace",
+    "Protagonist.IntervalComplete",
+    "Protagonist.IntervalStamp",
+    "Protagonist.Main",
+    "Protagonist.ModuleCover",
+    "Protagonist.ModuleCurrent",
+    "Protagonist.ModuleGrant",
+    "Protagonist.ModuleLetterDuring",
+    "Protagonist.ModuleOriginsLocal",
+    "Protagonist.PlotActual",
+    "Protagonist.PlotPanelClean",
+    "Protagonist.Projection",
+    "Protagonist.ScheduleProtocol"
+  ],
+  "公理": {
+    "ActionTheorems.lean": [
+      [
+        "Joint.Action.published",
+        [
+          "propext",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Action.agrees_of_published",
+        [
+          "propext",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Action.agrees_of_record",
+        [
+          "propext",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Action.keep_execute",
+        [
+          "propext",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Action.one_play",
+        [
+          "propext",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Action.many_play",
+        [
+          "propext",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Action.hidden",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Action.cardTest_eq",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Action.left_needed",
+        [
+          "propext",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Action.fresh_values",
+        [
+          "propext",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Action.pairs_eq",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Action.words_eq",
+        [
+          "propext",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Action.rows_eq",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Action.fastRows_eq",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Action.rows_iff",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Action.fastRows_iff",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Action.original",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ]
+    ],
+    "EntryTheorems.lean": [
+      [
+        "Joint.Support.Factor.row_iff",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Support.Factor.scope_ok",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Support.Factor.unique",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Support.Network.stable",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Support.Network.survives",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Support.Network.strengthen_safe",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Support.Network.support_iff",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.PartialRead.success",
+        [
+          "propext",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.FirstSupport.first",
+        [
+          "propext",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.FirstSupport.agrees",
+        [
+          "propext",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.CastFilter.invalid_empty",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.CastStage.local_kept",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.CastStage.calendar_kept",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.CastStage.path_kept",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.CastStage.atPage_eq",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.CastStage.decode_address",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.CastStage.keep_decoded",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.CastStage.panel_branch",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.CastStage.select_kept",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.CastStage.public_kept",
+        [
+          "propext",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.CastStage.select_sound",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.CastWire.decoded_row",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.CastWire.support",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.CastStage.selection",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.CastStage.quiet_fs",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.CastStage.initial_iff",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.CastStage.before_trigger",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.CastStage.extra_options",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.CastStage.weaken_choice",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.CastStage.full_choice_iff",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.CastStage.fs_reads_iff",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.RawSupport.extends_initial",
+        [
+          "propext",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.RawSupport.slots_valid",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.RawSupport.original",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.RawSupport.empty",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.RawSupport.stable",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Session.rootChoice_spec",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.EffectSupport.exact_effect",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Interval.changes_eq",
+        [
+          "propext",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Interval.link_of_execute",
+        [
+          "propext",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Interval.demand_of_resolve",
+        [
+          "propext",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Interval.forced_value",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Interval.scan_at",
+        [
+          "propext",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Interval.scan_mem",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Interval.consistent_of_execute",
+        [
+          "propext",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Interval.ordered_mem",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Interval.extend_of_execute",
+        [
+          "propext",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Interval.anyChoice_of_execute",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Interval.zero_necessary",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Interval.back_necessary",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Interval.supported",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Interval.scan_sound",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Interval.ordered_iff",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Interval.from_value",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Interval.back_branch",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Interval.actual_span",
+        [
+          "propext",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Interval.strict_height",
+        [
+          "propext",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Interval.Same.back_eq",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Interval.back_sound",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Interval.open_kept",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Interval.back_iff",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Interval.keep_iff",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Frontier.complete_row",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Frontier.reuse_empty",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Frontier.repeat_batch",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Frontier.remaining_complete",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Frontier.remaining_legal",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Frontier.gap_of_missing",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Frontier.fast_spent",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Frontier.batch_mark",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Frontier.advance_mark",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Frontier.Good.marked",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Frontier.Good.refresh",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Frontier.Good.partition",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Frontier.Good.wave_good",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Frontier.Good.complete",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.per_history",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.report_iff",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.EntryCoverage.requests",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.EntryCoverage.live",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.EntryCoverage.reply",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.EntryCoverage.Continuation.steps",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.EntryCoverage.actual",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.EntryCoverage.same_history",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ]
+    ],
+    "FourthTheorems.lean": [
+      [
+        "Joint.Receipt.batch",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Receipt.necessary",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Fourth.row_arguments",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.EntrySources.actual",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.EntrySources.Issued.first",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.EntrySources.Issued.advance",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.EntrySources.Issued.resume",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.EntrySources.temporary",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.EntrySources.temporary_append",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.EntrySources.ticket",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.EntrySources.stop_iff",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.EntrySources.one",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.CastStage.original_wire",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.CastStage.FSTable.generated",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.CastStage.fs_given",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Plot.path_of_actual",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Fourth.from_step",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Fourth.split_iff",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Fourth.located_address",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Fourth.capacity",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Fourth.past_exclusion",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Fourth.at_panel",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Fourth.fs_origin",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Fourth.fs_entry",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Fourth.next_slot",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Fourth.fed",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Fourth.temporary",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Fourth.Ready.append",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Fourth.Ready.inside",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Fourth.Ready.priority",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Fourth.Ready.original",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Fourth.Ready.fs",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.CastStage.Revisit.prefix_of",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Fourth.previous_plan",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Fourth.Reading.tables",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Fourth.all_origin",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Fourth.plan_address",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Fourth.earlier_address",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Fourth.plan_dispatch",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Fourth.whole_resumed",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Fourth.every_position",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Fourth.from_history",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Fourth.Ready.actual_page",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Fourth.Ready.picked_history",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Fourth.InPlan.fragment",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Fourth.OnPage.fragment",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Fourth.Ready.missed_page",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Fourth.Ready.ordered_page",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Fourth.Opening.indexed",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Fourth.Opening.old_page",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Fourth.Opening.recovered",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Fourth.Opening.along",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Fourth.InPlan.readback",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Fourth.accepted_start",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Fourth.accepted_append",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Fourth.Opening.recovered_raw",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Fourth.Opening.dispatch",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.Delta.intact_origin",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.Real.Cast.read",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.Real.Cast.cover",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.Real.board_at",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.Real.Board.current",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.Letters.during",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.Origins.full_iff",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.Origins.keep_from_local",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ]
+    ],
+    "ModuleTheorems.lean": [
+      [
+        "Joint.ModuleSupport.records_iff",
+        [
+          "propext",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.sections_iff",
+        [
+          "propext",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.prepare_of_exact",
+        [
+          "propext",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.guard_iff",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.pair_alias_iff",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.pair_iff",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.joint_iff",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.Context.keep_iff",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.keeps_observed",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.mitigate_eval",
+        [
+          "propext",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.mitigated_eq",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.debit_immune",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.debit_direct",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.one_guard",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.deathKey_low",
+        [
+          "propext"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.seed_iff",
+        [
+          "propext",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.simultaneous",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.guard_allows",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.test_allows",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.pair_allows",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.sources_iff",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.some_source",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.danger_eval",
+        [
+          "propext",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.level_eval",
+        [
+          "propext",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.hospital_guard",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.target_after_copy",
+        [
+          "propext",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.wm_extra",
+        [
+          "propext"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.mz_actual",
+        [
+          "propext",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.crowd_iff",
+        [
+          "propext"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.tiger",
+        [
+          "propext"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.lower_upper",
+        [
+          "propext",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.foolCleared",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.ahr_final",
+        [
+          "propext",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.ll_c",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.records_append",
+        [
+          "propext",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.record_delta",
+        [
+          "propext",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.active_reads",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.section_origin",
+        [
+          "propext",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.authorized_reads",
+        [
+          "propext",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.replay_reads",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.holds_append",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.holds_flatMap",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.requirements_iff",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.event_value",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.same_day",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.settle_iff",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.observation_iff",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.replay_iff",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.observed_path",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.role_iff",
+        [
+          "propext",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.affected_change",
+        [
+          "propext",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.actual_damage",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.failure_source",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.no_failure",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.dead_friend",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.settled_loss",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.start_log",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.seat_iff",
+        [
+          "propext",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.seat_valid",
+        [
+          "propext",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.replay_letters",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.sections_empty",
+        [
+          "propext",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.extracted_empty",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.before_read",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.calls_iff",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.before_read_kept",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.start_kept",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.split_read",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.address_iff",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.reject_origin",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.keep_at_address",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.decoded_extras",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.actual_scope",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.keep_from_address",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.grant_before",
+        [
+          "propext",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.early_iff",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.no_cover",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.first_opening",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ]
+    ],
+    "PlotTheorems.lean": [
+      [
+        "Joint.Plot.prepare_of_exact",
+        [
+          "propext",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Plot.extract_iff",
+        [
+          "propext",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Plot.strict",
+        [
+          "propext",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Plot.prepare_prefix",
+        [
+          "propext",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Plot.choices_iff",
+        [
+          "propext",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Plot.origins_iff",
+        [
+          "propext",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Plot.period_quota",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Plot.rows_iff",
+        [
+          "propext",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Plot.parents_iff",
+        [
+          "propext",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Plot.edges_iff",
+        [
+          "propext",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Plot.support_iff",
+        [
+          "propext",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Plot.keep_exact",
+        [
+          "propext",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Plot.keep_of_other",
+        [
+          "propext",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Plot.keep_of_prefix",
+        [
+          "propext",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Plot.Funds.post",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Plot.disposable_fresh",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Plot.unspent_master",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Plot.book_step",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Plot.charged_r6",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Plot.pending_unspent",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Plot.booked",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Plot.funds_step",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Plot.path_of_replay",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Plot.actor_site",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Plot.offer",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Plot.given_add",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Plot.pending_issued",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Plot.Origin.reach",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Plot.pending_authorized",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Plot.Rises.at_write",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Plot.Rises.source",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Plot.Rises.not_forced",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Plot.Rises.not_death",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Plot.gift_at_five",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Plot.fifth_stage",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Plot.Rises.exclusive",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Plot.Rises.unique",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Plot.panel_rest",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Plot.at_part",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ModuleSupport.Delta.display_clean",
+        [
+          "propext",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Plot.token_value",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Plot.settled_reach",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Plot.loc_at_commit",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Plot.display_live",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Plot.display_extra",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Plot.display_land",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Plot.grid_actual",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Plot.write_slot",
+        [
+          "propext",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Plot.Aligned.step",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Plot.Aligned.initial",
+        [
+          "propext",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Plot.Aligned.sites",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Plot.landCopied",
+        [
+          "propext",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Plot.Aligned.after",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Plot.Aligned.reachable",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Plot.batch_distinct",
+        [
+          "propext",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Plot.batch_real",
+        [
+          "propext",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Plot.Aligned.rise",
+        [
+          "propext",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Plot.step_actual",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Plot.path_of_actual",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ]
+    ],
+    "ScheduleTheorems.lean": [
+      [
+        "Joint.Init.validated_eq",
+        [
+          "propext",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Init.compute_eq",
+        [
+          "propext",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Init.screenedFetch_eq",
+        [
+          "propext",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.CastFilter.invalid_empty",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Session.rootChoice_spec",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Session.recover_perm",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Session.outstanding_sorted",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Session.recover_new",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Session.resume_recovery",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Session.resume_old",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Session.resume_budget",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Session.Paid.prior_at",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Session.Paid.recheck_at",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Session.resume_new_at",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Session.advance_paid",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Session.run_paid",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Session.deferred_rechecked",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ScheduleProtocol.handle_change",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ScheduleProtocol.run_account",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ScheduleProtocol.request_invalid",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ScheduleProtocol.request_temporary",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ScheduleProtocol.requests_valid",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.ScheduleProtocol.live_resume",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.FrontierTrace.Trace.once",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.FrontierTrace.Trace.rejected_once",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Session.visit_ok",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Session.eventual_hit",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Session.history_union_iff",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ],
+      [
+        "Joint.Session.key_union_iff",
+        [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      ]
+    ]
+  }
+}

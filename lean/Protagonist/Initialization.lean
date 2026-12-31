@@ -11,16 +11,32 @@ inductive Trace where
   | failed (j : Json) (row : Row) (why : String)
   | tested (j : Json) (row : Row) (root : State) (agrees : Bool)
 
-def compute (q : Query) (w : String) : Trace :=
-  match Json.parse w with
+abbrev Parsed := Except String (Json × Except String Row)
+
+def readFields (p : Except String Json) : Parsed :=
+  p.map fun j => (j,Casting.decode j)
+
+@[noinline] def readWriting (w : String) : Parsed := readFields (Json.parse w)
+
+def validated (fields : Except String Row) : Except String Row := do
+  let r ← fields
+  Casting.validate r
+  return r
+
+theorem validated_eq (j : Json) : validated (Casting.decode j) = Casting.parse j := rfl
+
+def computeParsed (q : Query) (raw : Parsed) : Trace :=
+  match raw with
   | .error e => .syntaxError e
-  | .ok j =>
-    match Casting.parse j with
+  | .ok (j,fields) =>
+    match validated fields with
     | .error e => .invalid j e
     | .ok row =>
       match Flow.beginGame Round.program Round.extra j with
       | .error e => .failed j row e
       | .ok s => .tested j row s (q.agrees j s)
+
+def compute (q : Query) (w : String) := computeParsed q (readWriting w)
 
 /-- 外层是原串解析，内层是 begin? 的完整返回。 -/
 def Trace.result : Trace → Except String (Json × Except String (Option State))
@@ -31,10 +47,11 @@ def Trace.result : Trace → Except String (Json × Except String (Option State)
 
 theorem compute_eq (q : Query) (w : String) :
     (compute q w).result = (Json.parse w).map (fun j => (j,begin? q j)) := by
-  unfold compute
+  unfold compute computeParsed readWriting readFields
   cases Json.parse w with
   | error => rfl
   | ok j =>
+    simp only [Except.map,validated_eq]
     cases c : Casting.parse j with
     | error => simp [Trace.result,Except.map,begin?,c]; rfl
     | ok row =>
@@ -63,6 +80,26 @@ def fetch {q : Query} (w : String) (es : List (Entry q)) :
     let t := compute q w
     (⟨t,rfl⟩,⟨w,t,rfl⟩ :: es)
 
+/-- 只在原串未中时尝试提前排除。未排除时，原解析及字段解码各复用一次。 -/
+def screenedFetch {q : Query} (w : String) (es : List (Entry q)) (deny : Parsed → Bool) :
+    Option ({t // t = compute q w} × List (Entry q)) :=
+  match lookup w es with
+  | some t => some (t,es)
+  | none =>
+    let raw := readWriting w
+    if deny raw then none else
+      let t := computeParsed q raw
+      some (⟨t,rfl⟩,⟨w,t,rfl⟩ :: es)
+
+theorem screenedFetch_eq {q : Query} (w : String) (es : List (Entry q)) (deny : Parsed → Bool) :
+    screenedFetch w es deny =
+      if (lookup w es).isNone && deny (readFields (Json.parse w)) then none
+      else some (fetch w es) := by
+  unfold screenedFetch fetch readWriting
+  cases lookup w es with
+  | some => rfl
+  | none => simp only [Option.isNone,Bool.true_and]; rfl
+
 theorem fetch_eq {q : Query} (w : String) (es : List (Entry q)) :
     (fetch w es).1.val.result = (Json.parse w).map (fun j => (j,begin? q j)) := by
   rw [(fetch w es).1.property,compute_eq]
@@ -89,7 +126,7 @@ theorem stable {prev q : Query} (ext : q.extendsOld prev = true) (w : String) :
   simp only [Query.extendsOld,Bool.and_eq_true,decide_eq_true_eq] at ext
   obtain ⟨⟨⟨⟨_,hdr⟩,_⟩,seats⟩,_⟩ := ext
   have e : prev.agrees = q.agrees := by funext j s; simp only [Query.agrees,hdr,seats]
-  unfold compute
+  unfold compute computeParsed
   rw [e]
 
 def carry {prev q : Query} (ext : q.extendsOld prev = true) (x : Entry prev) : Entry q :=

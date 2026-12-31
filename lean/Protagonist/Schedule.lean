@@ -1,10 +1,14 @@
 import Protagonist.FrontierRun
 import Protagonist.FrontierCut
 import Protagonist.Initialization
+import Protagonist.RawSupport
 import Protagonist.Propagation
 import Protagonist.History
 import Protagonist.Writing
 import Protagonist.Canonical
+import Protagonist.CastStage
+import Protagonist.ModuleSupport
+import Protagonist.Receipt
 
 namespace Joint
 open Lean Rule Machine
@@ -75,6 +79,7 @@ structure Plan where
   seed : Seed
   plans : List Structure
   allowed : AllowSlot
+  first : CastStage.Pool seed plans allowed 0 := CastStage.pool seed plans allowed 0
 
 def makePlan (q : Query) : Except String Plan := do
   let seed := q.rankedSeed
@@ -82,14 +87,25 @@ def makePlan (q : Query) : Except String Plan := do
   let preferred := fun p : Structure => p.y == "FS.R3" && p.x == ["FS.R6"]
   let order := if (Support.gainsOf q).isEmpty then plans
     else plans.filter preferred ++ plans.filter (fun p => !preferred p)
-  return ⟨q,seed,order,Support.restrictSlots q⟩
+  return { q,seed,plans := order,allowed := Support.restrictSlots q }
 
-def Plan.family (p : Plan) (r : Nat) := assemble p.seed p.plans r p.allowed
+def Plan.panels (p : Plan) (r : Nat) :=
+  if r == 0 then p.first.items else CastStage.panels p.seed p.plans p.allowed r
+
+def Plan.family (p : Plan) (r : Nat) := CastStage.original (p.panels r)
+
+theorem Plan.family_eq (p : Plan) (r : Nat) :
+    p.family r = assemble p.seed p.plans r p.allowed := by
+  unfold family panels
+  split
+  · rename_i e
+    rw [p.first.correct,CastStage.original_eq,beq_iff_eq.mp e]
+  · exact CastStage.original_eq ..
 
 theorem Plan.family_zero (p : Plan) (h : Make.noHermit p.seed = true) (c : Nat) :
     p.family 0 = p.family c :=
   by
-    unfold Plan.family
+    rw [Plan.family_eq,Plan.family_eq]
     exact assemble_zero p.seed p.plans p.allowed true h c
 
 /-- 只复用同一查询、同一完整机器状态及同一余深的后续问题。
@@ -171,10 +187,28 @@ def Plan.scope (p : Plan) (v : Nat) (g : Option p.Grant) :
     | none => rfl
     | some a => exact a.property, rfl,rfl⟩
 
+/-- 只冻结原位的解码资料。新目标和授权从当前会话取，不能借此恢复旧票。 -/
+structure Origin where
+  version : Nat
+  plan : Plan
+  initial : Family Json
+  shared : Option plan.Shared
+
+structure Recheck where
+  origin : Origin
+  turn : Nat
+
+/-- 原解码位置须一直可取。暂缓理由只属持有它的表的版本和目标。 -/
+structure Deferred where
+  page : Recheck
+  reason : String
+
 structure Plan.Table (p : Plan) (version : Nat) where
   decks : List (String × Frontier.Deck) := []
   entries : List (Init.Entry p.q) := []
+  rejected : List (RawSupport.Rejected p.q) := []
   consumed : Nat := 0
+  deferred : List Deferred := []
   grant : Option p.Grant := none
   trial : StepReuse.Trial (p.scope version grant) := {base := {}}
 
@@ -186,6 +220,7 @@ structure Session where
   since : Nat := 0
   saved : List Hit := []
   prior : List String := []
+  recovery : List Recheck := []
   anchors : List (Nat × Target) := []
   routes : List (Option (Nat × Nat)) := []
   reason : Option String := none
@@ -202,20 +237,24 @@ def Session.start (q : Query) (version : Nat) (prior : List Hit) :
   return {version,plan,initial := f,prior := prior.map Hit.writing,shared}
 
 def Session.blocked (q : Query) (version : Nat) (reason : String) : Session :=
-  {version,plan := ⟨q,q.seed,[],allowAll⟩,initial := Family.ofList [],reason := some reason,shared := none}
+  {version,plan := {q,seed := q.seed,plans := [],allowed := allowAll},initial := Family.ofList [],reason := some reason,shared := none}
 
 def Session.address (s : Session) := diagonal (s.turn / 3)
 def Session.keys (s : Session) := (s.saved.map Hit.key).eraseDups
 
-def Session.layer (s : Session) (c : Nat) : Family Json :=
+def Session.origin (s : Session) : Origin := ⟨s.version,s.plan,s.initial,s.shared⟩
+
+def Origin.layer (s : Origin) (c : Nat) : Family Json :=
   if c == 0 then s.initial else
     match s.shared with
     | some f => f.val
     | none => s.plan.family c
 
+def Session.layer (s : Session) (c : Nat) := s.origin.layer c
+
 theorem Session.layer_eq (s : Session) (c : Nat) :
     s.layer c = if c == 0 then s.initial else s.plan.family c := by
-  unfold layer
+  simp only [layer,origin,Origin.layer]
   split
   · rfl
   · cases s.shared with
@@ -259,30 +298,76 @@ structure Ticket where
   depth : Nat
   address : StepReuse.Address
 
-def pick (s : Session) : Option Ticket :=
-  let q := s.plan.q
-  let a := s.address
+/-- 每份票据对应一次扣账，原有的优先串后接未完复核及新版原位。 -/
+def backlog (s : Session) := s.prior.length + s.recovery.length
+def ordinary (s : Session) := s.prior.isEmpty && s.recovery.isEmpty
+
+def recheckAddress (page : Recheck) (i : Nat) : StepReuse.Address :=
+  ⟨.prior,i,[⟨"原位复核",page.turn,page.origin.version,page.turn % 3⟩]⟩
+
+def originalAddress (n : Nat) : StepReuse.Address :=
+  ⟨if n % 3 == 2 then .raw else if n % 3 == 0 then .hint else .structured,n,[]⟩
+
+def observations (q : Query) : CastStage.Observe :=
+  let fs := Plot.prepare q
+  let modules := ModuleSupport.prepare q
+  fun p names given days ex =>
+    modules.keep p.y p.x names given days ex (some p) &&
+    fs.keep p.y p.x names (CastStage.fronts given)
+      (ex.bind (CastStage.parameter · "copy")) (ex.bind (CastStage.parameter · "territory"))
+
+/-- 外层空是原位置本来无值，内层空要求换目标后按原位重查。 -/
+def selectCandidate (q : Query) (o : Origin) (cap index : Nat) : Option (Option Json) :=
+  let c := if o.shared.isSome then 0 else cap
+  CastStage.select (fun g i => Receipt.keep q.target &&
+    CastStage.keep o.plan.seed c (observations q) (FirstSupport.keep q) g i)
+    (o.plan.panels c) index
+
+inductive Selection where
+  | ticket (k : Ticket)
+  | empty
+  | defer (item : Deferred)
+
+def candidate (q : Query) (page : Recheck) (atPos : StepReuse.Address)
+    (cap index : Nat) : Selection :=
+  match selectCandidate q page.origin cap index with
+  | none => .empty
+  | some none => .defer ⟨page,"制作支在当前观察下无支持"⟩
+  | some (some j) => .ticket ⟨j.compress,true,q.budget cap,atPos⟩
+
+/-- 按来源的原始基数解码。预算取新目标，原串页保持完整模式与原深度。 -/
+def pickSlot (q : Query) (page : Recheck) (atPos : StepReuse.Address) : Selection :=
+  let a := diagonal (page.turn / 3)
+  if page.turn % 3 == 2 then
+    let b := diagonal a.cap
+    .ticket ⟨writing b.cap a.page,false,b.page,atPos⟩
+  else if page.turn % 3 == 0 then
+    candidate q page atPos 0 (page.turn / 3)
+  else
+    candidate q page atPos a.cap a.page
+
+def pick (s : Session) : Selection :=
   match s.prior with
-  | w :: _ => some ⟨w,true,q.budget 0,⟨.prior,s.table.consumed,[]⟩⟩
+  | w :: _ => .ticket ⟨w,true,s.plan.q.budget 0,⟨.prior,s.table.consumed,[]⟩⟩
   | [] =>
-    if s.turn % 3 == 2 then
-      let b := diagonal a.cap
-      some ⟨writing b.cap a.page,false,b.page,⟨.raw,s.turn,[]⟩⟩
-    else if s.turn % 3 == 0 then
-      (s.initial.get (s.turn / 3)).map fun j =>
-        ⟨j.compress,true,q.budget 0,⟨.hint,s.turn,[]⟩⟩
-    else
-      ((s.layer a.cap).get a.page).map fun j =>
-        ⟨j.compress,true,q.budget a.cap,⟨.structured,s.turn,[]⟩⟩
+    match s.recovery with
+    | page :: _ => pickSlot s.plan.q page (recheckAddress page s.table.consumed)
+    | [] => pickSlot s.plan.q ⟨s.origin,s.turn⟩ (originalAddress s.turn)
 
 /-- 正常命中记录其最近旧版与共同整步，顺序与 saved 一致。 -/
 def accept (s : Session) (xs : List Hit) (table : s.plan.Table s.version) : Session :=
   {s with
     prior := s.prior.drop 1
-    turn := if s.prior.isEmpty then s.turn + 1 else s.turn
+    recovery := if s.prior.isEmpty then s.recovery.drop 1 else s.recovery
+    turn := if s.ordinary then s.turn + 1 else s.turn
     saved := xs.reverse ++ s.saved
     routes := xs.reverse.map (fun x => FrontierCut.choose s.anchors x.state) ++ s.routes
-    table := {table with consumed := if s.prior.isEmpty then table.consumed else table.consumed + 1}}
+    table := {table with consumed := if s.ordinary then s.table.consumed else s.table.consumed + 1}}
+
+theorem accept_clock (s : Session) (xs : List Hit) (tab : s.plan.Table s.version) :
+    s.turn + 1 + (s.accept xs tab).backlog = (s.accept xs tab).turn + s.backlog := by
+  cases p : s.prior <;> cases r : s.recovery <;>
+    simp [backlog,accept,ordinary,p,r] <;> omega
 
 def startDeck (ds : List (String × Frontier.Deck)) (w : String) (root : State) :=
   (ds.lookup w).getD (.seed root)
@@ -291,10 +376,65 @@ def saveDeck (ds : List (String × Frontier.Deck)) (w : String) (r : Frontier.De
   (w,r) :: ds.filter (fun x => x.1 != w)
 
 def finish (q : Query) (w : String) (j : Json) (r : Frontier.Deck) :=
-  (r.states.filter (exactView q.target)).map (Hit.mk w j)
+  (r.ordered.filter (exactView q.target)).map (Hit.mk w j)
+
+def ruledOut (s : Session) (w : String) :=
+  s.table.rejected.any fun x => x.val == w
+
+abbrev RootChoice (s : Session) (k : Ticket) :=
+  List (RawSupport.Rejected s.plan.q) ⊕ ({t // t = Init.compute s.plan.q k.w} × List (Init.Entry s.plan.q))
+
+/-- 只有原串完整位置在首次传输成功后尝试提前拒绝。
+    证书只涉及原串及授权席与公开初见。跨版本须以 extendsOld 证明列与初见不变。 -/
+def rootChoice (s : Session) (k : Ticket) : RootChoice s k :=
+  if s.ruledOut k.w then .inl s.table.rejected else
+  match h : Init.screenedFetch k.w s.table.entries (fun raw => !k.fast && RawSupport.reject s.plan.q raw) with
+  | none =>
+    .inl (⟨k.w,by
+      rw [Init.screenedFetch_eq] at h
+      split at h
+      · rename_i skip
+        simp only [Bool.and_eq_true] at skip
+        exact skip.2.2
+      · contradiction⟩ :: s.table.rejected)
+  | some hit => .inr hit
+
+theorem rootChoice_spec (s : Session) (k : Ticket) :
+    (∃ ds, s.rootChoice k = .inl ds ∧ RawSupport.reject s.plan.q (Init.readFields (Json.parse k.w)) = true ∧
+      s.table.rejected ⊆ ds ∧ ∀ w, ds.any (fun x => x.val == w) = (k.w == w || s.ruledOut w)) ∨
+    s.rootChoice k = .inr (Init.fetch k.w s.table.entries) := by
+  unfold rootChoice
+  split
+  · rename_i old
+    refine .inl ⟨_,rfl,?_,List.Subset.refl _,?_⟩
+    · obtain ⟨x,_,eq⟩ := List.any_eq_true.mp old
+      rw [← beq_iff_eq.mp eq]
+      exact x.property
+    · intro w
+      change s.ruledOut w = _
+      by_cases eq : k.w = w
+      · subst w; simp [old]
+      · simp [eq]
+  · split
+    · rename_i h
+      refine .inl ⟨_,rfl,?_,List.subset_cons_of_subset _ (List.Subset.refl _),fun w => rfl⟩
+      rw [Init.screenedFetch_eq] at h
+      split at h
+      · rename_i skip
+        simp only [Bool.and_eq_true] at skip
+        exact skip.2.2
+      · contradiction
+    · rename_i hit h
+      rw [Init.screenedFetch_eq] at h
+      split at h
+      · contradiction
+      · cases h
+        exact .inr rfl
 
 def visit (s : Session) (k : Ticket) : Except String Session :=
-  let (t,es) := Init.fetch k.w s.table.entries
+  match s.rootChoice k with
+  | .inl ds => .ok (s.accept [] {s.table with rejected := ds})
+  | .inr (t,es) =>
   let tab := {s.table with entries := es}
   match t.val.result with
   | .error _ | .ok (_, .ok none) => .ok (s.accept [] tab)
@@ -308,8 +448,9 @@ def visit (s : Session) (k : Ticket) : Except String Session :=
 
 def one (s : Session) : Except String Session :=
   match s.pick with
-  | some k => s.visit k
-  | none => .ok (s.accept [] s.table)
+  | .ticket k => s.visit k
+  | .empty => .ok (s.accept [] s.table)
+  | .defer item => .ok (s.accept [] {s.table with deferred := item :: s.table.deferred})
 
 theorem owner_eq {s t : Session} (ext : t.plan.q.extendsOld s.plan.q = true) :
     s.plan.owner s.version = t.plan.owner t.version := by
@@ -330,14 +471,28 @@ def resumeOrder (s : Session) : List String :=
     d.todo.any fun x => (FrontierCut.choose anchors x.state).isSome
   (s.saved.map Hit.writing ++ (pending.1 ++ pending.2).map Prod.fst).eraseDups
 
+/-- 暂缓项与仍未访问的复核尾各出现一次。只携原位，不沿用旧结论。 -/
+def outstanding (s : Session) : List Recheck :=
+  (s.table.deferred.reverse.map Deferred.page ++ s.recovery).mergeSort fun a b =>
+    if a.origin.version == b.origin.version then a.turn ≤ b.turn
+    else a.origin.version < b.origin.version
+
+def recoverOrder (s t : Session) : List Recheck :=
+  let src := t.origin
+  s.outstanding ++ (List.range s.turn).map (Recheck.mk src)
+
 def inheritFrom (s t : Session) (ext : t.plan.q.extendsOld s.plan.q = true) : Session :=
   {t with
     turn := s.turn
     since := s.turn
     prior := s.resumeOrder
+    recovery := s.recoverOrder t
     anchors := (s.version,s.plan.q.target) :: s.anchors
     table := {t.table with
+      consumed := 0
+      deferred := []
       entries := s.table.entries.map (Init.carry ext)
+      rejected := s.table.rejected.map (RawSupport.carry ext)
       decks := s.table.decks, trial := inheritCells ext}}
 
 def resume (s t : Session) : Except String Session :=

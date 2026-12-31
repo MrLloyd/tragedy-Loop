@@ -107,6 +107,7 @@
 - 已实施 [ADR-017 联合制作与各时点约束](decisions/017-joint-protagonist-solving.md)，见[发布清单](../../lean/audit/joint/release.json)。
 - 已采纳 [ADR-018 剧作家决策只使用本人可见信息](decisions/018-seat-decision-visibility.md)，决策器待实施。
 - 已采纳 [ADR-019 保留授权选择的先后关系与同时关系](decisions/019-choice-order.md)。
+- 提议中 [ADR-020 联合求解中区分搜索进度和条件性排除](decisions/020-joint-propagation-scope.md)。已在[工作树中验证部分路径](../../lean/audit/joint/propagation/Calls.md)，尚未验收或启用。
 
 ## 10 质量场景
 固定策略配置、预算和随机种子。剧作家可见记录与制作表相同、仅主人公私信不同时，候选、评分、排序、建议及可选解释必须一致。主人公公开记录与商议权限相同、仅隐藏身份不同时，同样检查决策一致性。

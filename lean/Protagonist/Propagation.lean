@@ -536,12 +536,14 @@ namespace BuildScan
 abbrev Cell := String × Bool
 
 /-- 仅冻结坐标顺序，不求值。低位每两格进一，高位按位置计。 -/
-structure Plan where
+structure PlanOf (ι : Type) where
   reason : String
   vars : List String
-  cells : List Cell
-  read : Cell → Option Domain
+  cells : List ι
+  read : ι → Option Domain
   rejection : String
+
+abbrev Plan := PlanOf Cell
 
 def source (people : List String) (p : Gain × Nat) : Plan :=
   let u := originVar p.2
@@ -566,22 +568,26 @@ def plans (people : List String) (gs : List Gain) :=
   let ns := gs.zipIdx
   ns.map (source people) ++ ns.flatMap fun p => ns.filterMap (quota p)
 
-structure State where
+structure StateOf (ι : Type) where
   layer : Nat
   original : Branch
-  fixed : List Plan
-  todo : List Plan
+  fixed : List (PlanOf ι)
+  todo : List (PlanOf ι)
   built : List Relation := []
   seen : List Domain := []
   offset : Nat := 0
   rejected : List (Nat × Nat × String) := []
 
-def start (layer : Nat) (b : Branch) (ps : List Plan) : State :=
+abbrev State := StateOf Cell
+
+variable {ι : Type}
+
+def start (layer : Nat) (b : Branch) (ps : List (PlanOf ι)) : StateOf ι :=
   ⟨layer,b,ps,ps,[],[],0,[]⟩
 
 def cursor (s : State) := (s.built.length, s.offset / 2, s.offset % 2)
 
-def step (s : State) : State :=
+def step (s : StateOf ι) : StateOf ι :=
   match s.todo with
   | [] => s
   | p :: ps =>
@@ -593,21 +599,21 @@ def step (s : State) : State :=
       | none => {t with rejected := (s.built.length,s.offset,p.rejection) :: s.rejected}
       | some row => {t with seen := row :: s.seen}
 
-def advance : Nat → State → State
+def advance : Nat → StateOf ι → StateOf ι
   | 0, s => s
   | n+1, s => advance n (step s)
 
-theorem advance_add (m n : Nat) (s : State) :
+theorem advance_add (m n : Nat) (s : StateOf ι) :
     advance n (advance m s) = advance (m+n) s := by
   induction m generalizing s with
   | zero => simp [advance]
   | succ m ih => rw [Nat.succ_add, advance, advance, ih]
 
-def cost : List Plan → Nat
+def cost : List (PlanOf ι) → Nat
   | [] => 0
   | p :: ps => p.cells.length + 1 + cost ps
 
-theorem progress (s : State) (h : s.todo ≠ []) :
+theorem progress (s : StateOf ι) (h : s.todo ≠ []) :
     cost (step s).todo + 1 = cost s.todo := by
   unfold step
   split
@@ -620,7 +626,7 @@ theorem progress (s : State) (h : s.todo ≠ []) :
       dsimp only
       split <;> simp [e,f,cost] <;> omega
 
-theorem complete (n : Nat) (s : State) (h : cost s.todo ≤ n) :
+theorem complete (n : Nat) (s : StateOf ι) (h : cost s.todo ≤ n) :
     (advance n s).todo = [] := by
   induction n generalizing s with
   | zero =>
@@ -634,14 +640,14 @@ theorem complete (n : Nat) (s : State) (h : cost s.todo ≤ n) :
       omega
 
 /-- 仅供证明的后缀解释。 -/
-def full (p : Plan) : Relation := ⟨p.reason,p.vars,p.cells.filterMap p.read⟩
+def full (p : PlanOf ι) : Relation := ⟨p.reason,p.vars,p.cells.filterMap p.read⟩
 
-def decode (s : State) : List Relation :=
+def decode (s : StateOf ι) : List Relation :=
   s.built.reverse ++ match s.todo with
   | [] => []
   | p :: ps => ⟨p.reason,p.vars,s.seen.reverse ++ (full p).rows⟩ :: ps.map full
 
-theorem invariant (s : State) :
+theorem invariant (s : StateOf ι) :
     (step s).layer = s.layer ∧ (step s).original = s.original ∧
     (step s).fixed = s.fixed ∧ decode (step s) = decode s := by
   unfold step
@@ -656,7 +662,7 @@ theorem invariant (s : State) :
       dsimp only
       split <;> rename_i g <;> simp [decode,e,f,full,g]
 
-theorem saved (n : Nat) (s : State) :
+theorem saved (n : Nat) (s : StateOf ι) :
     (advance n s).layer = s.layer ∧ (advance n s).original = s.original ∧
     (advance n s).fixed = s.fixed ∧ decode (advance n s) = decode s := by
   induction n generalizing s with
@@ -666,20 +672,20 @@ theorem saved (n : Nat) (s : State) :
     obtain ⟨w,x,y,z⟩ := invariant s
     exact ⟨a.trans w,b.trans x,c.trans y,d.trans z⟩
 
-def finish (s : State) : Branch × List Relation :=
+def finish (s : StateOf ι) : Branch × List Relation :=
   let t := advance (cost s.todo) s
   (t.original,t.built.reverse)
 
-theorem finish_eq (s : State) : finish s = (s.original,decode s) := by
+theorem finish_eq (s : StateOf ι) : finish s = (s.original,decode s) := by
   obtain ⟨_,b,_,d⟩ := saved (cost s.todo) s
   dsimp only [finish]
   rw [b, ← d]
   simp [decode,complete _ s (Nat.le_refl _)]
 
-theorem resume (n : Nat) (s : State) : finish (advance n s) = finish s := by
+theorem resume (n : Nat) (s : StateOf ι) : finish (advance n s) = finish s := by
   rw [finish_eq,finish_eq,(saved n s).2.1,(saved n s).2.2.2]
 
-theorem generate (l : Nat) (b : Branch) (ps : List Plan) :
+theorem generate (l : Nat) (b : Branch) (ps : List (PlanOf ι)) :
     finish (start l b ps) = (b,ps.map full) := by
   rw [finish_eq]
   cases ps <;> simp [start,decode,full]

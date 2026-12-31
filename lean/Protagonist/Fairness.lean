@@ -1,5 +1,6 @@
-import Protagonist.Equivalence
+import Protagonist.RawProof
 import Protagonist.FrontierProof
+import Protagonist.ScheduleRecovery
 
 /-! 游标之前的旧页不能直接算成本版命中。任意晚的原串访问仍能补齐每个有限证人。 -/
 namespace Joint.Session
@@ -84,7 +85,14 @@ def Required (s : Session) (k : Ticket) (xs : List Hit) :=
 theorem visit_ok (s : Session) (base : s.Covered) (k : Ticket) :
     ∃ xs tab, s.visit k = .ok (s.accept xs tab) ∧ Stored tab.decks ∧
       (∀ x ∈ xs, ValidHit s.plan.q x) ∧ Required s k xs := by
-  simp only [visit,Init.fetch_eq,Required,examine]
+  rcases rootChoice_spec s k with ⟨_,e,bad,_⟩ | e
+  · simp only [visit,e,Required,examine]
+    cases p : Json.parse k.w with
+    | error => exact ⟨[],_,rfl,base.store,by simp,by simp⟩
+    | ok j =>
+      simp only [RawSupport.empty s.plan.q k.w bad j p]
+      exact ⟨[],_,rfl,base.store,by simp,by simp⟩
+  simp only [visit,e,Init.fetch_eq,Required,examine]
   cases p : Json.parse k.w with
   | error _ => exact ⟨[],_,rfl,base.store,by simp,by simp⟩
   | ok j =>
@@ -103,7 +111,7 @@ theorem visit_ok (s : Session) (base : s.Covered) (k : Ticket) :
       · intro x hx
         obtain ⟨u,hu,rfl⟩ := List.mem_map.mp hx
         obtain ⟨mem,view⟩ := List.mem_filter.mp hu
-        exact ⟨p,root,init,after.sound u mem,view⟩
+        exact ⟨p,root,init,after.sound u ((Frontier.Deck.mem_ordered ..).mp mem),view⟩
       · intro slow ys ok x hx
         unfold checked at ok
         split at ok
@@ -111,23 +119,26 @@ theorem visit_ok (s : Session) (base : s.Covered) (k : Ticket) :
         cases ok
         obtain ⟨u,hu,rfl⟩ := List.mem_map.mp hx
         have wf := forest_sound hu
-        exact List.mem_map.mpr ⟨u,List.mem_filter.mpr ⟨by rw [slow]; exact g.complete wf,
+        exact List.mem_map.mpr ⟨u,List.mem_filter.mpr ⟨by
+          apply (Frontier.Deck.mem_ordered ..).mpr
+          rw [slow]
+          exact g.complete wf,
           by obtain ⟨_,_,_,view⟩ := wf; exact view⟩,rfl⟩
 
 theorem batch_ok (s : Session) (base : s.Covered) :
     ∃ xs tab, s.one = .ok (s.accept xs tab) ∧ Stored tab.decks ∧
       (∀ x ∈ xs, ValidHit s.plan.q x) ∧
-      (∀ k, s.pick = some k → Required s k xs) := by
+      (∀ k, s.pick = .ticket k → Required s k xs) := by
   unfold one
   cases pick : s.pick with
-  | none => exact ⟨[],_,rfl,base.store,by simp,by simp⟩
-  | some k =>
+  | empty | defer _ => exact ⟨[],_,rfl,base.store,by simp,by simp⟩
+  | ticket k =>
     obtain ⟨xs,tab,run,st,valid,all⟩ := visit_ok s base k
     exact ⟨xs,tab,run,st,valid,by simpa using all⟩
 
 private theorem accept_covered {s : Session} {xs : List Hit} {tab : s.plan.Table s.version}
     (base : s.Covered) (st : Stored tab.decks) (valid : ∀ x ∈ xs, ValidHit s.plan.q x)
-    (all : ∀ k, s.pick = some k → Required s k xs) :
+    (all : ∀ k, s.pick = .ticket k → Required s k xs) :
     Covered (s.accept xs tab) := by
   refine ⟨base.ready,?_,st,?_⟩
   · intro x hx
@@ -141,21 +152,17 @@ private theorem accept_covered {s : Session} {xs : List Hit} {tab : s.plan.Table
     simp only [accept] at hi
     split at hi
     · rename_i empty
-      have nil : s.prior = [] := by simpa using empty
+      simp only [ordinary,Bool.and_eq_true,List.isEmpty_iff] at empty
       have rem : s.turn % 3 = 2 := by omega
       have index : s.turn / 3 = i := by omega
-      have a := all _ (by simp only [pick,nil,rem,beq_self_eq_true,if_true,address,index]; rfl)
+      have a := all _ (by simp only [pick,empty.1,empty.2,pickSlot,rem,beq_self_eq_true,if_true,index]; rfl)
       exact .inl (List.mem_reverse.mpr (a rfl ys hy hx))
     · contradiction
 
-private theorem accept_clock (s : Session) (xs : List Hit) (tab : s.plan.Table s.version) :
-    s.turn + 1 + (s.accept xs tab).prior.length = (s.accept xs tab).turn + s.prior.length := by
-  cases h : s.prior <;> simp [accept,h] <;> omega
-
-/-- 额度为零只用作归纳基。等式同时跟踪未消耗的旧命中与新格序号。 -/
+/-- 额度为零只用作归纳基。等式同时跟踪优先串、原位复核及普通格序号。 -/
 theorem advance_ok {s : Session} (base : s.Covered) (n : Nat) :
     ∃ t, s.advance n = .ok t ∧ t.Covered ∧ t.plan = s.plan ∧ t.version = s.version ∧
-      s.turn + n + t.prior.length = t.turn + s.prior.length ∧ t.since = s.since ∧ ∃ delta, t.saved = delta ++ s.saved := by
+      s.turn + n + t.backlog = t.turn + s.backlog ∧ t.since = s.since ∧ ∃ delta, t.saved = delta ++ s.saved := by
   induction n generalizing s with
   | zero => exact ⟨s,rfl,base,rfl,rfl,rfl,rfl,[],rfl⟩
   | succ n ih =>
@@ -163,7 +170,7 @@ theorem advance_ok {s : Session} (base : s.Covered) (n : Nat) :
     obtain ⟨t,run,covered,plan,version,count,since,delta,more⟩ := ih (accept_covered base store valid all)
     refine ⟨t,?_,covered,plan,version,?_,since,delta ++ xs.reverse,?_⟩
     · simp only [advance,res,Except.bind,run]
-    · change (s.accept xs tab).turn + n + t.prior.length = t.turn + (s.accept xs tab).prior.length at count
+    · change (s.accept xs tab).turn + n + t.backlog = t.turn + (s.accept xs tab).backlog at count
       have := accept_clock s xs tab
       omega
     · rw [more,List.append_assoc]
@@ -186,14 +193,14 @@ theorem run_steps {s : Session} (ready : s.reason = none) (n : Nat) :
 theorem run_covered {s t : Session} {n reply} (base : s.Covered)
     (res : s.run n = .ok (t,reply)) :
     t.Covered ∧ t.plan = s.plan ∧ t.version = s.version ∧
-      s.turn + n + t.prior.length = t.turn + s.prior.length ∧ t.since = s.since ∧ ∃ delta, t.saved = delta ++ s.saved := by
+      s.turn + n + t.backlog = t.turn + s.backlog ∧ t.since = s.since ∧ ∃ delta, t.saved = delta ++ s.saved := by
   obtain ⟨u,steps,post⟩ := advance_ok base n
   rw [← run_steps base.ready,res] at steps
   have eq : t = u := Except.ok.inj steps
   exact eq.symm ▸ post
 
 theorem page_eventually {s : Session} (base : s.Covered) (i n : Nat)
-    (late : s.since ≤ 3*i+2) (enough : s.prior.length + 3*(i+1) ≤ n) :
+    (late : s.since ≤ 3*i+2) (enough : s.backlog + 3*(i+1) ≤ n) :
     ∃ t reply, s.run n = .ok (t,reply) ∧ t.Covered ∧ t.plan = s.plan ∧
       i < t.turn / 3 ∧ ∀ xs, universal s.plan.q (diagonal i) = .ok xs → xs ⊆ t.saved := by
   obtain ⟨t,steps,covered,plan,_,clock,since,_⟩ := advance_ok base n
@@ -213,7 +220,7 @@ theorem page_eventually {s : Session} (base : s.Covered) (i n : Nat)
 theorem eventual_hit {s : Session} (base : s.Covered) {x : Hit} (valid : ValidHit s.plan.q x) :
     ∃ bound, 0 < bound ∧ ∀ n ≥ bound, ∃ t reply, s.run n = .ok (t,reply) ∧ x ∈ t.saved := by
   obtain ⟨i,lo,xs,hit,mem⟩ := (late_iff _ _ s.since).mpr valid
-  refine ⟨s.prior.length + 3*(i+1),by omega,?_⟩
+  refine ⟨s.backlog + 3*(i+1),by omega,?_⟩
   intro n enough
   obtain ⟨t,reply,res,_,_,_,kept⟩ := page_eventually base i n (by omega) enough
   exact ⟨t,reply,res,kept xs hit mem⟩
@@ -228,22 +235,6 @@ theorem history_union_iff {s : Session} (base : s.Covered) (x : Hit) :
   · intro valid
     obtain ⟨n,_,all⟩ := eventual_hit base valid
     exact ⟨n,all n (Nat.le_refl n)⟩
-
-private theorem erase_mem (k : String) (xs seen : List String) :
-    k ∈ List.eraseDups.loop xs seen ↔ k ∈ xs ∨ k ∈ seen := by
-  induction xs generalizing seen with
-  | nil => simp [List.eraseDups.loop]
-  | cons head tail ih =>
-    rw [List.eraseDups.loop]
-    split
-    · rename_i found
-      have mem := List.elem_iff.mp found
-      rw [ih,List.mem_cons]
-      by_cases h : k = head
-      · simp [h,mem]
-      · simp [h]
-    · simp only [ih,List.mem_cons]
-      rw [or_left_comm,or_assoc]
 
 theorem mem_keys (s : Session) (k : String) :
     k ∈ s.keys ↔ ∃ x ∈ s.saved, x.key = k := by

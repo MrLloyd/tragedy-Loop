@@ -1,0 +1,28 @@
+{
+  "sha256": {
+    "audit/joint/propagation/BoundedHistory.lean": "878e3950338c3e89a7175d4037a9a712cffb7fafd5c5205ee6fcc2137a0ef310",
+    "audit/joint/propagation/BoundedRun.py": "f5ad98466a5b574a7c18ebde3cb92d1b9cc1fb2f575a47ad77e7fa72b71d061d",
+    "tests/configs.json": "8437bd1d1709b70735b590f9e3e1c01b506f252469fa22a5b0bd4315179b7692",
+    "audit/joint/fixtures/same.json": "ea85b4dcecd12d3945a6552482e90fd88ca79c92610064d0e8e2913d8d12f514",
+    ".lake/build/bin/protagonist.exe": "84675bebd16eaedb06f61ebce86072b22e796f17d0844eb45c366ae738023b9c"
+  },
+  "链接对象数": 136,
+  "对象联合摘要": "0c729c96c37fa4e25e96efeeaf04b491600918dfcb2ca77767a6cb297b4441f9",
+  "输入": {
+    "audit/joint/propagation/ReviewRaw.lean": "547399eba298af60a97b2a739678490cd0db2826a909c79a25eff84d1ef886da",
+    "audit/joint/propagation/CheckConnection.py": "28b91d1c17e8985f218b96a42f11a1ba37ac678a08d1a3663db8fa0310367770",
+    "audit/joint/propagation/BoundedInputs.jsonl": "73f3b4f95610a2cede299f32113e888ebb80c819a0981ca052774bc807918553",
+    "audit/isolated.json": "92db43da9a95765991859f20715df5c18c55e6ae5768c72b08907c869a8a8e20",
+    "audit/joint/frontier/silver.json": "cac0734089ab2fe65869fa95b30e88f6d9cc08d901c5101fa26e3984c560a06f",
+    "audit/joint/example.jsonl": "d084be999e94f454c738c7bc28ee80ec54b1cbdae39419bba7bedaf39d62c881",
+    "audit/joint/fixtures/alternate.json": "40bc4a42e77d72ebc8e86ae14323896abb8fa4decbbca29293d79585a6968f0d",
+    "audit/joint/fixtures/closed.json": "3fe494072e2c091b9b5e1ecd3aa4a1ae5f14ef63410950d2082e63ea9713f9ac",
+    "audit/joint/fixtures/cross.json": "6c67b544f79b27d26acdd8ce80a485bd89641d01c1e3386570decc67534e9ca5",
+    "audit/joint/fixtures/miss.json": "3feb981cad5ae8af18b7e816a983e89ba6ee4b0415215df116e4e81fbb6e6903",
+    "audit/joint/fixtures/same.json": "ea85b4dcecd12d3945a6552482e90fd88ca79c92610064d0e8e2913d8d12f514",
+    "audit/joint/fixtures/spent.json": "50851b5b989654c96a5241ed33122998b8f4fc6dceebd5faa69965ed43a8b4cc"
+  },
+  "核验": [
+    "同一合法原串在两个初见头下分别拒绝与保留，槽冲突提前拒绝，同头复用及跨席隔离通过。"
+  ]
+}

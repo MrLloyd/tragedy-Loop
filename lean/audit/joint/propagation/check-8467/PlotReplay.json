@@ -1,0 +1,48 @@
+{
+  "sha256": {
+    "audit/joint/propagation/BoundedHistory.lean": "878e3950338c3e89a7175d4037a9a712cffb7fafd5c5205ee6fcc2137a0ef310",
+    "audit/joint/propagation/BoundedRun.py": "f5ad98466a5b574a7c18ebde3cb92d1b9cc1fb2f575a47ad77e7fa72b71d061d",
+    "tests/configs.json": "8437bd1d1709b70735b590f9e3e1c01b506f252469fa22a5b0bd4315179b7692",
+    "audit/joint/fixtures/same.json": "ea85b4dcecd12d3945a6552482e90fd88ca79c92610064d0e8e2913d8d12f514",
+    ".lake/build/bin/protagonist.exe": "84675bebd16eaedb06f61ebce86072b22e796f17d0844eb45c366ae738023b9c"
+  },
+  "链接对象数": 136,
+  "对象联合摘要": "0c729c96c37fa4e25e96efeeaf04b491600918dfcb2ca77767a6cb297b4441f9",
+  "输入": {
+    "audit/joint/propagation/CheckActions.py": "53ad5f63287c9519f5c8e158ea6ea68897f62ec7a9240f5416e03f9b526e61e0",
+    "audit/joint/propagation/PlotReplay.lean": "38ed104adc0eb9e527ea5cc5f51580aebe6918b0bf374cef7835d8103e14e4df",
+    "audit/joint/choice-after-placement.jsonl": "15f4756b2baebd263c2487a45c9224c60663b6fefb0d5f1e7e902a20d93baa20",
+    "audit/joint/choice-ai.jsonl": "777685e9026fad3c5846286c590441ff43d787180de47ccabda92b12bb4cc032",
+    "audit/joint/choice-events.jsonl": "3d4a74a937e66e95b1f46454f6c2d94b6fd6711aca6a26118c9cd18c7156c5d5",
+    "audit/joint/choice-feedback.jsonl": "03571da01ea85bba665ae7fdfca7ff065c3369481d94096d1b8dc2ab2179be78",
+    "audit/joint/choice-outside-five.jsonl": "ebfc1ad2210625b3cb59c1974f429a465f68d4892199a0bf4b47a2aae30602c1",
+    "audit/joint/choice-outside-move.jsonl": "ab63711a06924cb652bfa92ee306902fc94f2a8efed61e2cffc799a298093f8f",
+    "audit/joint/choice-outside-observations.jsonl": "402f8836a817dcd03995c851dad527d4ab23c55ab0afbda2830f1af2c41df1bd",
+    "audit/joint/choice-outside-proxy.jsonl": "f69e221fde9e762276a2d2debe2ac43081fb40fb33757ec83e12225e9588de48",
+    "audit/joint/choice-visibility.jsonl": "dfe97e341f70e0cf5df72cd1a44594fc93f18e278d9805a466cf2db6ae3c50ce",
+    "audit/joint/fixtures/alternate.json": "40bc4a42e77d72ebc8e86ae14323896abb8fa4decbbca29293d79585a6968f0d",
+    "audit/joint/fixtures/closed.json": "3fe494072e2c091b9b5e1ecd3aa4a1ae5f14ef63410950d2082e63ea9713f9ac",
+    "audit/joint/fixtures/cross.json": "6c67b544f79b27d26acdd8ce80a485bd89641d01c1e3386570decc67534e9ca5",
+    "audit/joint/fixtures/miss.json": "3feb981cad5ae8af18b7e816a983e89ba6ee4b0415215df116e4e81fbb6e6903",
+    "audit/joint/fixtures/same.json": "ea85b4dcecd12d3945a6552482e90fd88ca79c92610064d0e8e2913d8d12f514",
+    "audit/joint/fixtures/spent.json": "50851b5b989654c96a5241ed33122998b8f4fc6dceebd5faa69965ed43a8b4cc",
+    ".lake/build/ir/Protagonist/PlotProof.c": "11fee1cbd67f10c135f3d318e9e3328d2ca17df73e2a9ec383c86a42dad72f5f",
+    "Protagonist/PlotProof.lean": "0a09f92d02341fe8c20612c2f2780bebff10238ebac328e721c0a8a1d2e6ec52"
+  },
+  "核验": [
+    "spent 步=90 增量=[(1, 1, \"学校\", 0, 1)]",
+    "same 步=92 增量=[(1, 1, \"学校\", 0, 1), (1, 2, \"学校\", 1, 2)]",
+    "miss 步=82 增量=[(1, 1, \"学校\", 0, 1), (1, 2, \"学校\", 1, 2)]",
+    "cross 步=161 增量=[(1, 1, \"学校\", 0, 1), (2, 2, \"学校\", 0, 1)]",
+    "alternate 步=92 增量=[(1, 1, \"学校\", 0, 1), (1, 2, \"学校\", 1, 2)]",
+    "同日同区 步=42 增量=[(1, 1, \"医院\", 0, 1), (1, 1, \"医院\", 1, 2)]",
+    "后到空神社 步=42 增量=[(1, 1, \"医院\", 0, 1), (1, 1, \"神社\", 0, 1)]",
+    "满格静默 步=42 增量=[(1, 1, \"医院\", 2, 3)]",
+    "三处增量 步=47 增量=[(1, 1, \"医院\", 0, 1), (1, 1, \"都市\", 0, 1), (1, 1, \"神社\", 0, 1)]",
+    "⑤医生友好后 步=49 增量=[(1, 1, \"医院\", 0, 1), (1, 1, \"神社\", 0, 1)]",
+    "御神木实密转移 步=32 增量=[]",
+    "附牌活卡原点 步=96 增量=[(1, 1, \"学校\", 0, 1), (1, 2, \"医院\", 1, 2)]",
+    "①登场 步=42 增量=[(1, 1, \"学校\", 0, 1), (1, 1, \"神社\", 0, 1)]",
+    "第二轮登场 步=116 增量=[(1, 1, \"学校\", 0, 1), (2, 1, \"神社\", 0, 1), (2, 1, \"都市\", 0, 1)]"
+  ]
+}

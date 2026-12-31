@@ -1,5 +1,7 @@
 # 第五层逐键核对
 
+本次联合传播的[范围与来源](propagation-sources.md)、[逐配置分表](propagation-modules.md)、[共用能力和牌](propagation-common.md)及[逐题](propagation-common-faq.md)沿用下述原件。原始解空间的[分支证明](propagation-layers.md)、[关系](propagation-relations.md)、[有限扫描](propagation-scan.md)、[开尾](propagation-horizon.md)和[调度](propagation-schedule.md)见[编码核签](propagation-signoff.md)。后续[确定段补签](joint-interval-signoff.md)改变了完整波必选的充分条件。[多值域补签](joint-choice-signoff.md)按授权余列在首个多值域逐行反查，后续见[连续分歧补签](joint-chain-signoff.md)和[相同快速域补签](joint-fast-reuse-signoff.md)。程序验证进度与未消前提见[真实调用](../../lean/audit/joint/propagation/Calls.md)和[独立复核](../../lean/audit/joint/propagation/Review.md)。
+
 [共式和删除界](joint-rule-pruning.md) · [源清单及域外八模组](../math/coverage/catalog.md) · [作用域与原件](../../facts/data/catalog.json) · [常量](../math/foundation/constants.md) · [正向分支](../math/forward/modules.md) · [交叉审查](joint-rule-review.md)
 
 按完整 scope、kind、id、title 比较本地目录与清单的多重集，再按式号和名称双向核对常量行。版本取模块、条目、逐题 JSON 原字节 SHA-256 前 16 位，对应清单和[来源表](../math/coverage/sources.md)，无漂移。字段取[来源约定](../../facts/canonical/source-policy.md)。每个式号继承清单的 provenance 及配置 special，逐项进入同名分表。下表只说明键和字段核对，逻辑复核另见分表及交叉审查。
@@ -334,3 +336,5 @@ R 末列为 C 的原始贡献，I 为 C/G2 的上限和特性，E 为 E 的真�
 |[LL.E9](rule-LL.md#E9)|谋杀|[52df9adba39bdfad](../../facts/data/incidents/52df9adba39bdfad.json)|G8 真实／调用分流|
 |[LL.E10](rule-LL.md#E10)|遗言|[947e43d0580442a4](../../facts/data/incidents/947e43d0580442a4.json)|G8 真实／调用分流|
 |[LL.E11](rule-LL.md#E11)|骤变|[6ecf7f38c0991c79](../../facts/data/incidents/6ecf7f38c0991c79.json)|G8 真实／调用分流|
+
+第五层的[第四层对接推导](joint-fourth-connection.md)、[选择组序核签](joint-receipt-signoff.md)与[同版实参及复验范围](../../lean/audit/joint/propagation/Connection.md)。

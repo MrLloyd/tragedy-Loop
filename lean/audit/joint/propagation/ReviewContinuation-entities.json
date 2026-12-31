@@ -1,0 +1,15 @@
+{
+  "executable": "0112f84ca6b1bdbd1ff600a3bc424419f24dde4683e8d48df3c252842eb264cd",
+  "manifest": "4eb663356f77a6bf24218510286b5fae8a1907b75d37c7827289c5ac485750b5",
+  "entries": {
+    "ReviewContinuation": {
+      "source": "bfad4fa8711e22117800a59ac8125194e8b73a885b3e76e605c2cd90351b118a",
+      "binary": "c7578b3ab85c3aaee67a1bd123c5c9afb010a46be5942da9d2907cc86ac4fff5",
+      "results": [
+        "限度 100003 与 256 处对角地址复算通过",
+        "第 0 位重核后继续 3 个普通原位，首个新增键在 turn=3，共 2 键",
+        "原票 1+3 与 4 的历史、键与逐批输出一致"
+      ]
+    }
+  }
+}

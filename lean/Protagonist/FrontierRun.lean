@@ -17,6 +17,13 @@ def runEdges (s : State) (n : Normal) (t : Trial p) (ls : List Label) :
       (fun v => (child v).join (edges s n tail)) fun v u =>
         Traversal.map (fun _ => edges s n tail) (runEdges s n u tail) (child v).join
 
+def runBatch (fast : Bool) (h : Target) (s : State) (t : Trial p)
+    (n : Normal) (visited : List Label) (before : Bool) :
+    Run t (batch fast h s n visited before) :=
+  let chosen := remaining fast h s n visited
+  Traversal.map (fun _ => edges s n chosen) (runEdges w a s n t chosen)
+    (holding fast h s n before visited chosen (hasGap fast before n (visited ++ chosen))).join
+
 def runFresh (fast : Bool) (h : Target) (s : State) (t : Trial p)
     (z : Result (Option Normal)) : Run t (fresh fast h s z) := by
   cases z with
@@ -24,13 +31,7 @@ def runFresh (fast : Bool) (h : Target) (s : State) (t : Trial p)
   | ok m =>
     cases m with
     | none => exact done t (close s none)
-    | some n =>
-      cases fast
-      · exact Traversal.map (fun _ => edges s n (Space.uniq n.labels))
-          (runEdges w a s n t (Space.uniq n.labels)) (close s (some n)).join
-      · let ls := nextRows {} h s n
-        exact Traversal.map (fun _ => edges s n ls) (runEdges w a s n t ls)
-          (keep ⟨s,some (n,ls)⟩).join
+    | some n => exact runBatch w a fast h s t n [] false
 
 def runLeaf (fast : Bool) (h : Target) (x : Leaf) (t : Trial p) :
     Run t (advance fast h x) := by
@@ -41,10 +42,7 @@ def runLeaf (fast : Bool) (h : Target) (x : Leaf) (t : Trial p) :
     · exact bind (fun _ => original (.norm w x.state)) (ask t a (.norm w x.state))
         (fresh fast h x.state) (fun z u => runFresh w a fast h x.state u z)
     · rename_i n ls _
-      split
-      · exact done t (keep x)
-      · exact Traversal.map (fun _ => edges x.state n (restRows n ls))
-          (runEdges w a x.state n t (restRows n ls)) (close x.state (some n)).join
+      exact runBatch w a fast h x.state t n ls x.parked
 
 def runSweep (fast : Bool) (h : Target) (t : Trial p) (xs : List Leaf) :
     Run t (sweep fast h xs) :=
@@ -55,19 +53,8 @@ def runSweep (fast : Bool) (h : Target) (t : Trial p) (xs : List Leaf) :
       (fun y => y.join (sweep fast h tail)) fun y u =>
         Traversal.map (fun _ => sweep fast h tail) (runSweep fast h u tail) y.join
 
-def idle (fast : Bool) (h : Target) (x : Leaf) : Bool :=
-  !fits h x.state || (fast && exactView h x.state) || (fast && x.rest.isSome)
-
 theorem idle_leaf {fast h x} (ok : idle fast h x = true) :
-    advance fast h x = keep x := by
-  unfold advance
-  split
-  · rfl
-  · rename_i no
-    simp only [idle, Bool.or_eq_true, Bool.and_eq_true] at ok
-    simp only [Bool.or_eq_true, Bool.and_eq_true] at no
-    obtain ⟨e,part⟩ := ok.resolve_left no
-    cases eq : x.rest <;> simp_all
+    advance fast h x = keep x := by simp [advance,ok]
 
 theorem idle_sweep {fast h xs} (ok : List.all xs (idle fast h) = true) :
     sweep fast h xs = {todo := xs} := by
